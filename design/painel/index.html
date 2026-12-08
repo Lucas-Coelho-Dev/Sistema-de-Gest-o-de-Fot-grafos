@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="escuro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#121212">
+<meta name="color-scheme" content="dark">
+<title>Início - Painel da fotógrafa - Primeira Luz</title>
+<link rel="stylesheet" href="../sistema/prototipo/tokens.css">
+<link rel="stylesheet" href="../sistema/prototipo/componentes.css">
+<link rel="stylesheet" href="../sistema/prototipo/telas.css">
+<script src="../sistema/prototipo/interacoes.js" defer></script>
+</head>
+<body>
+<script src="../sistema/prototipo/icones.js"></script>
+<a class="skip" href="#main">Ir para o conteúdo</a>
+
+<div class="app">
+  <nav class="nav" aria-label="Principal">
+    <p class="brand"><span aria-hidden="true">P</span><span class="brand-nome" translate="no">Primeira Luz</span></p>
+    <ul>
+      <li><a href="index.html" aria-current="page"><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg><span>Início</span></a></li>
+      <li><a href="galerias.html"><svg class="ico" aria-hidden="true"><use href="#i-img"/></svg><span>Galerias</span></a></li>
+      <li><a href="selecoes.html"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg><span>Seleções</span></a></li>
+      <li><a href="financeiro.html"><svg class="ico" aria-hidden="true"><use href="#i-wallet"/></svg><span>Financeiro</span></a></li>
+      <li class="nav-extra"><a href="fotografias.html"><svg class="ico" aria-hidden="true"><use href="#i-upload"/></svg><span>Fotografias</span></a></li>
+      <li class="nav-extra"><a href="entregas.html"><svg class="ico" aria-hidden="true"><use href="#i-box"/></svg><span>Entregas</span></a></li>
+      <li class="nav-extra"><a href="relatorios.html"><svg class="ico" aria-hidden="true"><use href="#i-chart"/></svg><span>Relatórios</span></a></li>
+      <li class="nav-extra"><a href="notificacoes.html"><svg class="ico" aria-hidden="true"><use href="#i-bell"/></svg><span>Notificações</span></a></li>
+      <li class="nav-extra nav-foot"><button type="button" class="nav-link" data-aviso="Você saiu do painel (exemplo). Na versão real, voltaria à tela de entrada."><svg class="ico" aria-hidden="true"><use href="#i-exit"/></svg><span>Sair</span></button></li>
+      <li class="nav-more"><button type="button" class="nav-link" data-abrir="dlg-mais" aria-haspopup="dialog"><svg class="ico" aria-hidden="true"><use href="#i-more"/></svg><span>Mais</span></button></li>
+    </ul>
+  </nav>
+
+  <div class="main">
+  <main id="main" class="wrap">
+
+    <header class="topo rev">
+      <div>
+        <p class="eyebrow">Terça-feira, 8 de dezembro</p>
+        <h1 class="display">Início</h1>
+        <p class="lead">O que precisa de você hoje e atalhos para as telas novas de galeria, seleção, entrega e financeiro.</p>
+      </div>
+      <div class="topo-acoes">
+        <a class="btn btn-primary" href="galerias.html"><svg class="ico" aria-hidden="true"><use href="#i-img"/></svg>Abrir galerias</a>
+      </div>
+    </header>
+
+    <section aria-labelledby="h-num">
+      <h2 id="h-num" class="sr-only">Números do dia</h2>
+      <div class="numeros">
+        <div class="faixa card"><p class="eyebrow">Aguardando escolha</p><p class="valor num">2</p><a class="link-bloco" href="selecoes.html">Ver seleções</a></div>
+        <div class="faixa card"><p class="eyebrow">Prontas para entregar</p><p class="valor num">1</p><a class="link-bloco" href="entregas.html">Ver entregas</a></div>
+        <div class="faixa card"><p class="eyebrow">A receber</p><p class="valor num">R$ 1.270</p><a class="link-bloco" href="financeiro.html">Ver financeiro</a></div>
+      </div>
+    </section>
+
+    <div class="g g-12 bloco">
+      <section class="card c-7" aria-labelledby="h-pend">
+        <h2 id="h-pend">Precisa de você</h2>
+        <ul class="itens bloco">
+          <li class="item">
+            <div><h3>Mariana Souza completou a escolha</h3><p>8 de 8 fotos. Falta ela aprovar; o prazo do link termina em 22/12.</p></div>
+            <div class="acoes"><a class="btn btn-sm" href="selecoes.html">Ver seleção</a></div>
+          </li>
+          <li class="item">
+            <div><h3>Link de Beatriz Lima expirou em 30/11</h3><p>Ela escolheu 3 de 8 fotos. Renove o prazo para ela terminar.</p></div>
+            <div class="acoes"><a class="btn btn-sm" href="galerias.html">Renovar link</a></div>
+          </li>
+          <li class="item">
+            <div><h3>Família Prado: download termina em 21/12</h3><p>5 downloads feitos. Você pode prorrogar o prazo se ela pedir.</p></div>
+            <div class="acoes"><a class="btn btn-sm" href="entregas.html">Ver entrega</a></div>
+          </li>
+          <li class="item">
+            <div><h3>Beatriz Lima: R$ 350,00 em atraso</h3><p>Venceu em 30/11.</p></div>
+            <div class="acoes"><a class="btn btn-sm" href="financeiro.html">Ver cobrança</a></div>
+          </li>
+        </ul>
+      </section>
+
+      <section class="card c-5" aria-labelledby="h-hoje">
+        <h2 id="h-hoje">Hoje</h2>
+        <ol class="tl bloco">
+          <li class="feito"><time>09h00</time><strong>Lembrete enviado a Mariana</strong><span class="muted">Aprovação das fotos.</span></li>
+          <li class="agora"><time>14h30</time><strong>Edição: Família Prado</strong><span class="muted">Ajustes finais de cor.</span></li>
+          <li><time>17h00</time><strong>Enviar link a Helena</strong><span class="muted">Galeria de recém-nascido, após envio das fotos.</span></li>
+        </ol>
+        <p class="dica">Agenda e Clientes já existem no painel atual (telas reais da etapa E1) e não fazem parte deste protótipo.</p>
+      </section>
+    </div>
+
+    <section class="bloco" aria-labelledby="h-mapa">
+      <div class="sec-t"><h2 id="h-mapa">Telas deste protótipo</h2><p>Todas abrem pelo menu, no celular e no computador.</p></div>
+      <ul class="itens">
+        <li class="item"><div><h3>Galerias</h3><p>Lista de galerias, prazo do link, estado e ações.</p></div><div class="acoes"><a class="btn btn-sm" href="galerias.html">Abrir</a></div></li>
+        <li class="item"><div><h3>Fotografias</h3><p>Folha de contato com marca d'água, envio de arquivos e registro de acessos.</p></div><div class="acoes"><a class="btn btn-sm" href="fotografias.html">Abrir</a></div></li>
+        <li class="item"><div><h3>Seleções</h3><p>Acompanhar o que cada cliente já escolheu e cobrar quem falta.</p></div><div class="acoes"><a class="btn btn-sm" href="selecoes.html">Abrir</a></div></li>
+        <li class="item"><div><h3>Entregas</h3><p>Liberar o álbum final e controlar o prazo de 20 dias para baixar.</p></div><div class="acoes"><a class="btn btn-sm" href="entregas.html">Abrir</a></div></li>
+        <li class="item"><div><h3>Financeiro</h3><p>Recebimentos, saldos e atrasos, só controle (sem cobrança no sistema).</p></div><div class="acoes"><a class="btn btn-sm" href="financeiro.html">Abrir</a></div></li>
+        <li class="item"><div><h3>Relatórios</h3><p>Gráficos de receita, ensaios por semana, tipos e prazos.</p></div><div class="acoes"><a class="btn btn-sm" href="relatorios.html">Abrir</a></div></li>
+        <li class="item"><div><h3>Notificações</h3><p>Avisos sobre escolhas, links e pagamentos.</p></div><div class="acoes"><a class="btn btn-sm" href="notificacoes.html">Abrir</a></div></li>
+      </ul>
+    </section>
+
+    <div class="rodape-proto">
+      <p>Protótipo com dados de exemplo. Nada é enviado nem salvo.</p>
+    </div>
+
+  </main>
+  </div>
+</div>
+
+<dialog id="dlg-mais" class="folha" aria-labelledby="dm-t">
+  <div class="dlg-cab"><h2 id="dm-t">Mais</h2><button type="button" class="btn btn-ghost btn-icon" data-fechar aria-label="Fechar"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <div class="dlg-corpo"><ul class="menu-mais">
+    <li><a href="fotografias.html"><svg class="ico" aria-hidden="true"><use href="#i-upload"/></svg>Fotografias</a></li>
+    <li><a href="entregas.html"><svg class="ico" aria-hidden="true"><use href="#i-box"/></svg>Entregas</a></li>
+    <li><a href="relatorios.html"><svg class="ico" aria-hidden="true"><use href="#i-chart"/></svg>Relatórios</a></li>
+    <li><a href="notificacoes.html"><svg class="ico" aria-hidden="true"><use href="#i-bell"/></svg>Notificações</a></li>
+    <li><button type="button" class="menu-btn" data-aviso="Você saiu do painel (exemplo). Na versão real, voltaria à tela de entrada."><svg class="ico" aria-hidden="true"><use href="#i-exit"/></svg>Sair</button></li>
+  </ul></div>
+</dialog>
+
+<div id="aviso" class="alerta alerta-ok aviso-flut" role="status" hidden>
+  <svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>
+  <div id="aviso-txt"></div>
+  <button type="button" class="btn btn-ghost btn-sm" data-fechar-aviso>Fechar</button>
+</div>
+</body>
+</html>

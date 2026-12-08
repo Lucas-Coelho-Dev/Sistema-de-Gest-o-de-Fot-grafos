@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="escuro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#121212">
+<meta name="color-scheme" content="dark">
+<title>Relatórios - Painel da fotógrafa - Primeira Luz</title>
+<link rel="stylesheet" href="../sistema/prototipo/tokens.css">
+<link rel="stylesheet" href="../sistema/prototipo/componentes.css">
+<link rel="stylesheet" href="../sistema/prototipo/telas.css">
+<script src="../sistema/prototipo/interacoes.js" defer></script>
+</head>
+<body>
+<script src="../sistema/prototipo/icones.js"></script>
+<a class="skip" href="#main">Ir para o conteúdo</a>
+
+<div class="app">
+  <nav class="nav" aria-label="Principal">
+    <p class="brand"><span aria-hidden="true">P</span><span class="brand-nome" translate="no">Primeira Luz</span></p>
+    <ul>
+      <li><a href="index.html"><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg><span>Início</span></a></li>
+      <li><a href="galerias.html"><svg class="ico" aria-hidden="true"><use href="#i-img"/></svg><span>Galerias</span></a></li>
+      <li><a href="selecoes.html"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg><span>Seleções</span></a></li>
+      <li><a href="financeiro.html"><svg class="ico" aria-hidden="true"><use href="#i-wallet"/></svg><span>Financeiro</span></a></li>
+      <li class="nav-extra"><a href="fotografias.html"><svg class="ico" aria-hidden="true"><use href="#i-upload"/></svg><span>Fotografias</span></a></li>
+      <li class="nav-extra"><a href="entregas.html"><svg class="ico" aria-hidden="true"><use href="#i-box"/></svg><span>Entregas</span></a></li>
+      <li class="nav-extra"><a href="relatorios.html" aria-current="page"><svg class="ico" aria-hidden="true"><use href="#i-chart"/></svg><span>Relatórios</span></a></li>
+      <li class="nav-extra"><a href="notificacoes.html"><svg class="ico" aria-hidden="true"><use href="#i-bell"/></svg><span>Notificações</span></a></li>
+      <li class="nav-extra nav-foot"><button type="button" class="nav-link" data-aviso="Você saiu do painel (exemplo). Na versão real, voltaria à tela de entrada."><svg class="ico" aria-hidden="true"><use href="#i-exit"/></svg><span>Sair</span></button></li>
+      <li class="nav-more"><button type="button" class="nav-link" data-abrir="dlg-mais" aria-haspopup="dialog"><svg class="ico" aria-hidden="true"><use href="#i-more"/></svg><span>Mais</span></button></li>
+    </ul>
+  </nav>
+
+  <div class="main">
+  <main id="main" class="wrap">
+
+    <header class="topo rev">
+      <div>
+        <p class="eyebrow">Como o estúdio está indo</p>
+        <h1 class="display">Relatórios</h1>
+        <p class="lead">Receita, ritmo de ensaios, tipos de ensaio e tempo de entrega. Todos os gráficos têm uma tabela com os mesmos números.</p>
+      </div>
+      <div class="topo-acoes">
+        <button type="button" class="btn btn-primary" data-aviso="Exportação de exemplo: nenhum arquivo é gerado neste protótipo."><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Exportar em planilha</button>
+      </div>
+    </header>
+
+    <ul class="seg" role="group" aria-label="Período do relatório" data-filtro="sem-alvo">
+      <li><button type="button" data-valor="mes" aria-pressed="true">Mês</button></li>
+      <li><button type="button" data-valor="tri" aria-pressed="false">Trimestre</button></li>
+      <li><button type="button" data-valor="ano" aria-pressed="false">Ano</button></li>
+    </ul>
+    <p class="dica">Protótipo: os gráficos mostram os mesmos dados de exemplo em qualquer período.</p>
+
+    <div class="g g-12 bloco">
+      <section class="card c-7" aria-labelledby="h-rec">
+        <h2 id="h-rec">Receita por mês</h2>
+        <figure class="bloco">
+          <svg class="grafico" viewBox="0 0 320 170" role="img" aria-labelledby="gb-t gb-d">
+            <title id="gb-t">Receita por mês, julho a dezembro</title>
+            <desc id="gb-d">Seis barras: julho 1.600 reais, agosto 2.560, setembro 2.080, outubro 3.520, novembro 2.880, dezembro 2.160 (890 recebidos e 1.270 a receber).</desc>
+            <line class="g-grade" x1="0" y1="100" x2="320" y2="100"/><line class="g-grade" x1="0" y1="60" x2="320" y2="60"/><line class="g-grade" x1="0" y1="20" x2="320" y2="20"/>
+            <line class="g-eixo" x1="0" y1="140" x2="320" y2="140"/>
+            <rect class="g-barra g-barra-anim" x="20" y="100" width="34" height="40" rx="3"/>
+            <rect class="g-barra g-barra-anim" x="70" y="76" width="34" height="64" rx="3"/>
+            <rect class="g-barra g-barra-anim" x="120" y="88" width="34" height="52" rx="3"/>
+            <rect class="g-barra g-barra-anim" x="170" y="52" width="34" height="88" rx="3"/>
+            <rect class="g-barra g-barra-anim" x="220" y="68" width="34" height="72" rx="3"/>
+            <rect class="g-barra g-barra-ativa g-barra-anim" x="270" y="86" width="34" height="54" rx="3"/>
+            <text class="g-t" x="37" y="160" text-anchor="middle">jul</text><text class="g-t" x="87" y="160" text-anchor="middle">ago</text><text class="g-t" x="137" y="160" text-anchor="middle">set</text>
+            <text class="g-t" x="187" y="160" text-anchor="middle">out</text><text class="g-t" x="237" y="160" text-anchor="middle">nov</text><text class="g-v" x="287" y="160" text-anchor="middle">dez</text>
+            <text class="g-v" x="287" y="80" text-anchor="middle">atual</text>
+          </svg>
+          <figcaption class="dica">Valores de exemplo. Dezembro soma o recebido e o a receber.</figcaption>
+        </figure>
+        <details class="dados">
+          <summary>Ver os números em tabela</summary>
+          <table class="tabela">
+            <caption>Receita por mês (exemplo)</caption>
+            <thead><tr><th scope="col">Mês</th><th scope="col" class="d">Receita</th></tr></thead>
+            <tbody>
+              <tr><td data-r="Mês">Julho</td><td class="d num" data-r="Receita">R$ 1.600,00</td></tr>
+              <tr><td data-r="Mês">Agosto</td><td class="d num" data-r="Receita">R$ 2.560,00</td></tr>
+              <tr><td data-r="Mês">Setembro</td><td class="d num" data-r="Receita">R$ 2.080,00</td></tr>
+              <tr><td data-r="Mês">Outubro</td><td class="d num" data-r="Receita">R$ 3.520,00</td></tr>
+              <tr><td data-r="Mês">Novembro</td><td class="d num" data-r="Receita">R$ 2.880,00</td></tr>
+              <tr><td data-r="Mês">Dezembro (890 recebidos + 1.270 a receber)</td><td class="d num" data-r="Receita">R$ 2.160,00</td></tr>
+            </tbody>
+          </table>
+        </details>
+      </section>
+
+      <section class="card c-5" aria-labelledby="h-tipo">
+        <h2 id="h-tipo">Ensaios por tipo</h2>
+        <figure class="bloco">
+          <svg class="grafico" viewBox="0 0 120 120" role="img" aria-labelledby="gr-t gr-d">
+            <title id="gr-t">Ensaios de dezembro por tipo</title>
+            <desc id="gr-d">Dez ensaios: cinco de gestante (50 por cento), três de recém-nascido (30) e dois de família (20).</desc>
+            <g transform="rotate(-90 60 60)">
+              <circle class="g-fatia g-f1" cx="60" cy="60" r="40" stroke-dasharray="125.7 125.6" stroke-dashoffset="0"/>
+              <circle class="g-fatia g-f2" cx="60" cy="60" r="40" stroke-dasharray="75.4 175.9" stroke-dashoffset="-127.7"/>
+              <circle class="g-fatia g-f3" cx="60" cy="60" r="40" stroke-dasharray="50.2 201.1" stroke-dashoffset="-203.1"/>
+            </g>
+            <text class="g-v" x="60" y="58" text-anchor="middle">10</text><text class="g-t" x="60" y="72" text-anchor="middle">ensaios</text>
+          </svg>
+          <ul class="legenda">
+            <li><span class="sw sw-1"></span>Gestante<span class="n">5 (50%)</span></li>
+            <li><span class="sw sw-2"></span>Recém-nascido<span class="n">3 (30%)</span></li>
+            <li><span class="sw sw-3"></span>Família<span class="n">2 (20%)</span></li>
+          </ul>
+        </figure>
+      </section>
+
+      <section class="card c-5" aria-labelledby="h-sem">
+        <h2 id="h-sem">Ensaios por semana</h2>
+        <figure class="bloco">
+          <svg class="grafico" viewBox="0 0 320 170" role="img" aria-labelledby="gl-t gl-d">
+            <title id="gl-t">Ensaios por semana</title>
+            <desc id="gl-d">Linha com tendência de alta ao longo de seis semanas, com uma meta tracejada.</desc>
+            <line class="g-grade" x1="0" y1="100" x2="320" y2="100"/><line class="g-grade" x1="0" y1="60" x2="320" y2="60"/>
+            <line class="g-eixo" x1="0" y1="140" x2="320" y2="140"/>
+            <path class="g-area" d="M20 110 L70 96 L120 102 L170 70 L220 78 L270 40 L270 140 L20 140 Z"/>
+            <line class="g-linha g-linha-tracejada" x1="0" y1="50" x2="320" y2="50"/>
+            <path class="g-linha" d="M20 110 L70 96 L120 102 L170 70 L220 78 L270 40"/>
+            <circle class="g-ponto" cx="20" cy="110" r="4"/><circle class="g-ponto" cx="70" cy="96" r="4"/><circle class="g-ponto" cx="120" cy="102" r="4"/>
+            <circle class="g-ponto" cx="170" cy="70" r="4"/><circle class="g-ponto" cx="220" cy="78" r="4"/><circle class="g-ponto" cx="270" cy="40" r="4"/>
+            <text class="g-t" x="4" y="44">meta</text>
+            <text class="g-t" x="20" y="160" text-anchor="middle">S1</text><text class="g-t" x="70" y="160" text-anchor="middle">S2</text><text class="g-t" x="120" y="160" text-anchor="middle">S3</text>
+            <text class="g-t" x="170" y="160" text-anchor="middle">S4</text><text class="g-t" x="220" y="160" text-anchor="middle">S5</text><text class="g-v" x="270" y="160" text-anchor="middle">S6</text>
+          </svg>
+          <figcaption class="dica">Linha cheia: ensaios feitos. Linha tracejada: meta.</figcaption>
+        </figure>
+      </section>
+
+      <section class="card c-7" aria-labelledby="h-dias">
+        <h2 id="h-dias">Dias entre o ensaio e a entrega</h2>
+        <figure class="bloco">
+          <svg class="grafico" viewBox="0 0 320 150" role="img" aria-labelledby="gh-t gh-d">
+            <title id="gh-t">Dias entre o ensaio e a entrega, por tipo</title>
+            <desc id="gh-d">Recém-nascido leva 14 dias, gestante 9, família 7 e datas especiais 5.</desc>
+            <line class="g-eixo" x1="100" y1="0" x2="100" y2="140"/>
+            <text class="g-t" x="92" y="26" text-anchor="end">Recém-nascido</text><rect class="g-barra-h ativa" x="100" y="10" width="196" height="22" rx="3"/><text class="g-v" x="304" y="26">14</text>
+            <text class="g-t" x="92" y="61" text-anchor="end">Gestante</text><rect class="g-barra-h" x="100" y="45" width="126" height="22" rx="3"/><text class="g-v" x="234" y="61">9</text>
+            <text class="g-t" x="92" y="96" text-anchor="end">Família</text><rect class="g-barra-h" x="100" y="80" width="98" height="22" rx="3"/><text class="g-v" x="206" y="96">7</text>
+            <text class="g-t" x="92" y="131" text-anchor="end">Datas especiais</text><rect class="g-barra-h" x="100" y="115" width="70" height="22" rx="3"/><text class="g-v" x="178" y="131">5</text>
+          </svg>
+          <figcaption class="dica">Média em dias, dados de exemplo.</figcaption>
+        </figure>
+      </section>
+    </div>
+
+    <div class="rodape-proto">
+      <p>Protótipo com dados de exemplo. Nada é enviado nem salvo.</p>
+    </div>
+
+  </main>
+  </div>
+</div>
+
+<dialog id="dlg-mais" class="folha" aria-labelledby="dm-t">
+  <div class="dlg-cab"><h2 id="dm-t">Mais</h2><button type="button" class="btn btn-ghost btn-icon" data-fechar aria-label="Fechar"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <div class="dlg-corpo"><ul class="menu-mais">
+    <li><a href="fotografias.html"><svg class="ico" aria-hidden="true"><use href="#i-upload"/></svg>Fotografias</a></li>
+    <li><a href="entregas.html"><svg class="ico" aria-hidden="true"><use href="#i-box"/></svg>Entregas</a></li>
+    <li><a href="relatorios.html"><svg class="ico" aria-hidden="true"><use href="#i-chart"/></svg>Relatórios</a></li>
+    <li><a href="notificacoes.html"><svg class="ico" aria-hidden="true"><use href="#i-bell"/></svg>Notificações</a></li>
+    <li><button type="button" class="menu-btn" data-aviso="Você saiu do painel (exemplo). Na versão real, voltaria à tela de entrada."><svg class="ico" aria-hidden="true"><use href="#i-exit"/></svg>Sair</button></li>
+  </ul></div>
+</dialog>
+
+<div id="aviso" class="alerta alerta-ok aviso-flut" role="status" hidden>
+  <svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>
+  <div id="aviso-txt"></div>
+  <button type="button" class="btn btn-ghost btn-sm" data-fechar-aviso>Fechar</button>
+</div>
+</body>
+</html>

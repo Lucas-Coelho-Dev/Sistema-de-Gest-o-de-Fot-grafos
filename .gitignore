@@ -1,0 +1,7 @@
+# Dados locais e segredos (nunca no Git)
+.dados/*
+!.dados/.gitkeep
+.env
+.env.*
+node_modules/
+*.log

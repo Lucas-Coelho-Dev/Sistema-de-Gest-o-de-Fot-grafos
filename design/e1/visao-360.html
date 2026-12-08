@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Telas da E1 em 360 px (protótipo)</title>
+<link rel="stylesheet" href="assets/e1.css">
+<style>
+  .wall{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
+  figure{margin:0}
+  figcaption{font-weight:700;margin-bottom:6px}
+  iframe{width:360px;height:720px;border:2px solid var(--border);border-radius:12px;background:#fff;display:block}
+  .content{max-width:none}
+</style>
+</head>
+<body>
+<div class="content">
+<header class="top"><p class="studio">Telas em 360 px de largura</p><a class="btn btn-quiet" href="index.html">‹ Índice</a></header>
+<main id="main">
+  <h1>Versão celular (360 px)</h1>
+  <p class="muted">Cada quadro tem 360 px de largura, a largura de referência de celular. Para a versão de computador, abra a tela diretamente pelo <a href="index.html">índice</a> numa janela larga (900 px ou mais).</p>
+  <div class="wall">
+    <figure><figcaption>Login</figcaption><iframe title="Login em 360 px" src="login.html"></iframe></figure>
+    <figure><figcaption>Login - erro</figcaption><iframe title="Login com erro em 360 px" src="login-erro.html"></iframe></figure>
+    <figure><figcaption>Login - bloqueado</figcaption><iframe title="Login bloqueado em 360 px" src="login-bloqueado.html"></iframe></figure>
+    <figure><figcaption>Início</figcaption><iframe title="Início em 360 px" src="inicio.html"></iframe></figure>
+    <figure><figcaption>Clientes (com filtros)</figcaption><iframe title="Lista de clientes em 360 px" src="clientes.html"></iframe></figure>
+    <figure><figcaption>Clientes - sem resultados</figcaption><iframe title="Lista sem resultados em 360 px" src="clientes-sem-resultado.html"></iframe></figure>
+    <figure><figcaption>Nova cliente</figcaption><iframe title="Cadastro de cliente em 360 px" src="cliente-novo.html"></iframe></figure>
+    <figure><figcaption>Nova cliente - erros</figcaption><iframe title="Cadastro com erros em 360 px" src="cliente-novo-erro.html"></iframe></figure>
+    <figure><figcaption>Ficha da cliente</figcaption><iframe title="Ficha da cliente em 360 px" src="cliente-ficha.html"></iframe></figure>
+    <figure><figcaption>Consentimentos</figcaption><iframe title="Consentimentos em 360 px" src="cliente-consentimentos.html"></iframe></figure>
+    <figure><figcaption>Arquivar cliente</figcaption><iframe title="Arquivar cliente em 360 px" src="cliente-arquivar.html"></iframe></figure>
+    <figure><figcaption>Agenda - dia</figcaption><iframe title="Agenda do dia em 360 px" src="agenda-dia.html"></iframe></figure>
+    <figure><figcaption>Agenda - semana</figcaption><iframe title="Agenda da semana em 360 px" src="agenda-semana.html"></iframe></figure>
+    <figure><figcaption>Agenda - mês</figcaption><iframe title="Agenda do mês em 360 px" src="agenda-mes.html"></iframe></figure>
+    <figure><figcaption>Agendar ensaio</figcaption><iframe title="Agendar ensaio em 360 px" src="ensaio-novo.html"></iframe></figure>
+    <figure><figcaption>Agendar - conflito</figcaption><iframe title="Conflito de horário em 360 px" src="ensaio-novo-conflito.html"></iframe></figure>
+    <figure><figcaption>Ficha do ensaio</figcaption><iframe title="Ficha do ensaio em 360 px" src="ensaio-ficha.html"></iframe></figure>
+  </div>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="escuro" data-amb="painel">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#121212">
+<meta name="color-scheme" content="dark light">
+<title>Primeira Luz - sistema de design (protótipo)</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="componentes.css">
+<script src="prototipo.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Ir para o conteúdo</a>
+
+<svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 5a3.2 3.2 0 010 6M18 14.5c2 .7 3.5 2.6 3.5 5.5"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18M16 15h2"/></symbol>
+  <symbol id="i-img" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M3 17l5-4 4 3 3-2 6 4"/></symbol>
+  <symbol id="i-set" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.5"/></symbol>
+  <symbol id="i-err" viewBox="0 0 24 24"><path d="M12 3l9 9-9 9-9-9z"/><path d="M9.5 9.5l5 5M14.5 9.5l-5 5"/></symbol>
+  <symbol id="i-exit"viewBox="0 0 24 24"><path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9"/></symbol>
+  <symbol id="i-log" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/></symbol>
+</svg>
+
+<div class="app">
+  <nav class="nav" aria-label="Principal">
+    <p class="brand"><span aria-hidden="true">P</span><span class="brand-nome" translate="no">Primeira Luz</span></p>
+    <ul>
+      <li><a href="#main" aria-current="page"><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg><span>Início</span></a></li>
+      <li><a href="#componentes"><svg class="ico" aria-hidden="true"><use href="#i-cal"/></svg><span>Agenda</span></a></li>
+      <li><a href="#listas"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg><span>Clientes</span></a></li>
+      <li><a href="#graficos"><svg class="ico" aria-hidden="true"><use href="#i-wallet"/></svg><span>Financeiro</span></a></li>
+      <li class="nav-extra"><a href="#galeria"><svg class="ico" aria-hidden="true"><use href="#i-img"/></svg><span>Galerias</span></a></li>
+      <li class="nav-extra"><a href="#formularios"><svg class="ico" aria-hidden="true"><use href="#i-set"/></svg><span>Configurações</span></a></li>
+      <li class="nav-extra"><a href="#linha-do-tempo"><svg class="ico" aria-hidden="true"><use href="#i-log"/></svg><span>Histórico</span></a></li>
+      <li class="nav-extra nav-foot"><a href="#main"><svg class="ico" aria-hidden="true"><use href="#i-exit"/></svg><span>Sair</span></a></li>
+      <li class="nav-more"><button type="button" class="nav-link" data-abrir="dlg-mais" aria-haspopup="dialog"><svg class="ico" aria-hidden="true"><use href="#i-more"/></svg><span>Mais</span></button></li>
+    </ul>
+  </nav>
+
+  <div class="main">
+  <main id="main" class="wrap">
+
+    <header class="topo rev">
+      <div>
+        <h1 class="display" translate="no">Primeira Luz</h1>
+        <p class="lead">Interface neutra e silenciosa para que a fotografia seja a única coisa colorida na tela. Protótipo de tokens e componentes nos três ambientes, com dados de exemplo.</p>
+        <p class="faixa-atual">Faixa de tela em exibição: <span class="aviso-faixa"></span></p>
+      </div>
+      <div class="topo-acoes">
+        <button type="button" class="btn" data-abrir="dlg-novo"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg>Novo ensaio</button>
+        <a class="btn btn-primary" href="#galeria">Ver galeria</a>
+      </div>
+    </header>
+
+    <div class="amb" role="group" aria-labelledby="amb-t">
+      <p id="amb-t">Ambiente</p>
+      <ul class="seg">
+        <li><button type="button" data-amb="painel" aria-pressed="true">Painel (escuro)</button></li>
+        <li><button type="button" data-amb="portal" aria-pressed="false">Portal (claro)</button></li>
+        <li><button type="button" data-amb="landing" aria-pressed="false">Landing (alterna)</button></li>
+      </ul>
+    </div>
+
+    <ul class="toc" aria-label="Seções desta página">
+      <li><a href="#cores">Cores</a></li><li><a href="#tipografia">Tipografia</a></li><li><a href="#componentes">Botões e estados</a></li>
+      <li><a href="#cartoes">Cartões</a></li><li><a href="#formularios">Campos</a></li><li><a href="#listas">Tabela e lista</a></li>
+      <li><a href="#linha-do-tempo">Linha do tempo</a></li><li><a href="#graficos">Gráficos</a></li><li><a href="#galeria">Galeria</a></li><li><a href="#folhas">Folhas e modais</a></li>
+    </ul>
+
+    <!-- CORES -->
+    <section id="cores" class="secao" aria-labelledby="h-cores">
+      <h2 id="h-cores">Cores</h2>
+      <p>Só neutros puros (sem tom azul, para não alterar a leitura do tom de pele) e um destaque único, o âmbar-avermelhado da luz de segurança do laboratório. Ele aparece apenas em ação principal, favorito e seleção. As amostras abaixo seguem o ambiente escolhido; cada rótulo traz o valor escuro e o claro.</p>
+    </section>
+    <div class="amostras">
+      <div class="am"><i class="a-bg0"></i><div><b>bg-0</b>escuro #121212<br>claro #F2F2F2</div></div>
+      <div class="am"><i class="a-bg1"></i><div><b>bg-1</b>escuro #181818<br>claro #FFFFFF</div></div>
+      <div class="am"><i class="a-bg2"></i><div><b>bg-2</b>escuro #1F1F1F<br>claro #FAFAFA</div></div>
+      <div class="am"><i class="a-bg3"></i><div><b>bg-3</b>escuro #2A2A2A<br>claro #E6E6E6</div></div>
+      <div class="am"><i class="a-line"></i><div><b>line-ui</b>escuro #7A7A7A<br>claro #7F7F7F</div></div>
+      <div class="am"><i class="a-focus"></i><div><b>focus</b>escuro #FFFFFF<br>claro #1A1A1A</div></div>
+      <div class="am"><i class="a-tx1"></i><div><b>tx-1</b>escuro #EDEDED<br>claro #1A1A1A</div></div>
+      <div class="am"><i class="a-tx2"></i><div><b>tx-2</b>escuro #B0B0B0<br>claro #4A4A4A</div></div>
+      <div class="am"><i class="a-tx3"></i><div><b>tx-3</b>escuro #999999<br>claro #626262</div></div>
+      <div class="am"><i class="a-acc"></i><div><b>acc (único destaque)</b>escuro #F2612B<br>claro #C73F14</div></div>
+      <div class="am"><i class="a-acc-hi"></i><div><b>acc-hi (hover)</b>escuro #FF7A45<br>claro #A8340F</div></div>
+      <div class="am"><i class="a-on-acc"></i><div><b>on-acc (texto no botão)</b>escuro #121212<br>claro #FFFFFF</div></div>
+      <div class="am"><i class="a-ok"></i><div><b>ok</b>escuro #5CCB8A<br>claro #1B6E3C</div></div>
+      <div class="am"><i class="a-warn"></i><div><b>warn</b>escuro #E5C04B<br>claro #7A4A00</div></div>
+      <div class="am"><i class="a-err"></i><div><b>err</b>escuro #F2777A<br>claro #B3261E</div></div>
+    </div>
+
+    <!-- TIPOGRAFIA -->
+    <section id="tipografia" class="secao" aria-labelledby="h-tipo">
+      <h2 id="h-tipo">Tipografia</h2>
+      <p>Instrument Serif para títulos e números grandes (editorial, como legenda de revista de fotografia). Instrument Sans para a interface. Sem fonte monoespaçada, exceto em códigos técnicos.</p>
+    </section>
+    <div class="esc-t">
+      <div><span class="t-4">Ensaios do mês</span><small>4xl, serifa, 44 a 96 px</small></div>
+      <div><span class="t-3">Ana e Pedro</span><small>3xl, serifa, 36 a 64 px</small></div>
+      <div><span class="t-2">Sessão de gestante</span><small>2xl, serifa, 28 a 40 px</small></div>
+      <div><span class="t-1">Próximos ensaios</span><small>xl, sans 600, 22 a 28 px</small></div>
+      <div><span class="t-b">Texto corrido de 16 px com entrelinha 1,55 para leitura confortável.</span><small>md, sans 400, 16 px</small></div>
+      <div><span class="t-s">Texto de apoio e dicas, 14 px.</span><small>sm, sans, 14 px</small></div>
+    </div>
+
+    <!-- BOTÕES E ESTADOS -->
+    <section id="componentes" class="secao" aria-labelledby="h-comp">
+      <h2 id="h-comp">Botões e estados</h2>
+      <p>Alvo mínimo de 48 px. Hover, foco e pressionado sempre mais evidentes que o repouso. Estado nunca só por cor: ponto, anel ou risco acompanham.</p>
+    </section>
+    <div class="card">
+      <div class="bloco"><h3>Botões</h3>
+        <div class="acoes">
+          <button type="button" class="btn btn-primary">Salvar ensaio</button>
+          <button type="button" class="btn">Remarcar</button>
+          <button type="button" class="btn btn-ghost">Cancelar</button>
+          <button type="button" class="btn btn-danger">Arquivar cliente</button>
+          <button type="button" class="btn" disabled>Indisponível</button>
+          <button type="button" class="btn btn-primary" aria-busy="true">Salvando…</button>
+          <button type="button" class="btn btn-icon" aria-label="Buscar"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg></button>
+        </div>
+      </div>
+      <div class="bloco"><h3>Estados de ensaio</h3>
+        <div class="acoes">
+          <span class="chip chip-warn">Aguardando</span>
+          <span class="chip chip-ok">Confirmado</span>
+          <span class="chip chip-info">Realizado</span>
+          <span class="chip chip-neutro">Galeria no ar</span>
+          <span class="chip chip-err">Faltou</span>
+          <span class="chip chip-neutro chip-risco">Cancelado</span>
+        </div>
+      </div>
+      <div class="bloco g g-3"><h3 class="sr-only">Avisos</h3>
+        <div class="alerta alerta-err" role="alert"><svg class="ico" aria-hidden="true"><use href="#i-err"/></svg><div><strong>Erro: pagamento não confirmado.</strong>Confira o comprovante e tente de novo.</div></div>
+        <div class="alerta alerta-ok" role="status"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><div><strong>Sucesso: ensaio confirmado.</strong>Mensagem pronta para enviar pelo WhatsApp.</div></div>
+        <div class="alerta alerta-warn" role="status"><svg class="ico" aria-hidden="true"><use href="#i-alert"/></svg><div><strong>Aviso: horário próximo de outro ensaio.</strong>Confira o intervalo de 30 minutos.</div></div>
+      </div>
+    </div>
+
+    <!-- CARTÕES -->
+    <section id="cartoes" class="secao" aria-labelledby="h-cart">
+      <h2 id="h-cart">Cartões com estruturas diferentes</h2>
+      <p>Quatro estruturas com função: cartão simples, faixa (só um fio), palco (foto) e luz (borda em gradiente, no máximo uma por tela). A marca de corte (ficha) fica reservada à galeria.</p>
+    </section>
+    <div class="g g-3">
+      <article class="card metrica">
+        <h3 class="eyebrow">Ensaios em dezembro</h3>
+        <p class="valor num">18</p>
+        <p class="delta"><span class="delta-ok">+3</span> em relação a novembro (exemplo)</p>
+        <div class="prog" role="progressbar" aria-label="Meta do mês" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100"><i class="p-60"></i></div>
+      </article>
+      <article class="card">
+        <h3>Mariana Souza</h3>
+        <p class="muted">Gestante, 34 semanas. Ensaio externo marcado para 14/12 às 08h30.</p>
+        <span class="chip chip-ok">Confirmado</span>
+      </article>
+      <article class="card faixa">
+        <h3>Pagamento do sinal</h3>
+        <p class="muted">Sem moldura: só um fio. Serve para blocos de leitura longa e listas editoriais.</p>
+        <a class="link-bloco" href="#listas">Ver cobranças</a>
+      </article>
+      <article class="card palco">
+        <div class="quadro larga"><div class="foto f1"></div>
+          <figcaption><span>Helena, recém-nascida</span><span class="n">42 fotos</span></figcaption>
+        </div>
+      </article>
+      <article class="card luz">
+        <h3>Galeria liberada</h3>
+        <p class="muted">Borda mais clara e realce de luz no topo, sem cor. Reservada ao evento mais importante da tela.</p>
+        <button type="button" class="btn btn-primary">Enviar link</button>
+      </article>
+    </div>
+
+    <!-- CAMPOS -->
+    <section id="formularios" class="secao" aria-labelledby="h-form">
+      <h2 id="h-form">Campos</h2>
+      <p>Rótulo sempre visível, erro ao lado do campo com foco no primeiro erro, placeholder com exemplo e reticências.</p>
+    </section>
+    <form id="form-exemplo" class="card" action="#" novalidate>
+      <div class="g g-2">
+        <div class="campo">
+          <label for="f-nome">Nome da cliente <span aria-hidden="true">*</span></label>
+          <input type="text" id="f-nome" name="nome" autocomplete="off" aria-describedby="f-nome-erro" placeholder="Ex.: Mariana Souza…" required>
+          <span id="f-nome-erro" class="erro" role="alert" hidden><svg class="ico" aria-hidden="true"><use href="#i-err"/></svg>Erro: informe o nome para salvar.</span>
+        </div>
+        <div class="campo">
+          <label for="f-tel">WhatsApp</label>
+          <input type="tel" id="f-tel" name="telefone" inputmode="tel" autocomplete="off" spellcheck="false" placeholder="(11) 91234-5678…" aria-describedby="f-tel-dica">
+          <span id="f-tel-dica" class="dica">Usado só para abrir a conversa.</span>
+        </div>
+        <div class="campo busca">
+          <label for="f-busca">Buscar</label>
+          <svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>
+          <input type="search" id="f-busca" name="q" autocomplete="off" placeholder="Nome ou telefone…">
+        </div>
+        <div class="campo">
+          <label for="f-tipo">Tipo de ensaio</label>
+          <select id="f-tipo" name="tipo"><option>Gestante</option><option>Recém-nascido</option><option>Família</option><option>Data especial</option></select>
+        </div>
+        <div class="campo"><label for="f-data">Data</label><input type="date" id="f-data" name="data"></div>
+        <div class="campo"><label for="f-off">Campo desabilitado</label><input type="text" id="f-off" value="Somente leitura" disabled></div>
+      </div>
+      <fieldset><legend>Consentimentos</legend>
+        <label class="escolha"><input type="checkbox" name="c1" checked>Autoriza uso de imagem em portfólio</label>
+        <label class="escolha"><input type="checkbox" name="c2">Autoriza contato por WhatsApp</label>
+      </fieldset>
+      <div class="campo"><p class="rotulo" id="r-vis">Visão da agenda</p>
+        <ul class="seg" role="group" aria-labelledby="r-vis"><li><a href="#formularios" aria-current="page">Dia</a></li><li><a href="#formularios">Semana</a></li><li><a href="#formularios">Mês</a></li></ul>
+      </div>
+      <div id="f-ok" class="alerta alerta-ok" role="status" hidden><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><div><strong>Salvo.</strong>Dados de exemplo, nada foi enviado.</div></div>
+      <div class="acoes"><button type="submit" class="btn btn-primary">Salvar cliente</button><button type="reset" class="btn btn-ghost">Limpar</button></div>
+    </form>
+
+    <!-- TABELA E LISTA -->
+    <section id="listas" class="secao" aria-labelledby="h-list">
+      <h2 id="h-list">Tabela e lista</h2>
+      <p>A mesma informação em todas as faixas: tabela a partir de 768 px, lista empilhada no celular. Nada some.</p>
+    </section>
+    <div class="g g-12">
+      <div class="card c-8">
+        <table class="tabela">
+          <caption>Cobranças de dezembro (dados de exemplo)</caption>
+          <thead><tr><th scope="col">Cliente</th><th scope="col">Ensaio</th><th scope="col">Situação</th><th scope="col" class="d">Valor</th></tr></thead>
+          <tbody>
+            <tr><td data-r="Cliente"><span class="nm">Mariana Souza</span></td><td data-r="Ensaio">Gestante</td><td data-r="Situação"><span class="chip chip-warn">Sinal pendente</span></td><td class="d num" data-r="Valor">R$ 350,00</td></tr>
+            <tr><td data-r="Cliente"><span class="nm">Família Prado</span></td><td data-r="Ensaio">Natal</td><td data-r="Situação"><span class="chip chip-ok">Pago</span></td><td class="d num" data-r="Valor">R$ 680,00</td></tr>
+            <tr><td data-r="Cliente"><span class="nm">Helena (newborn)</span></td><td data-r="Ensaio">Recém-nascido</td><td data-r="Situação"><span class="chip chip-info">Saldo a receber</span></td><td class="d num" data-r="Valor">R$ 420,00</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card c-4">
+        <h3>Clientes recentes</h3>
+        <ul class="lista">
+          <li><span class="avatar" aria-hidden="true">M</span><span><span class="t">Mariana Souza</span><span class="s">Gestante, 14/12</span></span><button type="button" class="btn btn-ghost btn-icon" aria-label="Mais ações para Mariana Souza"><svg class="ico" aria-hidden="true"><use href="#i-more"/></svg></button></li>
+          <li><span class="avatar" aria-hidden="true">F</span><span><span class="t">Família Prado com nome muito comprido para testar o corte</span><span class="s">Natal, 16/12</span></span><button type="button" class="btn btn-ghost btn-icon" aria-label="Mais ações para Família Prado"><svg class="ico" aria-hidden="true"><use href="#i-more"/></svg></button></li>
+          <li><span class="avatar" aria-hidden="true">H</span><span><span class="t">Helena</span><span class="s">Recém-nascido, 18/12</span></span><button type="button" class="btn btn-ghost btn-icon" aria-label="Mais ações para Helena"><svg class="ico" aria-hidden="true"><use href="#i-more"/></svg></button></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- LINHA DO TEMPO -->
+    <section id="linha-do-tempo" class="secao" aria-labelledby="h-tl">
+      <h2 id="h-tl">Linha do tempo</h2>
+      <p>Histórico do ensaio. O ponto neutro pulsante marca o passo atual (parado quando o usuário reduz movimento).</p>
+    </section>
+    <div class="card">
+      <ol class="tl">
+        <li class="feito"><time>02/12, 10h14</time><strong>Ensaio agendado</strong><span class="muted">Mensagem de confirmação gerada.</span></li>
+        <li class="feito"><time>03/12, 9h02</time><strong>Sinal recebido</strong><span class="muted">Cobrança marcada como paga.</span></li>
+        <li class="agora"><time>14/12, 8h30</time><strong>Ensaio externo</strong><span class="muted">Parque, luz da manhã.</span></li>
+        <li><time>Previsto</time><strong>Entrega da galeria</strong><span class="muted">Links com validade e marca d'água.</span></li>
+      </ol>
+    </div>
+
+    <!-- GRÁFICOS -->
+    <section id="graficos" class="secao" aria-labelledby="h-graf">
+      <h2 id="h-graf">Gráficos em SVG</h2>
+      <p>Sem biblioteca. Cada gráfico tem título, descrição e rótulos diretos; a cor nunca é a única pista. Valores ilustrativos.</p>
+    </section>
+    <div class="g g-12 g-2">
+      <figure class="card c-4">
+        <figcaption class="eyebrow">Barras: receita por mês</figcaption>
+        <svg class="grafico" viewBox="0 0 320 170" role="img" aria-labelledby="gb-t gb-d">
+          <title id="gb-t">Receita mensal, julho a dezembro</title>
+          <desc id="gb-d">Seis barras crescentes; dezembro é a maior e está destacada.</desc>
+          <line class="g-grade" x1="0" y1="100" x2="320" y2="100"/><line class="g-grade" x1="0" y1="60" x2="320" y2="60"/><line class="g-grade" x1="0" y1="20" x2="320" y2="20"/>
+          <line class="g-eixo" x1="0" y1="140" x2="320" y2="140"/>
+          <rect class="g-barra g-barra-anim" x="20" y="100" width="34" height="40" rx="3"/>
+          <rect class="g-barra g-barra-anim" x="70" y="76" width="34" height="64" rx="3"/>
+          <rect class="g-barra g-barra-anim" x="120" y="88" width="34" height="52" rx="3"/>
+          <rect class="g-barra g-barra-anim" x="170" y="52" width="34" height="88" rx="3"/>
+          <rect class="g-barra g-barra-anim" x="220" y="68" width="34" height="72" rx="3"/>
+          <rect class="g-barra g-barra-ativa g-barra-anim" x="270" y="30" width="34" height="110" rx="3"/>
+          <text class="g-t" x="37" y="160" text-anchor="middle">jul</text><text class="g-t" x="87" y="160" text-anchor="middle">ago</text><text class="g-t" x="137" y="160" text-anchor="middle">set</text>
+          <text class="g-t" x="187" y="160" text-anchor="middle">out</text><text class="g-t" x="237" y="160" text-anchor="middle">nov</text><text class="g-v" x="287" y="160" text-anchor="middle">dez</text>
+          <text class="g-v" x="287" y="22" text-anchor="middle">maior</text>
+        </svg>
+      </figure>
+      <figure class="card c-4">
+        <figcaption class="eyebrow">Linha: ensaios por semana</figcaption>
+        <svg class="grafico" viewBox="0 0 320 170" role="img" aria-labelledby="gl-t gl-d">
+          <title id="gl-t">Ensaios por semana</title>
+          <desc id="gl-d">Linha com tendência de alta e uma meta tracejada.</desc>
+          <line class="g-grade" x1="0" y1="100" x2="320" y2="100"/><line class="g-grade" x1="0" y1="60" x2="320" y2="60"/>
+          <line class="g-eixo" x1="0" y1="140" x2="320" y2="140"/>
+          <path class="g-area" d="M20 110 L70 96 L120 102 L170 70 L220 78 L270 40 L270 140 L20 140 Z"/>
+          <line class="g-linha g-linha-tracejada" x1="0" y1="50" x2="320" y2="50"/>
+          <path class="g-linha" d="M20 110 L70 96 L120 102 L170 70 L220 78 L270 40"/>
+          <circle class="g-ponto" cx="20" cy="110" r="4"/><circle class="g-ponto" cx="70" cy="96" r="4"/><circle class="g-ponto" cx="120" cy="102" r="4"/>
+          <circle class="g-ponto" cx="170" cy="70" r="4"/><circle class="g-ponto" cx="220" cy="78" r="4"/><circle class="g-ponto" cx="270" cy="40" r="4"/>
+          <text class="g-t" x="4" y="44">meta</text>
+          <text class="g-t" x="20" y="160" text-anchor="middle">S1</text><text class="g-t" x="70" y="160" text-anchor="middle">S2</text><text class="g-t" x="120" y="160" text-anchor="middle">S3</text>
+          <text class="g-t" x="170" y="160" text-anchor="middle">S4</text><text class="g-t" x="220" y="160" text-anchor="middle">S5</text><text class="g-v" x="270" y="160" text-anchor="middle">S6</text>
+        </svg>
+      </figure>
+      <figure class="card c-4">
+        <figcaption class="eyebrow">Rosca: situação dos ensaios</figcaption>
+        <svg class="grafico" viewBox="0 0 120 120" role="img" aria-labelledby="gr-t gr-d">
+          <title id="gr-t">Situação dos ensaios</title>
+          <desc id="gr-d">Metade confirmados, 30 por cento aguardando, 20 por cento realizados.</desc>
+          <g transform="rotate(-90 60 60)">
+            <circle class="g-fatia g-f1" cx="60" cy="60" r="40" stroke-dasharray="125.7 125.6" stroke-dashoffset="0"/>
+            <circle class="g-fatia g-f2" cx="60" cy="60" r="40" stroke-dasharray="75.4 175.9" stroke-dashoffset="-127.7"/>
+            <circle class="g-fatia g-f3" cx="60" cy="60" r="40" stroke-dasharray="46.2 205.1" stroke-dashoffset="-205.1"/>
+          </g>
+          <text class="g-v" x="60" y="58" text-anchor="middle">10</text><text class="g-t" x="60" y="72" text-anchor="middle">ensaios</text>
+        </svg>
+        <ul class="legenda">
+          <li><span class="sw sw-1"></span>Confirmados<span class="n">5 (50%)</span></li>
+          <li><span class="sw sw-2"></span>Aguardando<span class="n">3 (30%)</span></li>
+          <li><span class="sw sw-3"></span>Realizados<span class="n">2 (20%)</span></li>
+        </ul>
+      </figure>
+    </div>
+
+    <!-- GALERIA -->
+    <section id="galeria" class="secao" aria-labelledby="h-gal">
+      <h2 id="h-gal">Galeria: folha de contato</h2>
+      <p>A foto ocupa o quadro inteiro; a interface vira legenda. Numeração do fotograma em serifa (a ordem das fotos é uma sequência real), véu só atrás do texto, marca d'água repetida e translúcida. Favoritar é um botão, não um gesto.</p>
+    </section>
+    <div class="galeria-wrap" id="galeria-wrap">
+    <div class="galeria-barra">
+      <p id="contagem-fav" role="status">0 fotos escolhidas</p>
+      <button type="button" class="btn btn-sm" id="gal-escuro" aria-pressed="false">Ver no escuro</button>
+    </div>
+    <div class="perfurado" aria-hidden="true"></div>
+    <div class="galeria ficha">
+      <figure class="quadro dest"><div class="foto f1" role="img" aria-label="Foto de exemplo 1, gestante em luz natural"></div><div class="marca" aria-hidden="true">EXEMPLO   EXEMPLO   EXEMPLO
+EXEMPLO   EXEMPLO   EXEMPLO
+EXEMPLO   EXEMPLO   EXEMPLO
+EXEMPLO   EXEMPLO   EXEMPLO</div>
+        <figcaption><span class="n">01</span><button type="button" class="fav" aria-pressed="false" aria-label="Escolher foto 1"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg></button></figcaption></figure>
+      <figure class="quadro"><div class="foto f2" role="img" aria-label="Foto de exemplo 2"></div><div class="marca" aria-hidden="true">EXEMPLO   EXEMPLO
+EXEMPLO   EXEMPLO
+EXEMPLO   EXEMPLO</div>
+        <figcaption><span class="n">02</span><button type="button" class="fav" aria-pressed="false" aria-label="Escolher foto 2"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg></button></figcaption></figure>
+      <figure class="quadro"><div class="foto f3" role="img" aria-label="Foto de exemplo 3"></div><div class="marca" aria-hidden="true">EXEMPLO   EXEMPLO
+EXEMPLO   EXEMPLO
+EXEMPLO   EXEMPLO</div>
+        <figcaption><span class="n">03</span><button type="button" class="fav" aria-pressed="false" aria-label="Escolher foto 3"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg></button></figcaption></figure>
+      <figure class="quadro"><div class="foto f4" role="img" aria-label="Foto de exemplo 4"></div><div class="marca" aria-hidden="true">EXEMPLO   EXEMPLO
+EXEMPLO   EXEMPLO
+EXEMPLO   EXEMPLO</div>
+        <figcaption><span class="n">04</span><button type="button" class="fav" aria-pressed="false" aria-label="Escolher foto 4"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg></button></figcaption></figure>
+      <figure class="quadro"><div class="foto f5" role="img" aria-label="Foto de exemplo 5"></div><div class="marca" aria-hidden="true">EXEMPLO   EXEMPLO
+EXEMPLO   EXEMPLO
+EXEMPLO   EXEMPLO</div>
+        <figcaption><span class="n">05</span><button type="button" class="fav" aria-pressed="false" aria-label="Escolher foto 5"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg></button></figcaption></figure>
+      <figure class="quadro"><div class="foto f6" role="img" aria-label="Foto de exemplo 6"></div><div class="marca" aria-hidden="true">EXEMPLO   EXEMPLO
+EXEMPLO   EXEMPLO
+EXEMPLO   EXEMPLO</div>
+        <figcaption><span class="n">06</span><button type="button" class="fav" aria-pressed="false" aria-label="Escolher foto 6"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg></button></figcaption></figure>
+    </div>
+    <div class="perfurado" aria-hidden="true"></div>
+    </div>
+
+    <!-- FOLHAS E MODAIS -->
+    <section id="folhas" class="secao" aria-labelledby="h-fol">
+      <h2 id="h-fol">Folhas e modais</h2>
+      <p>No celular a folha sobe da base, com rolagem interna e área segura; de 768 px em diante vira modal centralizado. Nunca passa da altura da tela. Esc, botão Fechar e toque no fundo fecham.</p>
+    </section>
+    <div class="acoes">
+      <button type="button" class="btn" data-abrir="dlg-novo">Abrir folha de formulário</button>
+      <button type="button" class="btn btn-danger" data-abrir="dlg-conf">Abrir confirmação destrutiva</button>
+    </div>
+    <p class="muted bloco">Prova de rodapé: este conteúdo termina acima da barra inferior, com margem para a área segura do iPhone.</p>
+
+  </main>
+  </div>
+</div>
+
+<!-- diálogos -->
+<dialog id="dlg-mais" class="folha" aria-labelledby="dm-t">
+  <div class="dlg-cab"><h2 id="dm-t">Mais</h2><button type="button" class="btn btn-ghost btn-icon" data-fechar aria-label="Fechar"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <div class="dlg-corpo"><ul class="menu-mais">
+    <li><a href="#galeria"><svg class="ico" aria-hidden="true"><use href="#i-img"/></svg>Galerias</a></li>
+    <li><a href="#formularios"><svg class="ico" aria-hidden="true"><use href="#i-set"/></svg>Configurações</a></li>
+    <li><a href="#linha-do-tempo"><svg class="ico" aria-hidden="true"><use href="#i-log"/></svg>Histórico de ações</a></li>
+    <li><a href="#main"><svg class="ico" aria-hidden="true"><use href="#i-exit"/></svg>Sair</a></li>
+  </ul></div>
+</dialog>
+
+<dialog id="dlg-novo" class="folha" aria-labelledby="dn-t">
+  <div class="dlg-cab"><h2 id="dn-t">Novo ensaio</h2><button type="button" class="btn btn-ghost btn-icon" data-fechar aria-label="Fechar"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <div class="dlg-corpo">
+    <div class="campo"><label for="n-cli">Cliente</label><input type="text" id="n-cli" name="cliente" autocomplete="off" placeholder="Buscar cliente…"></div>
+    <div class="campo"><label for="n-data">Data</label><input type="date" id="n-data" name="data"></div>
+    <div class="campo"><label for="n-obs">Observações</label><textarea id="n-obs" name="obs" placeholder="Local, referências, poses desejadas…"></textarea></div>
+    <div class="campo"><label for="n-obs2">Mais um campo, só para forçar a rolagem interna</label><textarea id="n-obs2" name="obs2"></textarea></div>
+  </div>
+  <div class="dlg-pe"><button type="button" class="btn btn-ghost" data-fechar>Cancelar</button><button type="button" class="btn btn-primary" data-fechar>Agendar ensaio</button></div>
+</dialog>
+
+<dialog id="dlg-conf" aria-labelledby="dc-t" aria-describedby="dc-d">
+  <div class="dlg-cab"><h2 id="dc-t">Arquivar cliente?</h2></div>
+  <div class="dlg-corpo"><p id="dc-d">Mariana Souza some da lista, mas o histórico e as fotos continuam guardados. Você pode restaurar depois.</p></div>
+  <div class="dlg-pe"><button type="button" class="btn btn-ghost" data-fechar>Manter cliente</button><button type="button" class="btn btn-danger" data-fechar>Arquivar</button></div>
+</dialog>
+</body>
+</html>

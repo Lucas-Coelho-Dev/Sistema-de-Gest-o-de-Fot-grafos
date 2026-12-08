@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="escuro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#121212">
+<meta name="color-scheme" content="dark">
+<title>Notificações - Painel da fotógrafa - Primeira Luz</title>
+<link rel="stylesheet" href="../sistema/prototipo/tokens.css">
+<link rel="stylesheet" href="../sistema/prototipo/componentes.css">
+<link rel="stylesheet" href="../sistema/prototipo/telas.css">
+<script src="../sistema/prototipo/interacoes.js" defer></script>
+</head>
+<body>
+<script src="../sistema/prototipo/icones.js"></script>
+<a class="skip" href="#main">Ir para o conteúdo</a>
+
+<div class="app">
+  <nav class="nav" aria-label="Principal">
+    <p class="brand"><span aria-hidden="true">P</span><span class="brand-nome" translate="no">Primeira Luz</span></p>
+    <ul>
+      <li><a href="index.html"><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg><span>Início</span></a></li>
+      <li><a href="galerias.html"><svg class="ico" aria-hidden="true"><use href="#i-img"/></svg><span>Galerias</span></a></li>
+      <li><a href="selecoes.html"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg><span>Seleções</span></a></li>
+      <li><a href="financeiro.html"><svg class="ico" aria-hidden="true"><use href="#i-wallet"/></svg><span>Financeiro</span></a></li>
+      <li class="nav-extra"><a href="fotografias.html"><svg class="ico" aria-hidden="true"><use href="#i-upload"/></svg><span>Fotografias</span></a></li>
+      <li class="nav-extra"><a href="entregas.html"><svg class="ico" aria-hidden="true"><use href="#i-box"/></svg><span>Entregas</span></a></li>
+      <li class="nav-extra"><a href="relatorios.html"><svg class="ico" aria-hidden="true"><use href="#i-chart"/></svg><span>Relatórios</span></a></li>
+      <li class="nav-extra"><a href="notificacoes.html" aria-current="page"><svg class="ico" aria-hidden="true"><use href="#i-bell"/></svg><span>Notificações</span></a></li>
+      <li class="nav-extra nav-foot"><button type="button" class="nav-link" data-aviso="Você saiu do painel (exemplo). Na versão real, voltaria à tela de entrada."><svg class="ico" aria-hidden="true"><use href="#i-exit"/></svg><span>Sair</span></button></li>
+      <li class="nav-more"><button type="button" class="nav-link" data-abrir="dlg-mais" aria-haspopup="dialog"><svg class="ico" aria-hidden="true"><use href="#i-more"/></svg><span>Mais</span></button></li>
+    </ul>
+  </nav>
+
+  <div class="main">
+  <main id="main" class="wrap">
+
+    <header class="topo rev">
+      <div>
+        <p class="eyebrow" id="nao-lidas">3 não lidas</p>
+        <h1 class="display">Notificações</h1>
+        <p class="lead">O que as clientes fizeram e o que está vencendo, com o atalho para resolver.</p>
+      </div>
+      <div class="topo-acoes">
+        <button type="button" class="btn btn-primary" data-ler-todas>Marcar todas como lidas</button>
+      </div>
+    </header>
+
+    <ul class="seg" role="group" aria-label="Filtrar notificações" data-filtro="lista-notif">
+      <li><button type="button" data-valor="todos" aria-pressed="true">Todas</button></li>
+      <li><button type="button" data-valor="nao-lida" aria-pressed="false">Não lidas</button></li>
+    </ul>
+    <p id="filtro-status" class="dica" role="status">Mostrando 5 de 5</p>
+
+    <section class="card bloco" aria-labelledby="h-n">
+      <h2 id="h-n" class="sr-only">Lista de notificações</h2>
+      <ul class="itens" id="lista-notif">
+        <li class="item" data-estado="nao-lida">
+          <div><h3>Mariana Souza completou a escolha <span class="chip chip-info chip-nova">Nova</span></h3><p>8 de 8 fotos. Falta ela aprovar.</p><div class="meta"><time>08/12, 19h42</time></div></div>
+          <div class="acoes"><a class="btn btn-sm" href="selecoes.html">Ver seleção</a></div>
+        </li>
+        <li class="item" data-estado="nao-lida">
+          <div><h3>Link de Beatriz Lima expirou <span class="chip chip-info chip-nova">Nova</span></h3><p>Ela tinha escolhido 3 de 8 fotos.</p><div class="meta"><time>30/11, 23h59</time></div></div>
+          <div class="acoes"><a class="btn btn-sm" href="galerias.html">Renovar link</a></div>
+        </li>
+        <li class="item" data-estado="nao-lida">
+          <div><h3>Cobrança de Beatriz Lima em atraso <span class="chip chip-info chip-nova">Nova</span></h3><p>R$ 350,00 venceu em 30/11.</p><div class="meta"><time>01/12, 08h00</time></div></div>
+          <div class="acoes"><a class="btn btn-sm" href="financeiro.html">Ver cobrança</a></div>
+        </li>
+        <li class="item" data-estado="lida">
+          <div><h3>Família Prado baixou o álbum</h3><p>5 downloads até agora. O prazo termina em 21/12.</p><div class="meta"><time>07/12, 20h12</time></div></div>
+          <div class="acoes"><a class="btn btn-sm" href="entregas.html">Ver entrega</a></div>
+        </li>
+        <li class="item" data-estado="lida">
+          <div><h3>Pagamento do sinal de Helena registrado</h3><p>R$ 210,00 em 03/12.</p><div class="meta"><time>03/12, 09h15</time></div></div>
+          <div class="acoes"><a class="btn btn-sm" href="financeiro.html">Ver financeiro</a></div>
+        </li>
+      </ul>
+    </section>
+
+    <div class="rodape-proto">
+      <p>Protótipo com dados de exemplo. Nada é enviado nem salvo.</p>
+    </div>
+
+  </main>
+  </div>
+</div>
+
+<dialog id="dlg-mais" class="folha" aria-labelledby="dm-t">
+  <div class="dlg-cab"><h2 id="dm-t">Mais</h2><button type="button" class="btn btn-ghost btn-icon" data-fechar aria-label="Fechar"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <div class="dlg-corpo"><ul class="menu-mais">
+    <li><a href="fotografias.html"><svg class="ico" aria-hidden="true"><use href="#i-upload"/></svg>Fotografias</a></li>
+    <li><a href="entregas.html"><svg class="ico" aria-hidden="true"><use href="#i-box"/></svg>Entregas</a></li>
+    <li><a href="relatorios.html"><svg class="ico" aria-hidden="true"><use href="#i-chart"/></svg>Relatórios</a></li>
+    <li><a href="notificacoes.html"><svg class="ico" aria-hidden="true"><use href="#i-bell"/></svg>Notificações</a></li>
+    <li><button type="button" class="menu-btn" data-aviso="Você saiu do painel (exemplo). Na versão real, voltaria à tela de entrada."><svg class="ico" aria-hidden="true"><use href="#i-exit"/></svg>Sair</button></li>
+  </ul></div>
+</dialog>
+
+<div id="aviso" class="alerta alerta-ok aviso-flut" role="status" hidden>
+  <svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>
+  <div id="aviso-txt"></div>
+  <button type="button" class="btn btn-ghost btn-sm" data-fechar-aviso>Fechar</button>
+</div>
+</body>
+</html>

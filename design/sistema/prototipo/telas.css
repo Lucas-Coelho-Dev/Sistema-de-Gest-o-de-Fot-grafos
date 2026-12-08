@@ -1,0 +1,115 @@
+/* Telas de protótipo (TSK-0044): complementos de componentes.css para portal e painel.
+   Só tokens existentes: nenhuma cor nova. Sem estilo inline, sem recurso externo, sem transition:all. */
+
+/* ---------- barra de progresso nativa (<progress>) ---------- */
+progress.barra{-webkit-appearance:none;appearance:none;display:block;width:100%;height:8px;border:1px solid var(--line);border-radius:999px;background:var(--bg-3);overflow:hidden;color:var(--tx-1)}
+progress.barra::-webkit-progress-bar{background:var(--bg-3)}
+progress.barra::-webkit-progress-value{background:var(--tx-1);border-radius:999px}
+progress.barra::-moz-progress-bar{background:var(--tx-1);border-radius:999px}
+
+/* ---------- aviso flutuante: resultado de ação de exemplo (com botão Fechar, sem sumir sozinho) ---------- */
+.aviso-flut{position:fixed;z-index:60;left:calc(var(--pad) + var(--sa-l));right:calc(var(--pad) + var(--sa-r));bottom:calc(72px + var(--sa-b));
+  max-width:520px;margin:0 auto;background:var(--bg-1);box-shadow:var(--sombra-3);align-items:center}
+.aviso-flut>div{flex:1;min-width:0}
+@media (min-width:768px){.aviso-flut{bottom:var(--s-5)}}
+
+/* botão alternável (ex.: "Escolher esta foto", filtros): estado pressionado por borda e fundo, nunca só por cor */
+.btn[aria-pressed="true"]{border-color:var(--tx-1);background:var(--bg-3);box-shadow:0 0 0 1px var(--tx-1) inset}
+.valor-resumo{font-size:var(--t-2xl);margin:var(--s-2) 0 var(--s-3)}
+
+/* ---------- cabeçalho de seção dentro da página ---------- */
+.sec-t{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--s-2) var(--s-4);margin:var(--s-7) 0 var(--s-4)}
+.sec-t h2{font:400 var(--t-2xl)/1.05 var(--f-display)}
+.sec-t p{margin:0;color:var(--tx-2)}
+
+/* ---------- pares rótulo/valor ---------- */
+.kv{margin:0;display:grid}
+.kv>div{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s-4);padding:var(--s-3) 0;border-top:1px solid var(--line)}
+.kv>div:first-child{border-top:0}
+.kv dt{color:var(--tx-2)}
+.kv dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;font-weight:500}
+
+/* ---------- itens de lista com texto longo e ações (empilha no celular, lado a lado de 768 px em diante) ---------- */
+.itens{list-style:none;margin:0;padding:0}
+.item{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s-3) var(--s-5);padding:var(--s-4) 0;border-top:1px solid var(--line-ui)}
+.item:first-child{border-top:0}
+.item h3{font:600 var(--t-md)/1.3 var(--f-ui);margin:0 0 var(--s-1)}
+.item p{margin:0 0 var(--s-2);color:var(--tx-2)}
+.item .meta{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-2) var(--s-3);font-size:var(--t-sm);color:var(--tx-2)}
+.item .acoes{align-content:center}
+@media (min-width:768px){.item{grid-template-columns:minmax(0,1fr) auto;align-items:center}}
+.item[data-estado~="nao-lida"] h3::before{content:"";display:inline-block;width:8px;height:8px;margin-right:var(--s-2);border-radius:50%;background:var(--tx-1);vertical-align:middle}
+
+/* ---------- herói do portal: fotografia protagonista ---------- */
+.heroi{display:grid;gap:var(--s-5);align-items:stretch;margin-bottom:var(--s-6)}
+@media (min-width:1024px){.heroi{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}}
+.heroi .palco{margin:0}
+.heroi .quadro{aspect-ratio:4/5;border-radius:0}
+@media (min-width:600px){.heroi .quadro{aspect-ratio:3/2}}
+.heroi .quadro figcaption{padding-top:var(--s-8)}
+.heroi .quadro .cap{font:400 var(--t-xl)/1.15 var(--f-display)}
+.heroi .proximo{display:flex;flex-direction:column;justify-content:center;gap:var(--s-3)}
+.heroi .proximo h2{font:400 var(--t-2xl)/1.05 var(--f-display)}
+.heroi .proximo p{margin:0}
+
+/* ---------- galeria: ampliar, miniaturas, marcador de escolhida ---------- */
+.protegida .foto,.protegida .marca{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.quadro .ampliar{position:absolute;inset:0;z-index:1;display:block;width:100%;background:none;border:0;padding:0;cursor:zoom-in}
+.quadro .ampliar:focus-visible{outline-offset:-4px}
+.quadro figcaption{pointer-events:none}
+.quadro figcaption .fav,.quadro figcaption a,.quadro figcaption button{pointer-events:auto}
+.galeria.compacta{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:600px){.galeria.compacta{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:1280px){.galeria.compacta{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.escolhida{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin:-8px -8px -8px 0;color:var(--acc-foto)}
+.escolhida .ico{fill:currentColor}
+.ver-quadro{aspect-ratio:4/5;max-height:calc(100dvh - 220px);margin:0 auto;border-radius:var(--r-2)}
+@media (min-width:600px){.ver-quadro{aspect-ratio:3/2}}
+
+/* ---------- nota de proteção (texto honesto: dificulta, não impede) ---------- */
+.protecao{border-left-width:1px;align-items:flex-start}
+.protecao p{margin:0 0 var(--s-2);color:var(--tx-2)}
+.protecao p:last-child{margin-bottom:0}
+.protecao strong{color:var(--tx-1)}
+
+/* ---------- área de envio de arquivos (sempre com botão; arrastar é opcional) ---------- */
+.soltar{border:1px dashed var(--line-ui);border-radius:var(--r-2);padding:var(--s-5);text-align:center;background:var(--bg-2)}
+.soltar .ico{width:28px;height:28px;color:var(--tx-2);margin-bottom:var(--s-2)}
+.soltar p{margin:0 0 var(--s-3);color:var(--tx-2)}
+
+/* ---------- contagem de dias ---------- */
+.dias{display:flex;align-items:baseline;gap:var(--s-3);flex-wrap:wrap}
+.dias b{font:400 var(--t-4xl)/1 var(--f-display);font-variant-numeric:lining-nums tabular-nums}
+.dias span{color:var(--tx-2)}
+
+/* ---------- faixas de números (sem moldura) ---------- */
+.numeros{display:grid;gap:var(--s-5);grid-template-columns:minmax(0,1fr)}
+@media (min-width:600px){.numeros{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.menu-mais .menu-btn{display:flex;align-items:center;gap:var(--s-3);width:100%;min-height:var(--tap);padding:0;color:var(--tx-1);background:none;border:0;border-top:1px solid var(--line);font:500 var(--t-md)/1.55 var(--f-ui);cursor:pointer;text-align:left}
+.menu-mais .menu-btn:hover{background:var(--bg-3)}
+.numeros .valor{font:400 var(--t-2xl)/1 var(--f-display);letter-spacing:-.02em;margin:var(--s-2) 0 var(--s-2)}
+.numeros .eyebrow{margin:0}
+
+/* ---------- contagem sobre ícone (sino) ---------- */
+.com-contagem{position:relative}
+.com-contagem .contagem{position:absolute;top:4px;right:2px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--tx-1);color:var(--bg-0);font:700 .6875rem/18px var(--f-ui);text-align:center}
+
+/* ---------- tabela de dados dentro de <details> ---------- */
+details.dados{margin-top:var(--s-3)}
+details.dados summary{display:flex;align-items:center;min-height:44px;cursor:pointer;font-weight:600;font-size:var(--t-sm);color:var(--tx-1)}
+details.dados[open] summary{margin-bottom:var(--s-2)}
+
+/* ---------- tabelas: nunca estouram a largura (chips quebram linha, folgas menores no tablet) ---------- */
+.tabela .chip{white-space:normal}
+.tabela td .acoes{gap:var(--s-2)}
+@media (min-width:768px) and (max-width:1023px){
+  .tabela th,.tabela td{padding-left:var(--s-2);padding-right:var(--s-2)}
+}
+
+/* ---------- gráfico de barras horizontais ---------- */
+.g-barra-h{fill:var(--bg-3);stroke:var(--line-ui);stroke-width:1}
+.g-barra-h.ativa{fill:var(--tx-1);stroke:var(--tx-1)}
+
+/* ---------- rodapé do protótipo ---------- */
+.rodape-proto{margin:var(--s-8) 0 0;padding-top:var(--s-4);border-top:1px solid var(--line);color:var(--tx-3);font-size:var(--t-sm)}
+.rodape-proto p{margin:0 0 var(--s-2)}

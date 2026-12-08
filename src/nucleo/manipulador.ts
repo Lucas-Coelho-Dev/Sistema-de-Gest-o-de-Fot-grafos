@@ -1,0 +1,98 @@
+// Manipulador no formato fetch dos Workers. Somente APIs Web (Request/Response/URL).
+import { hostsPermitidos, type Configuracao } from "./config.ts";
+import { CSS_APP } from "../web/estilos.ts";
+import { CABECALHOS_CSS, CABECALHOS_HTML, CABECALHOS_FONTE, CABECALHOS_ICONES } from "../web/seguranca.ts";
+import { FONTES_BASE64, SPRITE_ICONES } from "../web/assets-embutidos.ts";
+import { paginaExemplo } from "../web/exemplo.ts";
+import { paginaLanding } from "../web/landing.ts";
+import { CSS_LANDING } from "../web/landing-estilos.ts";
+import { IMAGENS_LANDING } from "../web/assets-landing.ts";
+import { rotaProvas } from "../web/provas.ts";
+import { rotaAuth } from "../web/rotas-auth.ts";
+import { rotaConfiguracao } from "../web/rotas-configuracao.ts";
+import { rotaClientes } from "../web/rotas-clientes.ts";
+import { rotaSensivel } from "../web/rotas-sensivel.ts";
+import { rotaEnsaios } from "../web/rotas-ensaios.ts";
+import { rotaMensagens } from "../web/rotas-mensagens.ts";
+import { rotaAuditoria } from "../web/rotas-auditoria.ts";
+import { rotaInicio } from "../web/rotas-inicio.ts";
+import { rotaAgenda } from "../web/rotas-agenda.ts";
+import { resolverRota } from "../web/registro-rotas.ts";
+import { aplicarTema, rotaTema } from "../web/tema.ts";
+
+const CABECALHOS_SEGUROS = {
+  "content-type": "text/plain; charset=utf-8",
+  "cache-control": "no-store",
+  "x-content-type-options": "nosniff",
+};
+
+type Tratador = (request: Request, url: URL, config: Configuracao) => Promise<Response | null>;
+/** id do registro -> funcao. O teste exige uma entrada para cada id "app" do registro (e nenhuma a mais). */
+export const TRATADORES_APP: Record<string, Tratador> = {
+  auth: rotaAuth, inicio: rotaInicio, auditoria: rotaAuditoria, mensagens: rotaMensagens, configuracao: rotaConfiguracao,
+  clientes: rotaClientes, sensivel: rotaSensivel, ensaios: rotaEnsaios, agenda: rotaAgenda,
+};
+const bytesFonte = (nome: string): Uint8Array => Uint8Array.from(atob(FONTES_BASE64[nome]), (c) => c.charCodeAt(0));
+const respFonte = (nome: string) => () => new Response(bytesFonte(nome), { status: 200, headers: CABECALHOS_FONTE });
+const CABECALHOS_IMAGEM = { "content-type": "image/jpeg", "cache-control": "public, max-age=86400", "x-content-type-options": "nosniff" };
+const imagemLanding = (nome: string) => (): Response => {
+  const img = IMAGENS_LANDING[nome];
+  return new Response(Uint8Array.from(atob(img.base64), (c) => c.charCodeAt(0)), { status: 200, headers: CABECALHOS_IMAGEM });
+};
+export const TRATADORES_ESTATICOS: Record<string, (url: URL, config: Configuracao) => Response> = {
+  saude: () => new Response("ok", { status: 200, headers: CABECALHOS_SEGUROS }),
+  css: () => new Response(CSS_APP, { status: 200, headers: CABECALHOS_CSS }),
+  "fonte-sans": respFonte("InstrumentSans-Variable"),
+  "fonte-serif": respFonte("InstrumentSerif-Regular"),
+  "fonte-serif-it": respFonte("InstrumentSerif-Italic"),
+  icones: () => new Response(SPRITE_ICONES, { status: 200, headers: CABECALHOS_ICONES }),
+  exemplo: () => new Response(paginaExemplo(), { status: 200, headers: CABECALHOS_HTML }),
+  apresentacao: (_url, config) => new Response(paginaLanding(config.whatsappContato), { status: 200, headers: CABECALHOS_HTML }),
+  "css-landing": () => new Response(CSS_LANDING, { status: 200, headers: CABECALHOS_CSS }),
+  "img-landing-inicio": imagemLanding("inicio"),
+  "img-landing-ficha": imagemLanding("ficha"),
+  "img-landing-agenda": imagemLanding("agenda"),
+  "img-landing-mensagem": imagemLanding("mensagem"),
+};
+
+export function criarManipulador(config: Configuracao) {
+  const permitidos = new Set(hostsPermitidos(config.porta));
+  return async function fetchManipulador(request: Request): Promise<Response> {
+    return aplicarTema(request, await despachar(request));
+  };
+  async function despachar(request: Request): Promise<Response> {
+    const host = (request.headers.get("host") ?? "").toLowerCase();
+    if (!permitidos.has(host)) {
+      return new Response("Host nao permitido.", { status: 421, headers: CABECALHOS_SEGUROS });
+    }
+    const url = new URL(request.url);
+    // Despacho SOMENTE por rota declarada em web/registro-rotas.ts (TSK-0039): caminho nao declarado = 404.
+    const entrada = resolverRota(url.pathname);
+    if (entrada) {
+      if (entrada.grupo === "estatica") {
+        const t = TRATADORES_ESTATICOS[entrada.id];
+        if (t) {
+          // Rotas estaticas: so leitura. Outros metodos recebem 405 com Allow.
+          if (request.method !== "GET" && request.method !== "HEAD") {
+            return new Response("Metodo nao permitido.", { status: 405, headers: { ...CABECALHOS_SEGUROS, allow: "GET, HEAD" } });
+          }
+          return t(url, config);
+        }
+      } else if (entrada.grupo === "publica") {
+        if (entrada.id === "tema") return rotaTema(request, url, config);
+      } else if (entrada.grupo === "app") {
+        const tratar = TRATADORES_APP[entrada.id];
+        if (config.autenticacao && tratar) {
+          const r = await tratar(request, url, config);
+          if (r) return r;
+        }
+      } else if (entrada.grupo === "provas") {
+        if (config.provas) {
+          const r = await rotaProvas(url.pathname, request.method, config.provas);
+          if (r) return r;
+        }
+      }
+    }
+    return new Response("Nao encontrado.", { status: 404, headers: CABECALHOS_SEGUROS });
+  }
+}

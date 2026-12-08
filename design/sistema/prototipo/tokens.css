@@ -1,0 +1,78 @@
+/* Sistema "Câmara Escura" v3 - TOKENS (TSK-0046, DEC-0019). Neutros puros (R=G=B) + um único destaque âmbar-avermelhado.
+   Dois conjuntos de tokens: escuro (painel da fotógrafa; landing em seções escuras) e claro (portal da cliente; landing em seções claras).
+   Pares de cor e razões de contraste: ../DESIGN-SYSTEM.md, seção 6. Sem recursos externos. */
+
+@font-face{font-family:"Instrument Sans";src:url("fonts/InstrumentSans-Variable.woff2") format("woff2");font-weight:400 700;font-stretch:75% 100%;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url("fonts/InstrumentSerif-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+/* Regra tipográfica (TSK-0049): sem itálico. Serifa só em título; todo o resto em Sans. */
+
+/* ---------- tokens que não mudam entre ambientes ---------- */
+:root{
+  --f-display:"Instrument Serif",Georgia,"Times New Roman",serif;
+  --f-ui:"Instrument Sans","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --f-mono:ui-monospace,"Cascadia Mono",Consolas,monospace; /* só para códigos técnicos */
+  --t-xs:.75rem; --t-sm:.875rem; --t-md:1rem; --t-lg:1.125rem;
+  --t-xl:clamp(1.375rem,1.1rem + 1vw,1.75rem);
+  --t-2xl:clamp(1.75rem,1.3rem + 2vw,2.5rem);
+  --t-3xl:clamp(2.25rem,1.4rem + 4vw,4rem);
+  --t-4xl:clamp(2.75rem,1.2rem + 7vw,6rem);
+
+  --s-1:4px; --s-2:8px; --s-3:12px; --s-4:16px; --s-5:24px; --s-6:32px; --s-7:48px; --s-8:64px; --s-9:96px;
+  --pad:var(--s-4);
+  --tap:48px;
+
+  --r-1:6px; --r-2:10px; --r-3:16px;
+
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --dur-1:120ms; --dur-2:220ms; --dur-3:480ms;
+
+  --sa-t:env(safe-area-inset-top,0px); --sa-r:env(safe-area-inset-right,0px);
+  --sa-b:env(safe-area-inset-bottom,0px); --sa-l:env(safe-area-inset-left,0px);
+
+  /* sobre fotografia (iguais nos dois temas): véu escuro + texto claro */
+  --scrim:rgba(10,10,10,.78);
+  --on-foto:#F5F5F5;
+  --acc-foto:#F2612B;   /* favorito sobre foto */
+}
+@media (min-width:768px){:root{--pad:var(--s-5)}}
+@media (min-width:1280px){:root{--pad:var(--s-6)}}
+
+/* ---------- tema ESCURO: painel e seções escuras da landing ---------- */
+:root,[data-tema="escuro"]{
+  color-scheme:dark;
+  --bg-0:#121212;   /* página */
+  --bg-1:#181818;   /* cartão */
+  --bg-2:#1F1F1F;   /* campo, cartão elevado */
+  --bg-3:#2A2A2A;   /* hover, chip */
+  --line:#262626;   /* fio decorativo */
+  --line-ui:#7A7A7A;/* borda de controle (>= 3:1) */
+  --tx-1:#EDEDED; --tx-2:#B0B0B0; --tx-3:#999999; --tx-dis:#666666;
+  --acc:#F2612B;    /* destaque único: luz de segurança */
+  --acc-hi:#FF7A45; /* hover */
+  --on-acc:#121212; /* texto sobre o destaque */
+  --ok:#5CCB8A; --warn:#E5C04B; --err:#F2777A;
+  --focus:#FFFFFF;
+  --nav-bg:rgba(18,18,18,.96);
+  --halo:rgba(255,255,255,.05);
+  --backdrop:rgba(0,0,0,.72);
+  --gal-bg:#141414;
+  --sombra-1:0 1px 0 rgba(255,255,255,.04) inset,0 1px 2px rgba(0,0,0,.5);
+  --sombra-3:0 24px 64px -16px rgba(0,0,0,.85);
+}
+
+/* ---------- tema CLARO: portal da cliente e seções claras da landing ---------- */
+[data-tema="claro"]{
+  color-scheme:light;
+  --bg-0:#F2F2F2; --bg-1:#FFFFFF; --bg-2:#FAFAFA; --bg-3:#E6E6E6;
+  --line:#DADADA; --line-ui:#7F7F7F;
+  --tx-1:#1A1A1A; --tx-2:#4A4A4A; --tx-3:#626262; --tx-dis:#9A9A9A;
+  --acc:#C73F14; --acc-hi:#A8340F; --on-acc:#FFFFFF;
+  --ok:#1B6E3C; --warn:#7A4A00; --err:#B3261E;
+  --focus:#1A1A1A;
+  --nav-bg:rgba(255,255,255,.96);
+  --halo:rgba(0,0,0,.04);
+  --backdrop:rgba(0,0,0,.45);
+  --gal-bg:#D6D6D6;   /* cinza neutro de galeria (dentro dele use tx-1 e tx-2, nunca tx-3) */
+  --sombra-1:0 1px 0 rgba(255,255,255,.8) inset,0 1px 2px rgba(0,0,0,.12);
+  --sombra-3:0 24px 64px -16px rgba(0,0,0,.35);
+}

@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="escuro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#121212">
+<meta name="color-scheme" content="dark">
+<title>Galerias - Painel da fotógrafa - Primeira Luz</title>
+<link rel="stylesheet" href="../sistema/prototipo/tokens.css">
+<link rel="stylesheet" href="../sistema/prototipo/componentes.css">
+<link rel="stylesheet" href="../sistema/prototipo/telas.css">
+<script src="../sistema/prototipo/interacoes.js" defer></script>
+</head>
+<body>
+<script src="../sistema/prototipo/icones.js"></script>
+<a class="skip" href="#main">Ir para o conteúdo</a>
+
+<div class="app">
+  <nav class="nav" aria-label="Principal">
+    <p class="brand"><span aria-hidden="true">P</span><span class="brand-nome" translate="no">Primeira Luz</span></p>
+    <ul>
+      <li><a href="index.html"><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg><span>Início</span></a></li>
+      <li><a href="galerias.html" aria-current="page"><svg class="ico" aria-hidden="true"><use href="#i-img"/></svg><span>Galerias</span></a></li>
+      <li><a href="selecoes.html"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg><span>Seleções</span></a></li>
+      <li><a href="financeiro.html"><svg class="ico" aria-hidden="true"><use href="#i-wallet"/></svg><span>Financeiro</span></a></li>
+      <li class="nav-extra"><a href="fotografias.html"><svg class="ico" aria-hidden="true"><use href="#i-upload"/></svg><span>Fotografias</span></a></li>
+      <li class="nav-extra"><a href="entregas.html"><svg class="ico" aria-hidden="true"><use href="#i-box"/></svg><span>Entregas</span></a></li>
+      <li class="nav-extra"><a href="relatorios.html"><svg class="ico" aria-hidden="true"><use href="#i-chart"/></svg><span>Relatórios</span></a></li>
+      <li class="nav-extra"><a href="notificacoes.html"><svg class="ico" aria-hidden="true"><use href="#i-bell"/></svg><span>Notificações</span></a></li>
+      <li class="nav-extra nav-foot"><button type="button" class="nav-link" data-aviso="Você saiu do painel (exemplo). Na versão real, voltaria à tela de entrada."><svg class="ico" aria-hidden="true"><use href="#i-exit"/></svg><span>Sair</span></button></li>
+      <li class="nav-more"><button type="button" class="nav-link" data-abrir="dlg-mais" aria-haspopup="dialog"><svg class="ico" aria-hidden="true"><use href="#i-more"/></svg><span>Mais</span></button></li>
+    </ul>
+  </nav>
+
+  <div class="main">
+  <main id="main" class="wrap">
+
+    <header class="topo rev">
+      <div>
+        <p class="eyebrow">Entrega para a cliente</p>
+        <h1 class="display">Galerias</h1>
+        <p class="lead">Cada galeria tem link com prazo, marca d'água com o nome da cliente e registro de acessos.</p>
+      </div>
+      <div class="topo-acoes">
+        <button type="button" class="btn btn-primary" data-abrir="dlg-nova"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg>Nova galeria</button>
+      </div>
+    </header>
+
+    <div class="alerta protecao" role="note">
+      <svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg>
+      <div>
+        <p><strong>O que a proteção faz e o que não faz</strong></p>
+        <p>Marca d'água com o nome da cliente, prévia sem opção de baixar, link com prazo e registro de acessos. Isso dificulta e permite rastrear, mas não impede print nem foto da tela. Diga isso à cliente; o portal dela já diz.</p>
+      </div>
+    </div>
+
+    <ul class="seg bloco" role="group" aria-label="Filtrar galerias" data-filtro="tab-galerias">
+      <li><button type="button" data-valor="todos" aria-pressed="true">Todas</button></li>
+      <li><button type="button" data-valor="selecao" aria-pressed="false">Seleção</button></li>
+      <li><button type="button" data-valor="entregue" aria-pressed="false">Entregues</button></li>
+      <li><button type="button" data-valor="expirada" aria-pressed="false">Expiradas</button></li>
+    </ul>
+    <p id="filtro-status" class="dica" role="status">Mostrando 4 de 4</p>
+
+    <div class="card bloco" id="tab-galerias">
+      <table class="tabela">
+        <caption>Galerias do estúdio (dados de exemplo)</caption>
+        <thead><tr><th scope="col">Galeria</th><th scope="col" class="d">Fotos</th><th scope="col">Estado</th><th scope="col">Link vale até</th><th scope="col" class="d">Ações</th></tr></thead>
+        <tbody>
+          <tr data-estado="selecao"><td data-r="Galeria"><div><span class="nm">Gestante</span>Mariana Souza</div></td><td class="d num" data-r="Fotos">42</td><td data-r="Estado"><span class="chip chip-warn">Em seleção</span></td><td data-r="Link vale até" class="num">22/12</td>
+            <td class="d" data-r="Ações"><div class="acoes"><a class="btn btn-sm" href="fotografias.html">Abrir</a><button type="button" class="btn btn-sm btn-ghost" data-aviso="Link da galeria de Mariana copiado (exemplo)."><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg>Copiar link</button></div></td></tr>
+          <tr data-estado="entregue"><td data-r="Galeria"><div><span class="nm">Natal em família</span>Família Prado</div></td><td class="d num" data-r="Fotos">58</td><td data-r="Estado"><span class="chip chip-ok">Entregue</span></td><td data-r="Link vale até" class="num">21/12</td>
+            <td class="d" data-r="Ações"><div class="acoes"><a class="btn btn-sm" href="entregas.html">Ver entrega</a><button type="button" class="btn btn-sm btn-ghost" data-aviso="Link da entrega da Família Prado copiado (exemplo)."><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg>Copiar link</button></div></td></tr>
+          <tr data-estado="selecao"><td data-r="Galeria"><div><span class="nm">Recém-nascido</span>Helena (mãe: Camila Rocha)</div></td><td class="d num" data-r="Fotos">36</td><td data-r="Estado"><span class="chip chip-neutro">Rascunho</span></td><td data-r="Link vale até">Sem link ainda</td>
+            <td class="d" data-r="Ações"><div class="acoes"><a class="btn btn-sm" href="fotografias.html">Abrir</a></div></td></tr>
+          <tr data-estado="expirada"><td data-r="Galeria"><div><span class="nm">Gestante</span>Beatriz Lima</div></td><td class="d num" data-r="Fotos">40</td><td data-r="Estado"><span class="chip chip-err">Link expirado</span></td><td data-r="Link vale até" class="num">30/11</td>
+            <td class="d" data-r="Ações"><div class="acoes"><button type="button" class="btn btn-sm" data-abrir="dlg-renovar">Renovar prazo</button></div></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="rodape-proto">
+      <p>Protótipo com dados de exemplo. Nada é enviado nem salvo.</p>
+    </div>
+
+  </main>
+  </div>
+</div>
+
+<dialog id="dlg-mais" class="folha" aria-labelledby="dm-t">
+  <div class="dlg-cab"><h2 id="dm-t">Mais</h2><button type="button" class="btn btn-ghost btn-icon" data-fechar aria-label="Fechar"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <div class="dlg-corpo"><ul class="menu-mais">
+    <li><a href="fotografias.html"><svg class="ico" aria-hidden="true"><use href="#i-upload"/></svg>Fotografias</a></li>
+    <li><a href="entregas.html"><svg class="ico" aria-hidden="true"><use href="#i-box"/></svg>Entregas</a></li>
+    <li><a href="relatorios.html"><svg class="ico" aria-hidden="true"><use href="#i-chart"/></svg>Relatórios</a></li>
+    <li><a href="notificacoes.html"><svg class="ico" aria-hidden="true"><use href="#i-bell"/></svg>Notificações</a></li>
+    <li><button type="button" class="menu-btn" data-aviso="Você saiu do painel (exemplo). Na versão real, voltaria à tela de entrada."><svg class="ico" aria-hidden="true"><use href="#i-exit"/></svg>Sair</button></li>
+  </ul></div>
+</dialog>
+
+<dialog id="dlg-nova" class="folha" aria-labelledby="dn-t">
+  <form data-demo action="#" novalidate>
+    <div class="dlg-cab"><h2 id="dn-t">Nova galeria</h2><button type="button" class="btn btn-ghost btn-icon" data-fechar aria-label="Fechar"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+    <div class="dlg-corpo">
+      <div class="campo">
+        <label for="n-nome">Nome da galeria <span aria-hidden="true">*</span></label>
+        <input type="text" id="n-nome" name="nome" autocomplete="off" required data-erro="n-nome-erro" aria-describedby="n-nome-erro" placeholder="Ex.: Gestante - Ana Paula…">
+        <span id="n-nome-erro" class="erro" role="alert" hidden><svg class="ico" aria-hidden="true"><use href="#i-err"/></svg>Erro: dê um nome à galeria.</span>
+      </div>
+      <div class="campo">
+        <label for="n-cli">Cliente</label>
+        <select id="n-cli" name="cliente"><option>Mariana Souza</option><option>Família Prado</option><option>Helena (mãe: Camila Rocha)</option><option>Beatriz Lima</option></select>
+      </div>
+      <div class="campo">
+        <label for="n-prazo">Link vale por</label>
+        <select id="n-prazo" name="prazo"><option>14 dias</option><option selected>20 dias</option><option>30 dias</option></select>
+        <span class="dica">Depois do prazo, a cliente não abre mais o link.</span>
+      </div>
+      <fieldset>
+        <legend>Proteção (sempre ligada)</legend>
+        <label class="escolha"><input type="checkbox" checked disabled>Marca d'água com o nome da cliente</label>
+        <label class="escolha"><input type="checkbox" checked disabled>Prévia sem botão de baixar</label>
+        <label class="escolha"><input type="checkbox" checked disabled>Registro de acessos</label>
+      </fieldset>
+      <div id="n-ok" class="alerta alerta-ok" role="status" data-ok hidden><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><div><strong>Sucesso: galeria criada.</strong>Protótipo: nada foi salvo.</div></div>
+    </div>
+    <div class="dlg-pe"><button type="button" class="btn btn-ghost" data-fechar>Cancelar</button><button type="submit" class="btn btn-primary">Criar galeria</button></div>
+  </form>
+</dialog>
+
+<dialog id="dlg-renovar" aria-labelledby="dr-t" aria-describedby="dr-d">
+  <div class="dlg-cab"><h2 id="dr-t">Renovar o link de Beatriz?</h2></div>
+  <div class="dlg-corpo"><p id="dr-d">O link volta a funcionar por mais 20 dias. O link antigo deixa de valer e a Beatriz recebe um novo.</p></div>
+  <div class="dlg-pe"><button type="button" class="btn btn-ghost" data-fechar>Cancelar</button><button type="button" class="btn" data-aviso="Link renovado por 20 dias e pronto para enviar a Beatriz (exemplo).">Renovar por 20 dias</button></div>
+</dialog>
+
+<div id="aviso" class="alerta alerta-ok aviso-flut" role="status" hidden>
+  <svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>
+  <div id="aviso-txt"></div>
+  <button type="button" class="btn btn-ghost btn-sm" data-fechar-aviso>Fechar</button>
+</div>
+</body>
+</html>

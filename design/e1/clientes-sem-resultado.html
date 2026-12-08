@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clientes - sem resultados (protótipo E1)</title>
+<link rel="stylesheet" href="assets/e1.css">
+</head>
+<body>
+<a class="skip" href="#main">Ir para o conteúdo</a>
+<div class="app">
+<nav class="nav" aria-label="Principal">
+  <p class="brand">Estúdio Exemplo</p>
+  <ul>
+    <li><a href="inicio.html">Início</a></li>
+    <li><a href="agenda-dia.html">Agenda</a></li>
+    <li><a href="clientes.html" aria-current="page">Clientes</a></li>
+    <li class="soon">Financeiro (em breve)</li>
+    <li class="soon">Galerias (em breve)</li>
+    <li><a href="login.html">Sair</a></li>
+  </ul>
+</nav>
+<div class="content">
+<header class="top"><p class="studio">Estúdio Exemplo</p><a class="btn" href="cliente-novo.html">+ Nova cliente</a></header>
+<main id="main">
+  <h1>Clientes</h1>
+  <form class="card" role="search" aria-label="Buscar e filtrar clientes" action="clientes.html" method="get">
+    <div class="field">
+      <label for="busca">Buscar por nome ou parte do WhatsApp</label>
+      <input id="busca" name="q" type="search" value="Zélia">
+    </div>
+    <div class="field">
+      <label for="f-tipo">Tipo de ensaio</label>
+      <select id="f-tipo" name="tipo"><option>Todos os tipos</option><option selected>Gestante</option></select>
+    </div>
+    <div class="actions"><button class="btn" type="submit">Buscar</button><a class="btn btn-secondary" href="clientes.html">Limpar filtros</a></div>
+  </form>
+  <section class="card" role="status">
+    <h2>Nenhuma cliente encontrada</h2>
+    <p class="muted">Não achamos ninguém com "Zélia" no tipo Gestante. Confira a grafia, tire um filtro ou cadastre uma nova cliente.</p>
+    <div class="actions"><a class="btn" href="cliente-novo.html">Cadastrar nova cliente</a><a class="btn btn-secondary" href="clientes.html">Limpar filtros</a></div>
+  </section>
+</main>
+</div>
+</div>
+</body>
+</html>

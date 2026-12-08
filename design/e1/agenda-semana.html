@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agenda da semana - Estúdio Exemplo (protótipo E1)</title>
+<link rel="stylesheet" href="assets/e1.css">
+</head>
+<body>
+<a class="skip" href="#main">Ir para o conteúdo</a>
+<div class="app">
+<nav class="nav" aria-label="Principal">
+  <p class="brand">Estúdio Exemplo</p>
+  <ul>
+    <li><a href="inicio.html">Início</a></li>
+    <li><a href="agenda-dia.html" aria-current="page">Agenda</a></li>
+    <li><a href="clientes.html">Clientes</a></li>
+    <li class="soon">Financeiro (em breve)</li>
+    <li class="soon">Galerias (em breve)</li>
+    <li><a href="login.html">Sair</a></li>
+  </ul>
+</nav>
+<div class="content">
+<header class="top"><p class="studio">Estúdio Exemplo</p><a class="btn" href="ensaio-novo.html">+ Novo ensaio</a></header>
+<main id="main">
+  <h1>Agenda</h1>
+  <nav aria-label="Visão da agenda"><ul class="seg">
+    <li><a href="agenda-dia.html">Dia</a></li>
+    <li><a href="agenda-semana.html" aria-current="page">Semana</a></li>
+    <li><a href="agenda-mes.html">Mês</a></li>
+  </ul></nav>
+  <div class="datebar">
+    <a class="btn btn-secondary" href="agenda-semana.html" aria-label="Semana anterior">‹</a>
+    <h2>07/12 a 13/12/2026</h2>
+    <a class="btn btn-secondary" href="agenda-semana.html" aria-label="Próxima semana">›</a>
+  </div>
+
+  <div class="week">
+    <section class="today" aria-labelledby="d1"><h3 id="d1">Seg 07/12 (hoje)</h3>
+      <a class="mini" href="ensaio-ficha.html"><b>09:00 Mariana S.</b>Gestante · <span class="where">Estúdio</span> <span class="chip st-confirmado"><span aria-hidden="true">✓</span> Confirmado</span></a>
+      <a class="mini where-ext" style="border-left-style:dashed" href="ensaio-ficha.html"><b>11:00 Camila R.</b>Recém-nascido · <span class="where where-ext">Externo</span> <span class="chip st-aguardando"><span aria-hidden="true">◔</span> Aguardando sinal</span></a>
+      <a class="mini" href="ensaio-ficha.html"><b>15:30 Fam. Andrade</b>Família · <span class="where">Estúdio</span> <span class="chip st-confirmado"><span aria-hidden="true">✓</span> Confirmado</span></a></section>
+    <section aria-labelledby="d2"><h3 id="d2">Ter 08/12</h3>
+      <a class="mini" href="ensaio-ficha.html"><b>10:00 Patrícia L.</b>Gestante · <span class="where">Estúdio</span> <span class="chip st-aguardando"><span aria-hidden="true">◔</span> Aguardando sinal</span></a></section>
+    <section aria-labelledby="d3"><h3 id="d3">Qua 09/12</h3><p class="muted small">Sem ensaios.</p></section>
+    <section aria-labelledby="d4"><h3 id="d4">Qui 10/12</h3>
+      <a class="mini" style="border-left-style:dashed" href="ensaio-ficha.html"><b>08:30 Beatriz N.</b>Família · <span class="where where-ext">Externo</span> <span class="chip st-confirmado"><span aria-hidden="true">✓</span> Confirmado</span></a>
+      <a class="mini" href="ensaio-ficha.html"><b>11:00 Renata C.</b>Datas comemorativas · <span class="where">Estúdio</span> <span class="chip st-confirmado"><span aria-hidden="true">✓</span> Confirmado</span></a></section>
+    <section aria-labelledby="d5"><h3 id="d5">Sex 11/12</h3>
+      <a class="mini" href="ensaio-ficha.html"><b>14:00 Juliana T.</b>Recém-nascido · <span class="where">Estúdio</span> <span class="chip st-confirmado"><span aria-hidden="true">✓</span> Confirmado</span></a></section>
+    <section aria-labelledby="d6"><h3 id="d6">Sáb 12/12</h3>
+      <a class="mini" style="border-left-style:dashed" href="ensaio-ficha.html"><b>09:00 Aline B.</b>Gestante · <span class="where where-ext">Externo</span> <span class="chip st-confirmado"><span aria-hidden="true">✓</span> Confirmado</span></a>
+      <a class="mini" style="border-left-style:dashed" href="ensaio-ficha.html"><b>10:00 Luciana P.</b>Família · <span class="where where-ext">Externo</span> <span class="chip st-aguardando"><span aria-hidden="true">◔</span> Aguardando sinal</span></a></section>
+    <section aria-labelledby="d7"><h3 id="d7">Dom 13/12</h3><p class="muted small">Sem ensaios.</p></section>
+  </div>
+  <p class="note">No celular os dias aparecem empilhados (sem rolagem lateral); no computador, em 7 colunas.</p>
+</main>
+</div>
+</div>
+</body>
+</html>

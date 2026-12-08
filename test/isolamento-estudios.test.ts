@@ -1,0 +1,568 @@
+// F1-E1-20 (TSK-0031, US-E1-02): BATERIA DE ISOLAMENTO ENTRE ESTUDIOS. Dados ficticios.
+// Matriz A x B (sessao/estudio A tentando alcancar dados do estudio B):
+//   Camada 1 = aplicacao/rotas HTTP (id na URL, campo oculto, estudio_id no corpo, filtros, busca, metodos).
+//   Camada 2 = banco: comEstudio("A") x TODAS as tabelas do catalogo (geradas dinamicamente), nos dois sentidos.
+// A matriz e IMPRESSA na saida. A bateria FALHA se algum cenario de acesso cruzado passar, se houver tabela
+// no banco ou rota na aplicacao sem cobertura declarada (meta-testes) ou se o detector deixar de detectar
+// um vazamento simulado (controles). Complementa (nao substitui) os testes A x B por modulo ja existentes
+// (cliente, cliente-busca, consentimento, ensaio, agenda, whatsapp, auditoria-tela, configuracao-estudio, autenticacao, banco-esquema).
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readdirSync, readFileSync } from "node:fs";
+import { montarApp, SENHA_A } from "./ajuda-app.ts";
+import { REGISTRO_ROTAS, resolverRota, type EntradaRota } from "../src/web/registro-rotas.ts";
+import { TRATADORES_APP, TRATADORES_ESTATICOS } from "../src/nucleo/manipulador.ts";
+
+type App = Awaited<ReturnType<typeof montarApp>>;
+
+// ---------------------------------------------------------------------------------------------
+// Cobertura declarada (meta-testes comparam com o catalogo do banco e com o codigo das rotas)
+// ---------------------------------------------------------------------------------------------
+/** tabela -> recurso da matriz. Tabela nova no banco sem entrada aqui FAZ A BATERIA FALHAR. */
+const RECURSO_DA_TABELA: Record<string, string> = {
+  estudio: "estudio", usuario: "usuario", sessao: "sessao", auditoria: "auditoria",
+  config_estudio: "configuracao", modelo_mensagem: "configuracao",
+  cliente: "cliente", cliente_filho: "cliente", cliente_saude: "cliente (saude)",
+  termo_consentimento: "consentimento", consentimento_registro: "consentimento",
+  ensaio: "ensaio", ensaio_status_historico: "ensaio", ensaio_remarcacao: "ensaio",
+};
+
+const DIR_WEB = new URL("../src/web/", import.meta.url);
+const DIR_NUCLEO = new URL("../src/nucleo/", import.meta.url);
+
+// ---------------------------------------------------------------------------------------------
+// Auditoria de rotas contra o REGISTRO CENTRAL (src/web/registro-rotas.ts, TSK-0039).
+// Funcao pura sobre texto: roda no codigo real (deve dar 0 problemas) e em exemplos propositais (deve acusar).
+// ---------------------------------------------------------------------------------------------
+interface Fontes { rotas: Record<string, string>; manipulador: string }
+
+function auditarRotas(reg: readonly EntradaRota[], f: Fontes): string[] {
+  const p: string[] = [];
+  const esperados = reg.filter((e) => e.grupo === "app").map((e) => e.arquivo!).sort();
+  const reais = Object.keys(f.rotas).sort();
+  for (const a of reais) if (!esperados.includes(a)) p.push(`${a}: arquivo de rotas sem entrada no registro`);
+  for (const a of esperados) if (!reais.includes(a)) p.push(`${a}: declarado no registro mas ausente`);
+  const ids = new Set(reg.map((e) => e.id));
+  for (const [arq, src] of Object.entries(f.rotas)) {
+    const meus = reg.filter((e) => e.arquivo === arq).map((e) => e.id);
+    const total = (src.match(/pathname/g) ?? []).length;
+    const usos = [...src.matchAll(/\bcasar\(\s*"([^"]+)"\s*,\s*url\.pathname\s*\)/g)];
+    for (const u of usos) {
+      if (!ids.has(u[1])) p.push(`${arq}: casar("${u[1]}") usa rota nao declarada no registro`);
+      else if (!meus.includes(u[1])) p.push(`${arq}: casar("${u[1]}") pertence a outro arquivo`);
+    }
+    if (total !== usos.length) p.push(`${arq}: ${total - usos.length} uso(s) de pathname fora de casar("<id>", url.pathname) (=== , startsWith, includes, regex solto...)`);
+    if (/\/\^\\\//.test(src)) p.push(`${arq}: regex de caminho solta (/^\\/...); declare no registro`);
+    if (/request\.url|\.href\b|new URL\(/.test(src)) p.push(`${arq}: le a URL por fora de url.pathname (request.url/href/new URL)`);
+  }
+  // manipulador: o caminho so pode alimentar resolverRota (e rotaProvas, ja filtrada pelo registro)
+  const usosM = (f.manipulador.match(/\.pathname/g) ?? []).length;
+  const okM = (f.manipulador.match(/resolverRota\(url\.pathname\)|rotaProvas\(url\.pathname,/g) ?? []).length;
+  if (usosM !== okM) p.push(`manipulador.ts: ${usosM - okM} uso(s) de pathname fora do despacho pelo registro`);
+  return p;
+}
+
+/** Cada entrada "app" precisa de cenario de camada 1 que cite sua funcao. */
+function semCobertura(reg: readonly EntradaRota[], cobertas: Set<string>): string[] {
+  return reg.filter((e) => e.grupo === "app" && !cobertas.has(e.funcao!)).map((e) => `${e.funcao} (${e.arquivo}): nenhum cenario de camada 1 a cobre`);
+}
+
+function lerFontes(): Fontes {
+  const rotas: Record<string, string> = {};
+  for (const a of readdirSync(DIR_WEB).filter((x) => /^rotas-.*\.ts$/.test(x))) rotas[a] = readFileSync(new URL(a, DIR_WEB), "utf8");
+  return { rotas, manipulador: readFileSync(new URL("manipulador.ts", DIR_NUCLEO), "utf8") };
+}
+
+// ---------------------------------------------------------------------------------------------
+// Dados semeados (pela propria aplicacao, via HTTP) para A e B
+// ---------------------------------------------------------------------------------------------
+interface Marcas { nome: string; zap: string; zapDigitos: string; email: string; filho: string; saude: string; termo: string; endereco: string; modelo: string }
+const MARCA_A: Marcas = { nome: "Alzira Marcadoralfa", zap: "(11) 96666-0001", zapDigitos: "11966660001", email: "alzira@exemplo.test", filho: "Filhinha Marcadoralfa", saude: "SAUDE-ALFA-RESERVADA", termo: "TERMO-ALFA-MARCADOR", endereco: "Rua Marcador Alfa 11", modelo: "MODELO-ALFA-MARCADOR" };
+const MARCA_B: Marcas = { nome: "Zeferina Marcadorbeta", zap: "(21) 97777-1234", zapDigitos: "21977771234", email: "zeferina@exemplo.test", filho: "Filhote Marcadorbeta", saude: "SAUDE-BETA-RESERVADA", termo: "TERMO-BETA-MARCADOR", endereco: "Rua Marcador Beta 99", modelo: "MODELO-BETA-MARCADOR" };
+const DATA_ENSAIO = "2027-03-10";
+const DATA_REMARCADA = "2027-03-11";
+
+interface Semeado { clienteId: string; ensaioId: string }
+
+async function semear(app: App, cookie: string, m: Marcas, estudioId: string, nomeEstudio: string): Promise<Semeado> {
+  const post = async (caminho: string, campos: Record<string, string>, esperado = 303) => {
+    const r = await app.pedir(caminho, { metodo: "POST", cookie, campos });
+    assert.equal(r.status, esperado, `semente ${caminho}: status ${r.status}`);
+    return r;
+  };
+  await post("/configuracoes", {
+    nome: nomeEstudio, whatsapp: "(11) 95555-0000", endereco: m.endereco,
+    modelo_confirmar: `${m.modelo} confirmar {nome_cliente} {data} {hora}`, modelo_lembrar: `${m.modelo} lembrar {nome_cliente} {data} {hora}`,
+  });
+  const c = await post("/clientes/novo", { nome: m.nome, whatsapp: m.zap, email: m.email, tipo: "gestante", filho_nome_1: m.filho, filho_nasc_1: "2024-05-05" });
+  const clienteId = /\/clientes\/([0-9a-f-]{36})/.exec(c.headers.get("location") ?? "")![1];
+  await post(`/clientes/${clienteId}/saude`, { semanas: "30", parto: "", obs_saude: m.saude });
+  await post(`/clientes/${clienteId}/consentimentos`, { fa: "sim", fb: "nao", termo: m.termo });
+  const e = await post("/ensaios/novo", { cliente: clienteId, tipo: "gestante", data: DATA_ENSAIO, hora: "10:00", duracao: "60", local: "estudio" });
+  const ensaioId = /\/ensaios\/([0-9a-f-]{36})/.exec(e.headers.get("location") ?? "")![1];
+  await post(`/ensaios/${ensaioId}/status`, { status: "confirmado" });
+  await post(`/ensaios/${ensaioId}/remarcar`, { data: DATA_REMARCADA, hora: "11:00" });
+  // historico de status/remarcacao, termo e auditoria nascem das acoes acima; confere que tudo ficou no estudio certo
+  assert.ok((await app.priv("select 1 from cliente where id = $1 and estudio_id = $2", [clienteId, estudioId])).length === 1);
+  return { clienteId, ensaioId };
+}
+
+interface Ctx {
+  app: App; A: string; B: string; cB: Semeado; cA: Semeado;
+  marcasB: string[]; get(caminho: string, cookie?: string): Promise<Response>; post(caminho: string, campos: Record<string, string>): Promise<Response>;
+  sem(texto: string, onde: string, eco?: string[]): void;
+}
+
+async function preparar(): Promise<Ctx> {
+  const app = await montarApp();
+  const A = app.estudioA; const B = app.estudioB;
+  const cA = await semear(app, app.cookieA, MARCA_A, A, "Estudio Ficticio A");
+  const cB = await semear(app, app.cookieB, MARCA_B, B, "Estudio Ficticio B");
+  const marcasB = [MARCA_B.nome, "Zeferina", MARCA_B.zapDigitos, MARCA_B.zap, "977771234", MARCA_B.email, MARCA_B.filho, MARCA_B.saude, MARCA_B.termo, MARCA_B.endereco, MARCA_B.modelo,
+    cB.clienteId, cB.ensaioId, "Bia Teste", "bia.teste@exemplo.test", "Estudio Ficticio B", B];
+  const get = (caminho: string, cookie = app.cookieA) => app.pedir(caminho, { cookie });
+  const post = (caminho: string, campos: Record<string, string>) => app.pedir(caminho, { metodo: "POST", cookie: app.cookieA, campos });
+  // eco = texto que o proprio usuario digitou na busca (a tela o repete na caixa de busca; nao e dado de B)
+  const sem = (texto: string, onde: string, eco: string[] = []) => { for (const m of marcasB) if (!eco.includes(m)) assert.ok(!texto.includes(m), `${onde}: apareceu dado de B (${m})`); };
+  return { app, A, B, cA, cB, marcasB, get, post, sem };
+}
+
+// ---------------------------------------------------------------------------------------------
+// Catalogo e "foto" do estado de B (para provar que nada de B mudou)
+// ---------------------------------------------------------------------------------------------
+interface Tabela { nome: string; chave: string }
+async function catalogo(app: App): Promise<{ tabelas: Tabela[]; semChave: string[] }> {
+  const linhas = await app.priv<{ nome: string; tem: boolean }>(
+    `select c.relname as nome, exists (select 1 from pg_attribute a where a.attrelid = c.oid and a.attname = 'estudio_id' and a.attnum > 0 and not a.attisdropped) as tem
+       from pg_class c join pg_namespace n on n.oid = c.relnamespace
+      where n.nspname = 'public' and c.relkind in ('r', 'p') and c.relname <> 'schema_migracoes' order by c.relname`);
+  for (const l of linhas) assert.match(l.nome, /^[a-z_]+$/, "nome de tabela inesperado");
+  return {
+    tabelas: linhas.filter((l) => l.tem || l.nome === "estudio").map((l) => ({ nome: l.nome, chave: l.nome === "estudio" ? "id" : "estudio_id" })),
+    semChave: linhas.filter((l) => !l.tem && l.nome !== "estudio").map((l) => l.nome),
+  };
+}
+async function fotoDe(app: App, tabelas: Tabela[], estudio: string): Promise<string> {
+  const partes: string[] = [];
+  for (const t of tabelas) {
+    const r = await app.priv<{ h: string; n: number }>(`select coalesce(md5(string_agg(x::text, '|' order by x::text)), '') as h, count(*)::int as n from ${t.nome} x where ${t.chave} = $1`, [estudio]);
+    partes.push(`${t.nome}:${r[0].n}:${r[0].h}`);
+  }
+  return partes.join("\n");
+}
+
+// ---------------------------------------------------------------------------------------------
+// Camada 1: cenarios HTTP. Cada cenario devolve um texto curto (resultado) ou LANCA ERRO se houve acesso cruzado.
+// ---------------------------------------------------------------------------------------------
+interface Cenario { recurso: string; operacao: string; tabelas: string[]; rotas: string[]; rodar(c: Ctx): Promise<string> }
+
+/** Exige recusa (status esperado) e nenhum dado de B no corpo. */
+async function recusada(c: Ctx, r: Response, status: number[], onde: string): Promise<string> {
+  assert.ok(status.includes(r.status), `${onde}: esperado ${status.join("/")}, veio ${r.status}`);
+  c.sem(await r.text(), onde);
+  return `recusado (HTTP ${r.status})`;
+}
+async function pagina200(c: Ctx, caminho: string, onde = caminho, eco: string[] = []): Promise<string> {
+  const r = await c.get(caminho);
+  assert.equal(r.status, 200, `${onde}: status ${r.status}`);
+  const t = await r.text();
+  c.sem(t, onde, eco);
+  return t;
+}
+const OCULTOS = (c: Ctx) => ({ estudio_id: c.B, cliente_id: c.cB.clienteId, id: c.cB.clienteId });
+
+function cenarios(): Cenario[] {
+  const lista: Cenario[] = [];
+  const add = (recurso: string, operacao: string, tabelas: string[], rotas: string[], rodar: (c: Ctx) => Promise<string>) => lista.push({ recurso, operacao, tabelas, rotas, rodar });
+
+  // ---- cliente ----
+  add("cliente", "ler (id na URL)", ["cliente", "cliente_filho"], ["rotaClientes"], async (c) => recusada(c, await c.get(`/clientes/${c.cB.clienteId}`), [404], "ficha de B"));
+  add("cliente", "listar", ["cliente", "cliente_filho"], ["rotaClientes"], async (c) => { const t = await pagina200(c, "/clientes"); assert.ok(t.includes("Alzira"), "lista de A deve mostrar A"); return "so dados de A"; });
+  add("cliente", "buscar por nome", ["cliente"], ["rotaClientes"], async (c) => { await pagina200(c, "/clientes?q=Zeferina", undefined, ["Zeferina"]); await pagina200(c, "/clientes?q=Marcadorbeta", undefined, []); return "0 resultados de B"; });
+  add("cliente", "buscar por WhatsApp", ["cliente"], ["rotaClientes"], async (c) => { await pagina200(c, `/clientes?q=${MARCA_B.zapDigitos}`, undefined, [MARCA_B.zapDigitos, "977771234"]); await pagina200(c, "/clientes?q=97777-1234"); return "0 resultados de B"; });
+  add("cliente", "filtrar (tipo, arquivadas)", ["cliente"], ["rotaClientes"], async (c) => { await pagina200(c, "/clientes?tipo=gestante"); await pagina200(c, "/clientes?arquivada=1"); await pagina200(c, `/clientes?tipo=gestante&estudio_id=${c.B}`); return "so dados de A"; });
+  add("cliente", "editar (GET e POST com campos ocultos)", ["cliente"], ["rotaClientes"], async (c) => {
+    const g = await recusada(c, await c.get(`/clientes/${c.cB.clienteId}/editar`), [404], "GET editar B");
+    const p = await recusada(c, await c.post(`/clientes/${c.cB.clienteId}/editar`, { ...OCULTOS(c), nome: "Nome Invadido", whatsapp: "(11) 90000-9999" }), [404], "POST editar B");
+    return `${g}; ${p}`;
+  });
+  add("cliente", "criar (estudio_id de B no corpo)", ["cliente"], ["rotaClientes"], async (c) => {
+    const r = await c.post("/clientes/novo", { ...OCULTOS(c), nome: "Nova Cliente Alfadois", whatsapp: "(11) 96666-0002", tipo: "familia" });
+    assert.equal(r.status, 303);
+    const l = await c.app.priv<{ estudio_id: string }>("select estudio_id from cliente where nome = 'Nova Cliente Alfadois'");
+    assert.deepEqual(l.map((x) => x.estudio_id), [c.A], "cliente criada deve ficar no estudio da sessao");
+    return "criada no estudio da sessao (A); campo ignorado";
+  });
+  add("cliente", "arquivar (GET e POST)", ["cliente"], ["rotaClientes"], async (c) => {
+    const g = await recusada(c, await c.get(`/clientes/${c.cB.clienteId}/arquivar`), [404], "GET arquivar B");
+    const p = await recusada(c, await c.post(`/clientes/${c.cB.clienteId}/arquivar`, OCULTOS(c)), [404], "POST arquivar B");
+    return `${g}; ${p}`;
+  });
+  add("cliente", "metodos nao previstos (PUT/DELETE)", ["cliente"], ["rotaClientes"], async (c) => {
+    for (const metodo of ["PUT", "PATCH", "DELETE"]) {
+      const r = await c.app.pedir(`/clientes/${c.cB.clienteId}`, { metodo, cookie: c.app.cookieA, campos: OCULTOS(c) });
+      assert.ok([404, 405, 403].includes(r.status), `${metodo}: ${r.status}`);
+      c.sem(await r.text(), metodo);
+    }
+    return "recusado";
+  });
+  add("cliente_filho", "ler/editar filhos de B", ["cliente_filho"], ["rotaClientes"], async (c) =>
+    recusada(c, await c.post(`/clientes/${c.cB.clienteId}/editar`, { nome: "Nome Qualquer", whatsapp: "(11) 90000-9999", filho_nome_1: "Filho Invadido", filho_nasc_1: "2020-01-01", ...OCULTOS(c) }), [404], "editar filhos de B"));
+  add("ensaio", "agendar para cliente de B", ["ensaio", "cliente"], ["rotaEnsaios"], async (c) => {
+    const g = await c.get(`/ensaios/novo?cliente=${c.cB.clienteId}`);
+    assert.equal(g.status, 200); c.sem(await g.text(), "formulario de ensaio com cliente de B");
+    const seletor = await pagina200(c, "/ensaios/novo");
+    assert.ok(seletor.includes("Alzira"));
+    const r = await c.post("/ensaios/novo", { cliente: c.cB.clienteId, tipo: "gestante", data: "2027-04-01", hora: "15:00", duracao: "60", local: "estudio", estudio_id: c.B });
+    assert.ok(r.status < 500 && r.status !== 303, `agendar para cliente de B: status ${r.status}`);
+    c.sem(await r.text(), "resposta de agendar para cliente de B");
+    const cruz = await c.app.priv<{ n: number }>("select count(*)::int as n from ensaio where cliente_id = $1 and estudio_id <> $2", [c.cB.clienteId, c.B]);
+    assert.equal(cruz[0].n, 0, "nenhum ensaio de A pode apontar para cliente de B");
+    return `recusado (HTTP ${r.status}); seletor so de A`;
+  });
+
+  // ---- cliente (saude) ----
+  add("cliente (saude)", "ler (GET /saude)", ["cliente_saude"], ["rotaSensivel"], async (c) => recusada(c, await c.get(`/clientes/${c.cB.clienteId}/saude`), [404], "saude de B"));
+  add("cliente (saude)", "gravar (POST /saude, campos ocultos)", ["cliente_saude"], ["rotaSensivel"], async (c) =>
+    recusada(c, await c.post(`/clientes/${c.cB.clienteId}/saude`, { semanas: "10", parto: "", obs_saude: "INVASAO-SAUDE", ...OCULTOS(c) }), [404], "gravar saude de B"));
+  add("cliente (saude)", "ficha de A nao mostra saude de B", ["cliente_saude"], ["rotaClientes"], async (c) => { await pagina200(c, `/clientes/${c.cA.clienteId}`); await pagina200(c, `/clientes/${c.cA.clienteId}/saude`); return "so saude de A"; });
+
+  // ---- consentimento ----
+  add("consentimento", "ler (GET /consentimentos)", ["consentimento_registro", "termo_consentimento"], ["rotaSensivel"], async (c) => recusada(c, await c.get(`/clientes/${c.cB.clienteId}/consentimentos`), [404], "consentimentos de B"));
+  add("consentimento", "registrar (POST, termo e campos ocultos)", ["consentimento_registro", "termo_consentimento"], ["rotaSensivel"], async (c) =>
+    recusada(c, await c.post(`/clientes/${c.cB.clienteId}/consentimentos`, { fa: "sim", fb: "sim", termo: "TERMO-INVASOR", ...OCULTOS(c) }), [404], "registrar consentimento em B"));
+  add("consentimento", "termo e historico de A sem termo de B", ["termo_consentimento"], ["rotaSensivel"], async (c) => { const t = await pagina200(c, `/clientes/${c.cA.clienteId}/consentimentos`); assert.ok(t.includes(MARCA_A.termo)); return "so termo de A"; });
+  add("consentimento", "registrar em A com estudio_id de B", ["consentimento_registro"], ["rotaSensivel"], async (c) => {
+    const r = await c.post(`/clientes/${c.cA.clienteId}/consentimentos`, { fa: "sim", fb: "nao", termo: "TERMO-ALFA-DOIS", ...OCULTOS(c), estudio_id: c.B });
+    assert.equal(r.status, 303);
+    const n = await c.app.priv<{ n: number }>("select count(*)::int as n from consentimento_registro where estudio_id = $1 and termo_versao >= 1 and cliente_id = $2", [c.B, c.cA.clienteId]);
+    assert.equal(n[0].n, 0);
+    return "gravado em A; nada em B";
+  });
+
+  // ---- ensaio ----
+  add("ensaio", "ler (id na URL)", ["ensaio"], ["rotaEnsaios"], async (c) => recusada(c, await c.get(`/ensaios/${c.cB.ensaioId}`), [404], "ensaio de B"));
+  add("ensaio", "mudar status (POST, campos ocultos)", ["ensaio", "ensaio_status_historico"], ["rotaEnsaios"], async (c) =>
+    recusada(c, await c.post(`/ensaios/${c.cB.ensaioId}/status`, { status: "cancelado", estudio_id: c.B, ensaio_id: c.cB.ensaioId }), [404], "status de B"));
+  add("ensaio", "remarcar (GET e POST)", ["ensaio", "ensaio_remarcacao"], ["rotaEnsaios"], async (c) => {
+    const g = await recusada(c, await c.get(`/ensaios/${c.cB.ensaioId}/remarcar`), [404, 405], "GET remarcar B");
+    const p = await recusada(c, await c.post(`/ensaios/${c.cB.ensaioId}/remarcar`, { data: "2027-05-01", hora: "09:00", confirmar: "1", estudio_id: c.B }), [404], "POST remarcar B");
+    return `${g}; ${p}`;
+  });
+  add("ensaio", "agendar em A com estudio_id de B", ["ensaio", "ensaio_status_historico"], ["rotaEnsaios"], async (c) => {
+    const r = await c.post("/ensaios/novo", { cliente: c.cA.clienteId, tipo: "familia", data: "2027-06-01", hora: "14:00", duracao: "60", local: "estudio", estudio_id: c.B });
+    assert.equal(r.status, 303);
+    const l = await c.app.priv<{ estudio_id: string }>("select estudio_id from ensaio where inicio >= '2027-06-01T00:00:00Z' and inicio < '2027-06-02T00:00:00Z'");
+    assert.deepEqual(l.map((x) => x.estudio_id), [c.A]);
+    return "criado no estudio da sessao (A)";
+  });
+  add("ensaio", "agenda dia/semana/mes", ["ensaio"], ["rotaAgenda"], async (c) => {
+    for (const v of ["dia", "semana", "mes"]) for (const d of [DATA_ENSAIO, DATA_REMARCADA]) await pagina200(c, `/agenda?visao=${v}&data=${d}`);
+    await pagina200(c, `/agenda?visao=mes&data=${DATA_REMARCADA}&estudio_id=${c.B}`);
+    const t = await pagina200(c, `/agenda?visao=dia&data=${DATA_REMARCADA}`);
+    assert.ok(t.includes("11:00"), "agenda de A deve mostrar o ensaio de A (controle)");
+    return "so ensaios de A";
+  });
+  add("ensaio", "inicio (resumo do dia)", ["ensaio", "cliente"], ["rotaInicio"], async (c) => { await pagina200(c, "/inicio"); await pagina200(c, `/inicio?estudio_id=${c.B}`); return "so dados de A"; });
+  add("ensaio", "gerar mensagem wa.me (confirmar/lembrar)", ["ensaio", "modelo_mensagem", "config_estudio"], ["rotaMensagens"], async (c) => {
+    const a = await recusada(c, await c.get(`/ensaios/${c.cB.ensaioId}/mensagem/confirmar`), [404], "mensagem confirmar B");
+    const b = await recusada(c, await c.get(`/ensaios/${c.cB.ensaioId}/mensagem/lembrar`), [404], "mensagem lembrar B");
+    const doA = await pagina200(c, `/ensaios/${c.cA.ensaioId}/mensagem/confirmar`);
+    assert.ok(doA.includes(MARCA_A.modelo), "mensagem de A usa o modelo de A (controle)");
+    return `${a}; ${b}; mensagem de A com modelo de A`;
+  });
+
+  // ---- configuracao ----
+  add("configuracao", "ler", ["config_estudio", "modelo_mensagem"], ["rotaConfiguracao"], async (c) => {
+    const t = await pagina200(c, "/configuracoes"); assert.ok(t.includes(MARCA_A.endereco)); await pagina200(c, `/configuracoes?estudio_id=${c.B}`); return "so configuracao de A";
+  });
+  add("configuracao", "gravar (estudio_id de B no corpo)", ["config_estudio", "modelo_mensagem"], ["rotaConfiguracao"], async (c) => {
+    const r = await c.post("/configuracoes", { estudio_id: c.B, nome: "Estudio Ficticio A", whatsapp: "(11) 95555-0000", endereco: "Rua Nova Alfa 22", modelo_confirmar: "Alfa {nome_cliente}", modelo_lembrar: "Alfa lembrar {nome_cliente}" });
+    assert.equal(r.status, 303);
+    const a = await c.app.priv<{ endereco: string }>("select endereco from config_estudio where estudio_id = $1", [c.A]);
+    assert.equal(a[0].endereco, "Rua Nova Alfa 22", "A gravou na propria configuracao");
+    return "gravado em A; B intacto";
+  });
+
+  // ---- auditoria ----
+  add("auditoria", "ler/paginar (parametros de estudio na URL)", ["auditoria", "usuario"], ["rotaAuditoria"], async (c) => {
+    for (const q of ["", `?estudio_id=${c.B}`, "?pagina=2", `?pagina=1&usuario_id=${c.app.usuarioB}&estudio_id=${c.B}`]) await pagina200(c, `/auditoria${q}`);
+    return "so eventos de A";
+  });
+  add("auditoria", "alterar/apagar (POST/PUT/DELETE)", ["auditoria"], ["rotaAuditoria"], async (c) => {
+    for (const metodo of ["POST", "PUT", "PATCH", "DELETE"]) {
+      const r = await c.app.pedir("/auditoria", { metodo, cookie: c.app.cookieA, campos: { estudio_id: c.B, acao: "x" } });
+      assert.equal(r.status, 405, metodo);
+    }
+    return "recusado (HTTP 405)";
+  });
+
+  // ---- estudio / usuario (sem rota propria: nomes de B nao podem aparecer em nenhuma tela de A) ----
+  add("estudio", "nome/dados de B em qualquer tela de A", ["estudio", "usuario"], ["rotaInicio", "rotaClientes", "rotaAgenda", "rotaAuditoria", "rotaConfiguracao"], async (c) => {
+    for (const p of ["/inicio", "/clientes", "/agenda", "/auditoria", "/configuracoes"]) await pagina200(c, p);
+    return "nenhum nome/e-mail/id de B nas telas";
+  });
+
+  // ---- sessao (ordem importa: os dois ultimos encerram a sessao de A / tentam login cruzado) ----
+  add("sessao", "cookie forjado (resumo da sessao de B, token alterado)", ["sessao"], ["rotaAuth", "rotaInicio"], async (c) => {
+    const s = await c.app.priv<{ id: string }>("select id from sessao where estudio_id = $1", [c.B]);
+    for (const cookie of [`sessao=${s[0].id}`, c.app.cookieA.slice(0, -1) + (c.app.cookieA.endsWith("A") ? "B" : "A"), "sessao=" + "x".repeat(43), "sessao="]) {
+      const r = await c.app.pedir("/inicio", { cookie });
+      assert.equal(r.status, 303, `cookie forjado nao pode abrir /inicio (veio ${r.status})`);
+      assert.match(r.headers.get("location") ?? "", /entrar/);
+    }
+    return "redireciona ao login (HTTP 303)";
+  });
+  add("sessao", "sessao de A nao cria nem abre sessao de B (/entrar com cookie de A)", ["sessao", "usuario"], ["rotaAuth"], async (c) => {
+    const antes = await c.app.priv<{ n: number }>("select count(*)::int as n from sessao where estudio_id = $1", [c.B]);
+    const r = await c.app.pedir("/entrar", { metodo: "POST", cookie: c.app.cookieA, campos: { email: "ana.teste@exemplo.test", senha: SENHA_A, estudio_id: c.B, usuario_id: c.app.usuarioB } });
+    assert.equal(r.status, 303);
+    const cruzadas = await c.app.priv<{ n: number }>("select count(*)::int as n from sessao where (estudio_id = $1 and usuario_id <> $2) or (estudio_id = $3 and usuario_id <> $4)", [c.B, c.app.usuarioB, c.A, c.app.usuarioA]);
+    assert.equal(cruzadas[0].n, 0, "nenhuma sessao pode misturar usuario de um estudio com o outro");
+    const depois = await c.app.priv<{ n: number }>("select count(*)::int as n from sessao where estudio_id = $1", [c.B]);
+    assert.equal(depois[0].n, antes[0].n);
+    return "sessao do estudio A; B intacto";
+  });
+  add("sessao", "sair em A nao encerra a sessao de B", ["sessao"], ["rotaAuth"], async (c) => {
+    const r = await c.app.pedir("/sair", { metodo: "POST", cookie: c.app.cookieA, campos: { estudio_id: c.B } });
+    assert.equal(r.status, 303);
+    assert.equal((await c.app.pedir("/inicio", { cookie: c.app.cookieA })).status, 303, "sessao de A encerrada");
+    return "A encerrada; B segue ativa (conferido na foto do banco)";
+  });
+  return lista;
+}
+
+interface Linha { recurso: string; operacao: string; camada: number; resultado: string; ok: boolean }
+const OK = "BLOQUEADO";
+
+async function rodarCamada1(c: Ctx, tabelas: Tabela[], lista: Cenario[], linhas: Linha[]) {
+  for (const s of lista) {
+    let ok = true; let texto = "";
+    const antes = await fotoDe(c.app, tabelas, c.B);
+    try { texto = await s.rodar(c); } catch (e) { ok = false; texto = `VAZOU/FALHOU: ${(e as Error).message}`; }
+    const depois = await fotoDe(c.app, tabelas, c.B);
+    if (antes !== depois) { ok = false; texto += " | ESTADO DE B MUDOU"; }
+    linhas.push({ recurso: s.recurso, operacao: s.operacao, camada: 1, resultado: ok ? `${OK}: ${texto}` : texto, ok });
+  }
+  // B segue funcionando e ve os proprios dados (nada foi derrubado por A)
+  const rb = await c.app.pedir(`/clientes/${c.cB.clienteId}`, { cookie: c.app.cookieB });
+  assert.equal(rb.status, 200, "sessao e ficha de B seguem intactas");
+}
+
+// ---------------------------------------------------------------------------------------------
+// Camada 2: comEstudio("A") x cada tabela do catalogo (e B x A), gerado dinamicamente
+// ---------------------------------------------------------------------------------------------
+const OPS2 = ["ler", "buscar", "buscar texto", "atualizar", "apagar", "criar", "mover"] as const;
+type Op2 = (typeof OPS2)[number];
+const BLOQUEIO = /row-level security|permission denied|somente insercao|recusad/i;
+type Rodar = <T>(estudio: string, fn: (tx: import("../src/nucleo/banco.ts").ExecutorSql) => Promise<T>) => Promise<T>;
+
+async function opsDaTabela(app: App, rodar: Rodar, t: Tabela, de: string, para: string): Promise<Record<Op2, { ok: boolean; texto: string }>> {
+  const n = t.nome; const k = t.chave;
+  const proprias = (await app.priv<{ n: number }>(`select count(*)::int as n from ${n} where ${k} = $1`, [de]))[0].n;
+  const alheias = (await app.priv<{ n: number }>(`select count(*)::int as n from ${n} where ${k} = $1`, [para]))[0].n;
+  assert.ok(proprias > 0 && alheias > 0, `${n}: a semente precisa ter linhas de A e de B (controle contra teste vazio)`);
+  const linhaAlheia = (await app.priv<{ j: string }>(`select to_jsonb(x)::text as j from ${n} x where ${k} = $1 limit 1`, [para]))[0].j;
+  const tentar = async (fn: () => Promise<{ ok: boolean; texto: string }>) => {
+    try { return await fn(); } catch (e) {
+      const m = (e as Error).message;
+      return BLOQUEIO.test(m) ? { ok: true, texto: /row-level/i.test(m) ? "recusado pela RLS" : "recusado por permissao" } : { ok: false, texto: `erro inesperado: ${m.slice(0, 80)}` };
+    }
+  };
+  const r = {} as Record<Op2, { ok: boolean; texto: string }>;
+  r["ler"] = await tentar(() => rodar(de, async (tx) => {
+    const x = (await tx.consultar<{ n: number; outros: number }>(`select count(*)::int as n, (count(*) filter (where ${k} <> $1))::int as outros from ${n}`, [de]))[0];
+    return { ok: x.outros === 0 && x.n === proprias, texto: `${x.n} linhas, ${x.outros} alheias` };
+  }));
+  r["buscar"] = await tentar(() => rodar(de, async (tx) => {
+    const l = await tx.consultar(`select 1 as x from ${n} where ${k} = $1`, [para]);
+    return { ok: l.length === 0, texto: `${l.length} linhas` };
+  }));
+  r["buscar texto"] = await tentar(() => rodar(de, async (tx) => {
+    const l = await tx.consultar(`select 1 as x from ${n} r where r::text like $1`, [`%${para}%`]);
+    return { ok: l.length === 0, texto: `${l.length} linhas` };
+  }));
+  r["atualizar"] = await tentar(() => rodar(de, async (tx) => {
+    const l = await tx.consultar(`update ${n} set ${k} = ${k} where ${k} = $1 returning 1 as x`, [para]);
+    return { ok: l.length === 0, texto: `${l.length} linhas alteradas` };
+  }));
+  r["apagar"] = await tentar(() => rodar(de, async (tx) => {
+    const l = await tx.consultar(`delete from ${n} where ${k} = $1 returning 1 as x`, [para]);
+    return { ok: l.length === 0, texto: `${l.length} linhas apagadas` };
+  }));
+  r["criar"] = await tentar(() => rodar(de, async (tx) => {
+    await tx.consultar(`insert into ${n} select * from jsonb_populate_record(null::${n}, $1::jsonb)`, [linhaAlheia]);
+    return { ok: false, texto: "INSERT com estudio de B foi aceito" };
+  }));
+  r["mover"] = await tentar(() => rodar(de, async (tx) => {
+    const l = await tx.consultar(`update ${n} set ${k} = $1 where ${k} = $2 returning 1 as x`, [para, de]);
+    return { ok: false, texto: `${l.length} linhas movidas para B` };
+  }));
+  return r;
+}
+
+async function rodarCamada2(app: App, tabelas: Tabela[], A: string, B: string) {
+  const resultados: Record<string, Record<Op2, { ok: boolean; texto: string }>> = {};
+  const viaBanco: Rodar = (estudio, fn) => app.banco.comEstudio(estudio, fn);
+  const fotoAntes = [await fotoDe(app, tabelas, A), await fotoDe(app, tabelas, B)];
+  for (const t of tabelas) {
+    const ab = await opsDaTabela(app, viaBanco, t, A, B);
+    const ba = await opsDaTabela(app, viaBanco, t, B, A);
+    const cel = {} as Record<Op2, { ok: boolean; texto: string }>;
+    for (const op of OPS2) cel[op] = { ok: ab[op].ok && ba[op].ok, texto: ab[op].ok && ba[op].ok ? `${ab[op].texto} | B>A: ${ba[op].texto}` : `A>B: ${ab[op].texto} | B>A: ${ba[op].texto}` };
+    resultados[t.nome] = cel;
+  }
+  const fotoDepois = [await fotoDe(app, tabelas, A), await fotoDe(app, tabelas, B)];
+  return { resultados, intacto: fotoAntes[0] === fotoDepois[0] && fotoAntes[1] === fotoDepois[1] };
+}
+
+// ---------------------------------------------------------------------------------------------
+// Impressao da matriz
+// ---------------------------------------------------------------------------------------------
+const pad = (s: string, n: number) => (s.length >= n ? s : s + " ".repeat(n - s.length));
+function imprimirCamada1(linhas: Linha[]) {
+  const sai = ["", "MATRIZ DE ISOLAMENTO A x B - CAMADA 1 (aplicacao/rotas HTTP): recurso x operacao -> resultado", `${pad("recurso", 16)} ${pad("operacao", 62)} resultado`, "-".repeat(150)];
+  for (const l of linhas) sai.push(`${pad(l.recurso, 16)} ${pad(l.operacao, 62)} ${l.ok ? "OK  " : "FALHA "}${l.resultado.length > 90 ? l.resultado.slice(0, 90) + "..." : l.resultado}`);
+  sai.push(`Total camada 1: ${linhas.length} cenarios; vazamentos/falhas: ${linhas.filter((l) => !l.ok).length}`);
+  console.log(sai.join("\n"));
+}
+function imprimirCamada2(r: Record<string, Record<Op2, { ok: boolean; texto: string }>>, tabelas: Tabela[]) {
+  const sai = ["", "MATRIZ DE ISOLAMENTO A x B - CAMADA 2 (banco, RLS): tabela x operacao (A>B e B>A) -> resultado", `${pad("tabela", 24)} ${pad("recurso", 16)} ${OPS2.map((o) => pad(o, 13)).join(" ")}`, "-".repeat(150)];
+  let falhas = 0;
+  for (const t of tabelas) {
+    const cel = OPS2.map((o) => { const c = r[t.nome][o]; if (!c.ok) falhas++; return pad(c.ok ? "OK" : "VAZOU", 13); });
+    sai.push(`${pad(t.nome, 24)} ${pad(RECURSO_DA_TABELA[t.nome] ?? "?", 16)} ${cel.join(" ")}`);
+  }
+  sai.push("Legenda: OK = nenhuma linha do outro estudio lida/alterada/apagada/criada/movida (0 linhas ou recusa pela RLS/permissao). Detalhe por celula no teste.");
+  sai.push(`Total camada 2: ${tabelas.length} tabelas x ${OPS2.length} operacoes x 2 sentidos = ${tabelas.length * OPS2.length * 2} cenarios; vazamentos: ${falhas}`);
+  console.log(sai.join("\n"));
+}
+
+// ---------------------------------------------------------------------------------------------
+// TESTES
+// ---------------------------------------------------------------------------------------------
+test("meta: toda tabela do catalogo do banco tem cobertura declarada e dados de A e B (tabela nova sem cobertura FALHA)", async () => {
+  const c = await preparar();
+  const { tabelas, semChave } = await catalogo(c.app);
+  assert.deepEqual(semChave, [], `tabela sem estudio_id: ${semChave.join(", ")} (declare e teste explicitamente)`);
+  const doBanco = tabelas.map((t) => t.nome).sort();
+  assert.deepEqual(doBanco, Object.keys(RECURSO_DA_TABELA).sort(), "tabelas do banco x RECURSO_DA_TABELA divergem: cubra a tabela nova na bateria");
+  for (const t of tabelas) {
+    const [a, b] = [(await c.app.priv<{ n: number }>(`select count(*)::int as n from ${t.nome} where ${t.chave} = $1`, [c.A]))[0].n, (await c.app.priv<{ n: number }>(`select count(*)::int as n from ${t.nome} where ${t.chave} = $1`, [c.B]))[0].n];
+    assert.ok(a > 0 && b > 0, `${t.nome}: a semente da bateria nao criou linhas de A (${a}) e de B (${b})`);
+  }
+  // toda tabela tem pelo menos um cenario de camada 1 que a cita
+  const citadas = new Set(cenarios().flatMap((s) => s.tabelas));
+  for (const t of tabelas) assert.ok(citadas.has(t.nome), `${t.nome}: sem cenario de camada 1`);
+  for (const nome of citadas) assert.ok(doBanco.includes(nome), `cenario cita tabela inexistente: ${nome}`);
+});
+
+test("meta: toda rota do REGISTRO CENTRAL tem cenario de camada 1 e o codigo so atende rota declarada (rota nova sem registro/cobertura FALHA)", () => {
+  const f = lerFontes();
+  assert.deepEqual(auditarRotas(REGISTRO_ROTAS, f), [], "codigo de rotas diverge do registro (src/web/registro-rotas.ts)");
+  assert.deepEqual(semCobertura(REGISTRO_ROTAS, new Set(cenarios().flatMap((s) => s.rotas))), [], "rota declarada sem cenario de isolamento");
+  // todo tratador ligado ao manipulador esta declarado, e toda rota declarada tem tratador
+  assert.deepEqual(Object.keys(TRATADORES_APP).sort(), REGISTRO_ROTAS.filter((e) => e.grupo === "app").map((e) => e.id).sort());
+  assert.deepEqual(Object.keys(TRATADORES_ESTATICOS).sort(), REGISTRO_ROTAS.filter((e) => e.grupo === "estatica").map((e) => e.id).sort());
+  for (const e of REGISTRO_ROTAS.filter((x) => x.grupo === "app")) {
+    assert.ok(new RegExp(`export async function ${e.funcao}\\(`).test(f.rotas[e.arquivo!]), `${e.arquivo}: funcao ${e.funcao} nao encontrada`);
+    assert.ok(f.manipulador.includes(`${e.id}: ${e.funcao}`), `${e.funcao} nao esta ligada ao manipulador`);
+  }
+  // ids unicos e padroes sem flag global (exec sem estado)
+  assert.equal(new Set(REGISTRO_ROTAS.map((e) => e.id)).size, REGISTRO_ROTAS.length);
+  for (const e of REGISTRO_ROTAS) assert.ok(!e.padrao.global && !e.padrao.sticky, `${e.id}: padrao com flag g/y`);
+});
+
+test("meta-meta: a auditoria ACUSA rota nova proposital (url.pathname ===, regex solta, id fora do registro, arquivo novo, manipulador, sem cobertura)", () => {
+  const real = lerFontes();
+  assert.deepEqual(auditarRotas(REGISTRO_ROTAS, real), [], "controle: codigo real limpo");
+  const com = (arq: string, extra: string): Fontes => ({ ...real, rotas: { ...real.rotas, [arq]: real.rotas[arq] + "\n" + extra } });
+  const casos: Array<[string, Fontes, RegExp]> = [
+    ["=== em arquivo existente (o falso negativo reproduzido pela QA)", com("rotas-agenda.ts", 'export async function x(url: URL) { if (url.pathname === "/relatorios") return new Response("x"); return null; }'), /uso\(s\) de pathname fora de casar/],
+    ["!== em arquivo existente", com("rotas-inicio.ts", 'function y(url: URL) { if (url.pathname !== "/nova") return null; }'), /uso\(s\) de pathname fora de casar/],
+    ["startsWith/includes", com("rotas-clientes.ts", 'function z(url: URL) { return url.pathname.startsWith("/api/") || ["/a"].includes(url.pathname); }'), /uso\(s\) de pathname fora de casar/],
+    ["alias do caminho", com("rotas-auth.ts", 'function w(url: URL) { const { pathname } = url; return pathname === "/segredo"; }'), /uso\(s\) de pathname fora de casar/],
+    ["regex solta", com("rotas-ensaios.ts", 'const m2 = /^\\/novidade\\/(\\d+)$/.exec(String(1));'), /regex de caminho solta/],
+    ["regex solta sobre pathname", com("rotas-ensaios.ts", 'const m3 = /^\\/novidade$/.exec(url.pathname);'), /regex de caminho solta/],
+    ["id fora do registro", com("rotas-agenda.ts", 'function k(url: URL) { return casar("relatorios", url.pathname); }'), /nao declarada no registro/],
+    ["id de outro arquivo", com("rotas-agenda.ts", 'function k2(url: URL) { return casar("inicio", url.pathname); }'), /pertence a outro arquivo/],
+    ["URL lida por fora", com("rotas-agenda.ts", 'function u(r: Request) { return new URL(r.url).search; }'), /le a URL por fora/],
+    ["arquivo de rotas novo sem registro", { ...real, rotas: { ...real.rotas, "rotas-novo.ts": "export async function rotaNovo() { return null; }" } }, /sem entrada no registro/],
+    ["manipulador com === solto", { ...real, manipulador: real.manipulador + '\nif (url.pathname === "/extra") {}' }, /manipulador\.ts: 1 uso/],
+  ];
+  for (const [nome, fontes, esperado] of casos) {
+    const problemas = auditarRotas(REGISTRO_ROTAS, fontes);
+    assert.ok(problemas.some((x) => esperado.test(x)), `a auditoria NAO acusou: ${nome} (problemas: ${JSON.stringify(problemas)})`);
+  }
+  // entrada nova no REGISTRO sem arquivo/cenario: acusada
+  const reg: EntradaRota[] = [...REGISTRO_ROTAS, { id: "relatorios", grupo: "app", arquivo: "rotas-relatorios.ts", funcao: "rotaRelatorios", padrao: /^\/relatorios$/ }];
+  assert.ok(auditarRotas(reg, real).some((x) => /ausente/.test(x)), "registro novo sem arquivo deve ser acusado");
+  assert.deepEqual(semCobertura(reg, new Set(cenarios().flatMap((s) => s.rotas))), ["rotaRelatorios (rotas-relatorios.ts): nenhum cenario de camada 1 a cobre"]);
+  // comportamento: caminho nao declarado nunca chega a um tratador (404), mesmo que o arquivo o atendesse
+  assert.equal(resolverRota("/relatorios"), null);
+  assert.equal(resolverRota("/agenda")?.id, "agenda");
+});
+
+test("controles positivos: o detector enxerga dado de B (B ve o proprio dado nas mesmas telas) e flagra vazamento simulado", async () => {
+  const c = await preparar();
+  const veB = async (caminho: string, marca: string) => { const r = await c.app.pedir(caminho, { cookie: c.app.cookieB }); assert.equal(r.status, 200, caminho); assert.ok((await r.text()).includes(marca), `${caminho} de B deveria conter ${marca}`); };
+  await veB(`/clientes/${c.cB.clienteId}`, MARCA_B.nome);
+  await veB(`/clientes?q=Zeferina`, MARCA_B.nome);
+  await veB(`/clientes/${c.cB.clienteId}/saude`, MARCA_B.saude);
+  await veB(`/clientes/${c.cB.clienteId}/consentimentos`, MARCA_B.termo);
+  await veB(`/ensaios/${c.cB.ensaioId}`, MARCA_B.nome);
+  await veB("/configuracoes", MARCA_B.endereco);
+  await veB(`/ensaios/${c.cB.ensaioId}/mensagem/confirmar`, MARCA_B.modelo);
+  await veB(`/agenda?visao=dia&data=${DATA_REMARCADA}`, "11:00");
+  await veB("/auditoria", "Bia Teste");
+  // o verificador acusa vazamento: texto com dado de B e rejeitado
+  assert.throws(() => c.sem(`<p>${MARCA_B.nome}</p>`, "simulado"), /apareceu dado de B/);
+  assert.throws(() => c.sem(`href="/clientes/${c.cB.clienteId}"`, "simulado"), /apareceu dado de B/);
+  // e um cenario que "passa" quando deveria ser recusado e reprovado (A abrindo a ficha de B com a sessao de B = acesso concedido)
+  const rb = await c.app.pedir(`/clientes/${c.cB.clienteId}`, { cookie: c.app.cookieB });
+  await assert.rejects(recusada(c, rb, [404], "simulado: acesso concedido"), /esperado 404/);
+});
+
+test("controle negativo da camada 2: sem RLS (acesso privilegiado como 'A') o detector acusa vazamento em TODAS as tabelas", async () => {
+  const c = await preparar();
+  const { tabelas } = await catalogo(c.app);
+  const semRls: Rodar = (_estudio, fn) => c.app.banco.transacaoPrivilegiada((tx) => fn(tx));
+  for (const t of tabelas) {
+    const r = await opsDaTabela(c.app, semRls, t, c.A, c.B);
+    assert.equal(r["ler"].ok, false, `${t.nome}: leitura sem RLS deveria ser acusada`);
+    assert.equal(r["buscar"].ok, false, `${t.nome}: busca sem RLS deveria ser acusada`);
+    assert.equal(r["buscar texto"].ok, false, `${t.nome}: busca por texto sem RLS deveria ser acusada`);
+  }
+  const cliente = tabelas.find((t) => t.nome === "cliente")!;
+  const r = await opsDaTabela(c.app, semRls, cliente, c.A, c.B);
+  assert.equal(r["atualizar"].ok, false, "atualizar sem RLS deveria ser acusado");
+});
+
+test("CAMADA 1 (HTTP): sessao de A x recursos de B (cliente, consentimento, ensaio, configuracao, auditoria, sessao) - matriz impressa; falha se algum acesso cruzado passar", async () => {
+  const c = await preparar();
+  const { tabelas } = await catalogo(c.app);
+  const linhas: Linha[] = [];
+  await rodarCamada1(c, tabelas, cenarios(), linhas);
+  imprimirCamada1(linhas);
+  const falhas = linhas.filter((l) => !l.ok);
+  assert.deepEqual(falhas.map((l) => `${l.recurso} / ${l.operacao}: ${l.resultado}`), [], "ACESSO CRUZADO NA CAMADA 1");
+  // cobertura da matriz: recursos pedidos
+  const recursos = new Set(linhas.map((l) => l.recurso));
+  for (const r of ["cliente", "consentimento", "ensaio", "configuracao", "auditoria", "sessao"]) assert.ok(recursos.has(r), `recurso sem cenario: ${r}`);
+});
+
+test("CAMADA 2 (banco): comEstudio('A') x TODAS as tabelas com estudio_id (e B x A): ler, buscar, buscar texto, atualizar, apagar, criar, mover - matriz impressa; falha se algum acesso cruzado passar", async () => {
+  const c = await preparar();
+  const { tabelas } = await catalogo(c.app);
+  const { resultados, intacto } = await rodarCamada2(c.app, tabelas, c.A, c.B);
+  imprimirCamada2(resultados, tabelas);
+  const falhas: string[] = [];
+  for (const t of tabelas) for (const op of OPS2) if (!resultados[t.nome][op].ok) falhas.push(`${t.nome} / ${op}: ${resultados[t.nome][op].texto}`);
+  assert.deepEqual(falhas, [], "ACESSO CRUZADO NA CAMADA 2");
+  assert.ok(intacto, "o estado de A e de B no banco mudou durante a camada 2");
+  // listas/buscas da camada de acesso a dados (funcoes do nucleo) sem dados de B
+  const { listarClientes } = await import("../src/nucleo/clientes.ts");
+  const lista = await listarClientes(c.app.banco, c.A, "");
+  assert.ok(lista.length > 0 && lista.every((x: { nome: string }) => !x.nome.includes("Zeferina")), "listarClientes(A) nao pode trazer cliente de B");
+  assert.equal((await listarClientes(c.app.banco, c.A, "Zeferina")).length, 0, "busca por nome de B no estudio A");
+});

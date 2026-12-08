@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Início - Estúdio Exemplo</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<a class="skip" href="#main">Ir para o conteúdo</a>
+<div class="app">
+<nav class="nav" aria-label="Principal"><p class="brand">Estúdio</p><ul><li><a href="/inicio" aria-current="page">Início</a></li><li><a href="/agenda">Agenda</a></li><li><a href="/clientes">Clientes</a></li><li class="soon">Financeiro (em breve)</li><li class="soon">Galerias (em breve)</li><li><a href="/sair">Sair</a></li></ul></nav>
+<div class="content">
+<header class="top"><p class="studio">Estúdio Exemplo</p><span class="muted small">Segunda, 07/12/2026</span></header>
+<main id="main">
+<h1>Bom dia! Veja o seu dia</h1>
+<div class="actions actions-topo"><a class="btn" href="/ensaios/novo">+ Novo ensaio</a><a class="btn btn-secondary" href="/clientes/novo">+ Nova cliente</a></div>
+<div class="alert alert-info" role="status"><strong>Exemplo</strong> Esta página usa dados fictícios.</div>
+<div class="grid-2">
+<section class="card"><h2>Ensaios de hoje</h2><ul class="list"><li><a class="row" href="/ensaios/1"><span><strong>09:00</strong> Mariana Souza</span><span class="muted">Gestante · 07/12/2026</span><span class="chip st-confirmado">Confirmado</span></a></li></ul></section>
+<section class="card"><h2>Dinheiro</h2><p>Sinal recebido: <strong>R$ 1.234,56</strong></p><p class="muted">Disponível em breve.</p></section>
+</div>
+<form method="post" action="/clientes/novo">
+<div class="field"><label for="nome">Nome da cliente <span class="req" aria-hidden="true">*</span></label>
+<input type="text" id="nome" name="nome" value="" required aria-invalid="true" aria-describedby="nome-erro">
+<span class="error-msg" id="nome-erro">Preencha este campo.</span></div>
+<div class="actions"><button class="btn" type="submit">Salvar</button></div>
+</form>
+</main>
+</div>
+</div>
+</body>
+</html>

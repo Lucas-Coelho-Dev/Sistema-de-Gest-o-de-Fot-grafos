@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mariana Souza - ficha da cliente (protótipo E1)</title>
+<link rel="stylesheet" href="assets/e1.css">
+</head>
+<body>
+<a class="skip" href="#main">Ir para o conteúdo</a>
+<div class="app">
+<nav class="nav" aria-label="Principal">
+  <p class="brand">Estúdio Exemplo</p>
+  <ul>
+    <li><a href="inicio.html">Início</a></li>
+    <li><a href="agenda-dia.html">Agenda</a></li>
+    <li><a href="clientes.html" aria-current="page">Clientes</a></li>
+    <li class="soon">Financeiro (em breve)</li>
+    <li class="soon">Galerias (em breve)</li>
+    <li><a href="login.html">Sair</a></li>
+  </ul>
+</nav>
+<div class="content">
+<header class="top"><p class="studio">Estúdio Exemplo</p><a class="btn btn-quiet" href="clientes.html">‹ Clientes</a></header>
+<main id="main">
+  <h1>Mariana Souza</h1>
+  <div class="actions" style="margin:0 0 16px">
+    <a class="btn" href="ensaio-novo.html">Agendar ensaio</a>
+    <a class="btn btn-secondary" href="#">Abrir WhatsApp</a>
+    <a class="btn btn-secondary" href="cliente-novo.html">Editar</a>
+  </div>
+
+  <div class="grid-2">
+    <section class="card" aria-labelledby="h-contato">
+      <h2 id="h-contato">Contato e dados gerais</h2>
+      <dl class="kv">
+        <dt>WhatsApp</dt><dd>(11) 90000-0101</dd>
+        <dt>E-mail</dt><dd>mariana@exemplo.test</dd>
+        <dt>Tipo de ensaio</dt><dd>Gestante</dd>
+        <dt>Como conheceu</dt><dd>Indicação de amiga</dd>
+        <dt>Observações</dt><dd>Prefere horários pela manhã.</dd>
+      </dl>
+    </section>
+
+    <section class="card" aria-labelledby="h-sens">
+      <h2 id="h-sens">Dados sensíveis <span class="sens">Dado sensível</span></h2>
+      <p class="muted small">Visíveis só nesta ficha. Opcionais e protegidos pela LGPD.</p>
+      <dl class="kv">
+        <dt>Semanas de gestação</dt><dd>32 semanas</dd>
+        <dt>Data prevista do parto</dt><dd>14/01/2027</dd>
+        <dt>Observações de saúde</dt><dd>Sem registro.</dd>
+      </dl>
+    </section>
+
+    <section class="card" aria-labelledby="h-cons">
+      <h2 id="h-cons">Consentimentos</h2>
+      <ul class="list">
+        <li class="row"><span><strong>Realizar o ensaio e entregar as fotos</strong><br><span class="chip st-confirmado"><span aria-hidden="true">✓</span> Autorizado</span> <span class="muted small">em 02/12/2026 · termo v1 (provisório)</span></span></li>
+        <li class="row"><span><strong>Usar imagens em portfólio e redes sociais</strong><br><span class="chip st-cancelado" style="text-decoration:none"><span aria-hidden="true">✕</span> Não autorizado</span> <span class="muted small">padrão até a fotógrafa marcar</span></span></li>
+      </ul>
+      <a class="btn btn-secondary" href="cliente-consentimentos.html">Ver e alterar consentimentos</a>
+    </section>
+
+    <section class="card" aria-labelledby="h-ens">
+      <h2 id="h-ens">Ensaios (por data)</h2>
+      <ul class="list">
+        <li><a class="row" href="ensaio-ficha.html"><span><strong>07/12/2026, 09:00</strong> · Gestante<br><span class="where">Estúdio</span> <span class="chip st-confirmado"><span aria-hidden="true">✓</span> Confirmado</span></span></a></li>
+      </ul>
+      <p class="muted small">Esta lista fica completa na Entrega 2, com galerias e pagamentos.</p>
+    </section>
+  </div>
+
+  <section class="card" aria-labelledby="h-arq">
+    <h2 id="h-arq">Arquivar cliente</h2>
+    <p class="muted">Arquivar esconde a cliente da lista. Nada é apagado e dá para restaurar.</p>
+    <a class="btn btn-danger" href="cliente-arquivar.html">Arquivar cliente</a>
+  </section>
+</main>
+</div>
+</div>
+</body>
+</html>

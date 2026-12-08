@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="escuro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#121212">
+<meta name="color-scheme" content="dark">
+<title>Financeiro - Painel da fotógrafa - Primeira Luz</title>
+<link rel="stylesheet" href="../sistema/prototipo/tokens.css">
+<link rel="stylesheet" href="../sistema/prototipo/componentes.css">
+<link rel="stylesheet" href="../sistema/prototipo/telas.css">
+<script src="../sistema/prototipo/interacoes.js" defer></script>
+</head>
+<body>
+<script src="../sistema/prototipo/icones.js"></script>
+<a class="skip" href="#main">Ir para o conteúdo</a>
+
+<div class="app">
+  <nav class="nav" aria-label="Principal">
+    <p class="brand"><span aria-hidden="true">P</span><span class="brand-nome" translate="no">Primeira Luz</span></p>
+    <ul>
+      <li><a href="index.html"><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg><span>Início</span></a></li>
+      <li><a href="galerias.html"><svg class="ico" aria-hidden="true"><use href="#i-img"/></svg><span>Galerias</span></a></li>
+      <li><a href="selecoes.html"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg><span>Seleções</span></a></li>
+      <li><a href="financeiro.html" aria-current="page"><svg class="ico" aria-hidden="true"><use href="#i-wallet"/></svg><span>Financeiro</span></a></li>
+      <li class="nav-extra"><a href="fotografias.html"><svg class="ico" aria-hidden="true"><use href="#i-upload"/></svg><span>Fotografias</span></a></li>
+      <li class="nav-extra"><a href="entregas.html"><svg class="ico" aria-hidden="true"><use href="#i-box"/></svg><span>Entregas</span></a></li>
+      <li class="nav-extra"><a href="relatorios.html"><svg class="ico" aria-hidden="true"><use href="#i-chart"/></svg><span>Relatórios</span></a></li>
+      <li class="nav-extra"><a href="notificacoes.html"><svg class="ico" aria-hidden="true"><use href="#i-bell"/></svg><span>Notificações</span></a></li>
+      <li class="nav-extra nav-foot"><button type="button" class="nav-link" data-aviso="Você saiu do painel (exemplo). Na versão real, voltaria à tela de entrada."><svg class="ico" aria-hidden="true"><use href="#i-exit"/></svg><span>Sair</span></button></li>
+      <li class="nav-more"><button type="button" class="nav-link" data-abrir="dlg-mais" aria-haspopup="dialog"><svg class="ico" aria-hidden="true"><use href="#i-more"/></svg><span>Mais</span></button></li>
+    </ul>
+  </nav>
+
+  <div class="main">
+  <main id="main" class="wrap">
+
+    <header class="topo rev">
+      <div>
+        <p class="eyebrow">Controle de recebimentos</p>
+        <h1 class="display">Financeiro</h1>
+        <p class="lead">O sistema controla o que foi combinado e o que já entrou. A cobrança em si (Pix, cartão) acontece fora dele.</p>
+      </div>
+      <div class="topo-acoes">
+        <button type="button" class="btn btn-primary" data-abrir="dlg-pagto"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg>Registrar pagamento</button>
+      </div>
+    </header>
+
+    <section aria-labelledby="h-num">
+      <h2 id="h-num" class="sr-only">Resumo de dezembro</h2>
+      <div class="numeros">
+        <div class="faixa card"><p class="eyebrow">Recebido em dezembro</p><p class="valor num">R$ 890,00</p><p class="muted">Até 08/12</p></div>
+        <div class="faixa card"><p class="eyebrow">A receber</p><p class="valor num">R$ 1.270,00</p><p class="muted">2 cobranças a vencer</p></div>
+        <div class="faixa card"><p class="eyebrow">Em atraso</p><p class="valor num">R$ 350,00</p><p class="muted">1 cobrança</p></div>
+      </div>
+    </section>
+
+    <div class="bloco">
+      <section class="card" aria-labelledby="h-cob">
+        <h2 id="h-cob">Cobranças</h2>
+        <table class="tabela bloco">
+          <caption>Cobranças de dezembro (dados de exemplo)</caption>
+          <thead><tr><th scope="col">Cliente</th><th scope="col">Referência</th><th scope="col">Vencimento</th><th scope="col">Situação</th><th scope="col" class="d">Valor</th><th scope="col" class="d">Ação</th></tr></thead>
+          <tbody>
+            <tr><td data-r="Cliente"><span class="nm">Beatriz Lima</span></td><td data-r="Referência">Saldo, gestante</td><td class="num" data-r="Vencimento">30/11</td><td data-r="Situação"><span class="chip chip-err">Em atraso</span></td><td class="d num" data-r="Valor">R$ 350,00</td><td class="d" data-r="Ação"><button type="button" class="btn btn-sm" data-aviso="Lembrete para Beatriz pronto no WhatsApp (exemplo).">Lembrar</button></td></tr>
+            <tr><td data-r="Cliente"><span class="nm">Mariana Souza</span></td><td data-r="Referência">Saldo, gestante</td><td class="num" data-r="Vencimento">15/12</td><td data-r="Situação"><span class="chip chip-warn">A vencer</span></td><td class="d num" data-r="Valor">R$ 850,00</td><td class="d" data-r="Ação"><button type="button" class="btn btn-sm" data-abrir="dlg-pagto">Registrar</button></td></tr>
+            <tr><td data-r="Cliente"><span class="nm">Helena (Camila Rocha)</span></td><td data-r="Referência">Saldo, recém-nascido</td><td class="num" data-r="Vencimento">20/12</td><td data-r="Situação"><span class="chip chip-info">Saldo a receber</span></td><td class="d num" data-r="Valor">R$ 420,00</td><td class="d" data-r="Ação"><button type="button" class="btn btn-sm" data-abrir="dlg-pagto">Registrar</button></td></tr>
+            <tr><td data-r="Cliente"><span class="nm">Família Prado</span></td><td data-r="Referência">Natal em família</td><td class="num" data-r="Vencimento">01/12</td><td data-r="Situação"><span class="chip chip-ok">Pago em 01/12</span></td><td class="d num" data-r="Valor">R$ 680,00</td><td class="d" data-r="Ação"><span class="muted">Sem ação</span></td></tr>
+            <tr><td data-r="Cliente"><span class="nm">Helena (Camila Rocha)</span></td><td data-r="Referência">Sinal, recém-nascido</td><td class="num" data-r="Vencimento">03/12</td><td data-r="Situação"><span class="chip chip-ok">Pago em 03/12</span></td><td class="d num" data-r="Valor">R$ 210,00</td><td class="d" data-r="Ação"><span class="muted">Sem ação</span></td></tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+
+    <div class="g g-12 bloco">
+      <section class="card c-5" aria-labelledby="h-graf">
+        <h2 id="h-graf">Recebido por mês</h2>
+        <figure class="bloco">
+          <svg class="grafico" viewBox="0 0 320 170" role="img" aria-labelledby="gb-t gb-d">
+            <title id="gb-t">Recebido por mês, julho a dezembro</title>
+            <desc id="gb-d">Seis barras ilustrativas. Dezembro, a última e destacada, ainda está em andamento.</desc>
+            <line class="g-grade" x1="0" y1="100" x2="320" y2="100"/><line class="g-grade" x1="0" y1="60" x2="320" y2="60"/><line class="g-grade" x1="0" y1="20" x2="320" y2="20"/>
+            <line class="g-eixo" x1="0" y1="140" x2="320" y2="140"/>
+            <rect class="g-barra g-barra-anim" x="20" y="100" width="34" height="40" rx="3"/>
+            <rect class="g-barra g-barra-anim" x="70" y="76" width="34" height="64" rx="3"/>
+            <rect class="g-barra g-barra-anim" x="120" y="88" width="34" height="52" rx="3"/>
+            <rect class="g-barra g-barra-anim" x="170" y="52" width="34" height="88" rx="3"/>
+            <rect class="g-barra g-barra-anim" x="220" y="68" width="34" height="72" rx="3"/>
+            <rect class="g-barra g-barra-ativa g-barra-anim" x="270" y="104" width="34" height="36" rx="3"/>
+            <text class="g-t" x="37" y="160" text-anchor="middle">jul</text><text class="g-t" x="87" y="160" text-anchor="middle">ago</text><text class="g-t" x="137" y="160" text-anchor="middle">set</text>
+            <text class="g-t" x="187" y="160" text-anchor="middle">out</text><text class="g-t" x="237" y="160" text-anchor="middle">nov</text><text class="g-v" x="287" y="160" text-anchor="middle">dez</text>
+            <text class="g-v" x="287" y="96" text-anchor="middle">parcial</text>
+          </svg>
+          <figcaption class="dica">Valores ilustrativos. Dezembro soma só até 08/12.</figcaption>
+        </figure>
+      </section>
+
+      <section class="card c-7" aria-labelledby="h-venc">
+        <h2 id="h-venc">Próximos vencimentos</h2>
+        <ol class="tl bloco">
+          <li class="agora"><time>Atrasado desde 30/11</time><strong>Beatriz Lima, R$ 350,00</strong><span class="muted">Saldo do ensaio de gestante.</span></li>
+          <li><time>15/12</time><strong>Mariana Souza, R$ 850,00</strong><span class="muted">Saldo do ensaio de gestante. Vence em 7 dias.</span></li>
+          <li><time>20/12</time><strong>Helena (Camila Rocha), R$ 420,00</strong><span class="muted">Saldo do ensaio de recém-nascido.</span></li>
+        </ol>
+        <div class="alerta bloco" role="note"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg><div><strong>Só controle</strong>Marcar como pago aqui não move dinheiro nem envia cobrança. A cliente vê apenas o saldo, no portal dela.</div></div>
+      </section>
+    </div>
+
+    <div class="rodape-proto">
+      <p>Protótipo com dados de exemplo. Nenhum pagamento é feito ou registrado.</p>
+    </div>
+
+  </main>
+  </div>
+</div>
+
+<dialog id="dlg-mais" class="folha" aria-labelledby="dm-t">
+  <div class="dlg-cab"><h2 id="dm-t">Mais</h2><button type="button" class="btn btn-ghost btn-icon" data-fechar aria-label="Fechar"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <div class="dlg-corpo"><ul class="menu-mais">
+    <li><a href="fotografias.html"><svg class="ico" aria-hidden="true"><use href="#i-upload"/></svg>Fotografias</a></li>
+    <li><a href="entregas.html"><svg class="ico" aria-hidden="true"><use href="#i-box"/></svg>Entregas</a></li>
+    <li><a href="relatorios.html"><svg class="ico" aria-hidden="true"><use href="#i-chart"/></svg>Relatórios</a></li>
+    <li><a href="notificacoes.html"><svg class="ico" aria-hidden="true"><use href="#i-bell"/></svg>Notificações</a></li>
+    <li><button type="button" class="menu-btn" data-aviso="Você saiu do painel (exemplo). Na versão real, voltaria à tela de entrada."><svg class="ico" aria-hidden="true"><use href="#i-exit"/></svg>Sair</button></li>
+  </ul></div>
+</dialog>
+
+<dialog id="dlg-pagto" class="folha" aria-labelledby="dpg-t">
+  <form data-demo action="#" novalidate>
+    <div class="dlg-cab"><h2 id="dpg-t">Registrar pagamento</h2><button type="button" class="btn btn-ghost btn-icon" data-fechar aria-label="Fechar"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+    <div class="dlg-corpo">
+      <div class="campo"><label for="pg-cli">Cliente</label>
+        <select id="pg-cli" name="cliente"><option>Mariana Souza</option><option>Helena (Camila Rocha)</option><option>Beatriz Lima</option></select></div>
+      <div class="campo">
+        <label for="pg-val">Valor recebido (R$) <span aria-hidden="true">*</span></label>
+        <input type="text" id="pg-val" name="valor" inputmode="decimal" autocomplete="off" required data-erro="pg-val-erro" aria-describedby="pg-val-erro" placeholder="Ex.: 850,00…">
+        <span id="pg-val-erro" class="erro" role="alert" hidden><svg class="ico" aria-hidden="true"><use href="#i-err"/></svg>Erro: informe o valor recebido.</span>
+      </div>
+      <div class="campo"><label for="pg-data">Data</label><input type="date" id="pg-data" name="data"></div>
+      <div id="pg-ok" class="alerta alerta-ok" role="status" data-ok hidden><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><div><strong>Sucesso: pagamento registrado.</strong>Protótipo: nada foi salvo.</div></div>
+    </div>
+    <div class="dlg-pe"><button type="button" class="btn btn-ghost" data-fechar>Cancelar</button><button type="submit" class="btn btn-primary">Registrar</button></div>
+  </form>
+</dialog>
+
+<div id="aviso" class="alerta alerta-ok aviso-flut" role="status" hidden>
+  <svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>
+  <div id="aviso-txt"></div>
+  <button type="button" class="btn btn-ghost btn-sm" data-fechar-aviso>Fechar</button>
+</div>
+</body>
+</html>

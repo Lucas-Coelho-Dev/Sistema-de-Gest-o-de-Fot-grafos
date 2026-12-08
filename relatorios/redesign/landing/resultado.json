@@ -1,0 +1,62 @@
+{
+  "medidas": [
+    {
+      "caso": "chromium-360",
+      "scrollWidth": 360,
+      "bodyScrollWidth": 360,
+      "innerWidth": 360,
+      "fontes": [
+        "Instrument Sans",
+        "Instrument Serif"
+      ],
+      "botoesWhatsapp": 6,
+      "imgsQuebradas": 0,
+      "maisLargosQueATela": [],
+      "ok": true
+    },
+    {
+      "caso": "webkit-390",
+      "scrollWidth": 390,
+      "bodyScrollWidth": 390,
+      "innerWidth": 390,
+      "fontes": [
+        "Instrument Sans",
+        "Instrument Serif"
+      ],
+      "botoesWhatsapp": 6,
+      "imgsQuebradas": 0,
+      "maisLargosQueATela": [],
+      "ok": true
+    },
+    {
+      "caso": "webkit-820",
+      "scrollWidth": 820,
+      "bodyScrollWidth": 820,
+      "innerWidth": 820,
+      "fontes": [
+        "Instrument Sans",
+        "Instrument Serif"
+      ],
+      "botoesWhatsapp": 6,
+      "imgsQuebradas": 0,
+      "maisLargosQueATela": [],
+      "ok": true
+    },
+    {
+      "caso": "chromium-1440",
+      "scrollWidth": 1440,
+      "bodyScrollWidth": 1440,
+      "innerWidth": 1440,
+      "fontes": [
+        "Instrument Sans",
+        "Instrument Serif"
+      ],
+      "botoesWhatsapp": 6,
+      "imgsQuebradas": 0,
+      "maisLargosQueATela": [],
+      "ok": true
+    }
+  ],
+  "erros": [],
+  "externas": []
+}

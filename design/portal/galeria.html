@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F2F2F2">
+<meta name="color-scheme" content="light dark">
+<title>Escolher fotos - Portal da cliente - Primeira Luz</title>
+<link rel="stylesheet" href="../sistema/prototipo/tokens.css">
+<link rel="stylesheet" href="../sistema/prototipo/componentes.css">
+<link rel="stylesheet" href="../sistema/prototipo/telas.css">
+<link rel="stylesheet" href="portal.css">
+<script src="../sistema/prototipo/interacoes.js" defer></script>
+</head>
+<body>
+<script src="../sistema/prototipo/icones.js"></script>
+<a class="skip" href="#main">Ir para o conteúdo</a>
+
+<div class="p-app">
+  <header class="p-topo">
+    <a class="p-marca" href="index.html" translate="no">Estúdio-Piloto</a>
+    <div class="p-util">
+      <a class="btn btn-ghost btn-icon com-contagem" href="notificacoes.html" aria-label="Notificações, 2 novas"><svg class="ico" aria-hidden="true"><use href="#i-bell"/></svg><span class="contagem" aria-hidden="true">2</span></a>
+      <button type="button" class="btn btn-ghost p-sair-btn" data-aviso="Você saiu do portal (exemplo). Na versão real, voltaria à tela de entrada."><svg class="ico" aria-hidden="true"><use href="#i-exit"/></svg><span class="p-sair">Sair</span></button>
+    </div>
+    <nav class="p-nav" aria-label="Portal da cliente">
+      <ul>
+        <li><a href="index.html"><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg><span>Meu ensaio</span></a></li>
+        <li><a href="galeria.html" aria-current="page"><svg class="ico" aria-hidden="true"><use href="#i-img"/></svg><span>Escolher fotos</span></a></li>
+        <li><a href="entregas.html"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg><span>Entregas</span></a></li>
+        <li><a href="pagamentos.html"><svg class="ico" aria-hidden="true"><use href="#i-wallet"/></svg><span>Pagamentos</span></a></li>
+        <li><a href="dados.html"><svg class="ico" aria-hidden="true"><use href="#i-user"/></svg><span>Meus dados</span></a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="main">
+  <main id="main" class="wrap">
+
+    <header class="topo rev">
+      <div>
+        <p class="eyebrow">Gestante, 28/11</p>
+        <h1 class="display">Escolher fotos</h1>
+        <p class="lead">Toque no coração das fotos que quer no seu álbum. Toque na foto para ampliar.</p>
+      </div>
+    </header>
+
+    <section id="selecao" class="card luz" data-meta="8" aria-labelledby="sel-texto">
+      <h2 class="eyebrow">Sua escolha</h2>
+      <p id="sel-texto" class="t-1" role="status">8 de 8 fotos escolhidas</p>
+      <progress id="sel-prog" class="barra" max="8" value="8" aria-label="Progresso da escolha"></progress>
+      <p id="sel-dica" class="muted bloco" role="status">Escolha completa. Revise e aprove para o estúdio começar a edição.</p>
+      <div class="acoes">
+        <a class="btn btn-primary" href="aprovacao.html" data-exige-meta aria-disabled="false">Revisar e aprovar</a>
+      </div>
+    </section>
+
+    <div id="protecao" class="alerta protecao bloco" role="note">
+      <svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg>
+      <div>
+        <p><strong>Estas prévias são só para você escolher.</strong></p>
+        <p>Cada foto leva o seu nome como marca d'água, o link vale até 22/12 e o botão de baixar está desligado. O menu do botão direito também está desligado nesta página.</p>
+        <p>Isso dificulta o uso indevido, mas <strong>não impede</strong> que alguém tire print ou fotografe a tela. Por favor, não compartilhe estas imagens. As fotos finais, sem marca d'água, chegam na entrega.</p>
+      </div>
+    </div>
+
+    <div class="galeria-wrap bloco" id="galeria-wrap">
+      <div class="galeria-barra">
+        <p>Prévia de exemplo com 12 fotos</p>
+        <button type="button" class="btn btn-sm" id="gal-escuro" aria-pressed="false">Ver no escuro</button>
+      </div>
+      <div class="perfurado" aria-hidden="true"></div>
+      <div class="galeria ficha protegida" data-protegida data-marca="MARIANA SOUZA">
+        <figure class="quadro dest"><div class="foto f1" role="img" aria-label="Foto 1, gestante em pé de lado, luz dourada"></div><button type="button" class="ampliar" data-n="01" aria-label="Ampliar foto 1"></button>
+          <figcaption><span class="n">01</span><button type="button" class="fav" id="fav-1" aria-pressed="true" aria-label="Escolher foto 1"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg></button></figcaption></figure>
+        <figure class="quadro"><div class="foto f2" role="img" aria-label="Foto 2, mãos sobre a barriga"></div><button type="button" class="ampliar" data-n="02" aria-label="Ampliar foto 2"></button>
+          <figcaption><span class="n">02</span><button type="button" class="fav" id="fav-2" aria-pressed="true" aria-label="Escolher foto 2"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg></button></figcaption></figure>
+        <figure class="quadro"><div class="foto f3" role="img" aria-label="Foto 3, retrato sorrindo"></div><button type="button" class="ampliar" data-n="03" aria-label="Ampliar foto 3"></button>
+          <figcaption><span class="n">03</span><button type="button" class="fav" id="fav-3" aria-pressed="true" aria-label="Escolher foto 3"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg></button></figcaption></figure>
+        <figure class="quadro"><div class="foto f4" role="img" aria-label="Foto 4, casal de mãos dadas"></div><button type="button" class="ampliar" data-n="04" aria-label="Ampliar foto 4"></button>
+          <figcaption><span class="n">04</span><button type="button" class="fav" id="fav-4" aria-pressed="true" aria-label="Escolher foto 4"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg></button></figcaption></figure>
+        <figure class="quadro"><div class="foto f5" role="img" aria-label="Foto 5, silhueta ao pôr do sol"></div><button type="button" class="ampliar" data-n="05" aria-label="Ampliar foto 5"></button>
+          <figcaption><span class="n">05</span><button type="button" class="fav" id="fav-5" aria-pressed="true" aria-label="Escolher foto 5"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg></button></figcaption></figure>
+        <figure class="quadro"><div class="foto f6" role="img" aria-label="Foto 6, detalhe do tecido do vestido"></div><button type="button" class="ampliar" data-n="06" aria-label="Ampliar foto 6"></button>
+          <figcaption><span class="n">06</span><button type="button" class="fav" id="fav-6" aria-pressed="false" aria-label="Escolher foto 6"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg></button></figcaption></figure>
+        <figure class="quadro"><div class="foto f3" role="img" aria-label="Foto 7, gestante sentada na grama"></div><button type="button" class="ampliar" data-n="07" aria-label="Ampliar foto 7"></button>
+          <figcaption><span class="n">07</span><button type="button" class="fav" id="fav-7" aria-pressed="true" aria-label="Escolher foto 7"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg></button></figcaption></figure>
+        <figure class="quadro"><div class="foto f1" role="img" aria-label="Foto 8, perfil com contraluz"></div><button type="button" class="ampliar" data-n="08" aria-label="Ampliar foto 8"></button>
+          <figcaption><span class="n">08</span><button type="button" class="fav" id="fav-8" aria-pressed="true" aria-label="Escolher foto 8"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg></button></figcaption></figure>
+        <figure class="quadro"><div class="foto f5" role="img" aria-label="Foto 9, abraço do casal"></div><button type="button" class="ampliar" data-n="09" aria-label="Ampliar foto 9"></button>
+          <figcaption><span class="n">09</span><button type="button" class="fav" id="fav-9" aria-pressed="false" aria-label="Escolher foto 9"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg></button></figcaption></figure>
+        <figure class="quadro"><div class="foto f2" role="img" aria-label="Foto 10, caminhando no parque"></div><button type="button" class="ampliar" data-n="10" aria-label="Ampliar foto 10"></button>
+          <figcaption><span class="n">10</span><button type="button" class="fav" id="fav-10" aria-pressed="true" aria-label="Escolher foto 10"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg></button></figcaption></figure>
+        <figure class="quadro"><div class="foto f6" role="img" aria-label="Foto 11, sapatinhos de bebê"></div><button type="button" class="ampliar" data-n="11" aria-label="Ampliar foto 11"></button>
+          <figcaption><span class="n">11</span><button type="button" class="fav" id="fav-11" aria-pressed="false" aria-label="Escolher foto 11"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg></button></figcaption></figure>
+        <figure class="quadro"><div class="foto f4" role="img" aria-label="Foto 12, retrato em preto e branco"></div><button type="button" class="ampliar" data-n="12" aria-label="Ampliar foto 12"></button>
+          <figcaption><span class="n">12</span><button type="button" class="fav" id="fav-12" aria-pressed="false" aria-label="Escolher foto 12"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg></button></figcaption></figure>
+      </div>
+      <div class="perfurado" aria-hidden="true"></div>
+    </div>
+
+    <div class="acoes bloco">
+      <a class="btn" href="aprovacao.html" data-exige-meta aria-disabled="false">Revisar e aprovar</a>
+      <a class="btn btn-ghost" href="index.html">Voltar ao início</a>
+    </div>
+
+    <div class="rodape-proto">
+      <p>Protótipo com dados de exemplo. As fotos são gradientes; nada é enviado nem salvo.</p>
+    </div>
+
+  </main>
+  </div>
+</div>
+
+<dialog id="dlg-ver" class="folha" aria-labelledby="ver-titulo">
+  <div class="dlg-cab"><h2 id="ver-titulo">Foto</h2><button type="button" class="btn btn-ghost btn-icon" data-fechar aria-label="Fechar"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <div class="dlg-corpo protegida" data-protegida>
+    <figure class="quadro ver-quadro"><div class="foto f1" role="img" aria-label="Foto ampliada, com marca d'água"></div><div class="marca" aria-hidden="true">MARIANA SOUZA   MARIANA SOUZA
+MARIANA SOUZA   MARIANA SOUZA
+MARIANA SOUZA   MARIANA SOUZA</div><figcaption><span></span></figcaption></figure>
+    <p class="dica">Prévia com marca d'água, só para escolha. Não é possível baixar.</p>
+  </div>
+  <div class="dlg-pe"><button type="button" class="btn btn-ghost" data-fechar>Fechar</button><button type="button" class="btn" id="ver-fav" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg>Escolher esta foto</button></div>
+</dialog>
+
+<div id="aviso" class="alerta alerta-ok aviso-flut" role="status" hidden>
+  <svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>
+  <div id="aviso-txt"></div>
+  <button type="button" class="btn btn-ghost btn-sm" data-fechar-aviso>Fechar</button>
+</div>
+</body>
+</html>

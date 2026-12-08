@@ -1,0 +1,755 @@
+{
+  "medidas": [
+    {
+      "tela": "login",
+      "motor": "chromium",
+      "largura": 360,
+      "scrollWidth": 360,
+      "janela": 360,
+      "ok": true
+    },
+    {
+      "tela": "inicio",
+      "motor": "chromium",
+      "largura": 360,
+      "scrollWidth": 360,
+      "janela": 360,
+      "ok": true
+    },
+    {
+      "tela": "clientes",
+      "motor": "chromium",
+      "largura": 360,
+      "scrollWidth": 360,
+      "janela": 360,
+      "ok": true
+    },
+    {
+      "tela": "clientes-novo",
+      "motor": "chromium",
+      "largura": 360,
+      "scrollWidth": 360,
+      "janela": 360,
+      "ok": true
+    },
+    {
+      "tela": "ficha",
+      "motor": "chromium",
+      "largura": 360,
+      "scrollWidth": 360,
+      "janela": 360,
+      "ok": true
+    },
+    {
+      "tela": "saude",
+      "motor": "chromium",
+      "largura": 360,
+      "scrollWidth": 360,
+      "janela": 360,
+      "ok": true
+    },
+    {
+      "tela": "consentimentos",
+      "motor": "chromium",
+      "largura": 360,
+      "scrollWidth": 360,
+      "janela": 360,
+      "ok": true
+    },
+    {
+      "tela": "ensaio",
+      "motor": "chromium",
+      "largura": 360,
+      "scrollWidth": 360,
+      "janela": 360,
+      "ok": true
+    },
+    {
+      "tela": "ensaio-novo",
+      "motor": "chromium",
+      "largura": 360,
+      "scrollWidth": 360,
+      "janela": 360,
+      "ok": true
+    },
+    {
+      "tela": "agenda-dia",
+      "motor": "chromium",
+      "largura": 360,
+      "scrollWidth": 360,
+      "janela": 360,
+      "ok": true
+    },
+    {
+      "tela": "agenda-semana",
+      "motor": "chromium",
+      "largura": 360,
+      "scrollWidth": 360,
+      "janela": 360,
+      "ok": true
+    },
+    {
+      "tela": "agenda-mes",
+      "motor": "chromium",
+      "largura": 360,
+      "scrollWidth": 360,
+      "janela": 360,
+      "ok": true
+    },
+    {
+      "tela": "mensagem",
+      "motor": "chromium",
+      "largura": 360,
+      "scrollWidth": 360,
+      "janela": 360,
+      "ok": true
+    },
+    {
+      "tela": "historico",
+      "motor": "chromium",
+      "largura": 360,
+      "scrollWidth": 360,
+      "janela": 360,
+      "ok": true
+    },
+    {
+      "tela": "configuracoes",
+      "motor": "chromium",
+      "largura": 360,
+      "scrollWidth": 360,
+      "janela": 360,
+      "ok": true
+    },
+    {
+      "tela": "login",
+      "motor": "webkit",
+      "largura": 390,
+      "scrollWidth": 390,
+      "janela": 390,
+      "ok": true
+    },
+    {
+      "tela": "inicio",
+      "motor": "webkit",
+      "largura": 390,
+      "scrollWidth": 390,
+      "janela": 390,
+      "ok": true
+    },
+    {
+      "tela": "clientes",
+      "motor": "webkit",
+      "largura": 390,
+      "scrollWidth": 390,
+      "janela": 390,
+      "ok": true
+    },
+    {
+      "tela": "clientes-novo",
+      "motor": "webkit",
+      "largura": 390,
+      "scrollWidth": 390,
+      "janela": 390,
+      "ok": true
+    },
+    {
+      "tela": "ficha",
+      "motor": "webkit",
+      "largura": 390,
+      "scrollWidth": 390,
+      "janela": 390,
+      "ok": true
+    },
+    {
+      "tela": "saude",
+      "motor": "webkit",
+      "largura": 390,
+      "scrollWidth": 390,
+      "janela": 390,
+      "ok": true
+    },
+    {
+      "tela": "consentimentos",
+      "motor": "webkit",
+      "largura": 390,
+      "scrollWidth": 390,
+      "janela": 390,
+      "ok": true
+    },
+    {
+      "tela": "ensaio",
+      "motor": "webkit",
+      "largura": 390,
+      "scrollWidth": 390,
+      "janela": 390,
+      "ok": true
+    },
+    {
+      "tela": "ensaio-novo",
+      "motor": "webkit",
+      "largura": 390,
+      "scrollWidth": 390,
+      "janela": 390,
+      "ok": true
+    },
+    {
+      "tela": "agenda-dia",
+      "motor": "webkit",
+      "largura": 390,
+      "scrollWidth": 390,
+      "janela": 390,
+      "ok": true
+    },
+    {
+      "tela": "agenda-semana",
+      "motor": "webkit",
+      "largura": 390,
+      "scrollWidth": 390,
+      "janela": 390,
+      "ok": true
+    },
+    {
+      "tela": "agenda-mes",
+      "motor": "webkit",
+      "largura": 390,
+      "scrollWidth": 390,
+      "janela": 390,
+      "ok": true
+    },
+    {
+      "tela": "mensagem",
+      "motor": "webkit",
+      "largura": 390,
+      "scrollWidth": 390,
+      "janela": 390,
+      "ok": true
+    },
+    {
+      "tela": "historico",
+      "motor": "webkit",
+      "largura": 390,
+      "scrollWidth": 390,
+      "janela": 390,
+      "ok": true
+    },
+    {
+      "tela": "configuracoes",
+      "motor": "webkit",
+      "largura": 390,
+      "scrollWidth": 390,
+      "janela": 390,
+      "ok": true
+    },
+    {
+      "tela": "login",
+      "motor": "webkit",
+      "largura": 820,
+      "scrollWidth": 820,
+      "janela": 820,
+      "ok": true
+    },
+    {
+      "tela": "inicio",
+      "motor": "webkit",
+      "largura": 820,
+      "scrollWidth": 820,
+      "janela": 820,
+      "ok": true
+    },
+    {
+      "tela": "clientes",
+      "motor": "webkit",
+      "largura": 820,
+      "scrollWidth": 820,
+      "janela": 820,
+      "ok": true
+    },
+    {
+      "tela": "clientes-novo",
+      "motor": "webkit",
+      "largura": 820,
+      "scrollWidth": 820,
+      "janela": 820,
+      "ok": true
+    },
+    {
+      "tela": "ficha",
+      "motor": "webkit",
+      "largura": 820,
+      "scrollWidth": 820,
+      "janela": 820,
+      "ok": true
+    },
+    {
+      "tela": "saude",
+      "motor": "webkit",
+      "largura": 820,
+      "scrollWidth": 820,
+      "janela": 820,
+      "ok": true
+    },
+    {
+      "tela": "consentimentos",
+      "motor": "webkit",
+      "largura": 820,
+      "scrollWidth": 820,
+      "janela": 820,
+      "ok": true
+    },
+    {
+      "tela": "ensaio",
+      "motor": "webkit",
+      "largura": 820,
+      "scrollWidth": 820,
+      "janela": 820,
+      "ok": true
+    },
+    {
+      "tela": "ensaio-novo",
+      "motor": "webkit",
+      "largura": 820,
+      "scrollWidth": 820,
+      "janela": 820,
+      "ok": true
+    },
+    {
+      "tela": "agenda-dia",
+      "motor": "webkit",
+      "largura": 820,
+      "scrollWidth": 820,
+      "janela": 820,
+      "ok": true
+    },
+    {
+      "tela": "agenda-semana",
+      "motor": "webkit",
+      "largura": 820,
+      "scrollWidth": 820,
+      "janela": 820,
+      "ok": true
+    },
+    {
+      "tela": "agenda-mes",
+      "motor": "webkit",
+      "largura": 820,
+      "scrollWidth": 820,
+      "janela": 820,
+      "ok": true
+    },
+    {
+      "tela": "mensagem",
+      "motor": "webkit",
+      "largura": 820,
+      "scrollWidth": 820,
+      "janela": 820,
+      "ok": true
+    },
+    {
+      "tela": "historico",
+      "motor": "webkit",
+      "largura": 820,
+      "scrollWidth": 820,
+      "janela": 820,
+      "ok": true
+    },
+    {
+      "tela": "configuracoes",
+      "motor": "webkit",
+      "largura": 820,
+      "scrollWidth": 820,
+      "janela": 820,
+      "ok": true
+    },
+    {
+      "tela": "login",
+      "motor": "chromium",
+      "largura": 1440,
+      "scrollWidth": 1440,
+      "janela": 1440,
+      "ok": true
+    },
+    {
+      "tela": "inicio",
+      "motor": "chromium",
+      "largura": 1440,
+      "scrollWidth": 1440,
+      "janela": 1440,
+      "ok": true
+    },
+    {
+      "tela": "clientes",
+      "motor": "chromium",
+      "largura": 1440,
+      "scrollWidth": 1440,
+      "janela": 1440,
+      "ok": true
+    },
+    {
+      "tela": "clientes-novo",
+      "motor": "chromium",
+      "largura": 1440,
+      "scrollWidth": 1440,
+      "janela": 1440,
+      "ok": true
+    },
+    {
+      "tela": "ficha",
+      "motor": "chromium",
+      "largura": 1440,
+      "scrollWidth": 1440,
+      "janela": 1440,
+      "ok": true
+    },
+    {
+      "tela": "saude",
+      "motor": "chromium",
+      "largura": 1440,
+      "scrollWidth": 1440,
+      "janela": 1440,
+      "ok": true
+    },
+    {
+      "tela": "consentimentos",
+      "motor": "chromium",
+      "largura": 1440,
+      "scrollWidth": 1440,
+      "janela": 1440,
+      "ok": true
+    },
+    {
+      "tela": "ensaio",
+      "motor": "chromium",
+      "largura": 1440,
+      "scrollWidth": 1440,
+      "janela": 1440,
+      "ok": true
+    },
+    {
+      "tela": "ensaio-novo",
+      "motor": "chromium",
+      "largura": 1440,
+      "scrollWidth": 1440,
+      "janela": 1440,
+      "ok": true
+    },
+    {
+      "tela": "agenda-dia",
+      "motor": "chromium",
+      "largura": 1440,
+      "scrollWidth": 1440,
+      "janela": 1440,
+      "ok": true
+    },
+    {
+      "tela": "agenda-semana",
+      "motor": "chromium",
+      "largura": 1440,
+      "scrollWidth": 1440,
+      "janela": 1440,
+      "ok": true
+    },
+    {
+      "tela": "agenda-mes",
+      "motor": "chromium",
+      "largura": 1440,
+      "scrollWidth": 1440,
+      "janela": 1440,
+      "ok": true
+    },
+    {
+      "tela": "mensagem",
+      "motor": "chromium",
+      "largura": 1440,
+      "scrollWidth": 1440,
+      "janela": 1440,
+      "ok": true
+    },
+    {
+      "tela": "historico",
+      "motor": "chromium",
+      "largura": 1440,
+      "scrollWidth": 1440,
+      "janela": 1440,
+      "ok": true
+    },
+    {
+      "tela": "configuracoes",
+      "motor": "chromium",
+      "largura": 1440,
+      "scrollWidth": 1440,
+      "janela": 1440,
+      "ok": true
+    }
+  ],
+  "paridade": [
+    {
+      "tela": "inicio",
+      "links360": 37,
+      "links1440": 37,
+      "botoes360": 0,
+      "botoes1440": 0,
+      "falta360": {
+        "links": [],
+        "botoes": [],
+        "soon": []
+      },
+      "falta1440": {
+        "links": [],
+        "botoes": [],
+        "soon": []
+      },
+      "ok": true
+    },
+    {
+      "tela": "clientes",
+      "links360": 508,
+      "links1440": 508,
+      "botoes360": 1,
+      "botoes1440": 1,
+      "falta360": {
+        "links": [],
+        "botoes": [],
+        "soon": []
+      },
+      "falta1440": {
+        "links": [],
+        "botoes": [],
+        "soon": []
+      },
+      "ok": true
+    },
+    {
+      "tela": "clientes-novo",
+      "links360": 7,
+      "links1440": 7,
+      "botoes360": 1,
+      "botoes1440": 1,
+      "falta360": {
+        "links": [],
+        "botoes": [],
+        "soon": []
+      },
+      "falta1440": {
+        "links": [],
+        "botoes": [],
+        "soon": []
+      },
+      "ok": true
+    },
+    {
+      "tela": "ficha",
+      "links360": 13,
+      "links1440": 13,
+      "botoes360": 0,
+      "botoes1440": 0,
+      "falta360": {
+        "links": [],
+        "botoes": [],
+        "soon": []
+      },
+      "falta1440": {
+        "links": [],
+        "botoes": [],
+        "soon": []
+      },
+      "ok": true
+    },
+    {
+      "tela": "saude",
+      "links360": 8,
+      "links1440": 8,
+      "botoes360": 1,
+      "botoes1440": 1,
+      "falta360": {
+        "links": [],
+        "botoes": [],
+        "soon": []
+      },
+      "falta1440": {
+        "links": [],
+        "botoes": [],
+        "soon": []
+      },
+      "ok": true
+    },
+    {
+      "tela": "consentimentos",
+      "links360": 8,
+      "links1440": 8,
+      "botoes360": 1,
+      "botoes1440": 1,
+      "falta360": {
+        "links": [],
+        "botoes": [],
+        "soon": []
+      },
+      "falta1440": {
+        "links": [],
+        "botoes": [],
+        "soon": []
+      },
+      "ok": true
+    },
+    {
+      "tela": "ensaio",
+      "links360": 10,
+      "links1440": 10,
+      "botoes360": 2,
+      "botoes1440": 2,
+      "falta360": {
+        "links": [],
+        "botoes": [],
+        "soon": []
+      },
+      "falta1440": {
+        "links": [],
+        "botoes": [],
+        "soon": []
+      },
+      "ok": true
+    },
+    {
+      "tela": "ensaio-novo",
+      "links360": 7,
+      "links1440": 7,
+      "botoes360": 1,
+      "botoes1440": 1,
+      "falta360": {
+        "links": [],
+        "botoes": [],
+        "soon": []
+      },
+      "falta1440": {
+        "links": [],
+        "botoes": [],
+        "soon": []
+      },
+      "ok": true
+    },
+    {
+      "tela": "agenda-dia",
+      "links360": 17,
+      "links1440": 17,
+      "botoes360": 0,
+      "botoes1440": 0,
+      "falta360": {
+        "links": [],
+        "botoes": [],
+        "soon": []
+      },
+      "falta1440": {
+        "links": [],
+        "botoes": [],
+        "soon": []
+      },
+      "ok": true
+    },
+    {
+      "tela": "agenda-semana",
+      "links360": 43,
+      "links1440": 43,
+      "botoes360": 0,
+      "botoes1440": 0,
+      "falta360": {
+        "links": [],
+        "botoes": [],
+        "soon": []
+      },
+      "falta1440": {
+        "links": [],
+        "botoes": [],
+        "soon": []
+      },
+      "ok": true
+    },
+    {
+      "tela": "agenda-mes",
+      "links360": 43,
+      "links1440": 43,
+      "botoes360": 0,
+      "botoes1440": 0,
+      "falta360": {
+        "links": [],
+        "botoes": [],
+        "soon": []
+      },
+      "falta1440": {
+        "links": [],
+        "botoes": [],
+        "soon": []
+      },
+      "ok": true
+    },
+    {
+      "tela": "mensagem",
+      "links360": 9,
+      "links1440": 9,
+      "botoes360": 0,
+      "botoes1440": 0,
+      "falta360": {
+        "links": [],
+        "botoes": [],
+        "soon": []
+      },
+      "falta1440": {
+        "links": [],
+        "botoes": [],
+        "soon": []
+      },
+      "ok": true
+    },
+    {
+      "tela": "historico",
+      "links360": 7,
+      "links1440": 7,
+      "botoes360": 0,
+      "botoes1440": 0,
+      "falta360": {
+        "links": [],
+        "botoes": [],
+        "soon": []
+      },
+      "falta1440": {
+        "links": [],
+        "botoes": [],
+        "soon": []
+      },
+      "ok": true
+    },
+    {
+      "tela": "configuracoes",
+      "links360": 7,
+      "links1440": 7,
+      "botoes360": 1,
+      "botoes1440": 1,
+      "falta360": {
+        "links": [],
+        "botoes": [],
+        "soon": []
+      },
+      "falta1440": {
+        "links": [],
+        "botoes": [],
+        "soon": []
+      },
+      "ok": true
+    }
+  ],
+  "erros": [],
+  "fontes": {
+    "carregadas": [
+      "Instrument Sans normal",
+      "Instrument Serif normal"
+    ],
+    "sans": true,
+    "serif": true,
+    "h1": "\"Instrument Serif\", Georgia, \"Times New Roman\", serif"
+  },
+  "resumo": {
+    "semRolagemHorizontal": true,
+    "medidas": 60,
+    "paridadeOk": true,
+    "telasParidade": 14,
+    "erros": 0
+  }
+}

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F2F2F2">
+<meta name="color-scheme" content="light dark">
+<title>Avisos - Portal da cliente - Primeira Luz</title>
+<link rel="stylesheet" href="../sistema/prototipo/tokens.css">
+<link rel="stylesheet" href="../sistema/prototipo/componentes.css">
+<link rel="stylesheet" href="../sistema/prototipo/telas.css">
+<link rel="stylesheet" href="portal.css">
+<script src="../sistema/prototipo/interacoes.js" defer></script>
+</head>
+<body>
+<script src="../sistema/prototipo/icones.js"></script>
+<a class="skip" href="#main">Ir para o conteúdo</a>
+
+<div class="p-app">
+  <header class="p-topo">
+    <a class="p-marca" href="index.html" translate="no">Estúdio-Piloto</a>
+    <div class="p-util">
+      <a class="btn btn-ghost btn-icon com-contagem" href="notificacoes.html" aria-current="page" aria-label="Notificações, 2 novas"><svg class="ico" aria-hidden="true"><use href="#i-bell"/></svg><span class="contagem" aria-hidden="true">2</span></a>
+      <button type="button" class="btn btn-ghost p-sair-btn" data-aviso="Você saiu do portal (exemplo). Na versão real, voltaria à tela de entrada."><svg class="ico" aria-hidden="true"><use href="#i-exit"/></svg><span class="p-sair">Sair</span></button>
+    </div>
+    <nav class="p-nav" aria-label="Portal da cliente">
+      <ul>
+        <li><a href="index.html"><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg><span>Meu ensaio</span></a></li>
+        <li><a href="galeria.html"><svg class="ico" aria-hidden="true"><use href="#i-img"/></svg><span>Escolher fotos</span></a></li>
+        <li><a href="entregas.html"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg><span>Entregas</span></a></li>
+        <li><a href="pagamentos.html"><svg class="ico" aria-hidden="true"><use href="#i-wallet"/></svg><span>Pagamentos</span></a></li>
+        <li><a href="dados.html"><svg class="ico" aria-hidden="true"><use href="#i-user"/></svg><span>Meus dados</span></a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="main">
+  <main id="main" class="wrap">
+
+    <header class="topo rev">
+      <div>
+        <p class="eyebrow" id="nao-lidas">2 não lidas</p>
+        <h1 class="display">Avisos</h1>
+        <p class="lead">Recados do estúdio e lembretes de prazo, sempre com o que fazer a seguir.</p>
+      </div>
+      <div class="topo-acoes">
+        <button type="button" class="btn" data-ler-todas>Marcar todos como lidos</button>
+      </div>
+    </header>
+
+    <ul class="seg" role="group" aria-label="Filtrar avisos" data-filtro="lista-avisos">
+      <li><button type="button" data-valor="todos" aria-pressed="true">Todos</button></li>
+      <li><button type="button" data-valor="nao-lida" aria-pressed="false">Não lidos</button></li>
+    </ul>
+    <p id="filtro-status" class="dica" role="status">Mostrando 4 de 4</p>
+
+    <section class="card bloco" aria-labelledby="h-av">
+      <h2 id="h-av" class="sr-only">Lista de avisos</h2>
+      <ul class="itens" id="lista-avisos">
+        <li class="item" data-estado="nao-lida">
+          <div>
+            <h3>Lembrete: aprove suas fotos até 22/12 <span class="chip chip-info chip-nova">Novo</span></h3>
+            <p>O estúdio só começa a edição depois da sua aprovação.</p>
+            <div class="meta"><time>Hoje, 08/12, 09h00</time></div>
+          </div>
+          <div class="acoes"><a class="btn btn-sm" href="aprovacao.html">Aprovar fotos</a></div>
+        </li>
+        <li class="item" data-estado="nao-lida">
+          <div>
+            <h3>Sua galeria de gestante está pronta <span class="chip chip-info chip-nova">Novo</span></h3>
+            <p>Escolha as 8 fotos do seu álbum. O link vale até 22/12.</p>
+            <div class="meta"><time>04/12, 18h20</time></div>
+          </div>
+          <div class="acoes"><a class="btn btn-sm" href="galeria.html">Escolher fotos</a></div>
+        </li>
+        <li class="item" data-estado="lida">
+          <div>
+            <h3>Fotos de Natal em família prontas para baixar</h3>
+            <p>Você tem 20 dias para baixar, até 25/12.</p>
+            <div class="meta"><time>05/12, 10h05</time></div>
+          </div>
+          <div class="acoes"><a class="btn btn-sm" href="entregas.html">Baixar fotos</a></div>
+        </li>
+        <li class="item" data-estado="lida">
+          <div>
+            <h3>Sinal do ensaio de gestante confirmado</h3>
+            <p>Recebemos R$ 350,00. Falta o saldo de R$ 850,00, com vencimento em 15/12.</p>
+            <div class="meta"><time>10/11, 14h30</time></div>
+          </div>
+          <div class="acoes"><a class="btn btn-sm" href="pagamentos.html">Ver pagamentos</a></div>
+        </li>
+      </ul>
+    </section>
+
+    <div class="rodape-proto">
+      <p>Protótipo com dados de exemplo. Nada é enviado nem salvo.</p>
+    </div>
+
+  </main>
+  </div>
+</div>
+
+<div id="aviso" class="alerta alerta-ok aviso-flut" role="status" hidden>
+  <svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>
+  <div id="aviso-txt"></div>
+  <button type="button" class="btn btn-ghost btn-sm" data-fechar-aviso>Fechar</button>
+</div>
+</body>
+</html>

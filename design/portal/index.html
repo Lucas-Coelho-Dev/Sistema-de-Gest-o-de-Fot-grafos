@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F2F2F2">
+<meta name="color-scheme" content="light dark">
+<title>Meu ensaio - Portal da cliente - Primeira Luz</title>
+<link rel="stylesheet" href="../sistema/prototipo/tokens.css">
+<link rel="stylesheet" href="../sistema/prototipo/componentes.css">
+<link rel="stylesheet" href="../sistema/prototipo/telas.css">
+<link rel="stylesheet" href="portal.css">
+<script src="../sistema/prototipo/interacoes.js" defer></script>
+</head>
+<body>
+<script src="../sistema/prototipo/icones.js"></script>
+<a class="skip" href="#main">Ir para o conteúdo</a>
+
+<div class="p-app">
+  <header class="p-topo">
+    <a class="p-marca" href="index.html" translate="no">Estúdio-Piloto</a>
+    <div class="p-util">
+      <a class="btn btn-ghost btn-icon com-contagem" href="notificacoes.html" aria-label="Notificações, 2 novas"><svg class="ico" aria-hidden="true"><use href="#i-bell"/></svg><span class="contagem" aria-hidden="true">2</span></a>
+      <button type="button" class="btn btn-ghost p-sair-btn" data-aviso="Você saiu do portal (exemplo). Na versão real, voltaria à tela de entrada."><svg class="ico" aria-hidden="true"><use href="#i-exit"/></svg><span class="p-sair">Sair</span></button>
+    </div>
+    <nav class="p-nav" aria-label="Portal da cliente">
+      <ul>
+        <li><a href="index.html" aria-current="page"><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg><span>Meu ensaio</span></a></li>
+        <li><a href="galeria.html"><svg class="ico" aria-hidden="true"><use href="#i-img"/></svg><span>Escolher fotos</span></a></li>
+        <li><a href="entregas.html"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg><span>Entregas</span></a></li>
+        <li><a href="pagamentos.html"><svg class="ico" aria-hidden="true"><use href="#i-wallet"/></svg><span>Pagamentos</span></a></li>
+        <li><a href="dados.html"><svg class="ico" aria-hidden="true"><use href="#i-user"/></svg><span>Meus dados</span></a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="main">
+  <main id="main" class="wrap">
+
+    <header class="topo rev">
+      <div>
+        <p class="eyebrow">Olá, Mariana</p>
+        <h1 class="display">Meu ensaio</h1>
+        <p class="lead">Seu ensaio de gestante foi em 28/11. Aqui você escolhe as fotos, acompanha os pagamentos e baixa o álbum final.</p>
+        <p><a class="link-bloco" href="ensaios.html">Ver todos os meus ensaios</a></p>
+      </div>
+    </header>
+
+    <section class="heroi" aria-labelledby="h-prox">
+      <figure class="card palco">
+        <div class="quadro">
+          <div class="foto f1" role="img" aria-label="Fotografia de exemplo: gestante em luz natural de fim de tarde"></div>
+          <figcaption><span class="cap">Gestante, 28/11</span><span class="n">8 fotos escolhidas</span></figcaption>
+        </div>
+      </figure>
+      <div class="proximo">
+        <p class="eyebrow">Próximo passo</p>
+        <h2 id="h-prox">Aprovar suas 8 fotos</h2>
+        <p class="muted">Você escolheu 8 de 8. Falta só aprovar, até 22/12, para o estúdio começar a edição.</p>
+        <progress class="barra" max="8" value="8" aria-label="Fotos escolhidas: 8 de 8"></progress>
+        <div class="acoes">
+          <a class="btn btn-primary" href="aprovacao.html">Revisar e aprovar</a>
+          <a class="btn" href="galeria.html">Voltar às fotos</a>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-resumo">
+      <h2 id="h-resumo" class="sr-only">Resumo</h2>
+      <div class="g g-3">
+        <article class="card">
+          <h3>Pagamentos</h3>
+          <p class="valor-resumo display num">R$ 850,00</p>
+          <p class="muted">Saldo a pagar, com vencimento em 15/12. O pagamento é combinado direto com a fotógrafa.</p>
+          <a class="link-bloco" href="pagamentos.html">Ver pagamentos</a>
+        </article>
+        <article class="card">
+          <h3>Entregas</h3>
+          <p class="muted">Seu álbum de Natal em família está pronto. Restam <strong class="num">17 dias</strong> para baixar (até 25/12).</p>
+          <a class="link-bloco" href="entregas.html">Baixar fotos</a>
+        </article>
+        <article class="card">
+          <h3>Avisos</h3>
+          <p class="muted">Você tem 2 avisos novos, entre eles o lembrete para aprovar suas fotos.</p>
+          <a class="link-bloco" href="notificacoes.html">Ver avisos</a>
+        </article>
+      </div>
+    </section>
+
+    <div class="g g-12 bloco">
+      <section class="card c-7" aria-labelledby="h-etapas">
+        <h2 id="h-etapas">Etapas do ensaio de gestante</h2>
+        <ol class="tl bloco">
+          <li class="feito"><time>02/11</time><strong>Ensaio agendado</strong><span class="muted">Data, local e orientações combinados.</span></li>
+          <li class="feito"><time>10/11</time><strong>Sinal pago</strong><span class="muted">R$ 350,00 confirmado pelo estúdio.</span></li>
+          <li class="feito"><time>28/11</time><strong>Ensaio realizado</strong><span class="muted">Parque, luz do fim da tarde.</span></li>
+          <li class="agora"><time>Agora, até 22/12</time><strong>Escolha e aprovação das fotos</strong><span class="muted">Escolha completa; falta aprovar.</span></li>
+          <li><time>Depois da aprovação</time><strong>Edição</strong><span class="muted">O estúdio avisa aqui quando terminar.</span></li>
+          <li><time>Depois da edição</time><strong>Entrega e download</strong><span class="muted">Você terá 20 dias para baixar o álbum.</span></li>
+        </ol>
+      </section>
+      <section class="card c-5" aria-labelledby="h-privacidade">
+        <h2 id="h-privacidade">Suas fotos, com cuidado</h2>
+        <p class="muted bloco">As prévias para escolha têm o seu nome como marca d'água e ficam em um link com prazo. Isso desestimula o uso indevido, mas não impede que alguém tire print da tela. Por isso pedimos: não compartilhe as prévias.</p>
+        <a class="link-bloco" href="galeria.html#protecao">Entender a proteção da galeria</a>
+      </section>
+    </div>
+
+    <div class="rodape-proto">
+      <p>Protótipo com dados de exemplo. Nada é enviado nem salvo.</p>
+      <p translate="no">Primeira Luz</p>
+    </div>
+
+  </main>
+  </div>
+</div>
+
+<div id="aviso" class="alerta alerta-ok aviso-flut" role="status" hidden>
+  <svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>
+  <div id="aviso-txt"></div>
+  <button type="button" class="btn btn-ghost btn-sm" data-fechar-aviso>Fechar</button>
+</div>
+</body>
+</html>

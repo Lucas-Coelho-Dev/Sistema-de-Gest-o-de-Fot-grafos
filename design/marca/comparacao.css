@@ -1,0 +1,51 @@
+/* Comparação de logos - Primeira Luz (TSK-0049). Sem recursos externos. Fonte: Instrument Sans local (tokens do protótipo). */
+:root{--grafite:#121212;--claro:#F2F2F2;--ambar:#F2612B;--ambar-claro:#C73F14;--txt-esc:#F2F2F2;--txt-cl:#121212;--apoio-cl:#4D4D4D;--apoio-esc:#B8B8B8}
+*{box-sizing:border-box}
+body{margin:0;font:400 1rem/1.55 var(--f-ui);background:#E6E6E6;color:var(--txt-cl)}
+.skip{position:absolute;left:-999px;top:8px;background:var(--grafite);color:var(--claro);padding:8px 12px;border-radius:6px;z-index:9}
+.skip:focus{left:8px}
+:focus-visible{outline:3px solid var(--ambar-claro);outline-offset:3px}
+.topo{padding:32px 20px 8px;max-width:1100px;margin:0 auto}
+.topo h1{font:400 clamp(2rem,1.4rem + 3vw,3.25rem)/1.05 var(--f-display);margin:0 0 8px}
+.topo p{margin:0 0 8px;max-width:68ch;color:var(--apoio-cl)}
+main{max-width:1100px;margin:0 auto;padding:8px 20px 56px;display:grid;gap:32px}
+.opcao{background:#fff;border-radius:16px;padding:20px;border:1px solid #CFCFCF}
+.opcao h2{font:400 1.75rem/1.1 var(--f-display);margin:0 0 4px}
+.opcao .porque{margin:0 0 16px;max-width:72ch;color:var(--apoio-cl)}
+.grade{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.cena{border-radius:12px;padding:16px;min-height:132px;display:flex;flex-direction:column;gap:12px;justify-content:space-between}
+.cena h3{font:600 .8125rem/1.2 var(--f-ui);margin:0}
+.cena.esc{background:var(--grafite);color:var(--txt-esc)}
+.cena.esc h3{color:var(--apoio-esc)}
+.cena.cl{background:var(--claro);color:var(--txt-cl);border:1px solid #CFCFCF}
+.cena.cl h3{color:var(--apoio-cl)}
+.logo-menu{height:28px;width:auto;display:block;max-width:100%}
+.logo-mini{height:20px;width:auto;display:block;max-width:100%}
+.logo-cab{height:28px;width:auto;display:block;max-width:100%}
+.menu-falso{display:grid;gap:6px;font:500 .875rem/1 var(--f-ui);color:var(--apoio-esc)}
+.menu-falso span{padding:8px 10px;border-radius:8px}
+.menu-falso .atual{background:#262626;color:var(--txt-esc)}
+.cab-falso{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.cab-falso .sair{font:500 .875rem/1 var(--f-ui);color:var(--apoio-cl)}
+.fav-linha{display:flex;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.fav-linha figure{margin:0;display:grid;gap:6px;justify-items:center;font:500 .75rem/1 var(--f-ui)}
+.fav-16{width:16px;height:16px;display:block}.fav-24{width:24px;height:24px;display:block}.fav-32{width:32px;height:32px;display:block}
+.aba{display:flex;align-items:center;gap:8px;background:#fff;color:var(--txt-cl);border-radius:8px 8px 0 0;padding:8px 12px;font:500 .8125rem/1 var(--f-ui);border:1px solid #CFCFCF}
+.land{grid-column:1/-1}
+.land-hero{display:grid;gap:16px;padding:24px;border-radius:12px;background:var(--grafite);color:var(--txt-esc)}
+.land-hero .barra{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.land-hero .barra a{color:var(--txt-esc);font:500 .875rem/1 var(--f-ui);text-decoration:underline;text-underline-offset:4px}
+.land-hero h4{font:400 clamp(1.75rem,1.2rem + 2.5vw,3rem)/1.05 var(--f-display);margin:8px 0 0;max-width:20ch}
+.land-hero p{margin:0;max-width:52ch;color:var(--apoio-esc)}
+.land-hero .cta{justify-self:start;background:var(--ambar);color:var(--grafite);font:600 .9375rem/1 var(--f-ui);padding:14px 20px;border-radius:10px;border:0;min-height:48px}
+.acoes{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px;align-items:center}
+.btn-fav{font:600 .875rem/1 var(--f-ui);min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--grafite);background:#fff;color:var(--grafite);cursor:pointer}
+.btn-fav[aria-pressed="true"]{background:var(--grafite);color:var(--claro)}
+.nota{font:400 .875rem/1.5 var(--f-ui);color:var(--apoio-cl)}
+.resumo{background:#fff;border-radius:16px;padding:20px;border:1px solid #CFCFCF}
+.resumo h2{font:400 1.75rem/1.1 var(--f-display);margin:0 0 8px}
+.resumo table{border-collapse:collapse;width:100%;font-size:.9375rem}
+.resumo th,.resumo td{text-align:left;padding:8px 10px;border-bottom:1px solid #DDD;vertical-align:top}
+.resumo th{font-weight:600}
+.rolagem{overflow-x:auto}
+@media (prefers-reduced-motion:no-preference){.btn-fav{transition:background .15s,color .15s}}

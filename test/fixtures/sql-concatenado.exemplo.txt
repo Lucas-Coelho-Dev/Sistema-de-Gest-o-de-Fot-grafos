@@ -1,0 +1,9 @@
+// EXEMPLO PROPOSITAL DE CODIGO PROIBIDO (nao e executado; lido como texto pelo meta-teste).
+async function listar(tx, nome, id, sql) {
+  await tx.consultar(`select * from cliente where nome = '${nome}'`);
+  await tx.consultar("select * from cliente where nome = '" + nome + "'");
+  await tx.executar("delete from cliente where id = " + id);
+  await tx.consultar(sql);
+  await tx.executar(montarSql(id));
+  await tx.consultar("select 1"); // este e literal fixo: nao conta
+}

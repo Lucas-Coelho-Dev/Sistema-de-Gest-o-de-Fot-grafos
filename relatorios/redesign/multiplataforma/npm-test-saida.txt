@@ -1,0 +1,274 @@
+
+> app-fotografos@0.0.1 test
+> node --test --test-reporter=spec "test/**/*.test.ts"
+
+✔ datas: segunda a domingo, meses, validacao e periodos (4.8619ms)
+✔ agenda exige login; so GET; visao invalida ou ausente cai em Dia (padrao do celular) (9771.7034ms)
+✔ criterio 1: dia, semana e mes mostram hora, cliente, tipo e status; estudio x externo por texto e contorno (8514.4138ms)
+✔ seguranca da agenda: HTML escapado, sem script ou estilo inline (6147.6927ms)
+✔ criterio 2: remarcar mantem duracao, registra 'de ... para ...' e auditoria; igual nao registra; datas invalidas recusadas (5695.5206ms)
+✔ remarcar reavalia conflito e intervalo como no agendamento (confirmacao consciente e auditada) (3985.1431ms)
+✔ isolamento A x B: agenda de A nunca mostra B; A nao remarca ensaio de B; historico de remarcacao protegido por RLS (2692.7983ms)
+✔ assets-embutidos.ts esta em dia com os arquivos de src/web/assets (11.0047ms)
+✔ licencas guardadas junto: OFL 1.1 das fontes e MIT do Phosphor (1.6383ms)
+✔ fontes: woff2 valido, MIME font/woff2, cache publico, nosniff (221.3367ms)
+✔ sprite de icones: SVG com todos os simbolos usados e sem script (1.8217ms)
+✔ CSS usa as fontes locais, sem CDN, sem inline; fontes fora do CSS sao so as da familia local (0.4716ms)
+✔ ambar so em acao principal, favorito e selecao: --acc nao aparece em texto de link, borda de cartao ou chip (17.0293ms)
+✔ criterio 1: login, falha de login, cliente (criar/editar/arquivar), ensaio (criar/editar/remarcar) e consentimento sao registrados (10385.7273ms)
+✔ tela: do proprio estudio, em ordem decrescente, em pt-BR, com links e SEM dado pessoal ou sensivel (7933.678ms)
+✔ sem edicao pela tela: so GET; sem login redireciona; POST, PUT e outros metodos sao recusados (6111.6658ms)
+✔ sem edicao pelo banco: o app so le e insere; alterar ou remover linhas e recusado ate para o dono (4918.6524ms)
+✔ paginacao: eventos em duas paginas, mais recentes primeiro; resumo seguro descarta dados fora das listas fechadas (3950.1937ms)
+✔ hash: PBKDF2-SHA256, sal aleatorio por senha, 600.000 iteracoes por padrao, nunca a senha legivel (4673.9842ms)
+✔ hash: formatos invalidos/adulterados sao recusados sem lancar erro (4.2851ms)
+✔ comparacao em tempo constante: resultado correto, inclusive com tamanhos diferentes (0.6155ms)
+✔ token: 256 bits aleatorios, base64url; resumo SHA-256 estavel (2.5446ms)
+EVIDENCIA consulta 'select email, senha_hash from usuario': [{"email":"ana.teste@exemplo.test","senha_hash":"pbkdf2-sha256$1000$6E7Fc1OE1tnZgm74FBuwYA$Z5qdNxHVBW7oRgWHycvzE05oldrnW4zryAsO7RBLLp0"},{"email":"bia.teste@exemplo.test","senha_hash":"pbkdf2-sha256$1000$KpIktR5RXS7hMX5h5vKFHw$E75Zf1eQ6ON9sv9C7Z3cSl64WBDLzONN--9ceVJKw9g"}]
+✔ US-E1-01 criterio 2: inspecao do banco mostra so hash (nenhuma senha legivel) (8764.8114ms)
+✔ login sem estudio: funcoes definer com search_path fixo, EXECUTE so para app_rls, RLS continua ligada (6831.1998ms)
+✔ login_buscar so devolve as colunas indispensaveis (sem nome, sem e-mail) (5661.6223ms)
+✔ US-E1-01 criterio 1: senha correta entra no estudio certo; incorreta falha igual para e-mail inexistente (4399.4504ms)
+✔ senha errada e e-mail inexistente levam tempo semelhante (nao revela o e-mail) (3674.3875ms)
+✔ US-E1-01 criterio 3: 5 erros seguidos bloqueiam, registram na auditoria, e o bloqueio expira (2799.6182ms)
+✔ sucesso no meio zera o contador: erros so contam quando seguidos (3462.3223ms)
+✔ bloqueio e configuravel (limite e tempo) e nao afeta outra conta (3493.2856ms)
+✔ US-E1-01 criterio 4: banco guarda so o resumo do token; expira por inatividade (deslizante) e no teto absoluto (5491.0188ms)
+✔ sessao: token invalido, adulterado, de outro formato ou ausente e recusado (3580.6295ms)
+✔ logout invalida a sessao no banco e registra na auditoria; novo login gera novo token (3745.5722ms)
+✔ usuario inativo nao entra; sessao de usuario desativado cai (3682.1452ms)
+✔ isolamento: sessao de A nunca abre dados de B (3509.4019ms)
+✔ HTTP: login correto redireciona ao Inicio com cookie HttpOnly, SameSite=Strict, Path=/ (sem Secure em http local) (4844.1791ms)
+✔ HTTP: cookie ganha Secure quando configurado (Fase 2, https) (4245.8202ms)
+✔ HTTP: mensagem de erro identica para senha errada e e-mail inexistente (e para conta bloqueada) (4514.6503ms)
+✔ HTTP: campos vazios mostram erro de preenchimento (400) sem consultar senha (3642.9744ms)
+✔ HTTP: todo POST exige Origin/Referer de 127.0.0.1:porta (envio por outro site e recusado) (3509.7144ms)
+✔ HTTP: POST com tipo de conteudo errado ou corpo gigante e recusado; metodo estranho da 405 (3730.8091ms)
+✔ HTTP: sem sessao ou sessao expirada o Inicio redireciona ao login (com aviso de inatividade) (3839.4809ms)
+✔ HTTP: Sair (POST) encerra a sessao no banco e limpa o cookie; GET so mostra a confirmacao (3040.6708ms)
+✔ HTTP: e-mail digitado e escapado na pagina de erro (XSS) e a pagina de login nao tem inline (2439.7488ms)
+✔ sem autenticacao configurada as rotas nao existem (404) (0.435ms)
+✔ auditoria do catalogo: nenhuma funcao de SQL dinamico/configuracao executavel por app_rls (4140.493ms)
+✔ auditoria: a consulta enxerga funcoes de risco antes da revogacao (nao e vazia por engano) (3194.1536ms)
+✔ esquema real: meta-teste nao encontra problemas (5885.7374ms)
+✔ meta-teste FALHA para tabela errada proposital: sem estudio_id (3874.7866ms)
+✔ meta-teste FALHA para tabela errada proposital: RLS sem FORCE / sem RLS / sem politica / estudio_id nulo (3855.8561ms)
+✔ auditoria: so insercao; banco recusa UPDATE e DELETE (app_rls e ate o dono) (3668.0664ms)
+✔ isolamento entre estudios em usuario e sessao; sessao nao cruza estudios (3632.6351ms)
+✔ contrato PGlite: migracoes idempotentes e numeradas (5659.588ms)
+✔ contrato PGlite: transacao sempre como app_rls, sem privilegio, com estudio definido (3489.9526ms)
+✔ contrato PGlite: estudio invalido e recusado antes de qualquer consulta (3565.7468ms)
+✔ contrato PGlite: isolamento por RLS e rollback em erro (3426.1204ms)
+✔ migracoes reais da pasta migracoes/ aplicam e sao idempotentes (3539.2031ms)
+✔ persistencia em disco: dados e migracoes sobrevivem a reabertura (8692.6827ms)
+✔ comEstudio recusa cada comando de controle com mensagem clara (6045.5578ms)
+✔ varios comandos numa chamada sao recusados pelo banco (protocolo estendido) (4242.0124ms)
+✔ apos todas as tentativas de fuga, current_user continua app_rls e RLS continua valendo (4378.0429ms)
+✔ privilegio minimo: app_rls sem schema_migracoes, sem CREATE, sem UPDATE/DELETE em auditoria (3664.3484ms)
+✔ conferencia pos-comando: se o papel mudar, lanca erro (defesa em profundidade) (2.298ms)
+✔ RSK-0015: funcoes de SQL dinamico sao recusadas pela trava de texto (3609.0623ms)
+✔ RSK-0015: defesa estrutural: app_rls nao tem EXECUTE nas funcoes de SQL dinamico (sem a trava de texto) (3926.7811ms)
+✔ RSK-0015: set_config, ts_stat (1 e 2 args) e ts_rewrite(text) dao permission denied para app_rls (sem a trava de texto) (3646.1749ms)
+✔ RSK-0015: vetor ts_stat + set_config em comEstudio('A') nunca devolve linhas de B (2810.667ms)
+✔ RSK-0015: defesa em profundidade: mudar app.estudio_id e detectado e a transacao desfeita (2571.9404ms)
+✔ DEC-0014: so SELECT/INSERT/UPDATE/DELETE/WITH sem ';'; o resto e recusado antes de chegar ao banco (3486.3103ms)
+✔ DEC-0014: parametro malicioso vira so texto e nao troca o estudio (2963.5691ms)
+✔ DEC-0014: sem a trava de texto, app_rls nao cria tabela temporaria nem funcao/bloco procedural (migracao 0005) (4411.3553ms)
+✔ limitacao do PGlite: opcao username so faz SET ROLE; session_user segue superusuario (causa raiz persiste) (6850.0584ms)
+✔ codigo atual em app/src: todo SQL de executar/consultar e literal fixo (216.4071ms)
+✔ meta-teste: o analisador pega o arquivo proposital de SQL concatenado (1.1646ms)
+✔ meta-teste: literais fixos, genericos, comentarios e a marca de excecao nao geram falso positivo (0.6543ms)
+# tempos (500 clientes): nome 22.2 ms | WhatsApp 10.0 ms | tela completa 26.3 ms
+✔ criterio 1: busca por nome ou parte do WhatsApp em ate 1 s com 500 clientes ficticios (tempo medido) (5723.3831ms)
+✔ criterio 2: filtro por tipo de ensaio; filtro de agenda especial visivel e desabilitado (disponivel em breve) (3808.1374ms)
+✔ criterio 3: ficha mostra os ensaios da cliente em ordem de data (3784.6291ms)
+✔ criterio 4: arquivar pede confirmacao, esconde da lista e NAO apaga; auditoria registrada (4052.5404ms)
+✔ isolamento A x B: B nao ve, nao confirma e nao arquiva cliente de A (3536.9019ms)
+✔ criterio 1: so nome e WhatsApp sao obrigatorios (3.2043ms)
+✔ criterio 5: nomes e WhatsApp invalidos dao erro em texto claro (0.3998ms)
+✔ criterio 2: campos disponiveis (e-mail, tipo, como conheceu, responsaveis, observacoes, filhos) e sua validacao (1.9806ms)
+✔ telas de cliente exigem login (GET e POST) e POST exige origem (4212.1285ms)
+✔ criterio 3: cliente salva aparece na ficha, na lista e na busca (nome e parte do WhatsApp) (3884.8841ms)
+✔ criterio 5: erros em texto, nada digitado e apagado, nada gravado (cadastro e edicao) (4533.5387ms)
+✔ editar: carrega o cadastro, grava mudancas (inclusive filhos) e audita criacao e edicao sem dados pessoais (4371.7385ms)
+✔ seguranca das telas: HTML escapado, sem script/estilo inline, id invalido e 404, sem campos de saude (4742.0254ms)
+✔ US-E1-02 item 4: o estudio do registro novo e o da sessao; estudio_id do formulario e ignorado (3949.964ms)
+✔ isolamento A x B (telas): A nao ve, nao abre, nao edita e nao busca clientes de B (4105.0334ms)
+✔ isolamento A x B (banco): A nao le, altera, apaga nem cria registros de B em cliente e cliente_filho (3799.5884ms)
+✔ esquema: cliente e cliente_filho passam no meta-teste (estudio_id NOT NULL, RLS forcada, politica) (3500.5848ms)
+✔ modelos: variaveis conhecidas sao validas; desconhecida, chave solta e vazio sao recusados (3.909ms)
+✔ modelos: renderizar troca em uma passada, mantem e lista variavel sem dado, nunca interpreta HTML (0.5247ms)
+✔ WhatsApp: formatos validos viram 55+digitos; invalidos tem mensagem em texto (0.937ms)
+✔ configuracao: exige login (GET e POST sem sessao nao mostram nem gravam nada) (5471.4651ms)
+✔ configuracao: tela mostra campos, modelos padrao, variaveis e nao tem logo nem cores (4324.4517ms)
+✔ configuracao: salva nome, WhatsApp, endereco e modelos; mostra de novo; audita so os nomes dos campos (4344.0771ms)
+✔ configuracao: erros em texto, valores digitados mantidos, nada gravado nem auditado (4261.9707ms)
+✔ configuracao: modelo com HTML/JS e salvo como texto e sempre escapado na tela (3801.4092ms)
+✔ configuracao: POST exige Origin/Referer de 127.0.0.1 (outro site e recusado e nada e gravado) (3763.3641ms)
+✔ isolamento: o estudio vem so da sessao; estudio_id enviado no formulario e ignorado; A nao altera B (3710.681ms)
+✔ isolamento no banco: A nao ve, nao edita, nao apaga e nao cria linhas de B (config_estudio e modelo_mensagem) (4432.291ms)
+✔ esquema: novas tabelas de configuracao passam no meta-teste (estudio_id NOT NULL, RLS forcada, politica) (4152.4802ms)
+✔ saude: tudo opcional; semanas 1 a 45; data prevista do parto valida; observacoes limitadas (4.4552ms)
+✔ consentimento: as duas finalidades exigem escolha explicita e o termo nao pode ficar vazio (0.6098ms)
+✔ telas de saude e consentimentos exigem login e POST exige origem (5128.744ms)
+✔ criterio 1: saude fica em secao propria, so na ficha; nenhuma outra tela a exibe (4062.8042ms)
+✔ saude: auditoria registra so os nomes dos campos, nunca o conteudo (3956.0759ms)
+✔ criterios 2 e 3: duas finalidades; (b) nasce 'nao autorizado'; registro mostra o que, quando, termo e quem (3833.9411ms)
+✔ criterio 4: alterar ou revogar cria novo registro; o anterior permanece e o historico e imutavel (4184.9582ms)
+✔ criterio 5: o termo e editavel; cada edicao cria nova versao e as antigas e os registros antigos ficam (4518.7539ms)
+✔ seguranca: HTML escapado, sem script ou estilo inline nas telas novas (4775.0238ms)
+✔ isolamento A x B (telas): A nao ve nem grava saude ou consentimento de B; estudio_id do formulario e ignorado (4151.2982ms)
+✔ isolamento A x B (banco): saude, termo e consentimento de B invisiveis, imutaveis e nao criaveis por A (4412.8595ms)
+✔ esquema: tabelas novas passam no meta-teste (estudio_id NOT NULL, RLS forcada, politica) (3569.219ms)
+✔ fuso: data e hora digitadas valem em America/Sao_Paulo (UTC-3) e voltam iguais (5.0841ms)
+✔ criterio 2: campos obrigatorios, duracao, local externo exige endereco, erros em texto (7.2163ms)
+✔ telas de ensaio exigem login (GET e POST), POST exige origem e metodos estranhos sao recusados (5324.8312ms)
+✔ criterios 1, 2 e 3: agenda para cliente existente; ficha mostra tudo em Sao Paulo; status inicial e historico (4595.6115ms)
+✔ criterio 1: cadastra cliente nova sem sair da tela e agenda na mesma operacao (4486.5792ms)
+✔ criterio 2: erros em texto, nada digitado e apagado, nada gravado (4278.2182ms)
+✔ criterio 5: conflito de horario avisa e mostra o ensaio em conflito; confirmar mesmo assim e decisao consciente; cancelado libera (4027.1449ms)
+✔ TSK-0038: reativar ensaio cancelado/faltou com horario ocupado ou intervalo curto pede confirmacao consciente e audita (5296.8312ms)
+✔ criterio 6: intervalo menor que o minimo entre ensaios externos avisa (antes e depois); estudio nao conta; 60 min exatos nao avisa (3365.2717ms)
+✔ criterio 6: o minimo e configuravel na tela de configuracoes (padrao 60) e vale so para o estudio da sessao (2958.2583ms)
+✔ criterio 3: mudar status registra no historico (so insercao) com data, quem e auditoria (6611.6859ms)
+✔ seguranca das telas: HTML escapado, sem script ou estilo inline, ids invalidos 404 (4359.353ms)
+✔ isolamento A x B (telas): A nao ve, nao abre, nao muda nem agenda sobre dados de B; avisos ignoram o estudio B (4024.7282ms)
+✔ isolamento A x B (banco): ensaio e historico de B invisiveis e nao criaveis por A; intervalo configurado e por estudio (4330.2966ms)
+✔ esquema: ensaio e ensaio_status_historico passam no meta-teste (estudio_id NOT NULL, RLS forcada, politica) (2855.3554ms)
+✔ criterio 1: hoje, proximos 7 dias (dia civil de Sao Paulo), sem cancelados/faltou, em ordem de horario (5349.0198ms)
+✔ criterio 1: aguardando sinal alem do prazo (padrao 3 dias; exatamente 3 conta; confirmado nao conta) (4067.2866ms)
+✔ prazo configuravel: a tela de configuracoes grava (1 a 60 dias), valida e audita; o Inicio passa a usar o novo prazo (4282.188ms)
+✔ criterio 2 e 3: tela com blocos, links para a ficha do ensaio (1 toque) e Dinheiro/Galerias 'Disponivel em breve' (3730.9074ms)
+✔ isolamento A x B: o Inicio de B nao mostra ensaios, clientes nem pendencias de A (4241.5727ms)
+✔ meta: toda tabela do catalogo do banco tem cobertura declarada e dados de A e B (tabela nova sem cobertura FALHA) (5715.9695ms)
+✔ meta: toda rota do REGISTRO CENTRAL tem cenario de camada 1 e o codigo so atende rota declarada (rota nova sem registro/cobertura FALHA) (4.0496ms)
+✔ meta-meta: a auditoria ACUSA rota nova proposital (url.pathname ===, regex solta, id fora do registro, arquivo novo, manipulador, sem cobertura) (6.2093ms)
+✔ controles positivos: o detector enxerga dado de B (B ve o proprio dado nas mesmas telas) e flagra vazamento simulado (3172.5014ms)
+✔ controle negativo da camada 2: sem RLS (acesso privilegiado como 'A') o detector acusa vazamento em TODAS as tabelas (6324.9396ms)
+
+MATRIZ DE ISOLAMENTO A x B - CAMADA 1 (aplicacao/rotas HTTP): recurso x operacao -> resultado
+recurso          operacao                                                       resultado
+------------------------------------------------------------------------------------------------------------------------------------------------------
+cliente          ler (id na URL)                                                OK  BLOQUEADO: recusado (HTTP 404)
+cliente          listar                                                         OK  BLOQUEADO: so dados de A
+cliente          buscar por nome                                                OK  BLOQUEADO: 0 resultados de B
+cliente          buscar por WhatsApp                                            OK  BLOQUEADO: 0 resultados de B
+cliente          filtrar (tipo, arquivadas)                                     OK  BLOQUEADO: so dados de A
+cliente          editar (GET e POST com campos ocultos)                         OK  BLOQUEADO: recusado (HTTP 404); recusado (HTTP 404)
+cliente          criar (estudio_id de B no corpo)                               OK  BLOQUEADO: criada no estudio da sessao (A); campo ignorado
+cliente          arquivar (GET e POST)                                          OK  BLOQUEADO: recusado (HTTP 404); recusado (HTTP 404)
+cliente          metodos nao previstos (PUT/DELETE)                             OK  BLOQUEADO: recusado
+cliente_filho    ler/editar filhos de B                                         OK  BLOQUEADO: recusado (HTTP 404)
+ensaio           agendar para cliente de B                                      OK  BLOQUEADO: recusado (HTTP 400); seletor so de A
+cliente (saude)  ler (GET /saude)                                               OK  BLOQUEADO: recusado (HTTP 404)
+cliente (saude)  gravar (POST /saude, campos ocultos)                           OK  BLOQUEADO: recusado (HTTP 404)
+cliente (saude)  ficha de A nao mostra saude de B                               OK  BLOQUEADO: so saude de A
+consentimento    ler (GET /consentimentos)                                      OK  BLOQUEADO: recusado (HTTP 404)
+consentimento    registrar (POST, termo e campos ocultos)                       OK  BLOQUEADO: recusado (HTTP 404)
+consentimento    termo e historico de A sem termo de B                          OK  BLOQUEADO: so termo de A
+consentimento    registrar em A com estudio_id de B                             OK  BLOQUEADO: gravado em A; nada em B
+ensaio           ler (id na URL)                                                OK  BLOQUEADO: recusado (HTTP 404)
+ensaio           mudar status (POST, campos ocultos)                            OK  BLOQUEADO: recusado (HTTP 404)
+ensaio           remarcar (GET e POST)                                          OK  BLOQUEADO: recusado (HTTP 404); recusado (HTTP 404)
+ensaio           agendar em A com estudio_id de B                               OK  BLOQUEADO: criado no estudio da sessao (A)
+ensaio           agenda dia/semana/mes                                          OK  BLOQUEADO: so ensaios de A
+ensaio           inicio (resumo do dia)                                         OK  BLOQUEADO: so dados de A
+ensaio           gerar mensagem wa.me (confirmar/lembrar)                       OK  BLOQUEADO: recusado (HTTP 404); recusado (HTTP 404); mensagem de A com modelo de A
+configuracao     ler                                                            OK  BLOQUEADO: so configuracao de A
+configuracao     gravar (estudio_id de B no corpo)                              OK  BLOQUEADO: gravado em A; B intacto
+auditoria        ler/paginar (parametros de estudio na URL)                     OK  BLOQUEADO: so eventos de A
+auditoria        alterar/apagar (POST/PUT/DELETE)                               OK  BLOQUEADO: recusado (HTTP 405)
+estudio          nome/dados de B em qualquer tela de A                          OK  BLOQUEADO: nenhum nome/e-mail/id de B nas telas
+sessao           cookie forjado (resumo da sessao de B, token alterado)         OK  BLOQUEADO: redireciona ao login (HTTP 303)
+sessao           sessao de A nao cria nem abre sessao de B (/entrar com cookie de A) OK  BLOQUEADO: sessao do estudio A; B intacto
+sessao           sair em A nao encerra a sessao de B                            OK  BLOQUEADO: A encerrada; B segue ativa (conferido na foto do banco)
+Total camada 1: 33 cenarios; vazamentos/falhas: 0
+✔ CAMADA 1 (HTTP): sessao de A x recursos de B (cliente, consentimento, ensaio, configuracao, auditoria, sessao) - matriz impressa; falha se algum acesso cruzado passar (7785.9286ms)
+
+MATRIZ DE ISOLAMENTO A x B - CAMADA 2 (banco, RLS): tabela x operacao (A>B e B>A) -> resultado
+tabela                   recurso          ler           buscar        buscar texto  atualizar     apagar        criar         mover        
+------------------------------------------------------------------------------------------------------------------------------------------------------
+auditoria                auditoria        OK            OK            OK            OK            OK            OK            OK           
+cliente                  cliente          OK            OK            OK            OK            OK            OK            OK           
+cliente_filho            cliente          OK            OK            OK            OK            OK            OK            OK           
+cliente_saude            cliente (saude)  OK            OK            OK            OK            OK            OK            OK           
+config_estudio           configuracao     OK            OK            OK            OK            OK            OK            OK           
+consentimento_registro   consentimento    OK            OK            OK            OK            OK            OK            OK           
+ensaio                   ensaio           OK            OK            OK            OK            OK            OK            OK           
+ensaio_remarcacao        ensaio           OK            OK            OK            OK            OK            OK            OK           
+ensaio_status_historico  ensaio           OK            OK            OK            OK            OK            OK            OK           
+estudio                  estudio          OK            OK            OK            OK            OK            OK            OK           
+modelo_mensagem          configuracao     OK            OK            OK            OK            OK            OK            OK           
+sessao                   sessao           OK            OK            OK            OK            OK            OK            OK           
+termo_consentimento      consentimento    OK            OK            OK            OK            OK            OK            OK           
+usuario                  usuario          OK            OK            OK            OK            OK            OK            OK           
+Legenda: OK = nenhuma linha do outro estudio lida/alterada/apagada/criada/movida (0 linhas ou recusa pela RLS/permissao). Detalhe por celula no teste.
+Total camada 2: 14 tabelas x 7 operacoes x 2 sentidos = 196 cenarios; vazamentos: 0
+✔ CAMADA 2 (banco): comEstudio('A') x TODAS as tabelas com estudio_id (e B x A): ler, buscar, buscar texto, atualizar, apagar, criar, mover - matriz impressa; falha se algum acesso cruzado passar (5191.6703ms)
+✔ a landing esta no registro central como rota estatica publica; '/' continua sendo do login (2.8521ms)
+✔ responde 200 sem sessao, sem cookie novo, com CSP padrao e sem formulario (65.1521ms)
+✔ tem todas as secoes e ancoras, e 'Ver o que ja existe' leva a 'Como funciona' (2.3295ms)
+✔ ajustes do PM: selo 'Em teste', sem valores, sem GB, sem 'cobranca', protecao honesta (3.5242ms)
+✔ nao vaza dados de nenhum estudio nem aponta rota protegida (cookie de sessao ignorado) (5190.1171ms)
+✔ sem a variavel, os botoes do WhatsApp nao sao renderizados e nao ha link quebrado (2.1918ms)
+✔ com a variavel valida, o link wa.me sai bem formado, codificado e abre em nova aba com rel seguro (2.0314ms)
+✔ um so botao principal ambar por secao (1.1304ms)
+✔ numero invalido e ignorado (regex ^\d{10,15}$) (8.6982ms)
+✔ imagens: tamanho declarado, lazy (exceto a primeira), sem recurso externo, CSS sem inline nem url externa (51.069ms)
+✔ nao quebra o fluxo atual: '/' redireciona ao painel, login abre, painel sem sessao volta ao login (4004.4119ms)
+✔ rotas estaticas aceitam so GET e HEAD; outros metodos recebem 405 com Allow (TSK-0045) (38.5452ms)
+✔ contatoValido (servidor): so 10 a 15 digitos; o resto vira vazio (5.465ms)
+✔ nucleo sem node: (21.5529ms)
+✔ meta: o detector pega import node: (0.2786ms)
+✔ P0-A: RLS forcada funciona no PGlite com papel sem privilegio (4734.7341ms)
+✔ rotas de prova desligadas por padrao (sem PROVAS) (49.6674ms)
+✔ manipulador sem config.provas devolve 404 (0.5953ms)
+✔ com PROVAS: pagina, scripts e CSP sem inline (17.3769ms)
+✔ com PROVAS: imagem valida (se gerada) e metodo diferente de GET recusado (27.6409ms)
+✔ com PROVAS: nome invalido recusado (17.8311ms)
+✔ com PROVAS: travessia de caminho recusada (24.5642ms)
+✔ rotaProvas direto: o leitor so recebe nomes validados (1.707ms)
+✔ rotas de prova continuam recusando Host estranho (0.3888ms)
+✔ semente: 2 estudios, 500 clientes no A, ensaios; tudo marcado como ficticio; sem CPF; sem conflito de horario (4066.0386ms)
+✔ semente: login funciona, isolamento A x B nas telas de dados e idempotencia (4804.4267ms)
+✔ semente: RECUSA rodar se houver dado real (nao marcado como ficticio), sem criar nada (2807.2822ms)
+✔ semente: banco com semente + dado real depois tambem e recusado (ex.: cliente criado por tela) (5409.8627ms)
+✔ escuta somente em 127.0.0.1 (5.3969ms)
+✔ responde em 127.0.0.1 (42.9904ms)
+✔ recusa Host estranho (47.9971ms)
+✔ recusa acesso pelo IP da rede (T5) (2298.2045ms)
+✔ .dados/ e arquivo de segredos locais no .gitignore (0.8125ms)
+✔ escapar troca os caracteres perigosos (1.9808ms)
+✔ html`` escapa por padrao e nao escapa duas vezes o que e bruto (0.733ms)
+✔ objeto falso nao vira HTML seguro (0.2087ms)
+✔ pagina escapa titulo, estudio, data, conteudo textual e componentes (6.1099ms)
+✔ atributos: aspas do valor nao saem do atributo (0.3222ms)
+✔ pagina: navegacao, idioma pt-BR, item atual e itens em breve sem link (1.7441ms)
+✔ formatarData dd/mm/aaaa (2.8605ms)
+✔ href: recusa javascript:/data:/vbscript: e aceita relativo, http(s) e wa.me (1.2427ms)
+✔ tipo, variante e id fora da lista sao recusados (0.5535ms)
+✔ formatarDataHora no fuso de Sao Paulo (2.0461ms)
+✔ formatarMoeda em R$ com centavos inteiros (0.503ms)
+✔ CSP restritiva: sem unsafe-inline/eval, sem origem externa (0.3164ms)
+✔ nenhum estilo inline, script ou manipulador de evento nas paginas (1.0368ms)
+✔ foco dentro do menu escuro tem contraste >= 3:1 (0.518ms)
+✔ CSS sem recurso externo e com regras contra rolagem horizontal em 360 px (0.6576ms)
+✔ manipulador serve CSS e pagina de exemplo com cabecalhos de seguranca (47.5277ms)
+✔ referrer-policy das paginas nao pode ser no-referrer (Chrome manda Origin: null) (1.5141ms)
+✔ POST de formulario com Origin do proprio site e aceito; Origin null e recusado (42.3566ms)
+✔ criterio 4: link wa.me com numero so com digitos e codigo do pais; acentos e quebras de linha codificados (1.6023ms)
+✔ criterio 1 e 3: mensagem do ensaio usa data/hora de Sao Paulo, local certo e modelo editavel (1.3442ms)
+✔ criterio 3: variavel sem dado e avisada e fica visivel no texto (estudio sem endereco) (0.3793ms)
+✔ QA: nome da cliente com {hora} aparece literal e NAO e reexpandido (0.246ms)
+✔ dado de saude NUNCA entra em variavel de mensagem (conjunto fechado, modelo recusa variavel de saude, codigo sem acesso) (4289.6321ms)
+✔ telas: botoes na ficha, mensagem escapada, link wa.me sem envio automatico, aviso antes de abrir, login obrigatorio (2883.396ms)
+✔ isolamento A x B: B nao abre a mensagem de um ensaio de A (4334.0343ms)
+ℹ tests 201
+ℹ suites 0
+ℹ pass 201
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 220073.4058
+EXIT=0

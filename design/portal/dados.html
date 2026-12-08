@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F2F2F2">
+<meta name="color-scheme" content="light dark">
+<title>Meus dados - Portal da cliente - Primeira Luz</title>
+<link rel="stylesheet" href="../sistema/prototipo/tokens.css">
+<link rel="stylesheet" href="../sistema/prototipo/componentes.css">
+<link rel="stylesheet" href="../sistema/prototipo/telas.css">
+<link rel="stylesheet" href="portal.css">
+<script src="../sistema/prototipo/interacoes.js" defer></script>
+</head>
+<body>
+<script src="../sistema/prototipo/icones.js"></script>
+<a class="skip" href="#main">Ir para o conteúdo</a>
+
+<div class="p-app">
+  <header class="p-topo">
+    <a class="p-marca" href="index.html" translate="no">Estúdio-Piloto</a>
+    <div class="p-util">
+      <a class="btn btn-ghost btn-icon com-contagem" href="notificacoes.html" aria-label="Notificações, 2 novas"><svg class="ico" aria-hidden="true"><use href="#i-bell"/></svg><span class="contagem" aria-hidden="true">2</span></a>
+      <button type="button" class="btn btn-ghost p-sair-btn" data-aviso="Você saiu do portal (exemplo). Na versão real, voltaria à tela de entrada."><svg class="ico" aria-hidden="true"><use href="#i-exit"/></svg><span class="p-sair">Sair</span></button>
+    </div>
+    <nav class="p-nav" aria-label="Portal da cliente">
+      <ul>
+        <li><a href="index.html"><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg><span>Meu ensaio</span></a></li>
+        <li><a href="galeria.html"><svg class="ico" aria-hidden="true"><use href="#i-img"/></svg><span>Escolher fotos</span></a></li>
+        <li><a href="entregas.html"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg><span>Entregas</span></a></li>
+        <li><a href="pagamentos.html"><svg class="ico" aria-hidden="true"><use href="#i-wallet"/></svg><span>Pagamentos</span></a></li>
+        <li><a href="dados.html" aria-current="page"><svg class="ico" aria-hidden="true"><use href="#i-user"/></svg><span>Meus dados</span></a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="main">
+  <main id="main" class="wrap">
+
+    <header class="topo rev">
+      <div>
+        <p class="eyebrow">Perfil</p>
+        <h1 class="display">Meus dados</h1>
+        <p class="lead">Confira como o estúdio pode falar com você e o que você autoriza.</p>
+      </div>
+    </header>
+
+    <div class="g g-12">
+      <form class="card c-7" data-demo action="#" novalidate aria-labelledby="h-form">
+        <h2 id="h-form">Dados de contato</h2>
+        <div class="g g-2 bloco">
+          <div class="campo">
+            <label for="d-nome">Nome <span aria-hidden="true">*</span></label>
+            <input type="text" id="d-nome" name="nome" value="Mariana Souza" autocomplete="name" required data-erro="d-nome-erro" aria-describedby="d-nome-erro">
+            <span id="d-nome-erro" class="erro" role="alert" hidden><svg class="ico" aria-hidden="true"><use href="#i-err"/></svg>Erro: informe seu nome.</span>
+          </div>
+          <div class="campo">
+            <label for="d-tel">WhatsApp <span aria-hidden="true">*</span></label>
+            <input type="tel" id="d-tel" name="telefone" value="(11) 91234-5678" inputmode="tel" autocomplete="tel" required data-erro="d-tel-erro" aria-describedby="d-tel-dica d-tel-erro">
+            <span id="d-tel-dica" class="dica">O estúdio usa só para falar sobre seus ensaios.</span>
+            <span id="d-tel-erro" class="erro" role="alert" hidden><svg class="ico" aria-hidden="true"><use href="#i-err"/></svg>Erro: informe um WhatsApp para contato.</span>
+          </div>
+          <div class="campo">
+            <label for="d-mail">E-mail</label>
+            <input type="email" id="d-mail" name="email" value="mariana@exemplo.com" autocomplete="email" spellcheck="false">
+          </div>
+          <div class="campo">
+            <label for="d-nasc">Data prevista do parto</label>
+            <input type="date" id="d-nasc" name="parto" value="2027-01-20">
+          </div>
+        </div>
+        <fieldset>
+          <legend>O que você autoriza</legend>
+          <label class="escolha"><input type="checkbox" name="c1" checked>Receber lembretes pelo WhatsApp</label>
+          <label class="escolha"><input type="checkbox" name="c2">Uso das minhas fotos no portfólio do estúdio</label>
+        </fieldset>
+        <div id="d-ok" class="alerta alerta-ok" role="status" data-ok hidden>
+          <svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>
+          <div><strong>Sucesso: dados salvos.</strong>Protótipo: nada foi enviado.</div>
+        </div>
+        <div class="acoes bloco">
+          <button type="submit" class="btn btn-primary">Salvar meus dados</button>
+          <button type="reset" class="btn btn-ghost">Desfazer alterações</button>
+        </div>
+      </form>
+
+      <div class="c-5">
+        <section class="card" aria-labelledby="h-acessos">
+          <h2 id="h-acessos">Quem viu suas fotos</h2>
+          <p class="muted bloco">Por transparência, mostramos os acessos recentes ao link da sua galeria.</p>
+          <ol class="tl bloco">
+            <li class="agora"><time>Hoje, 08/12, 19h42</time><strong>Você</strong><span class="muted">Celular</span></li>
+            <li class="feito"><time>05/12, 21h10</time><strong>Você</strong><span class="muted">Computador</span></li>
+            <li class="feito"><time>04/12, 18h25</time><strong>Você</strong><span class="muted">Celular</span></li>
+          </ol>
+          <p class="dica">Se algum acesso não foi seu, avise o estúdio para trocar o link.</p>
+        </section>
+        <section class="card faixa bloco" aria-labelledby="h-priv">
+          <h2 id="h-priv">Privacidade</h2>
+          <p class="muted">Você pode pedir a exclusão dos seus dados e fotos. O pedido vai para o estúdio, que responde dentro do prazo da lei (LGPD).</p>
+          <button type="button" class="btn btn-danger" data-abrir="dlg-excluir">Pedir exclusão dos meus dados</button>
+        </section>
+        <div class="acoes bloco">
+          <button type="button" class="btn" data-aviso="Você saiu do portal (exemplo). Na versão real, voltaria à tela de entrada."><svg class="ico" aria-hidden="true"><use href="#i-exit"/></svg>Sair do portal</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="rodape-proto">
+      <p>Protótipo com dados de exemplo. Nada é enviado nem salvo.</p>
+    </div>
+
+  </main>
+  </div>
+</div>
+
+<dialog id="dlg-excluir" aria-labelledby="de-t" aria-describedby="de-d">
+  <div class="dlg-cab"><h2 id="de-t">Pedir exclusão dos seus dados?</h2></div>
+  <div class="dlg-corpo"><p id="de-d">O estúdio recebe seu pedido e apaga seus dados e suas fotos, exceto o que a lei obriga a guardar (como registros de pagamento). Essa exclusão não pode ser desfeita.</p></div>
+  <div class="dlg-pe"><button type="button" class="btn btn-ghost" data-fechar>Manter meus dados</button><button type="button" class="btn btn-danger" data-aviso="Pedido de exclusão enviado ao estúdio (exemplo).">Enviar pedido</button></div>
+</dialog>
+
+<div id="aviso" class="alerta alerta-ok aviso-flut" role="status" hidden>
+  <svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>
+  <div id="aviso-txt"></div>
+  <button type="button" class="btn btn-ghost btn-sm" data-fechar-aviso>Fechar</button>
+</div>
+</body>
+</html>

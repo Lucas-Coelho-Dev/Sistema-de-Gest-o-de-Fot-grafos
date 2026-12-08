@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F2F2F2">
+<meta name="color-scheme" content="light dark">
+<title>Meus ensaios - Portal da cliente - Primeira Luz</title>
+<link rel="stylesheet" href="../sistema/prototipo/tokens.css">
+<link rel="stylesheet" href="../sistema/prototipo/componentes.css">
+<link rel="stylesheet" href="../sistema/prototipo/telas.css">
+<link rel="stylesheet" href="portal.css">
+<script src="../sistema/prototipo/interacoes.js" defer></script>
+</head>
+<body>
+<script src="../sistema/prototipo/icones.js"></script>
+<a class="skip" href="#main">Ir para o conteúdo</a>
+
+<div class="p-app">
+  <header class="p-topo">
+    <a class="p-marca" href="index.html" translate="no">Estúdio-Piloto</a>
+    <div class="p-util">
+      <a class="btn btn-ghost btn-icon com-contagem" href="notificacoes.html" aria-label="Notificações, 2 novas"><svg class="ico" aria-hidden="true"><use href="#i-bell"/></svg><span class="contagem" aria-hidden="true">2</span></a>
+      <button type="button" class="btn btn-ghost p-sair-btn" data-aviso="Você saiu do portal (exemplo). Na versão real, voltaria à tela de entrada."><svg class="ico" aria-hidden="true"><use href="#i-exit"/></svg><span class="p-sair">Sair</span></button>
+    </div>
+    <nav class="p-nav" aria-label="Portal da cliente">
+      <ul>
+        <li><a href="index.html" aria-current="page"><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg><span>Meu ensaio</span></a></li>
+        <li><a href="galeria.html"><svg class="ico" aria-hidden="true"><use href="#i-img"/></svg><span>Escolher fotos</span></a></li>
+        <li><a href="entregas.html"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg><span>Entregas</span></a></li>
+        <li><a href="pagamentos.html"><svg class="ico" aria-hidden="true"><use href="#i-wallet"/></svg><span>Pagamentos</span></a></li>
+        <li><a href="dados.html"><svg class="ico" aria-hidden="true"><use href="#i-user"/></svg><span>Meus dados</span></a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="main">
+  <main id="main" class="wrap">
+
+    <header class="topo rev">
+      <div>
+        <p class="eyebrow"><a href="index.html">Meu ensaio</a> / Todos os ensaios</p>
+        <h1 class="display">Meus ensaios</h1>
+        <p class="lead">Tudo o que você já fez e o que está por vir com o estúdio.</p>
+      </div>
+      <div class="topo-acoes">
+        <button type="button" class="btn" data-aviso="Pedido enviado ao estúdio (exemplo). O estúdio responde pelo WhatsApp."><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg>Pedir novo ensaio</button>
+      </div>
+    </header>
+
+    <section class="card" aria-labelledby="h-lista">
+      <h2 id="h-lista" class="sr-only">Lista de ensaios</h2>
+      <ul class="itens">
+        <li class="item">
+          <div>
+            <h3>Gestante</h3>
+            <p>Realizado em 28/11. Parque, fim da tarde.</p>
+            <div class="meta"><span class="chip chip-warn">Falta aprovar as fotos</span><span>Escolha até 22/12</span></div>
+          </div>
+          <div class="acoes"><a class="btn btn-primary" href="galeria.html">Escolher fotos</a><a class="btn" href="pagamentos.html">Ver pagamentos</a></div>
+        </li>
+        <li class="item">
+          <div>
+            <h3>Recém-nascido (Helena)</h3>
+            <p>Data a combinar depois do nascimento.</p>
+            <div class="meta"><span class="chip chip-neutro">A agendar</span></div>
+          </div>
+          <div class="acoes"><button type="button" class="btn" data-aviso="Abriria uma conversa de WhatsApp com o estúdio (exemplo).">Falar com o estúdio</button></div>
+        </li>
+        <li class="item">
+          <div>
+            <h3>Natal em família</h3>
+            <p>Realizado em 20/11. Entregue em 05/12.</p>
+            <div class="meta"><span class="chip chip-ok">Entregue</span><span>Download até 25/12</span></div>
+          </div>
+          <div class="acoes"><a class="btn" href="entregas.html">Baixar fotos</a></div>
+        </li>
+      </ul>
+    </section>
+
+    <div class="rodape-proto">
+      <p>Protótipo com dados de exemplo. Nada é enviado nem salvo.</p>
+    </div>
+
+  </main>
+  </div>
+</div>
+
+<div id="aviso" class="alerta alerta-ok aviso-flut" role="status" hidden>
+  <svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>
+  <div id="aviso-txt"></div>
+  <button type="button" class="btn btn-ghost btn-sm" data-fechar-aviso>Fechar</button>
+</div>
+</body>
+</html>

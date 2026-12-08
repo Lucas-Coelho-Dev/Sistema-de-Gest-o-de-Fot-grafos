@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entrar - acesso bloqueado (protótipo E1)</title>
+<link rel="stylesheet" href="assets/e1.css">
+</head>
+<body>
+<a class="skip" href="#main">Ir para o conteúdo</a>
+<main id="main" class="auth">
+  <div class="card">
+    <h1>Entrar</h1>
+    <div class="alert alert-warn" role="alert">
+      <strong>Acesso bloqueado por um tempo.</strong>
+      Houve 5 tentativas seguidas sem sucesso. Por segurança, tente de novo em 15 minutos (tempo de exemplo; é configurável).
+    </div>
+    <form action="inicio.html" method="get">
+      <div class="field">
+        <label for="email">E-mail</label>
+        <input id="email" name="email" type="email" autocomplete="username" value="fotografa@exemplo.test" disabled>
+      </div>
+      <div class="field">
+        <label for="senha">Senha</label>
+        <input id="senha" name="senha" type="password" autocomplete="current-password" disabled>
+      </div>
+      <button class="btn" type="submit" style="width:100%" disabled>Entrar</button>
+    </form>
+  </div>
+</main>
+</body>
+</html>

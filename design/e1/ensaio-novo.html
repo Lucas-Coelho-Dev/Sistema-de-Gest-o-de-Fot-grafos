@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agendar ensaio - Estúdio Exemplo (protótipo E1)</title>
+<link rel="stylesheet" href="assets/e1.css">
+</head>
+<body>
+<a class="skip" href="#main">Ir para o conteúdo</a>
+<div class="app">
+<nav class="nav" aria-label="Principal">
+  <p class="brand">Estúdio Exemplo</p>
+  <ul>
+    <li><a href="inicio.html">Início</a></li>
+    <li><a href="agenda-dia.html" aria-current="page">Agenda</a></li>
+    <li><a href="clientes.html">Clientes</a></li>
+    <li class="soon">Financeiro (em breve)</li>
+    <li class="soon">Galerias (em breve)</li>
+    <li><a href="login.html">Sair</a></li>
+  </ul>
+</nav>
+<div class="content">
+<header class="top"><p class="studio">Estúdio Exemplo</p><a class="btn btn-quiet" href="agenda-dia.html">Cancelar</a></header>
+<main id="main">
+  <h1>Agendar ensaio</h1>
+  <form action="ensaio-ficha.html" method="get" novalidate>
+    <section class="card">
+      <h2>Cliente</h2>
+      <div class="field">
+        <label for="cliente">Cliente <span class="req" aria-hidden="true">*</span><span class="sr-only"> (obrigatório)</span></label>
+        <select id="cliente" name="cliente" required aria-required="true">
+          <option value="">Escolha uma cliente</option>
+          <option selected>Mariana Souza - (11) 90000-0101</option>
+          <option>Camila Ribeiro - (11) 90000-0102</option>
+          <option>Família Andrade - (11) 90000-0103</option>
+        </select>
+      </div>
+      <details>
+        <summary>Ou cadastrar uma nova cliente sem sair daqui</summary>
+        <div style="margin-top:12px">
+          <div class="field"><label for="n-nome">Nome <span class="req" aria-hidden="true">*</span></label><input id="n-nome" name="n-nome" type="text"></div>
+          <div class="field"><label for="n-zap">WhatsApp com DDD <span class="req" aria-hidden="true">*</span></label><input id="n-zap" name="n-zap" type="tel" inputmode="tel"></div>
+        </div>
+      </details>
+    </section>
+
+    <section class="card">
+      <h2>Quando e onde</h2>
+      <div class="field">
+        <label for="tipo">Tipo de ensaio <span class="req" aria-hidden="true">*</span><span class="sr-only"> (obrigatório)</span></label>
+        <select id="tipo" name="tipo"><option selected>Gestante</option><option>Recém-nascido</option><option>Família</option><option>Datas comemorativas</option><option>Outro</option></select>
+      </div>
+      <div class="grid-3">
+        <div class="field"><label for="data">Data <span class="req" aria-hidden="true">*</span></label><input id="data" name="data" type="date" value="2026-12-14"></div>
+        <div class="field"><label for="hora">Hora de início <span class="req" aria-hidden="true">*</span></label><input id="hora" name="hora" type="time" value="10:00"></div>
+        <div class="field"><label for="dur">Duração (minutos)</label><input id="dur" name="duracao" type="number" inputmode="numeric" min="15" step="15" value="60"></div>
+      </div>
+      <fieldset>
+        <legend>Local</legend>
+        <div class="choice"><input id="l1" type="radio" name="local" value="estudio" checked><label for="l1">Estúdio</label></div>
+        <div class="choice"><input id="l2" type="radio" name="local" value="externo"><label for="l2">Externo (informe o endereço abaixo)</label></div>
+      </fieldset>
+      <div class="field">
+        <label for="end">Endereço (obrigatório se Externo)</label>
+        <input id="end" name="endereco" type="text" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="obs">Observações</label>
+        <textarea id="obs" name="obs"></textarea>
+      </div>
+      <p class="muted small">Status inicial: Aguardando sinal. Você muda depois na ficha do ensaio.</p>
+      <div class="actions">
+        <button class="btn" type="submit">Salvar ensaio</button>
+        <a class="btn btn-secondary" href="agenda-dia.html">Cancelar</a>
+      </div>
+    </section>
+  </form>
+  <p><a href="ensaio-novo-conflito.html">Ver avisos de conflito e de intervalo</a></p>
+</main>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 203 32" width="203" height="32" role="img" aria-labelledby="t"><title id="t">Primeira Luz</title>
+<g fill="#121212"><path d="M7 17A9 9 0 0 1 25 17Z"/></g>
+<path d="M5 23H27" fill="none" stroke="#121212" stroke-width="2.6" stroke-linecap="round"/>
+<g transform="translate(40 0)" fill="none" stroke="#121212" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<g transform="translate(0 0)"><path d="M2 10V30"/><circle cx="7" cy="15" r="5"/></g>
+<g transform="translate(17 0)"><path d="M2 10V20M2 16C2 12 4.5 10 8 10"/></g>
+<g transform="translate(30 0)"><path d="M2 10V20"/><circle cx="2" cy="4.5" r="1.4" fill="#121212" stroke="none"/></g>
+<g transform="translate(37 0)"><path d="M2 10V20M2 14C2 10 10 10 10 14V20M10 14C10 10 18 10 18 14V20"/></g>
+<g transform="translate(60 0)"><path d="M2 15H12A5 5 0 1 0 10.5 18.5"/></g>
+<g transform="translate(77 0)"><path d="M2 10V20"/><circle cx="2" cy="4.5" r="1.4" fill="#121212" stroke="none"/></g>
+<g transform="translate(84 0)"><path d="M2 10V20M2 16C2 12 4.5 10 8 10"/></g>
+<g transform="translate(97 0)"><circle cx="7" cy="15" r="5"/><path d="M12 10V20"/></g>
+<g transform="translate(125 0)"><path d="M2 3V20"/></g>
+<g transform="translate(132 0)"><path d="M2 10V15A5 5 0 0 0 12 15M12 10V20"/></g>
+<g transform="translate(149 0)"><path d="M2 10H12L2 20H12"/></g>
+</g></svg>

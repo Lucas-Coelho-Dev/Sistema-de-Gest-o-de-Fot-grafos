@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="escuro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#121212">
+<meta name="color-scheme" content="dark">
+<title>Fotografias - Painel da fotógrafa - Primeira Luz</title>
+<link rel="stylesheet" href="../sistema/prototipo/tokens.css">
+<link rel="stylesheet" href="../sistema/prototipo/componentes.css">
+<link rel="stylesheet" href="../sistema/prototipo/telas.css">
+<script src="../sistema/prototipo/interacoes.js" defer></script>
+</head>
+<body>
+<script src="../sistema/prototipo/icones.js"></script>
+<a class="skip" href="#main">Ir para o conteúdo</a>
+
+<div class="app">
+  <nav class="nav" aria-label="Principal">
+    <p class="brand"><span aria-hidden="true">P</span><span class="brand-nome" translate="no">Primeira Luz</span></p>
+    <ul>
+      <li><a href="index.html"><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg><span>Início</span></a></li>
+      <li><a href="galerias.html"><svg class="ico" aria-hidden="true"><use href="#i-img"/></svg><span>Galerias</span></a></li>
+      <li><a href="selecoes.html"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg><span>Seleções</span></a></li>
+      <li><a href="financeiro.html"><svg class="ico" aria-hidden="true"><use href="#i-wallet"/></svg><span>Financeiro</span></a></li>
+      <li class="nav-extra"><a href="fotografias.html" aria-current="page"><svg class="ico" aria-hidden="true"><use href="#i-upload"/></svg><span>Fotografias</span></a></li>
+      <li class="nav-extra"><a href="entregas.html"><svg class="ico" aria-hidden="true"><use href="#i-box"/></svg><span>Entregas</span></a></li>
+      <li class="nav-extra"><a href="relatorios.html"><svg class="ico" aria-hidden="true"><use href="#i-chart"/></svg><span>Relatórios</span></a></li>
+      <li class="nav-extra"><a href="notificacoes.html"><svg class="ico" aria-hidden="true"><use href="#i-bell"/></svg><span>Notificações</span></a></li>
+      <li class="nav-extra nav-foot"><button type="button" class="nav-link" data-aviso="Você saiu do painel (exemplo). Na versão real, voltaria à tela de entrada."><svg class="ico" aria-hidden="true"><use href="#i-exit"/></svg><span>Sair</span></button></li>
+      <li class="nav-more"><button type="button" class="nav-link" data-abrir="dlg-mais" aria-haspopup="dialog"><svg class="ico" aria-hidden="true"><use href="#i-more"/></svg><span>Mais</span></button></li>
+    </ul>
+  </nav>
+
+  <div class="main">
+  <main id="main" class="wrap">
+
+    <header class="topo rev">
+      <div>
+        <p class="eyebrow"><a href="galerias.html">Galerias</a> / Gestante, Mariana Souza</p>
+        <h1 class="display">Fotografias</h1>
+        <p class="lead">42 fotos na galeria. As marcadas com coração foram escolhidas pela cliente (8 de 8).</p>
+      </div>
+      <div class="topo-acoes">
+        <button type="button" class="btn" data-abrir="dlg-enviar"><svg class="ico" aria-hidden="true"><use href="#i-upload"/></svg>Enviar fotos</button>
+        <button type="button" class="btn btn-primary" data-abrir="dlg-link"><svg class="ico" aria-hidden="true"><use href="#i-send"/></svg>Enviar link à Mariana</button>
+      </div>
+    </header>
+
+    <div class="g g-12">
+      <div class="c-8">
+        <div class="galeria-wrap" id="galeria-wrap">
+          <div class="galeria-barra">
+            <p>Prévia com marca d'água (12 de 42 fotos, exemplo)</p>
+            <button type="button" class="btn btn-sm" id="gal-escuro" aria-pressed="false">Ver no escuro</button>
+          </div>
+          <div class="perfurado" aria-hidden="true"></div>
+          <div class="galeria ficha protegida" data-protegida data-marca="MARIANA SOUZA">
+            <figure class="quadro dest"><div class="foto f1" role="img" aria-label="Foto 1, escolhida pela cliente"></div>
+              <figcaption><span class="n">01</span><span class="escolhida"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg><span class="sr-only">Escolhida pela cliente</span></span><button type="button" class="fav" data-abrir="dlg-foto" aria-label="Ações da foto 1"><svg class="ico" aria-hidden="true"><use href="#i-more"/></svg></button></figcaption></figure>
+            <figure class="quadro"><div class="foto f2" role="img" aria-label="Foto 2, escolhida pela cliente"></div>
+              <figcaption><span class="n">02</span><span class="escolhida"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg><span class="sr-only">Escolhida pela cliente</span></span><button type="button" class="fav" data-abrir="dlg-foto" aria-label="Ações da foto 2"><svg class="ico" aria-hidden="true"><use href="#i-more"/></svg></button></figcaption></figure>
+            <figure class="quadro"><div class="foto f3" role="img" aria-label="Foto 3, escolhida pela cliente"></div>
+              <figcaption><span class="n">03</span><span class="escolhida"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg><span class="sr-only">Escolhida pela cliente</span></span><button type="button" class="fav" data-abrir="dlg-foto" aria-label="Ações da foto 3"><svg class="ico" aria-hidden="true"><use href="#i-more"/></svg></button></figcaption></figure>
+            <figure class="quadro"><div class="foto f4" role="img" aria-label="Foto 4, escolhida pela cliente"></div>
+              <figcaption><span class="n">04</span><span class="escolhida"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg><span class="sr-only">Escolhida pela cliente</span></span><button type="button" class="fav" data-abrir="dlg-foto" aria-label="Ações da foto 4"><svg class="ico" aria-hidden="true"><use href="#i-more"/></svg></button></figcaption></figure>
+            <figure class="quadro"><div class="foto f5" role="img" aria-label="Foto 5, escolhida pela cliente"></div>
+              <figcaption><span class="n">05</span><span class="escolhida"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg><span class="sr-only">Escolhida pela cliente</span></span><button type="button" class="fav" data-abrir="dlg-foto" aria-label="Ações da foto 5"><svg class="ico" aria-hidden="true"><use href="#i-more"/></svg></button></figcaption></figure>
+            <figure class="quadro"><div class="foto f6" role="img" aria-label="Foto 6"></div>
+              <figcaption><span class="n">06</span><button type="button" class="fav" data-abrir="dlg-foto" aria-label="Ações da foto 6"><svg class="ico" aria-hidden="true"><use href="#i-more"/></svg></button></figcaption></figure>
+            <figure class="quadro"><div class="foto f3" role="img" aria-label="Foto 7, escolhida pela cliente"></div>
+              <figcaption><span class="n">07</span><span class="escolhida"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg><span class="sr-only">Escolhida pela cliente</span></span><button type="button" class="fav" data-abrir="dlg-foto" aria-label="Ações da foto 7"><svg class="ico" aria-hidden="true"><use href="#i-more"/></svg></button></figcaption></figure>
+            <figure class="quadro"><div class="foto f1" role="img" aria-label="Foto 8, escolhida pela cliente"></div>
+              <figcaption><span class="n">08</span><span class="escolhida"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg><span class="sr-only">Escolhida pela cliente</span></span><button type="button" class="fav" data-abrir="dlg-foto" aria-label="Ações da foto 8"><svg class="ico" aria-hidden="true"><use href="#i-more"/></svg></button></figcaption></figure>
+            <figure class="quadro"><div class="foto f5" role="img" aria-label="Foto 9"></div>
+              <figcaption><span class="n">09</span><button type="button" class="fav" data-abrir="dlg-foto" aria-label="Ações da foto 9"><svg class="ico" aria-hidden="true"><use href="#i-more"/></svg></button></figcaption></figure>
+            <figure class="quadro"><div class="foto f2" role="img" aria-label="Foto 10, escolhida pela cliente"></div>
+              <figcaption><span class="n">10</span><span class="escolhida"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg><span class="sr-only">Escolhida pela cliente</span></span><button type="button" class="fav" data-abrir="dlg-foto" aria-label="Ações da foto 10"><svg class="ico" aria-hidden="true"><use href="#i-more"/></svg></button></figcaption></figure>
+            <figure class="quadro"><div class="foto f6" role="img" aria-label="Foto 11"></div>
+              <figcaption><span class="n">11</span><button type="button" class="fav" data-abrir="dlg-foto" aria-label="Ações da foto 11"><svg class="ico" aria-hidden="true"><use href="#i-more"/></svg></button></figcaption></figure>
+            <figure class="quadro"><div class="foto f4" role="img" aria-label="Foto 12"></div>
+              <figcaption><span class="n">12</span><button type="button" class="fav" data-abrir="dlg-foto" aria-label="Ações da foto 12"><svg class="ico" aria-hidden="true"><use href="#i-more"/></svg></button></figcaption></figure>
+          </div>
+          <div class="perfurado" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <div class="c-4 g">
+        <section class="card" aria-labelledby="h-prot">
+          <h2 id="h-prot">Proteção desta galeria</h2>
+          <dl class="kv bloco">
+            <div><dt>Marca d'água</dt><dd>Mariana Souza</dd></div>
+            <div><dt>Link vale até</dt><dd>22/12 (20 dias)</dd></div>
+            <div><dt>Baixar prévia</dt><dd>Desligado</dd></div>
+            <div><dt>Acessos</dt><dd>7</dd></div>
+          </dl>
+          <p class="dica">Dificulta o uso indevido e permite rastrear quem abriu. Não impede print nem foto da tela.</p>
+        </section>
+
+        <section class="card" aria-labelledby="h-ace">
+          <h2 id="h-ace">Acessos ao link</h2>
+          <ol class="tl bloco">
+            <li class="agora"><time>08/12, 19h42</time><strong>Mariana abriu a galeria</strong><span class="muted">Celular, 8 fotos escolhidas</span></li>
+            <li class="feito"><time>05/12, 21h10</time><strong>Mariana abriu a galeria</strong><span class="muted">Computador</span></li>
+            <li class="feito"><time>04/12, 18h25</time><strong>Link enviado e aberto</strong><span class="muted">Celular</span></li>
+          </ol>
+        </section>
+
+        <section class="soltar" aria-labelledby="h-env">
+          <svg class="ico" aria-hidden="true"><use href="#i-upload"/></svg>
+          <h2 id="h-env" class="t-s">Enviar mais fotos</h2>
+          <p>Escolha os arquivos pelo botão.</p>
+          <button type="button" class="btn" data-abrir="dlg-enviar">Escolher arquivos</button>
+        </section>
+      </div>
+    </div>
+
+    <div class="rodape-proto">
+      <p>Protótipo com dados de exemplo. As fotos são gradientes; nada é enviado nem salvo.</p>
+    </div>
+
+  </main>
+  </div>
+</div>
+
+<dialog id="dlg-mais" class="folha" aria-labelledby="dm-t">
+  <div class="dlg-cab"><h2 id="dm-t">Mais</h2><button type="button" class="btn btn-ghost btn-icon" data-fechar aria-label="Fechar"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <div class="dlg-corpo"><ul class="menu-mais">
+    <li><a href="fotografias.html"><svg class="ico" aria-hidden="true"><use href="#i-upload"/></svg>Fotografias</a></li>
+    <li><a href="entregas.html"><svg class="ico" aria-hidden="true"><use href="#i-box"/></svg>Entregas</a></li>
+    <li><a href="relatorios.html"><svg class="ico" aria-hidden="true"><use href="#i-chart"/></svg>Relatórios</a></li>
+    <li><a href="notificacoes.html"><svg class="ico" aria-hidden="true"><use href="#i-bell"/></svg>Notificações</a></li>
+    <li><button type="button" class="menu-btn" data-aviso="Você saiu do painel (exemplo). Na versão real, voltaria à tela de entrada."><svg class="ico" aria-hidden="true"><use href="#i-exit"/></svg>Sair</button></li>
+  </ul></div>
+</dialog>
+
+<dialog id="dlg-foto" class="folha" aria-labelledby="df-t">
+  <div class="dlg-cab"><h2 id="df-t">Ações da foto</h2><button type="button" class="btn btn-ghost btn-icon" data-fechar aria-label="Fechar"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <div class="dlg-corpo"><ul class="menu-mais">
+    <li><button type="button" class="menu-btn" data-aviso="Foto definida como capa da galeria (exemplo)."><svg class="ico" aria-hidden="true"><use href="#i-img"/></svg>Definir como capa</button></li>
+    <li><button type="button" class="menu-btn" data-aviso="Seletor de arquivo abriria para substituir a foto (exemplo)."><svg class="ico" aria-hidden="true"><use href="#i-upload"/></svg>Substituir arquivo</button></li>
+    <li><button type="button" class="menu-btn" data-abrir="dlg-remover"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg>Remover da galeria</button></li>
+  </ul></div>
+</dialog>
+
+<dialog id="dlg-remover" aria-labelledby="dx-t" aria-describedby="dx-d">
+  <div class="dlg-cab"><h2 id="dx-t">Remover esta foto?</h2></div>
+  <div class="dlg-corpo"><p id="dx-d">A foto some da galeria e da escolha da cliente.</p></div>
+  <div class="dlg-pe"><button type="button" class="btn btn-ghost" data-fechar>Manter foto</button><button type="button" class="btn btn-danger" data-aviso="Foto removida da galeria (exemplo).">Remover</button></div>
+</dialog>
+
+<dialog id="dlg-enviar" class="folha" aria-labelledby="de-t">
+  <div class="dlg-cab"><h2 id="de-t">Enviar fotos</h2><button type="button" class="btn btn-ghost btn-icon" data-fechar aria-label="Fechar"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <div class="dlg-corpo">
+    <p class="muted">As prévias são geradas com a marca d'água do nome da cliente antes de ficarem visíveis para ela.</p>
+    <div class="campo"><label for="e-arq">Arquivos (JPG)</label><input type="text" id="e-arq" name="arq" value="Nenhum arquivo escolhido (exemplo)" disabled></div>
+  </div>
+  <div class="dlg-pe"><button type="button" class="btn btn-ghost" data-fechar>Cancelar</button><button type="button" class="btn" data-aviso="Seletor de arquivos abriria aqui (exemplo). Nada é enviado.">Escolher arquivos</button></div>
+</dialog>
+
+<dialog id="dlg-link" class="folha" aria-labelledby="dl-t">
+  <div class="dlg-cab"><h2 id="dl-t">Enviar link à Mariana</h2><button type="button" class="btn btn-ghost btn-icon" data-fechar aria-label="Fechar"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <div class="dlg-corpo">
+    <p class="muted">Mensagem pronta para o WhatsApp. O link vale até 22/12.</p>
+    <div class="campo"><label for="l-msg">Mensagem</label><textarea id="l-msg" name="msg">Oi, Mariana! Suas fotos de gestante estão prontas para você escolher as 8 do seu álbum. O link vale até 22/12. As prévias têm seu nome como marca d'água e não podem ser baixadas. Por favor, não compartilhe. Um beijo, Estúdio-Piloto.</textarea></div>
+  </div>
+  <div class="dlg-pe"><button type="button" class="btn btn-ghost" data-fechar>Cancelar</button><button type="button" class="btn" data-aviso="Abriria o WhatsApp com a mensagem pronta (exemplo).">Abrir no WhatsApp</button></div>
+</dialog>
+
+<div id="aviso" class="alerta alerta-ok aviso-flut" role="status" hidden>
+  <svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>
+  <div id="aviso-txt"></div>
+  <button type="button" class="btn btn-ghost btn-sm" data-fechar-aviso>Fechar</button>
+</div>
+</body>
+</html>

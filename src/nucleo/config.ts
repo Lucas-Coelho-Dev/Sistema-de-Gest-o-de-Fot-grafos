@@ -1,0 +1,34 @@
+import type { Autenticacao } from "./autenticacao.ts";
+import type { Banco } from "./banco.ts";
+
+// Configuracao do nucleo. Somente APIs Web: proibido importar modulos do Node aqui.
+export const HOST_PADRAO = "127.0.0.1";
+export const PORTA_PADRAO = 4320;
+
+export interface Configuracao {
+  porta: number;
+  /** Rotas de prova tecnica: so existem quando o adaptador injeta o leitor (PROVAS=1). */
+  /** Login/sessao: as rotas /entrar, /sair e /inicio so existem quando informado. */
+  autenticacao?: Autenticacao;
+  /** Banco de dados das telas protegidas (configuracao, clientes). Sempre acessado por comEstudio com o estudio da sessao. */
+  banco?: Banco;
+  /** Marca o cookie de sessao como Secure. Obrigatorio na Fase 2 (https); em 127.0.0.1 (http) fica desligado. */
+  cookieSeguro?: boolean;
+  /** Numero do WhatsApp de contato da landing (so digitos, 10 a 15; vem da variavel WHATSAPP_CONTATO no adaptador). Vazio ou invalido: os botoes somem. */
+  whatsappContato?: string;
+  provas?: { ler(recurso: string): Promise<Uint8Array | null> };
+}
+
+export function lerPorta(valor: string | undefined): number {
+  if (valor === undefined || valor === "") return PORTA_PADRAO;
+  const n = Number(valor);
+  if (!Number.isInteger(n) || n < 1 || n > 65535) {
+    throw new Error(`PORTA invalida: ${valor}`);
+  }
+  return n;
+}
+
+/** Hosts aceitos no cabecalho Host (protecao contra DNS rebinding e acesso pela rede). */
+export function hostsPermitidos(porta: number): string[] {
+  return [`127.0.0.1:${porta}`, `localhost:${porta}`];
+}

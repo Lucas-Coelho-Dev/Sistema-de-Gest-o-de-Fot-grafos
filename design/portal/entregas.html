@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F2F2F2">
+<meta name="color-scheme" content="light dark">
+<title>Entregas - Portal da cliente - Primeira Luz</title>
+<link rel="stylesheet" href="../sistema/prototipo/tokens.css">
+<link rel="stylesheet" href="../sistema/prototipo/componentes.css">
+<link rel="stylesheet" href="../sistema/prototipo/telas.css">
+<link rel="stylesheet" href="portal.css">
+<script src="../sistema/prototipo/interacoes.js" defer></script>
+</head>
+<body>
+<script src="../sistema/prototipo/icones.js"></script>
+<a class="skip" href="#main">Ir para o conteúdo</a>
+
+<div class="p-app">
+  <header class="p-topo">
+    <a class="p-marca" href="index.html" translate="no">Estúdio-Piloto</a>
+    <div class="p-util">
+      <a class="btn btn-ghost btn-icon com-contagem" href="notificacoes.html" aria-label="Notificações, 2 novas"><svg class="ico" aria-hidden="true"><use href="#i-bell"/></svg><span class="contagem" aria-hidden="true">2</span></a>
+      <button type="button" class="btn btn-ghost p-sair-btn" data-aviso="Você saiu do portal (exemplo). Na versão real, voltaria à tela de entrada."><svg class="ico" aria-hidden="true"><use href="#i-exit"/></svg><span class="p-sair">Sair</span></button>
+    </div>
+    <nav class="p-nav" aria-label="Portal da cliente">
+      <ul>
+        <li><a href="index.html"><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg><span>Meu ensaio</span></a></li>
+        <li><a href="galeria.html"><svg class="ico" aria-hidden="true"><use href="#i-img"/></svg><span>Escolher fotos</span></a></li>
+        <li><a href="entregas.html" aria-current="page"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg><span>Entregas</span></a></li>
+        <li><a href="pagamentos.html"><svg class="ico" aria-hidden="true"><use href="#i-wallet"/></svg><span>Pagamentos</span></a></li>
+        <li><a href="dados.html"><svg class="ico" aria-hidden="true"><use href="#i-user"/></svg><span>Meus dados</span></a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="main">
+  <main id="main" class="wrap">
+
+    <header class="topo rev">
+      <div>
+        <p class="eyebrow">Natal em família, entregue em 05/12</p>
+        <h1 class="display">Entregas</h1>
+        <p class="lead">Suas fotos finais, sem marca d'água, para baixar e guardar.</p>
+      </div>
+      <div class="topo-acoes">
+        <button type="button" class="btn btn-primary" data-aviso="Download do álbum completo iniciado (exemplo). Nenhum arquivo é baixado neste protótipo."><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Baixar todas as fotos (ZIP)</button>
+      </div>
+    </header>
+
+    <div class="g g-12">
+      <section class="card luz c-5" aria-labelledby="h-prazo">
+        <h2 id="h-prazo" class="eyebrow">Prazo para baixar</h2>
+        <p class="dias"><b class="num">17</b><span>dias restantes, até 25/12</span></p>
+        <progress class="barra bloco" max="20" value="3" aria-label="Prazo de download: dia 3 de 20"></progress>
+        <p class="dica">Dia 3 de 20. Depois de 25/12 os arquivos são apagados automaticamente do sistema.</p>
+        <div class="alerta alerta-warn bloco" role="note">
+          <svg class="ico" aria-hidden="true"><use href="#i-alert"/></svg>
+          <div><strong>Aviso: baixe e guarde uma cópia.</strong>Passado o prazo, não será possível baixar de novo por aqui. Se precisar, fale com o estúdio antes.</div>
+        </div>
+      </section>
+
+      <section class="card c-7" aria-labelledby="h-arq">
+        <h2 id="h-arq">Arquivos</h2>
+        <table class="tabela bloco">
+          <caption>Pacotes disponíveis para baixar (tamanhos de exemplo)</caption>
+          <thead><tr><th scope="col">Arquivo</th><th scope="col">Conteúdo</th><th scope="col" class="d">Tamanho</th><th scope="col" class="d">Ação</th></tr></thead>
+          <tbody>
+            <tr><td data-r="Arquivo"><span class="nm">Álbum completo</span></td><td data-r="Conteúdo">58 fotos, alta resolução</td><td class="d num" data-r="Tamanho">380 MB</td><td class="d" data-r="Ação"><button type="button" class="btn btn-sm" data-aviso="Download iniciado: Álbum completo (exemplo).">Baixar</button></td></tr>
+            <tr><td data-r="Arquivo"><span class="nm">Favoritas</span></td><td data-r="Conteúdo">12 fotos escolhidas por você</td><td class="d num" data-r="Tamanho">80 MB</td><td class="d" data-r="Ação"><button type="button" class="btn btn-sm" data-aviso="Download iniciado: Favoritas (exemplo).">Baixar</button></td></tr>
+            <tr><td data-r="Arquivo"><span class="nm">Para redes sociais</span></td><td data-r="Conteúdo">58 fotos, tamanho reduzido</td><td class="d num" data-r="Tamanho">45 MB</td><td class="d" data-r="Ação"><button type="button" class="btn btn-sm" data-aviso="Download iniciado: Para redes sociais (exemplo).">Baixar</button></td></tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+
+    <section class="card bloco" aria-labelledby="h-hist">
+      <h2 id="h-hist">Histórico desta entrega</h2>
+      <ol class="tl bloco">
+        <li class="feito"><time>20/11</time><strong>Ensaio realizado</strong></li>
+        <li class="feito"><time>01/12</time><strong>Escolha aprovada por você</strong></li>
+        <li class="agora"><time>05/12</time><strong>Entrega liberada</strong><span class="muted">Prazo de 20 dias para baixar.</span></li>
+        <li><time>25/12</time><strong>Fim do prazo</strong><span class="muted">Os arquivos são apagados.</span></li>
+      </ol>
+    </section>
+
+    <section class="card faixa bloco" aria-labelledby="h-prox">
+      <h2 id="h-prox">Ensaio de gestante</h2>
+      <p class="muted">A entrega começa depois que você aprovar a escolha das fotos e a edição terminar.</p>
+      <a class="link-bloco" href="aprovacao.html">Ir para a aprovação</a>
+    </section>
+
+    <div class="rodape-proto">
+      <p>Protótipo com dados de exemplo. Nenhum arquivo é baixado.</p>
+    </div>
+
+  </main>
+  </div>
+</div>
+
+<div id="aviso" class="alerta alerta-ok aviso-flut" role="status" hidden>
+  <svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>
+  <div id="aviso-txt"></div>
+  <button type="button" class="btn btn-ghost btn-sm" data-fechar-aviso>Fechar</button>
+</div>
+</body>
+</html>

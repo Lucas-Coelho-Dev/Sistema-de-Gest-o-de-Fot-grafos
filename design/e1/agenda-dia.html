@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agenda do dia - Estúdio Exemplo (protótipo E1)</title>
+<link rel="stylesheet" href="assets/e1.css">
+</head>
+<body>
+<a class="skip" href="#main">Ir para o conteúdo</a>
+<div class="app">
+<nav class="nav" aria-label="Principal">
+  <p class="brand">Estúdio Exemplo</p>
+  <ul>
+    <li><a href="inicio.html">Início</a></li>
+    <li><a href="agenda-dia.html" aria-current="page">Agenda</a></li>
+    <li><a href="clientes.html">Clientes</a></li>
+    <li class="soon">Financeiro (em breve)</li>
+    <li class="soon">Galerias (em breve)</li>
+    <li><a href="login.html">Sair</a></li>
+  </ul>
+</nav>
+<div class="content">
+<header class="top"><p class="studio">Estúdio Exemplo</p><a class="btn" href="ensaio-novo.html">+ Novo ensaio</a></header>
+<main id="main">
+  <h1>Agenda</h1>
+  <nav aria-label="Visão da agenda"><ul class="seg">
+    <li><a href="agenda-dia.html" aria-current="page">Dia</a></li>
+    <li><a href="agenda-semana.html">Semana</a></li>
+    <li><a href="agenda-mes.html">Mês</a></li>
+  </ul></nav>
+  <div class="datebar">
+    <a class="btn btn-secondary" href="agenda-dia.html" aria-label="Dia anterior">‹</a>
+    <h2>Segunda, 07/12/2026 <span class="chip st-realizado">Hoje</span></h2>
+    <a class="btn btn-secondary" href="agenda-dia.html" aria-label="Próximo dia">›</a>
+  </div>
+
+  <div class="card">
+    <div class="slot"><time datetime="08:00">08:00</time><span class="free">Livre</span></div>
+    <div class="slot"><time datetime="09:00">09:00</time>
+      <a class="ev" href="ensaio-ficha.html"><strong>Mariana Souza</strong> · Gestante · 60 min
+        <span class="meta"><span class="where">Estúdio</span><span class="chip st-confirmado"><span aria-hidden="true">✓</span> Confirmado</span></span></a></div>
+    <div class="slot"><time datetime="10:00">10:00</time><span class="free">Livre</span></div>
+    <div class="slot"><time datetime="11:00">11:00</time>
+      <a class="ev" href="ensaio-ficha.html"><strong>Camila Ribeiro</strong> · Recém-nascido · 90 min
+        <span class="meta"><span class="where where-ext">Externo</span><span class="chip st-aguardando"><span aria-hidden="true">◔</span> Aguardando sinal</span></span>
+        <span class="small muted">Rua das Flores, 120 (endereço fictício)</span></a></div>
+    <div class="slot"><time datetime="12:30">12:30</time><span class="free">Livre</span></div>
+    <div class="slot"><time datetime="15:30">15:30</time>
+      <a class="ev" href="ensaio-ficha.html"><strong>Família Andrade</strong> · Família · 60 min
+        <span class="meta"><span class="where">Estúdio</span><span class="chip st-confirmado"><span aria-hidden="true">✓</span> Confirmado</span></span></a></div>
+    <div class="slot"><time datetime="17:00">17:00</time><span class="free">Livre</span></div>
+  </div>
+  <p class="note">Legenda: contorno contínuo = Estúdio; contorno tracejado = Externo (além da palavra, nunca só cor). No celular, a visão de Dia é a inicial.</p>
+</main>
+</div>
+</div>
+</body>
+</html>

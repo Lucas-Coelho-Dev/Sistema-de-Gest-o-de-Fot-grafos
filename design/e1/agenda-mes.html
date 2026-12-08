@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agenda do mês - Estúdio Exemplo (protótipo E1)</title>
+<link rel="stylesheet" href="assets/e1.css">
+</head>
+<body>
+<a class="skip" href="#main">Ir para o conteúdo</a>
+<div class="app">
+<nav class="nav" aria-label="Principal">
+  <p class="brand">Estúdio Exemplo</p>
+  <ul>
+    <li><a href="inicio.html">Início</a></li>
+    <li><a href="agenda-dia.html" aria-current="page">Agenda</a></li>
+    <li><a href="clientes.html">Clientes</a></li>
+    <li class="soon">Financeiro (em breve)</li>
+    <li class="soon">Galerias (em breve)</li>
+    <li><a href="login.html">Sair</a></li>
+  </ul>
+</nav>
+<div class="content">
+<header class="top"><p class="studio">Estúdio Exemplo</p><a class="btn" href="ensaio-novo.html">+ Novo ensaio</a></header>
+<main id="main">
+  <h1>Agenda</h1>
+  <nav aria-label="Visão da agenda"><ul class="seg">
+    <li><a href="agenda-dia.html">Dia</a></li>
+    <li><a href="agenda-semana.html">Semana</a></li>
+    <li><a href="agenda-mes.html" aria-current="page">Mês</a></li>
+  </ul></nav>
+  <div class="datebar">
+    <a class="btn btn-secondary" href="agenda-mes.html" aria-label="Mês anterior">‹</a>
+    <h2>Dezembro de 2026</h2>
+    <a class="btn btn-secondary" href="agenda-mes.html" aria-label="Próximo mês">›</a>
+  </div>
+
+  <table class="month">
+    <caption class="sr-only">Calendário de dezembro de 2026. O número em destaque é a quantidade de ensaios do dia.</caption>
+    <thead><tr><th scope="col"><abbr title="segunda">Seg</abbr></th><th scope="col"><abbr title="terça">Ter</abbr></th><th scope="col"><abbr title="quarta">Qua</abbr></th><th scope="col"><abbr title="quinta">Qui</abbr></th><th scope="col"><abbr title="sexta">Sex</abbr></th><th scope="col"><abbr title="sábado">Sáb</abbr></th><th scope="col"><abbr title="domingo">Dom</abbr></th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="out"><span class="day" style="font-weight:400">30</span></td>
+        <td><a class="day" href="agenda-dia.html"><span>1</span><span class="count">1<span class="sr-only"> ensaio</span></span></a><ul class="pills"><li>10:00 Sofia Mendes</li></ul></td>
+        <td><a class="day" href="agenda-dia.html"><span>2</span><span class="count">2<span class="sr-only"> ensaios</span></span></a><ul class="pills"><li>09:00 Lara Dias</li><li class="ext">14:00 Paula Ramos</li></ul></td>
+        <td><a class="day" href="agenda-dia.html"><span>3</span></a></td>
+        <td><a class="day" href="agenda-dia.html"><span>4</span><span class="count">1<span class="sr-only"> ensaio</span></span></a><ul class="pills"><li>15:00 Bruna Costa</li></ul></td>
+        <td><a class="day" href="agenda-dia.html"><span>5</span><span class="count">1<span class="sr-only"> ensaio</span></span></a><ul class="pills"><li class="ext">09:30 Carol Freitas</li></ul></td>
+        <td><a class="day" href="agenda-dia.html"><span>6</span></a></td>
+      </tr>
+      <tr>
+        <td class="today"><a class="day" href="agenda-dia.html" aria-label="Dia 7, hoje, 3 ensaios"><span>7</span><span class="count">3</span></a><ul class="pills"><li>09:00 Mariana Souza</li><li class="ext">11:00 Camila Ribeiro</li><li>15:30 Fam. Andrade</li></ul></td>
+        <td><a class="day" href="agenda-dia.html"><span>8</span><span class="count">1<span class="sr-only"> ensaio</span></span></a><ul class="pills"><li>10:00 Patrícia Lima</li></ul></td>
+        <td><a class="day" href="agenda-dia.html"><span>9</span></a></td>
+        <td><a class="day" href="agenda-dia.html"><span>10</span><span class="count">2<span class="sr-only"> ensaios</span></span></a><ul class="pills"><li class="ext">08:30 Beatriz Nogueira</li><li>11:00 Renata Carvalho</li></ul></td>
+        <td><a class="day" href="agenda-dia.html"><span>11</span><span class="count">1<span class="sr-only"> ensaio</span></span></a><ul class="pills"><li>14:00 Juliana Teixeira</li></ul></td>
+        <td><a class="day" href="agenda-dia.html"><span>12</span><span class="count">2<span class="sr-only"> ensaios</span></span></a><ul class="pills"><li class="ext">09:00 Aline Barros</li><li class="ext">10:00 Luciana Prado</li></ul></td>
+        <td><a class="day" href="agenda-dia.html"><span>13</span></a></td>
+      </tr>
+      <tr>
+        <td><a class="day" href="agenda-dia.html"><span>14</span><span class="count">2<span class="sr-only"> ensaios</span></span></a><ul class="pills"><li>10:00 Marcela Rocha</li><li>16:00 Elisa Pinto</li></ul></td>
+        <td><a class="day" href="agenda-dia.html"><span>15</span><span class="count">1<span class="sr-only"> ensaio</span></span></a><ul class="pills"><li>09:00 Tânia Alves</li></ul></td>
+        <td><a class="day" href="agenda-dia.html"><span>16</span></a></td>
+        <td><a class="day" href="agenda-dia.html"><span>17</span><span class="count">2<span class="sr-only"> ensaios</span></span></a><ul class="pills"><li>11:00 Vera Lima</li><li class="ext">15:00 Joana Reis</li></ul></td>
+        <td><a class="day" href="agenda-dia.html"><span>18</span><span class="count">1<span class="sr-only"> ensaio</span></span></a><ul class="pills"><li>10:00 Nina Alves</li></ul></td>
+        <td><a class="day" href="agenda-dia.html"><span>19</span><span class="count">2<span class="sr-only"> ensaios</span></span></a><ul class="pills"><li>09:00 Débora Cruz</li><li>11:00 Isabel Lopes</li></ul></td>
+        <td><a class="day" href="agenda-dia.html"><span>20</span></a></td>
+      </tr>
+      <tr>
+        <td><a class="day" href="agenda-dia.html"><span>21</span><span class="count">1<span class="sr-only"> ensaio</span></span></a><ul class="pills"><li>10:00 Rita Moraes</li></ul></td>
+        <td><a class="day" href="agenda-dia.html"><span>22</span><span class="count">1<span class="sr-only"> ensaio</span></span></a><ul class="pills"><li>14:00 Olívia Gomes</li></ul></td>
+        <td><a class="day" href="agenda-dia.html"><span>23</span></a></td>
+        <td><a class="day" href="agenda-dia.html"><span>24</span></a></td>
+        <td><a class="day" href="agenda-dia.html"><span>25</span></a></td>
+        <td><a class="day" href="agenda-dia.html"><span>26</span></a></td>
+        <td><a class="day" href="agenda-dia.html"><span>27</span></a></td>
+      </tr>
+      <tr>
+        <td><a class="day" href="agenda-dia.html"><span>28</span></a></td>
+        <td><a class="day" href="agenda-dia.html"><span>29</span></a></td>
+        <td><a class="day" href="agenda-dia.html"><span>30</span></a></td>
+        <td><a class="day" href="agenda-dia.html"><span>31</span></a></td>
+        <td class="out"><span class="day" style="font-weight:400">1</span></td>
+        <td class="out"><span class="day" style="font-weight:400">2</span></td>
+        <td class="out"><span class="day" style="font-weight:400">3</span></td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="note">No celular cada dia mostra só o número de ensaios (toque para abrir o dia). No computador aparecem os nomes; contorno tracejado à esquerda = Externo.</p>
+</main>
+</div>
+</div>
+</body>
+</html>

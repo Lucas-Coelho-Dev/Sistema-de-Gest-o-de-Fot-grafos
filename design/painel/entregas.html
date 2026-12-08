@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="escuro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#121212">
+<meta name="color-scheme" content="dark">
+<title>Entregas - Painel da fotógrafa - Primeira Luz</title>
+<link rel="stylesheet" href="../sistema/prototipo/tokens.css">
+<link rel="stylesheet" href="../sistema/prototipo/componentes.css">
+<link rel="stylesheet" href="../sistema/prototipo/telas.css">
+<script src="../sistema/prototipo/interacoes.js" defer></script>
+</head>
+<body>
+<script src="../sistema/prototipo/icones.js"></script>
+<a class="skip" href="#main">Ir para o conteúdo</a>
+
+<div class="app">
+  <nav class="nav" aria-label="Principal">
+    <p class="brand"><span aria-hidden="true">P</span><span class="brand-nome" translate="no">Primeira Luz</span></p>
+    <ul>
+      <li><a href="index.html"><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg><span>Início</span></a></li>
+      <li><a href="galerias.html"><svg class="ico" aria-hidden="true"><use href="#i-img"/></svg><span>Galerias</span></a></li>
+      <li><a href="selecoes.html"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg><span>Seleções</span></a></li>
+      <li><a href="financeiro.html"><svg class="ico" aria-hidden="true"><use href="#i-wallet"/></svg><span>Financeiro</span></a></li>
+      <li class="nav-extra"><a href="fotografias.html"><svg class="ico" aria-hidden="true"><use href="#i-upload"/></svg><span>Fotografias</span></a></li>
+      <li class="nav-extra"><a href="entregas.html" aria-current="page"><svg class="ico" aria-hidden="true"><use href="#i-box"/></svg><span>Entregas</span></a></li>
+      <li class="nav-extra"><a href="relatorios.html"><svg class="ico" aria-hidden="true"><use href="#i-chart"/></svg><span>Relatórios</span></a></li>
+      <li class="nav-extra"><a href="notificacoes.html"><svg class="ico" aria-hidden="true"><use href="#i-bell"/></svg><span>Notificações</span></a></li>
+      <li class="nav-extra nav-foot"><button type="button" class="nav-link" data-aviso="Você saiu do painel (exemplo). Na versão real, voltaria à tela de entrada."><svg class="ico" aria-hidden="true"><use href="#i-exit"/></svg><span>Sair</span></button></li>
+      <li class="nav-more"><button type="button" class="nav-link" data-abrir="dlg-mais" aria-haspopup="dialog"><svg class="ico" aria-hidden="true"><use href="#i-more"/></svg><span>Mais</span></button></li>
+    </ul>
+  </nav>
+
+  <div class="main">
+  <main id="main" class="wrap">
+
+    <header class="topo rev">
+      <div>
+        <p class="eyebrow">Álbum final para a cliente</p>
+        <h1 class="display">Entregas</h1>
+        <p class="lead">A cliente tem 20 dias para baixar depois da liberação. Passado o prazo, os arquivos são apagados.</p>
+      </div>
+      <div class="topo-acoes">
+        <button type="button" class="btn btn-primary" data-abrir="dlg-liberar"><svg class="ico" aria-hidden="true"><use href="#i-send"/></svg>Liberar entrega</button>
+      </div>
+    </header>
+
+    <div>
+      <section class="card" aria-labelledby="h-tab">
+        <h2 id="h-tab">Entregas do estúdio</h2>
+        <table class="tabela bloco">
+          <caption>Situação e prazo de cada entrega (dados de exemplo)</caption>
+          <thead><tr><th scope="col">Cliente</th><th scope="col">Situação</th><th scope="col">Prazo para baixar</th><th scope="col" class="d">Downloads</th><th scope="col" class="d">Ações</th></tr></thead>
+          <tbody>
+            <tr><td data-r="Cliente"><div><span class="nm">Família Prado</span>Natal em família</div></td><td data-r="Situação"><span class="chip chip-ok">Liberada em 01/12</span></td>
+              <td data-r="Prazo"><div><span class="num">13 dias, até 21/12</span><progress class="barra" max="20" value="7" aria-label="Prazo: dia 7 de 20"></progress></div></td><td class="d num" data-r="Downloads">5</td>
+              <td class="d" data-r="Ações"><div class="acoes"><button type="button" class="btn btn-sm" data-abrir="dlg-prorrogar">Prorrogar prazo</button></div></td></tr>
+            <tr><td data-r="Cliente"><div><span class="nm">Mariana Souza</span>Gestante</div></td><td data-r="Situação"><span class="chip chip-neutro">Aguardando aprovação</span></td>
+              <td data-r="Prazo">Começa na liberação</td><td class="d num" data-r="Downloads">0</td>
+              <td class="d" data-r="Ações"><div class="acoes"><a class="btn btn-sm" href="selecoes.html">Ver seleção</a></div></td></tr>
+            <tr><td data-r="Cliente"><div><span class="nm">Casal Andrade</span>Ensaio de casal</div></td><td data-r="Situação"><span class="chip chip-neutro chip-risco">Prazo encerrado</span></td>
+              <td data-r="Prazo">Encerrou em 28/11</td><td class="d num" data-r="Downloads">3</td>
+              <td class="d" data-r="Ações"><div class="acoes"><button type="button" class="btn btn-sm" data-abrir="dlg-prorrogar">Reabrir download</button></div></td></tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+
+    <div class="g g-12 bloco">
+      <section class="card c-7" aria-labelledby="h-fluxo">
+        <h2 id="h-fluxo">Etapas da entrega, Família Prado</h2>
+        <ol class="tl bloco">
+          <li class="feito"><time>20/11</time><strong>Ensaio realizado</strong></li>
+          <li class="feito"><time>01/12</time><strong>Cliente aprovou 12 fotos</strong></li>
+          <li class="feito"><time>01/12</time><strong>Entrega liberada</strong><span class="muted">Link de download com 20 dias.</span></li>
+          <li class="agora"><time>08/12</time><strong>Cliente baixou 5 vezes</strong></li>
+          <li><time>21/12</time><strong>Fim do prazo</strong><span class="muted">Arquivos apagados automaticamente.</span></li>
+        </ol>
+      </section>
+
+      <section class="card faixa c-5" aria-labelledby="h-regra">
+        <h2 id="h-regra">Como funciona o prazo</h2>
+        <dl class="kv bloco">
+          <div><dt>Prazo padrão</dt><dd>20 dias</dd></div>
+          <div><dt>Arquivos entregues</dt><dd>Sem marca d'água</dd></div>
+          <div><dt>Depois do prazo</dt><dd>Apagados</dd></div>
+          <div><dt>Prorrogar</dt><dd>Você decide</dd></div>
+        </dl>
+        <p class="dica">A cliente vê a contagem de dias e um aviso para baixar e guardar uma cópia.</p>
+      </section>
+    </div>
+
+    <div class="rodape-proto">
+      <p>Protótipo com dados de exemplo. Nada é enviado nem salvo.</p>
+    </div>
+
+  </main>
+  </div>
+</div>
+
+<dialog id="dlg-mais" class="folha" aria-labelledby="dm-t">
+  <div class="dlg-cab"><h2 id="dm-t">Mais</h2><button type="button" class="btn btn-ghost btn-icon" data-fechar aria-label="Fechar"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <div class="dlg-corpo"><ul class="menu-mais">
+    <li><a href="fotografias.html"><svg class="ico" aria-hidden="true"><use href="#i-upload"/></svg>Fotografias</a></li>
+    <li><a href="entregas.html"><svg class="ico" aria-hidden="true"><use href="#i-box"/></svg>Entregas</a></li>
+    <li><a href="relatorios.html"><svg class="ico" aria-hidden="true"><use href="#i-chart"/></svg>Relatórios</a></li>
+    <li><a href="notificacoes.html"><svg class="ico" aria-hidden="true"><use href="#i-bell"/></svg>Notificações</a></li>
+    <li><button type="button" class="menu-btn" data-aviso="Você saiu do painel (exemplo). Na versão real, voltaria à tela de entrada."><svg class="ico" aria-hidden="true"><use href="#i-exit"/></svg>Sair</button></li>
+  </ul></div>
+</dialog>
+
+<dialog id="dlg-liberar" class="folha" aria-labelledby="dli-t">
+  <div class="dlg-cab"><h2 id="dli-t">Liberar entrega</h2><button type="button" class="btn btn-ghost btn-icon" data-fechar aria-label="Fechar"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <div class="dlg-corpo">
+    <div class="campo"><label for="li-cli">Cliente</label>
+      <select id="li-cli" name="cliente"><option>Mariana Souza (gestante)</option><option>Helena (recém-nascido)</option></select>
+      <span class="dica">Só aparecem clientes com a escolha aprovada.</span></div>
+    <p class="muted">Ao liberar, a cliente recebe um aviso no portal e tem 20 dias para baixar as fotos finais, sem marca d'água. Depois disso os arquivos são apagados.</p>
+  </div>
+  <div class="dlg-pe"><button type="button" class="btn btn-ghost" data-fechar>Cancelar</button><button type="button" class="btn" data-aviso="Entrega liberada: a cliente tem 20 dias para baixar (exemplo).">Liberar com prazo de 20 dias</button></div>
+</dialog>
+
+<dialog id="dlg-prorrogar" class="folha" aria-labelledby="dp-t">
+  <div class="dlg-cab"><h2 id="dp-t">Prorrogar prazo de download</h2><button type="button" class="btn btn-ghost btn-icon" data-fechar aria-label="Fechar"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <div class="dlg-corpo">
+    <div class="campo"><label for="p-dias">Prorrogar por</label>
+      <select id="p-dias" name="dias"><option>7 dias</option><option>14 dias</option></select></div>
+    <p class="muted">A cliente é avisada no portal do novo prazo.</p>
+  </div>
+  <div class="dlg-pe"><button type="button" class="btn btn-ghost" data-fechar>Cancelar</button><button type="button" class="btn" data-aviso="Prazo prorrogado e cliente avisada (exemplo).">Prorrogar</button></div>
+</dialog>
+
+<div id="aviso" class="alerta alerta-ok aviso-flut" role="status" hidden>
+  <svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>
+  <div id="aviso-txt"></div>
+  <button type="button" class="btn btn-ghost btn-sm" data-fechar-aviso>Fechar</button>
+</div>
+</body>
+</html>

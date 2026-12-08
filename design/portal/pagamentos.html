@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F2F2F2">
+<meta name="color-scheme" content="light dark">
+<title>Pagamentos - Portal da cliente - Primeira Luz</title>
+<link rel="stylesheet" href="../sistema/prototipo/tokens.css">
+<link rel="stylesheet" href="../sistema/prototipo/componentes.css">
+<link rel="stylesheet" href="../sistema/prototipo/telas.css">
+<link rel="stylesheet" href="portal.css">
+<script src="../sistema/prototipo/interacoes.js" defer></script>
+</head>
+<body>
+<script src="../sistema/prototipo/icones.js"></script>
+<a class="skip" href="#main">Ir para o conteúdo</a>
+
+<div class="p-app">
+  <header class="p-topo">
+    <a class="p-marca" href="index.html" translate="no">Estúdio-Piloto</a>
+    <div class="p-util">
+      <a class="btn btn-ghost btn-icon com-contagem" href="notificacoes.html" aria-label="Notificações, 2 novas"><svg class="ico" aria-hidden="true"><use href="#i-bell"/></svg><span class="contagem" aria-hidden="true">2</span></a>
+      <button type="button" class="btn btn-ghost p-sair-btn" data-aviso="Você saiu do portal (exemplo). Na versão real, voltaria à tela de entrada."><svg class="ico" aria-hidden="true"><use href="#i-exit"/></svg><span class="p-sair">Sair</span></button>
+    </div>
+    <nav class="p-nav" aria-label="Portal da cliente">
+      <ul>
+        <li><a href="index.html"><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg><span>Meu ensaio</span></a></li>
+        <li><a href="galeria.html"><svg class="ico" aria-hidden="true"><use href="#i-img"/></svg><span>Escolher fotos</span></a></li>
+        <li><a href="entregas.html"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg><span>Entregas</span></a></li>
+        <li><a href="pagamentos.html" aria-current="page"><svg class="ico" aria-hidden="true"><use href="#i-wallet"/></svg><span>Pagamentos</span></a></li>
+        <li><a href="dados.html"><svg class="ico" aria-hidden="true"><use href="#i-user"/></svg><span>Meus dados</span></a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="main">
+  <main id="main" class="wrap">
+
+    <header class="topo rev">
+      <div>
+        <p class="eyebrow">Ensaio de gestante</p>
+        <h1 class="display">Pagamentos</h1>
+        <p class="lead">Aqui você só acompanha o que já foi pago e o que falta. Não é possível pagar por este portal.</p>
+      </div>
+      <div class="topo-acoes">
+        <button type="button" class="btn btn-primary" data-aviso="Abriria uma conversa de WhatsApp com o estúdio para combinar o pagamento (exemplo)."><svg class="ico" aria-hidden="true"><use href="#i-send"/></svg>Combinar pagamento pelo WhatsApp</button>
+      </div>
+    </header>
+
+    <div class="g g-12">
+      <section class="card luz c-5" aria-labelledby="h-saldo">
+        <h2 id="h-saldo" class="eyebrow">Saldo a pagar</h2>
+        <p class="display valor-resumo num">R$ 850,00</p>
+        <p class="muted">Vence em 15/12, em 7 dias.</p>
+        <progress class="barra bloco" max="1200" value="350" aria-label="Pago: R$ 350,00 de R$ 1.200,00"></progress>
+        <dl class="kv bloco">
+          <div><dt>Pacote Gestante</dt><dd>R$ 1.200,00</dd></div>
+          <div><dt>Já pago</dt><dd>R$ 350,00</dd></div>
+          <div><dt>Falta pagar</dt><dd>R$ 850,00</dd></div>
+        </dl>
+      </section>
+
+      <section class="card c-7" aria-labelledby="h-parc">
+        <h2 id="h-parc">Parcelas</h2>
+        <table class="tabela bloco">
+          <caption>Parcelas do pacote (dados de exemplo)</caption>
+          <thead><tr><th scope="col">Parcela</th><th scope="col">Vencimento</th><th scope="col">Situação</th><th scope="col" class="d">Valor</th></tr></thead>
+          <tbody>
+            <tr><td data-r="Parcela"><span class="nm">Sinal</span></td><td data-r="Vencimento">10/11</td><td data-r="Situação"><span class="chip chip-ok">Pago em 10/11</span></td><td class="d num" data-r="Valor">R$ 350,00</td></tr>
+            <tr><td data-r="Parcela"><span class="nm">Saldo</span></td><td data-r="Vencimento">15/12</td><td data-r="Situação"><span class="chip chip-warn">A vencer</span></td><td class="d num" data-r="Valor">R$ 850,00</td></tr>
+          </tbody>
+        </table>
+        <div class="alerta bloco" role="note">
+          <svg class="ico" aria-hidden="true"><use href="#i-info"/></svg>
+          <div><strong>Como pagar</strong>A forma de pagamento (Pix, cartão, dinheiro) é combinada direto com o estúdio. Quando o estúdio registrar o pagamento, esta tela é atualizada.</div>
+        </div>
+        <div class="acoes bloco">
+          <button type="button" class="btn" data-aviso="Pedido de recibo enviado ao estúdio (exemplo).">Pedir recibo do sinal</button>
+        </div>
+      </section>
+    </div>
+
+    <div class="rodape-proto">
+      <p>Protótipo com dados de exemplo. Nenhum pagamento é feito ou registrado.</p>
+    </div>
+
+  </main>
+  </div>
+</div>
+
+<div id="aviso" class="alerta alerta-ok aviso-flut" role="status" hidden>
+  <svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>
+  <div id="aviso-txt"></div>
+  <button type="button" class="btn btn-ghost btn-sm" data-fechar-aviso>Fechar</button>
+</div>
+</body>
+</html>

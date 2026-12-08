@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nova cliente - Estúdio Exemplo (protótipo E1)</title>
+<link rel="stylesheet" href="assets/e1.css">
+</head>
+<body>
+<a class="skip" href="#main">Ir para o conteúdo</a>
+<div class="app">
+<nav class="nav" aria-label="Principal">
+  <p class="brand">Estúdio Exemplo</p>
+  <ul>
+    <li><a href="inicio.html">Início</a></li>
+    <li><a href="agenda-dia.html">Agenda</a></li>
+    <li><a href="clientes.html" aria-current="page">Clientes</a></li>
+    <li class="soon">Financeiro (em breve)</li>
+    <li class="soon">Galerias (em breve)</li>
+    <li><a href="login.html">Sair</a></li>
+  </ul>
+</nav>
+<div class="content">
+<header class="top"><p class="studio">Estúdio Exemplo</p><a class="btn btn-quiet" href="clientes.html">Cancelar</a></header>
+<main id="main">
+  <h1>Nova cliente</h1>
+  <p class="muted">Só nome e WhatsApp são obrigatórios. O resto pode ser preenchido depois.</p>
+  <form action="cliente-ficha.html" method="get" novalidate>
+    <section class="card">
+      <h2>O essencial</h2>
+      <div class="field">
+        <label for="nome">Nome <span class="req" aria-hidden="true">*</span><span class="sr-only"> (obrigatório)</span></label>
+        <input id="nome" name="nome" type="text" autocomplete="off" required aria-required="true">
+      </div>
+      <div class="field">
+        <label for="zap">WhatsApp com DDD <span class="req" aria-hidden="true">*</span><span class="sr-only"> (obrigatório)</span></label>
+        <input id="zap" name="whatsapp" type="tel" inputmode="tel" autocomplete="off" required aria-required="true" aria-describedby="zap-dica">
+        <span id="zap-dica" class="hint">Exemplo: (11) 90000-0101</span>
+      </div>
+      <div class="field">
+        <label for="tipo">Tipo de ensaio</label>
+        <select id="tipo" name="tipo">
+          <option value="">Escolher depois</option>
+          <option>Gestante</option><option>Recém-nascido</option><option>Família</option><option>Datas comemorativas</option><option>Outro</option>
+        </select>
+      </div>
+      <div class="actions" style="margin-top:0">
+        <button class="btn" type="submit">Salvar cliente</button>
+        <a class="btn btn-secondary" href="clientes.html">Cancelar</a>
+      </div>
+    </section>
+
+    <section class="card" aria-label="Campos opcionais">
+      <details>
+        <summary>Mais informações (opcional)</summary>
+        <div style="margin-top:12px">
+          <div class="field"><label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="off"></div>
+          <div class="field"><label for="conheceu">Como conheceu o estúdio</label><input id="conheceu" name="conheceu" type="text"></div>
+          <div class="field"><label for="resp">Responsável (nome)</label><input id="resp" name="responsavel" type="text"></div>
+          <fieldset>
+            <legend>Filho ou filha</legend>
+            <div class="field"><label for="filho">Nome</label><input id="filho" name="filho" type="text"></div>
+            <div class="field"><label for="nasc">Data de nascimento</label><input id="nasc" name="nasc" type="date"></div>
+          </fieldset>
+          <div class="field"><label for="obs">Observações</label><textarea id="obs" name="obs"></textarea></div>
+          <p class="note">Dados de saúde (semanas de gestação, data prevista do parto) ficam na seção sensível da ficha, com consentimento. Não são pedidos aqui.</p>
+        </div>
+      </details>
+    </section>
+  </form>
+  <p><a href="cliente-novo-erro.html">Ver este formulário com erros</a></p>
+</main>
+</div>
+</div>
+</body>
+</html>

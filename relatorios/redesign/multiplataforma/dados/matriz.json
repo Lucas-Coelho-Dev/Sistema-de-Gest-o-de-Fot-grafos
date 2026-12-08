@@ -1,0 +1,806 @@
+{
+  "base": "desktop-chrome-1440",
+  "perfis": [
+    "android-360",
+    "desktop-chrome-1440",
+    "desktop-safari-1440",
+    "ipad-820",
+    "ipad-mini-768",
+    "iphone-13-390",
+    "iphone-se-375",
+    "notebook-1280",
+    "pixel-7-412",
+    "tablet-android-800"
+  ],
+  "telas": [
+    "landing",
+    "login",
+    "inicio",
+    "clientes",
+    "clientes-novo",
+    "ficha",
+    "saude",
+    "consentimentos",
+    "ensaio",
+    "ensaio-novo",
+    "agenda-dia",
+    "agenda-semana",
+    "agenda-mes",
+    "mensagem",
+    "historico",
+    "configuracoes"
+  ],
+  "medidas": 160,
+  "semRolagem": 160,
+  "comparacoes": 160,
+  "diferencas": 0,
+  "detalhes": [],
+  "matriz": {
+    "android-360": {
+      "landing": {
+        "rolagem": "360/360",
+        "paridade": "igual"
+      },
+      "login": {
+        "rolagem": "360/360",
+        "paridade": "igual"
+      },
+      "inicio": {
+        "rolagem": "360/360",
+        "paridade": "igual"
+      },
+      "clientes": {
+        "rolagem": "360/360",
+        "paridade": "igual"
+      },
+      "clientes-novo": {
+        "rolagem": "360/360",
+        "paridade": "igual"
+      },
+      "ficha": {
+        "rolagem": "360/360",
+        "paridade": "igual"
+      },
+      "saude": {
+        "rolagem": "360/360",
+        "paridade": "igual"
+      },
+      "consentimentos": {
+        "rolagem": "360/360",
+        "paridade": "igual"
+      },
+      "ensaio": {
+        "rolagem": "360/360",
+        "paridade": "igual"
+      },
+      "ensaio-novo": {
+        "rolagem": "360/360",
+        "paridade": "igual"
+      },
+      "agenda-dia": {
+        "rolagem": "360/360",
+        "paridade": "igual"
+      },
+      "agenda-semana": {
+        "rolagem": "360/360",
+        "paridade": "igual"
+      },
+      "agenda-mes": {
+        "rolagem": "360/360",
+        "paridade": "igual"
+      },
+      "mensagem": {
+        "rolagem": "360/360",
+        "paridade": "igual"
+      },
+      "historico": {
+        "rolagem": "360/360",
+        "paridade": "igual"
+      },
+      "configuracoes": {
+        "rolagem": "360/360",
+        "paridade": "igual"
+      }
+    },
+    "desktop-chrome-1440": {
+      "landing": {
+        "rolagem": "1440/1440",
+        "paridade": "igual"
+      },
+      "login": {
+        "rolagem": "1440/1440",
+        "paridade": "igual"
+      },
+      "inicio": {
+        "rolagem": "1440/1440",
+        "paridade": "igual"
+      },
+      "clientes": {
+        "rolagem": "1440/1440",
+        "paridade": "igual"
+      },
+      "clientes-novo": {
+        "rolagem": "1440/1440",
+        "paridade": "igual"
+      },
+      "ficha": {
+        "rolagem": "1440/1440",
+        "paridade": "igual"
+      },
+      "saude": {
+        "rolagem": "1440/1440",
+        "paridade": "igual"
+      },
+      "consentimentos": {
+        "rolagem": "1440/1440",
+        "paridade": "igual"
+      },
+      "ensaio": {
+        "rolagem": "1440/1440",
+        "paridade": "igual"
+      },
+      "ensaio-novo": {
+        "rolagem": "1440/1440",
+        "paridade": "igual"
+      },
+      "agenda-dia": {
+        "rolagem": "1440/1440",
+        "paridade": "igual"
+      },
+      "agenda-semana": {
+        "rolagem": "1440/1440",
+        "paridade": "igual"
+      },
+      "agenda-mes": {
+        "rolagem": "1440/1440",
+        "paridade": "igual"
+      },
+      "mensagem": {
+        "rolagem": "1440/1440",
+        "paridade": "igual"
+      },
+      "historico": {
+        "rolagem": "1440/1440",
+        "paridade": "igual"
+      },
+      "configuracoes": {
+        "rolagem": "1440/1440",
+        "paridade": "igual"
+      }
+    },
+    "desktop-safari-1440": {
+      "landing": {
+        "rolagem": "1440/1440",
+        "paridade": "igual"
+      },
+      "login": {
+        "rolagem": "1440/1440",
+        "paridade": "igual"
+      },
+      "inicio": {
+        "rolagem": "1440/1440",
+        "paridade": "igual"
+      },
+      "clientes": {
+        "rolagem": "1440/1440",
+        "paridade": "igual"
+      },
+      "clientes-novo": {
+        "rolagem": "1440/1440",
+        "paridade": "igual"
+      },
+      "ficha": {
+        "rolagem": "1440/1440",
+        "paridade": "igual"
+      },
+      "saude": {
+        "rolagem": "1440/1440",
+        "paridade": "igual"
+      },
+      "consentimentos": {
+        "rolagem": "1440/1440",
+        "paridade": "igual"
+      },
+      "ensaio": {
+        "rolagem": "1440/1440",
+        "paridade": "igual"
+      },
+      "ensaio-novo": {
+        "rolagem": "1440/1440",
+        "paridade": "igual"
+      },
+      "agenda-dia": {
+        "rolagem": "1440/1440",
+        "paridade": "igual"
+      },
+      "agenda-semana": {
+        "rolagem": "1440/1440",
+        "paridade": "igual"
+      },
+      "agenda-mes": {
+        "rolagem": "1440/1440",
+        "paridade": "igual"
+      },
+      "mensagem": {
+        "rolagem": "1440/1440",
+        "paridade": "igual"
+      },
+      "historico": {
+        "rolagem": "1440/1440",
+        "paridade": "igual"
+      },
+      "configuracoes": {
+        "rolagem": "1440/1440",
+        "paridade": "igual"
+      }
+    },
+    "ipad-820": {
+      "landing": {
+        "rolagem": "820/820",
+        "paridade": "igual"
+      },
+      "login": {
+        "rolagem": "820/820",
+        "paridade": "igual"
+      },
+      "inicio": {
+        "rolagem": "820/820",
+        "paridade": "igual"
+      },
+      "clientes": {
+        "rolagem": "820/820",
+        "paridade": "igual"
+      },
+      "clientes-novo": {
+        "rolagem": "820/820",
+        "paridade": "igual"
+      },
+      "ficha": {
+        "rolagem": "820/820",
+        "paridade": "igual"
+      },
+      "saude": {
+        "rolagem": "820/820",
+        "paridade": "igual"
+      },
+      "consentimentos": {
+        "rolagem": "820/820",
+        "paridade": "igual"
+      },
+      "ensaio": {
+        "rolagem": "820/820",
+        "paridade": "igual"
+      },
+      "ensaio-novo": {
+        "rolagem": "820/820",
+        "paridade": "igual"
+      },
+      "agenda-dia": {
+        "rolagem": "820/820",
+        "paridade": "igual"
+      },
+      "agenda-semana": {
+        "rolagem": "820/820",
+        "paridade": "igual"
+      },
+      "agenda-mes": {
+        "rolagem": "820/820",
+        "paridade": "igual"
+      },
+      "mensagem": {
+        "rolagem": "820/820",
+        "paridade": "igual"
+      },
+      "historico": {
+        "rolagem": "820/820",
+        "paridade": "igual"
+      },
+      "configuracoes": {
+        "rolagem": "820/820",
+        "paridade": "igual"
+      }
+    },
+    "ipad-mini-768": {
+      "landing": {
+        "rolagem": "768/768",
+        "paridade": "igual"
+      },
+      "login": {
+        "rolagem": "768/768",
+        "paridade": "igual"
+      },
+      "inicio": {
+        "rolagem": "768/768",
+        "paridade": "igual"
+      },
+      "clientes": {
+        "rolagem": "768/768",
+        "paridade": "igual"
+      },
+      "clientes-novo": {
+        "rolagem": "768/768",
+        "paridade": "igual"
+      },
+      "ficha": {
+        "rolagem": "768/768",
+        "paridade": "igual"
+      },
+      "saude": {
+        "rolagem": "768/768",
+        "paridade": "igual"
+      },
+      "consentimentos": {
+        "rolagem": "768/768",
+        "paridade": "igual"
+      },
+      "ensaio": {
+        "rolagem": "768/768",
+        "paridade": "igual"
+      },
+      "ensaio-novo": {
+        "rolagem": "768/768",
+        "paridade": "igual"
+      },
+      "agenda-dia": {
+        "rolagem": "768/768",
+        "paridade": "igual"
+      },
+      "agenda-semana": {
+        "rolagem": "768/768",
+        "paridade": "igual"
+      },
+      "agenda-mes": {
+        "rolagem": "768/768",
+        "paridade": "igual"
+      },
+      "mensagem": {
+        "rolagem": "768/768",
+        "paridade": "igual"
+      },
+      "historico": {
+        "rolagem": "768/768",
+        "paridade": "igual"
+      },
+      "configuracoes": {
+        "rolagem": "768/768",
+        "paridade": "igual"
+      }
+    },
+    "iphone-13-390": {
+      "landing": {
+        "rolagem": "390/390",
+        "paridade": "igual"
+      },
+      "login": {
+        "rolagem": "390/390",
+        "paridade": "igual"
+      },
+      "inicio": {
+        "rolagem": "390/390",
+        "paridade": "igual"
+      },
+      "clientes": {
+        "rolagem": "390/390",
+        "paridade": "igual"
+      },
+      "clientes-novo": {
+        "rolagem": "390/390",
+        "paridade": "igual"
+      },
+      "ficha": {
+        "rolagem": "390/390",
+        "paridade": "igual"
+      },
+      "saude": {
+        "rolagem": "390/390",
+        "paridade": "igual"
+      },
+      "consentimentos": {
+        "rolagem": "390/390",
+        "paridade": "igual"
+      },
+      "ensaio": {
+        "rolagem": "390/390",
+        "paridade": "igual"
+      },
+      "ensaio-novo": {
+        "rolagem": "390/390",
+        "paridade": "igual"
+      },
+      "agenda-dia": {
+        "rolagem": "390/390",
+        "paridade": "igual"
+      },
+      "agenda-semana": {
+        "rolagem": "390/390",
+        "paridade": "igual"
+      },
+      "agenda-mes": {
+        "rolagem": "390/390",
+        "paridade": "igual"
+      },
+      "mensagem": {
+        "rolagem": "390/390",
+        "paridade": "igual"
+      },
+      "historico": {
+        "rolagem": "390/390",
+        "paridade": "igual"
+      },
+      "configuracoes": {
+        "rolagem": "390/390",
+        "paridade": "igual"
+      }
+    },
+    "iphone-se-375": {
+      "landing": {
+        "rolagem": "375/375",
+        "paridade": "igual"
+      },
+      "login": {
+        "rolagem": "375/375",
+        "paridade": "igual"
+      },
+      "inicio": {
+        "rolagem": "375/375",
+        "paridade": "igual"
+      },
+      "clientes": {
+        "rolagem": "375/375",
+        "paridade": "igual"
+      },
+      "clientes-novo": {
+        "rolagem": "375/375",
+        "paridade": "igual"
+      },
+      "ficha": {
+        "rolagem": "375/375",
+        "paridade": "igual"
+      },
+      "saude": {
+        "rolagem": "375/375",
+        "paridade": "igual"
+      },
+      "consentimentos": {
+        "rolagem": "375/375",
+        "paridade": "igual"
+      },
+      "ensaio": {
+        "rolagem": "375/375",
+        "paridade": "igual"
+      },
+      "ensaio-novo": {
+        "rolagem": "375/375",
+        "paridade": "igual"
+      },
+      "agenda-dia": {
+        "rolagem": "375/375",
+        "paridade": "igual"
+      },
+      "agenda-semana": {
+        "rolagem": "375/375",
+        "paridade": "igual"
+      },
+      "agenda-mes": {
+        "rolagem": "375/375",
+        "paridade": "igual"
+      },
+      "mensagem": {
+        "rolagem": "375/375",
+        "paridade": "igual"
+      },
+      "historico": {
+        "rolagem": "375/375",
+        "paridade": "igual"
+      },
+      "configuracoes": {
+        "rolagem": "375/375",
+        "paridade": "igual"
+      }
+    },
+    "notebook-1280": {
+      "landing": {
+        "rolagem": "1280/1280",
+        "paridade": "igual"
+      },
+      "login": {
+        "rolagem": "1280/1280",
+        "paridade": "igual"
+      },
+      "inicio": {
+        "rolagem": "1280/1280",
+        "paridade": "igual"
+      },
+      "clientes": {
+        "rolagem": "1280/1280",
+        "paridade": "igual"
+      },
+      "clientes-novo": {
+        "rolagem": "1280/1280",
+        "paridade": "igual"
+      },
+      "ficha": {
+        "rolagem": "1280/1280",
+        "paridade": "igual"
+      },
+      "saude": {
+        "rolagem": "1280/1280",
+        "paridade": "igual"
+      },
+      "consentimentos": {
+        "rolagem": "1280/1280",
+        "paridade": "igual"
+      },
+      "ensaio": {
+        "rolagem": "1280/1280",
+        "paridade": "igual"
+      },
+      "ensaio-novo": {
+        "rolagem": "1280/1280",
+        "paridade": "igual"
+      },
+      "agenda-dia": {
+        "rolagem": "1280/1280",
+        "paridade": "igual"
+      },
+      "agenda-semana": {
+        "rolagem": "1280/1280",
+        "paridade": "igual"
+      },
+      "agenda-mes": {
+        "rolagem": "1280/1280",
+        "paridade": "igual"
+      },
+      "mensagem": {
+        "rolagem": "1280/1280",
+        "paridade": "igual"
+      },
+      "historico": {
+        "rolagem": "1280/1280",
+        "paridade": "igual"
+      },
+      "configuracoes": {
+        "rolagem": "1280/1280",
+        "paridade": "igual"
+      }
+    },
+    "pixel-7-412": {
+      "landing": {
+        "rolagem": "412/412",
+        "paridade": "igual"
+      },
+      "login": {
+        "rolagem": "412/412",
+        "paridade": "igual"
+      },
+      "inicio": {
+        "rolagem": "412/412",
+        "paridade": "igual"
+      },
+      "clientes": {
+        "rolagem": "412/412",
+        "paridade": "igual"
+      },
+      "clientes-novo": {
+        "rolagem": "412/412",
+        "paridade": "igual"
+      },
+      "ficha": {
+        "rolagem": "412/412",
+        "paridade": "igual"
+      },
+      "saude": {
+        "rolagem": "412/412",
+        "paridade": "igual"
+      },
+      "consentimentos": {
+        "rolagem": "412/412",
+        "paridade": "igual"
+      },
+      "ensaio": {
+        "rolagem": "412/412",
+        "paridade": "igual"
+      },
+      "ensaio-novo": {
+        "rolagem": "412/412",
+        "paridade": "igual"
+      },
+      "agenda-dia": {
+        "rolagem": "412/412",
+        "paridade": "igual"
+      },
+      "agenda-semana": {
+        "rolagem": "412/412",
+        "paridade": "igual"
+      },
+      "agenda-mes": {
+        "rolagem": "412/412",
+        "paridade": "igual"
+      },
+      "mensagem": {
+        "rolagem": "412/412",
+        "paridade": "igual"
+      },
+      "historico": {
+        "rolagem": "412/412",
+        "paridade": "igual"
+      },
+      "configuracoes": {
+        "rolagem": "412/412",
+        "paridade": "igual"
+      }
+    },
+    "tablet-android-800": {
+      "landing": {
+        "rolagem": "800/800",
+        "paridade": "igual"
+      },
+      "login": {
+        "rolagem": "800/800",
+        "paridade": "igual"
+      },
+      "inicio": {
+        "rolagem": "800/800",
+        "paridade": "igual"
+      },
+      "clientes": {
+        "rolagem": "800/800",
+        "paridade": "igual"
+      },
+      "clientes-novo": {
+        "rolagem": "800/800",
+        "paridade": "igual"
+      },
+      "ficha": {
+        "rolagem": "800/800",
+        "paridade": "igual"
+      },
+      "saude": {
+        "rolagem": "800/800",
+        "paridade": "igual"
+      },
+      "consentimentos": {
+        "rolagem": "800/800",
+        "paridade": "igual"
+      },
+      "ensaio": {
+        "rolagem": "800/800",
+        "paridade": "igual"
+      },
+      "ensaio-novo": {
+        "rolagem": "800/800",
+        "paridade": "igual"
+      },
+      "agenda-dia": {
+        "rolagem": "800/800",
+        "paridade": "igual"
+      },
+      "agenda-semana": {
+        "rolagem": "800/800",
+        "paridade": "igual"
+      },
+      "agenda-mes": {
+        "rolagem": "800/800",
+        "paridade": "igual"
+      },
+      "mensagem": {
+        "rolagem": "800/800",
+        "paridade": "igual"
+      },
+      "historico": {
+        "rolagem": "800/800",
+        "paridade": "igual"
+      },
+      "configuracoes": {
+        "rolagem": "800/800",
+        "paridade": "igual"
+      }
+    }
+  },
+  "alvosPequenos": {
+    "android-360": 16,
+    "desktop-chrome-1440": 16,
+    "desktop-safari-1440": 16,
+    "ipad-820": 15,
+    "ipad-mini-768": 16,
+    "iphone-13-390": 16,
+    "iphone-se-375": 16,
+    "notebook-1280": 16,
+    "pixel-7-412": 16,
+    "tablet-android-800": 15
+  },
+  "errosPorPerfil": {
+    "android-360": 0,
+    "desktop-chrome-1440": 0,
+    "desktop-safari-1440": 0,
+    "ipad-820": 0,
+    "ipad-mini-768": 0,
+    "iphone-13-390": 0,
+    "iphone-se-375": 0,
+    "notebook-1280": 0,
+    "pixel-7-412": 0,
+    "tablet-android-800": 0
+  },
+  "foco": {
+    "android-360": null,
+    "desktop-chrome-1440": {
+      "ok": true,
+      "elemento": "input",
+      "indicadorVisivel": true
+    },
+    "desktop-safari-1440": {
+      "ok": true,
+      "elemento": "input",
+      "indicadorVisivel": true
+    },
+    "ipad-820": null,
+    "ipad-mini-768": null,
+    "iphone-13-390": null,
+    "iphone-se-375": null,
+    "notebook-1280": {
+      "ok": true,
+      "elemento": "input",
+      "indicadorVisivel": true
+    },
+    "pixel-7-412": null,
+    "tablet-android-800": null
+  },
+  "menuMais": {
+    "android-360": {
+      "aberto": true,
+      "destinos": [
+        "/configuracoes#tema",
+        "/auditoria",
+        "/sair"
+      ]
+    },
+    "desktop-chrome-1440": {
+      "aberto": false,
+      "motivo": "sem botao Mais neste perfil (menu lateral ou trilho)"
+    },
+    "desktop-safari-1440": {
+      "aberto": false,
+      "motivo": "sem botao Mais neste perfil (menu lateral ou trilho)"
+    },
+    "ipad-820": {
+      "aberto": false,
+      "motivo": "sem botao Mais neste perfil (menu lateral ou trilho)"
+    },
+    "ipad-mini-768": {
+      "aberto": false,
+      "motivo": "sem botao Mais neste perfil (menu lateral ou trilho)"
+    },
+    "iphone-13-390": {
+      "aberto": true,
+      "destinos": [
+        "/configuracoes#tema",
+        "/auditoria",
+        "/sair"
+      ]
+    },
+    "iphone-se-375": {
+      "aberto": true,
+      "destinos": [
+        "/configuracoes#tema",
+        "/auditoria",
+        "/sair"
+      ]
+    },
+    "notebook-1280": {
+      "aberto": false,
+      "motivo": "sem botao Mais neste perfil (menu lateral ou trilho)"
+    },
+    "pixel-7-412": {
+      "aberto": true,
+      "destinos": [
+        "/configuracoes#tema",
+        "/auditoria",
+        "/sair"
+      ]
+    },
+    "tablet-android-800": {
+      "aberto": false,
+      "motivo": "sem botao Mais neste perfil (menu lateral ou trilho)"
+    }
+  }
+}

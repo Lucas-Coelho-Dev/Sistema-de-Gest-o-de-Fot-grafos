@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arquivar cliente - confirmação (protótipo E1)</title>
+<link rel="stylesheet" href="assets/e1.css">
+</head>
+<body>
+<a class="skip" href="#main">Ir para o conteúdo</a>
+<div class="app">
+<nav class="nav" aria-label="Principal">
+  <p class="brand">Estúdio Exemplo</p>
+  <ul>
+    <li><a href="inicio.html">Início</a></li>
+    <li><a href="agenda-dia.html">Agenda</a></li>
+    <li><a href="clientes.html" aria-current="page">Clientes</a></li>
+    <li class="soon">Financeiro (em breve)</li>
+    <li class="soon">Galerias (em breve)</li>
+    <li><a href="login.html">Sair</a></li>
+  </ul>
+</nav>
+<div class="content">
+<header class="top"><p class="studio">Estúdio Exemplo</p></header>
+<main id="main">
+  <h1>Arquivar Mariana Souza?</h1>
+  <section class="card" role="alertdialog" aria-labelledby="t" aria-describedby="d">
+    <h2 id="t">Confirme para arquivar</h2>
+    <p id="d">Ela some da lista de clientes, mas nada é apagado: os dados e o histórico ficam guardados e a ação é registrada. A exclusão definitiva por pedido do titular (LGPD) é um procedimento manual, fora desta tela.</p>
+    <div class="alert alert-warn"><strong>Ela tem 1 ensaio marcado.</strong> Ele continua na agenda.</div>
+    <div class="actions">
+      <a class="btn btn-danger-solid" href="clientes.html">Sim, arquivar</a>
+      <a class="btn btn-secondary" href="cliente-ficha.html">Não, voltar</a>
+    </div>
+  </section>
+</main>
+</div>
+</div>
+</body>
+</html>

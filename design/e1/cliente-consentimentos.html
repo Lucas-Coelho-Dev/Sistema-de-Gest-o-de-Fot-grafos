@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Consentimentos - Mariana Souza (protótipo E1)</title>
+<link rel="stylesheet" href="assets/e1.css">
+</head>
+<body>
+<a class="skip" href="#main">Ir para o conteúdo</a>
+<div class="app">
+<nav class="nav" aria-label="Principal">
+  <p class="brand">Estúdio Exemplo</p>
+  <ul>
+    <li><a href="inicio.html">Início</a></li>
+    <li><a href="agenda-dia.html">Agenda</a></li>
+    <li><a href="clientes.html" aria-current="page">Clientes</a></li>
+    <li class="soon">Financeiro (em breve)</li>
+    <li class="soon">Galerias (em breve)</li>
+    <li><a href="login.html">Sair</a></li>
+  </ul>
+</nav>
+<div class="content">
+<header class="top"><p class="studio">Estúdio Exemplo</p><a class="btn btn-quiet" href="cliente-ficha.html">‹ Ficha</a></header>
+<main id="main">
+  <h1>Consentimentos de Mariana Souza</h1>
+  <p class="muted">Registre o que a cliente (ou responsável) autorizou. Cada alteração cria um novo registro e o histórico é mantido.</p>
+
+  <form action="cliente-ficha.html" method="get">
+    <fieldset>
+      <legend>A) Realizar o ensaio e entregar as fotos</legend>
+      <div class="choice"><input id="a1" type="radio" name="fa" value="sim" checked><label for="a1">Autorizado</label></div>
+      <div class="choice"><input id="a2" type="radio" name="fa" value="nao"><label for="a2">Não autorizado</label></div>
+    </fieldset>
+    <fieldset>
+      <legend>B) Usar imagens em portfólio e redes sociais</legend>
+      <div class="choice"><input id="b1" type="radio" name="fb" value="sim"><label for="b1">Autorizado</label></div>
+      <div class="choice"><input id="b2" type="radio" name="fb" value="nao" checked><label for="b2">Não autorizado (padrão até você marcar)</label></div>
+    </fieldset>
+
+    <section class="card">
+      <h2>Termo</h2>
+      <div class="field">
+        <label for="versao">Versão do texto do termo</label>
+        <select id="versao" name="versao"><option selected>Versão 1 (provisória)</option></select>
+      </div>
+      <div class="field">
+        <label for="termo">Texto do termo (editável)</label>
+        <textarea id="termo" name="termo" style="min-height:140px">Texto provisório de exemplo: autorizo o estúdio a tratar meus dados e, se eu mesma(o) marcar, a usar imagens em portfólio e redes sociais. Este texto será substituído pela redação final revisada por advogado.</textarea>
+        <span class="hint">Redação jurídica final pendente de advogado; não faz parte do aceite da E1.</span>
+      </div>
+      <dl class="kv">
+        <dt>Quem registra</dt><dd>fotógrafa do Estúdio-Piloto (fictícia), logada</dd>
+        <dt>Data do registro</dt><dd>Preenchida automaticamente ao salvar</dd>
+      </dl>
+      <div class="actions"><button class="btn" type="submit">Salvar consentimentos</button><a class="btn btn-secondary" href="cliente-ficha.html">Cancelar</a></div>
+    </section>
+  </form>
+
+  <section class="card" aria-labelledby="h-hist">
+    <h2 id="h-hist">Histórico (não pode ser apagado)</h2>
+    <ul class="hist">
+      <li><strong>02/12/2026, 10:12</strong> · A) Autorizado · B) Não autorizado<br><span class="muted small">Termo v1 (provisório) · registrado pelo Estúdio-Piloto (fictício)</span></li>
+      <li><strong>02/12/2026, 10:05</strong> · A) Não autorizado · B) Não autorizado<br><span class="muted small">Padrão inicial · registrado pelo Estúdio-Piloto (fictício)</span></li>
+    </ul>
+  </section>
+</main>
+</div>
+</div>
+</body>
+</html>

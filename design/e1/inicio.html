@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Início - Estúdio Exemplo (protótipo E1)</title>
+<link rel="stylesheet" href="assets/e1.css">
+</head>
+<body>
+<a class="skip" href="#main">Ir para o conteúdo</a>
+<div class="app">
+<nav class="nav" aria-label="Principal">
+  <p class="brand">Estúdio Exemplo</p>
+  <ul>
+    <li><a href="inicio.html" aria-current="page">Início</a></li>
+    <li><a href="agenda-dia.html">Agenda</a></li>
+    <li><a href="clientes.html">Clientes</a></li>
+    <li class="soon">Financeiro (em breve)</li>
+    <li class="soon">Galerias (em breve)</li>
+    <li><a href="login.html">Sair</a></li>
+  </ul>
+</nav>
+<div class="content">
+<header class="top"><p class="studio">Estúdio Exemplo</p><span class="muted small">Segunda, 07/12/2026</span></header>
+<main id="main">
+  <h1>Bom dia! Veja o seu dia</h1>
+  <div class="actions" style="margin:0 0 16px">
+    <a class="btn" href="ensaio-novo.html">+ Novo ensaio</a>
+    <a class="btn btn-secondary" href="cliente-novo.html">+ Nova cliente</a>
+  </div>
+
+  <div class="grid-2">
+    <section class="card" aria-labelledby="h-hoje">
+      <h2 id="h-hoje">Ensaios de hoje <span class="muted small">(3)</span></h2>
+      <ul class="list">
+        <li><a class="row" href="ensaio-ficha.html">
+          <span><strong>09:00</strong> Mariana Souza</span>
+          <span class="muted">Gestante · 60 min</span>
+          <span><span class="where">Estúdio</span> <span class="chip st-confirmado"><span aria-hidden="true">✓</span> Confirmado</span></span></a></li>
+        <li><a class="row" href="ensaio-ficha.html">
+          <span><strong>11:00</strong> Camila Ribeiro</span>
+          <span class="muted">Recém-nascido · 90 min</span>
+          <span><span class="where where-ext">Externo</span> <span class="chip st-aguardando"><span aria-hidden="true">◔</span> Aguardando sinal</span></span></a></li>
+        <li><a class="row" href="ensaio-ficha.html">
+          <span><strong>15:30</strong> Família Andrade</span>
+          <span class="muted">Família · 60 min</span>
+          <span><span class="where">Estúdio</span> <span class="chip st-confirmado"><span aria-hidden="true">✓</span> Confirmado</span></span></a></li>
+      </ul>
+    </section>
+
+    <section class="card" aria-labelledby="h-sinal">
+      <h2 id="h-sinal">Aguardando sinal há mais de 3 dias <span class="muted small">(1)</span></h2>
+      <p class="muted small">O prazo de 3 dias é um exemplo; ele é configurável.</p>
+      <ul class="list">
+        <li><a class="row" href="ensaio-ficha.html">
+          <span><strong>08/12, 10:00</strong> Patrícia Lima</span>
+          <span class="muted">Gestante · marcado em 02/12</span>
+          <span><span class="chip st-aguardando"><span aria-hidden="true">◔</span> Aguardando sinal</span></span></a></li>
+      </ul>
+    </section>
+
+    <section class="card" aria-labelledby="h-prox">
+      <h2 id="h-prox">Próximos 7 dias <span class="muted small">(6)</span></h2>
+      <ul class="list">
+        <li><a class="row" href="ensaio-ficha.html"><span><strong>Ter 08/12, 10:00</strong> Patrícia Lima</span><span class="muted">Gestante · Estúdio</span></a></li>
+        <li><a class="row" href="ensaio-ficha.html"><span><strong>Qui 10/12, 08:30</strong> Beatriz Nogueira</span><span class="muted">Família · Externo</span></a></li>
+        <li><a class="row" href="ensaio-ficha.html"><span><strong>Qui 10/12, 11:00</strong> Renata Carvalho</span><span class="muted">Datas comemorativas · Estúdio</span></a></li>
+        <li><a class="row" href="ensaio-ficha.html"><span><strong>Sex 11/12, 14:00</strong> Juliana Teixeira</span><span class="muted">Recém-nascido · Estúdio</span></a></li>
+        <li><a class="row" href="ensaio-ficha.html"><span><strong>Sáb 12/12, 09:00</strong> Aline Barros</span><span class="muted">Gestante · Externo</span></a></li>
+        <li><a class="row" href="ensaio-ficha.html"><span><strong>Sáb 12/12, 10:00</strong> Luciana Prado</span><span class="muted">Família · Externo</span></a></li>
+      </ul>
+      <a class="btn btn-secondary" href="agenda-semana.html">Ver a semana</a>
+    </section>
+
+    <div>
+      <section class="card" aria-labelledby="h-din">
+        <h2 id="h-din">Dinheiro</h2>
+        <p class="muted">Disponível em breve.</p>
+      </section>
+      <section class="card" aria-labelledby="h-gal">
+        <h2 id="h-gal">Galerias</h2>
+        <p class="muted">Disponível em breve.</p>
+      </section>
+    </div>
+  </div>
+
+  <h2>Estado vazio (quando não há nada hoje)</h2>
+  <section class="card" aria-label="Exemplo de estado vazio">
+    <p><strong>Nenhum ensaio hoje.</strong></p>
+    <p class="muted">Aproveite para cadastrar uma cliente ou marcar um novo ensaio.</p>
+    <a class="btn btn-secondary" href="ensaio-novo.html">Marcar ensaio</a>
+  </section>
+</main>
+</div>
+</div>
+</body>
+</html>

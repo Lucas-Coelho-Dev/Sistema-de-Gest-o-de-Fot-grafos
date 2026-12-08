@@ -1,0 +1,18 @@
+Tempo de inicializacao do banco (new PGlite + waitReady): 2548 ms
+Versao: PostgreSQL 19.0 (PGlite 0.6.2) on wasm32-unknown-emscripten, compiled by emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 6.0.13 (e13ee988ce3d87a738dd8f3661d02223308c412a), 32-bit
+PASSOU - papel app_rls sem superusuario e sem BYPASSRLS: {"rolsuper":false,"rolbypassrls":false}
+PASSOU - RLS ativada e forcada em cliente: {"relrowsecurity":true,"relforcerowsecurity":true}
+PASSOU - transacao roda como papel sem privilegio: {"u":"app_rls","su":false}
+PASSOU - estudio A le 0 linhas de B (filtro explicito por B): linhas=0
+PASSOU - estudio A sem filtro enxerga so as proprias (2): linhas=2
+PASSOU - estudio B sem filtro enxerga so a propria (1): linhas=1
+PASSOU - sem estudio definido: 0 linhas: linhas=0
+PASSOU - A inserir linha com estudio_id=B e recusado: new row violates row-level security policy for table "cliente"
+PASSOU - A atualizar linhas de B afeta 0: afetadas=0
+PASSOU - A excluir linhas de B afeta 0: afetadas=0
+PASSOU - A mover linha propria para B e recusado: new row violates row-level security policy for table "cliente"
+PASSOU - B continua com 1 linha intacta (conferido como superusuario): {"n":1,"nome":"Caio (B)"}
+Controle: superusuario (sessao) ve 3 linhas (esperado 3; por isso a app usa app_rls)
+
+RESULTADO: FUNCIONA (12/12 verificacoes)
+Tempo de inicializacao: 2548 ms

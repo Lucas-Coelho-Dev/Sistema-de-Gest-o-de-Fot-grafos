@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ensaio de Mariana Souza (protótipo E1)</title>
+<link rel="stylesheet" href="assets/e1.css">
+</head>
+<body>
+<a class="skip" href="#main">Ir para o conteúdo</a>
+<div class="app">
+<nav class="nav" aria-label="Principal">
+  <p class="brand">Estúdio Exemplo</p>
+  <ul>
+    <li><a href="inicio.html">Início</a></li>
+    <li><a href="agenda-dia.html" aria-current="page">Agenda</a></li>
+    <li><a href="clientes.html">Clientes</a></li>
+    <li class="soon">Financeiro (em breve)</li>
+    <li class="soon">Galerias (em breve)</li>
+    <li><a href="login.html">Sair</a></li>
+  </ul>
+</nav>
+<div class="content">
+<header class="top"><p class="studio">Estúdio Exemplo</p><a class="btn btn-quiet" href="agenda-dia.html">‹ Agenda</a></header>
+<main id="main">
+  <h1>Ensaio de Mariana Souza</h1>
+  <p><span class="chip st-confirmado"><span aria-hidden="true">✓</span> Confirmado</span> <span class="where">Estúdio</span></p>
+
+  <div class="grid-2">
+    <section class="card" aria-labelledby="h-det">
+      <h2 id="h-det">Detalhes</h2>
+      <dl class="kv">
+        <dt>Cliente</dt><dd><a href="cliente-ficha.html">Mariana Souza</a> · (11) 90000-0101</dd>
+        <dt>Tipo</dt><dd>Gestante</dd>
+        <dt>Data e hora</dt><dd>Segunda, 07/12/2026, 09:00 (60 min)</dd>
+        <dt>Local</dt><dd>Estúdio</dd>
+        <dt>Observações</dt><dd>Trazer vestido longo.</dd>
+        <dt>Remarcação</dt><dd>Remarcado de 05/12, 10:00 para 07/12, 09:00 (em 01/12)</dd>
+      </dl>
+      <details>
+        <summary>Remarcar</summary>
+        <form action="ensaio-ficha.html" method="get" style="margin-top:8px">
+          <div class="grid-2">
+            <div class="field"><label for="nd">Nova data</label><input id="nd" name="data" type="date" value="2026-12-07"></div>
+            <div class="field"><label for="nh">Nova hora</label><input id="nh" name="hora" type="time" value="09:00"></div>
+          </div>
+          <button class="btn" type="submit">Salvar nova data</button>
+          <span class="hint">O histórico mostra "remarcado de ... para ...".</span>
+        </form>
+      </details>
+    </section>
+
+    <section class="card" aria-labelledby="h-st">
+      <h2 id="h-st">Status</h2>
+      <form action="ensaio-ficha.html" method="get">
+        <div class="field">
+          <label for="status">Mudar status para</label>
+          <select id="status" name="status">
+            <option>Aguardando sinal</option><option selected>Confirmado</option><option>Realizado</option><option>Cancelado</option><option>Faltou</option>
+          </select>
+        </div>
+        <button class="btn" type="submit">Salvar status</button>
+      </form>
+      <h3 style="margin-top:16px">Histórico de status</h3>
+      <ul class="hist">
+        <li><strong>03/12/2026</strong> · Confirmado</li>
+        <li><strong>01/12/2026</strong> · Aguardando sinal (criado)</li>
+      </ul>
+    </section>
+  </div>
+
+  <section class="card" aria-labelledby="h-wa">
+    <h2 id="h-wa">Mensagem por WhatsApp</h2>
+    <p class="muted">O sistema não envia nada sozinho: abre o WhatsApp com o texto pronto e você toca em enviar.</p>
+    <p class="label">Prévia do texto (modelo editável nas configurações)</p>
+    <p class="preview">Oi, Mariana! Seu ensaio gestante está confirmado para segunda, 07/12, às 09:00, no Estúdio Exemplo. Qualquer dúvida, é só chamar!</p>
+    <div class="actions">
+      <a class="btn" href="#">Confirmar ensaio</a>
+      <a class="btn btn-secondary" href="#">Lembrar</a>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="h-wa2">
+    <h2 id="h-wa2">Aviso de dado faltando (exemplo)</h2>
+    <div class="alert alert-warn" role="alert">
+      <strong>Falta uma informação para montar a mensagem.</strong>
+      O modelo usa o endereço, mas este ensaio externo ainda não tem endereço.
+      <div class="actions" style="margin-top:8px"><a class="btn btn-secondary" href="ensaio-novo-conflito.html">Preencher endereço</a><a class="btn btn-danger" href="#">Abrir mesmo assim</a></div>
+    </div>
+  </section>
+</main>
+</div>
+</div>
+</body>
+</html>

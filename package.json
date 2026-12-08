@@ -1,0 +1,22 @@
+{
+  "name": "app-fotografos",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "description": "Sistema de gestao para fotografos - Fase 1 (local). Projeto independente da plataforma.",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node src/adaptadores/local/servidor.ts",
+    "semente": "node src/adaptadores/local/semente.ts",
+    "test": "node --test --test-reporter=spec \"test/**/*.test.ts\"",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "0.6.2"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2"
+  }
+}

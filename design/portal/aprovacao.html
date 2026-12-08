@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F2F2F2">
+<meta name="color-scheme" content="light dark">
+<title>Aprovar seleção - Portal da cliente - Primeira Luz</title>
+<link rel="stylesheet" href="../sistema/prototipo/tokens.css">
+<link rel="stylesheet" href="../sistema/prototipo/componentes.css">
+<link rel="stylesheet" href="../sistema/prototipo/telas.css">
+<link rel="stylesheet" href="portal.css">
+<script src="../sistema/prototipo/interacoes.js" defer></script>
+</head>
+<body>
+<script src="../sistema/prototipo/icones.js"></script>
+<a class="skip" href="#main">Ir para o conteúdo</a>
+
+<div class="p-app">
+  <header class="p-topo">
+    <a class="p-marca" href="index.html" translate="no">Estúdio-Piloto</a>
+    <div class="p-util">
+      <a class="btn btn-ghost btn-icon com-contagem" href="notificacoes.html" aria-label="Notificações, 2 novas"><svg class="ico" aria-hidden="true"><use href="#i-bell"/></svg><span class="contagem" aria-hidden="true">2</span></a>
+      <button type="button" class="btn btn-ghost p-sair-btn" data-aviso="Você saiu do portal (exemplo). Na versão real, voltaria à tela de entrada."><svg class="ico" aria-hidden="true"><use href="#i-exit"/></svg><span class="p-sair">Sair</span></button>
+    </div>
+    <nav class="p-nav" aria-label="Portal da cliente">
+      <ul>
+        <li><a href="index.html"><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg><span>Meu ensaio</span></a></li>
+        <li><a href="galeria.html" aria-current="page"><svg class="ico" aria-hidden="true"><use href="#i-img"/></svg><span>Escolher fotos</span></a></li>
+        <li><a href="entregas.html"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg><span>Entregas</span></a></li>
+        <li><a href="pagamentos.html"><svg class="ico" aria-hidden="true"><use href="#i-wallet"/></svg><span>Pagamentos</span></a></li>
+        <li><a href="dados.html"><svg class="ico" aria-hidden="true"><use href="#i-user"/></svg><span>Meus dados</span></a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="main">
+  <main id="main" class="wrap">
+
+    <header class="topo rev">
+      <div>
+        <p class="eyebrow">Escolher fotos, passo final</p>
+        <h1 class="display">Aprovar minha escolha</h1>
+        <p class="lead">Confira as fotos que vão para a edição. Para tirar uma, toque no coração dela.</p>
+      </div>
+    </header>
+
+    <form id="selecao" data-meta="8" data-demo action="#" novalidate>
+      <section class="card luz" aria-labelledby="sel-texto">
+        <h2 class="eyebrow">Resumo</h2>
+        <p id="sel-texto" class="t-1" role="status">8 de 8 fotos escolhidas</p>
+        <progress id="sel-prog" class="barra" max="8" value="8" aria-label="Progresso da escolha"></progress>
+        <p id="sel-dica" class="muted bloco" role="status">Escolha completa. Revise e aprove para o estúdio começar a edição.</p>
+      </section>
+
+      <div class="galeria-wrap bloco">
+        <div class="galeria compacta protegida" data-protegida data-marca="MARIANA SOUZA">
+          <figure class="quadro"><div class="foto f1" role="img" aria-label="Foto 1"></div><figcaption><span class="n">01</span><button type="button" class="fav" aria-pressed="true" aria-label="Manter foto 1 na escolha"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg></button></figcaption></figure>
+          <figure class="quadro"><div class="foto f2" role="img" aria-label="Foto 2"></div><figcaption><span class="n">02</span><button type="button" class="fav" aria-pressed="true" aria-label="Manter foto 2 na escolha"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg></button></figcaption></figure>
+          <figure class="quadro"><div class="foto f3" role="img" aria-label="Foto 3"></div><figcaption><span class="n">03</span><button type="button" class="fav" aria-pressed="true" aria-label="Manter foto 3 na escolha"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg></button></figcaption></figure>
+          <figure class="quadro"><div class="foto f4" role="img" aria-label="Foto 4"></div><figcaption><span class="n">04</span><button type="button" class="fav" aria-pressed="true" aria-label="Manter foto 4 na escolha"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg></button></figcaption></figure>
+          <figure class="quadro"><div class="foto f5" role="img" aria-label="Foto 5"></div><figcaption><span class="n">05</span><button type="button" class="fav" aria-pressed="true" aria-label="Manter foto 5 na escolha"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg></button></figcaption></figure>
+          <figure class="quadro"><div class="foto f3" role="img" aria-label="Foto 7"></div><figcaption><span class="n">07</span><button type="button" class="fav" aria-pressed="true" aria-label="Manter foto 7 na escolha"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg></button></figcaption></figure>
+          <figure class="quadro"><div class="foto f1" role="img" aria-label="Foto 8"></div><figcaption><span class="n">08</span><button type="button" class="fav" aria-pressed="true" aria-label="Manter foto 8 na escolha"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg></button></figcaption></figure>
+          <figure class="quadro"><div class="foto f2" role="img" aria-label="Foto 10"></div><figcaption><span class="n">10</span><button type="button" class="fav" aria-pressed="true" aria-label="Manter foto 10 na escolha"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg></button></figcaption></figure>
+        </div>
+      </div>
+
+      <section class="card bloco" aria-labelledby="h-ciente">
+        <h2 id="h-ciente">Antes de aprovar</h2>
+        <p class="muted bloco">Depois de aprovar, o estúdio começa a editar. Para trocar uma foto depois, será preciso falar com o estúdio.</p>
+        <div class="campo">
+          <label class="escolha"><input type="checkbox" id="c-ciente" name="ciente" required data-erro="c-ciente-erro" aria-describedby="c-ciente-erro">Conferi as fotos e quero aprovar esta escolha</label>
+          <span id="c-ciente-erro" class="erro" role="alert" hidden><svg class="ico" aria-hidden="true"><use href="#i-err"/></svg>Erro: marque a confirmação para aprovar.</span>
+        </div>
+        <div class="campo">
+          <label for="a-obs">Recado para o estúdio (opcional)</label>
+          <textarea id="a-obs" name="obs" placeholder="Ex.: gostaria de um tom mais quente na foto 3…"></textarea>
+        </div>
+        <div id="a-ok" class="alerta alerta-ok" role="status" data-ok hidden>
+          <svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>
+          <div><strong>Sucesso: escolha aprovada.</strong>O estúdio foi avisado e começa a edição. Você recebe um aviso aqui quando as fotos estiverem prontas. <a class="link-bloco" href="index.html">Voltar ao início</a></div>
+        </div>
+        <div class="acoes bloco">
+          <button type="submit" class="btn btn-primary" data-exige-meta aria-disabled="false">Aprovar minha escolha</button>
+          <a class="btn" href="galeria.html">Voltar e ajustar</a>
+        </div>
+      </section>
+    </form>
+
+    <div class="rodape-proto">
+      <p>Protótipo com dados de exemplo. Aprovar não envia nada.</p>
+    </div>
+
+  </main>
+  </div>
+</div>
+
+<div id="aviso" class="alerta alerta-ok aviso-flut" role="status" hidden>
+  <svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>
+  <div id="aviso-txt"></div>
+  <button type="button" class="btn btn-ghost btn-sm" data-fechar-aviso>Fechar</button>
+</div>
+</body>
+</html>

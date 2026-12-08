@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clientes - Estúdio Exemplo (protótipo E1)</title>
+<link rel="stylesheet" href="assets/e1.css">
+</head>
+<body>
+<a class="skip" href="#main">Ir para o conteúdo</a>
+<div class="app">
+<nav class="nav" aria-label="Principal">
+  <p class="brand">Estúdio Exemplo</p>
+  <ul>
+    <li><a href="inicio.html">Início</a></li>
+    <li><a href="agenda-dia.html">Agenda</a></li>
+    <li><a href="clientes.html" aria-current="page">Clientes</a></li>
+    <li class="soon">Financeiro (em breve)</li>
+    <li class="soon">Galerias (em breve)</li>
+    <li><a href="login.html">Sair</a></li>
+  </ul>
+</nav>
+<div class="content">
+<header class="top"><p class="studio">Estúdio Exemplo</p><a class="btn" href="cliente-novo.html">+ Nova cliente</a></header>
+<main id="main">
+  <h1>Clientes</h1>
+
+  <form class="card" role="search" aria-label="Buscar e filtrar clientes" action="clientes.html" method="get">
+    <div class="field">
+      <label for="busca">Buscar por nome ou parte do WhatsApp</label>
+      <input id="busca" name="q" type="search" autocomplete="off" value="">
+    </div>
+    <details open>
+      <summary>Filtros</summary>
+      <div class="grid-2" style="margin-top:8px">
+        <div class="field">
+          <label for="f-tipo">Tipo de ensaio</label>
+          <select id="f-tipo" name="tipo">
+            <option value="" selected>Todos os tipos</option>
+            <option>Gestante</option>
+            <option>Recém-nascido</option>
+            <option>Família</option>
+            <option>Datas comemorativas</option>
+            <option>Outro</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-agenda">Agenda especial</label>
+          <select id="f-agenda" name="agenda-especial" disabled aria-describedby="f-agenda-dica">
+            <option>Todas</option>
+          </select>
+          <span id="f-agenda-dica" class="hint">Disponível em breve. Agenda especial é um recurso opcional que você poderá criar mais adiante.</span>
+        </div>
+      </div>
+    </details>
+    <div class="actions" style="margin-top:8px">
+      <button class="btn" type="submit">Buscar</button>
+      <a class="btn btn-secondary" href="clientes.html">Limpar filtros</a>
+    </div>
+  </form>
+
+  <section aria-labelledby="h-lista" class="card">
+    <h2 id="h-lista">8 clientes <span class="muted small">(exemplo; a meta é buscar em até 1 s com 500)</span></h2>
+    <div class="list-head" aria-hidden="true"><span>Nome e WhatsApp</span><span>Tipo de ensaio</span><span>Próximo ensaio</span><span></span></div>
+    <ul class="list">
+      <li><a class="row row-client" href="cliente-ficha.html"><span><strong>Mariana Souza</strong><br><span class="muted">(11) 90000-0101</span></span><span>Gestante</span><span>07/12, 09:00</span><span class="muted" aria-hidden="true">Abrir ›</span></a></li>
+      <li><a class="row row-client" href="cliente-ficha.html"><span><strong>Camila Ribeiro</strong><br><span class="muted">(11) 90000-0102</span></span><span>Recém-nascido</span><span>07/12, 11:00</span><span class="muted" aria-hidden="true">Abrir ›</span></a></li>
+      <li><a class="row row-client" href="cliente-ficha.html"><span><strong>Família Andrade</strong><br><span class="muted">(11) 90000-0103</span></span><span>Família</span><span>07/12, 15:30</span><span class="muted" aria-hidden="true">Abrir ›</span></a></li>
+      <li><a class="row row-client" href="cliente-ficha.html"><span><strong>Patrícia Lima</strong><br><span class="muted">(11) 90000-0104</span></span><span>Gestante</span><span>08/12, 10:00</span><span class="muted" aria-hidden="true">Abrir ›</span></a></li>
+      <li><a class="row row-client" href="cliente-ficha.html"><span><strong>Beatriz Nogueira</strong><br><span class="muted">(11) 90000-0105</span></span><span>Família</span><span>10/12, 08:30</span><span class="muted" aria-hidden="true">Abrir ›</span></a></li>
+      <li><a class="row row-client" href="cliente-ficha.html"><span><strong>Renata Carvalho</strong><br><span class="muted">(11) 90000-0106</span></span><span>Datas comemorativas</span><span>10/12, 11:00</span><span class="muted" aria-hidden="true">Abrir ›</span></a></li>
+      <li><a class="row row-client" href="cliente-ficha.html"><span><strong>Juliana Teixeira</strong><br><span class="muted">(11) 90000-0107</span></span><span>Recém-nascido</span><span>11/12, 14:00</span><span class="muted" aria-hidden="true">Abrir ›</span></a></li>
+      <li><a class="row row-client" href="cliente-ficha.html"><span><strong>Aline Barros</strong><br><span class="muted">(11) 90000-0108</span></span><span>Gestante</span><span>12/12, 09:00</span><span class="muted" aria-hidden="true">Abrir ›</span></a></li>
+    </ul>
+  </section>
+  <p><a href="clientes-sem-resultado.html">Ver o estado "sem resultados"</a></p>
+</main>
+</div>
+</div>
+</body>
+</html>
