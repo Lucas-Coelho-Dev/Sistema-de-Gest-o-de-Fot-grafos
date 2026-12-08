@@ -26,7 +26,7 @@ test("licencas guardadas junto: OFL 1.1 das fontes e MIT do Phosphor", () => {
 });
 
 test("fontes: woff2 valido, MIME font/woff2, cache publico, nosniff", async () => {
-  for (const n of ["InstrumentSans-Variable", "InstrumentSerif-Regular", "InstrumentSerif-Italic"]) {
+  for (const n of ["InstrumentSans-Variable", "InstrumentSerif-Regular"]) {
     const r = await pedir(`/assets/fontes/${n}.woff2`);
     assert.equal(r.status, 200, n);
     assert.equal(r.headers.get("content-type"), "font/woff2");

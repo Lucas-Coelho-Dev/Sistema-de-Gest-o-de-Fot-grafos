@@ -52,6 +52,12 @@ test("estudio A nao abre dado do estudio B: mesma recusa que um id inexistente, 
   // a recusa de B e identica a de um id que nao existe (nao revela que o dado existe em outro estudio)
   expect(recusas["ficha-de-B"].corpo.replace(b.cliente, "ID")).toBe(recusas["cliente-inexistente"].corpo.replace(`/clientes/${UUID_INEXISTENTE}`, "ID"));
   expect(recusas["ensaio-de-B"].status).toBe(recusas["ensaio-inexistente"].status);
+  // o corpo tambem: igual ao de um id inexistente e sem nenhum dado de B (id do ensaio, id e nome do cliente)
+  const idEnsaioB = b.ensaio.split("/").pop() ?? b.ensaio;
+  expect(recusas["ensaio-de-B"].corpo.replace(b.ensaio, "ID")).toBe(recusas["ensaio-inexistente"].corpo.replace(`/ensaios/${UUID_INEXISTENTE}`, "ID"));
+  expect(recusas["ensaio-de-B"].corpo, "o corpo da recusa nao pode citar o ensaio de B").not.toContain(idEnsaioB);
+  expect(recusas["ensaio-de-B"].corpo, "o corpo da recusa nao pode citar o cliente de B").not.toContain(b.nomeCliente);
+  expect(recusas["ensaio-de-B"].corpo, "o corpo da recusa nao pode citar o id do cliente de B").not.toContain(b.cliente.split("/").pop() ?? b.cliente);
 
   // na tela tambem: a pagina aberta pelo navegador mostra a recusa
   const resp = await page.goto(b.cliente);

@@ -35,7 +35,8 @@ export function temaDoPedido(request: Request): Tema {
 export function caminhoInterno(valor: unknown): string | null {
   if (typeof valor !== "string" || valor.length === 0 || valor.length > 300) return null;
   if (!/^\/(?![\/\\])/.test(valor)) return null;
-  if (/[\u0000-\u0020\u007f-\u009f\\]/.test(valor)) return null;
+  // so ASCII imprimivel: Headers lanca erro com caractere acima de U+00FF (daria 400); controles, espacos e barra invertida tambem recusados
+  if (/[^\u0021-\u007e]|\\/.test(valor)) return null;
   if (/^\/preferencias\/tema(?:[?#]|$)/.test(valor)) return null;
   return valor;
 }

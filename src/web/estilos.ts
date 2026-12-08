@@ -149,7 +149,7 @@ select:disabled,input:disabled,textarea:disabled{color:var(--tx-dis);background:
 .error-msg::before{content:"Erro: ";font-weight:700}
 .choice{display:flex;align-items:center;gap:var(--s-3);min-height:var(--tap);padding:var(--s-1) 0}
 .choice input{width:22px;height:22px;flex:none;accent-color:var(--acc);margin:0}
-.choice label{margin:0;font-weight:400;flex:1;padding:var(--s-2) 0;font-size:var(--t-md)}
+.choice label{margin:0;font-weight:400;flex:1;padding:var(--s-2) 0;font-size:var(--t-md);min-height:var(--tap);display:flex;align-items:center}
 fieldset{border:1px solid var(--line);border-radius:var(--r-2);padding:var(--s-3) var(--s-4);margin:0 0 var(--s-4);min-width:0}
 legend{font:500 var(--t-sm)/1.3 var(--f-ui);padding:0 var(--s-2)}
 
@@ -217,7 +217,7 @@ a.row:hover{background:var(--bg-2)}
 .mini:hover{background:var(--bg-2)}
 .mini b{display:block}
 .mini-ext,.slot .ev-ext{border-left-style:dashed}
-.week h3 a{color:inherit;text-decoration:none}
+.week h3 a{display:inline-flex;align-items:center;min-height:var(--tap);color:inherit;text-decoration:none}
 .week h3 a:hover,.week h3 a:focus-visible{text-decoration:underline}
 /* agenda: mes */
 .month{width:100%;border-collapse:separate;border-spacing:2px;table-layout:fixed;background:transparent}
@@ -250,7 +250,8 @@ a.row:hover{background:var(--bg-2)}
 dl.kv{display:grid;grid-template-columns:1fr;gap:2px var(--s-4);margin:0}
 dl.kv dt{font:600 var(--t-sm)/1.4 var(--f-ui);color:var(--tx-2)}
 dl.kv dd{margin:0 0 var(--s-2)}
-@media (min-width:600px){dl.kv{grid-template-columns:200px 1fr}dl.kv dd{margin:0 0 6px}}
+dl.kv dd a{display:inline-flex;align-items:center;min-height:var(--tap)}
+@media (min-width:600px){dl.kv{grid-template-columns:fit-content(min(200px,40%)) minmax(0,1fr)}dl.kv dd{margin:0 0 6px}}
 details>summary{min-height:var(--tap);display:flex;align-items:center;cursor:pointer;font-weight:600;color:var(--tx-1)}
 .preview{background:var(--bg-0);border:1px dashed var(--line-ui);border-radius:var(--r-2);padding:var(--s-3);white-space:pre-line}
 .note{font-size:var(--t-sm);color:var(--tx-3)}

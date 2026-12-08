@@ -25,7 +25,6 @@ export const REGISTRO_ROTAS: readonly EntradaRota[] = [
   { id: "css", grupo: "estatica", padrao: /^\/assets\/app\.css$/ },
   { id: "fonte-sans", grupo: "estatica", padrao: /^\/assets\/fontes\/InstrumentSans-Variable\.woff2$/ },
   { id: "fonte-serif", grupo: "estatica", padrao: /^\/assets\/fontes\/InstrumentSerif-Regular\.woff2$/ },
-  { id: "fonte-serif-it", grupo: "estatica", padrao: /^\/assets\/fontes\/InstrumentSerif-Italic\.woff2$/ },
   { id: "icones", grupo: "estatica", padrao: /^\/assets\/icones\.svg$/ },
   { id: "exemplo", grupo: "estatica", padrao: /^\/exemplo$/ },
   // Landing publica (TSK-0043): sem sessao, sem dados, sem formulario. "/" continua sendo do login/redirecionamento ao painel.

@@ -174,11 +174,6 @@ ${wa(MSG_WHATSAPP.planos, "btn")}${temWa ? html`<p class="cta-priv">O botão abr
 <section class="sec" id="prova-social" aria-labelledby="t-prova"><div class="wrap">
 <div class="sec-cab"><span class="kicker">Prova social</span><h2 id="t-prova">Quem está testando com a gente</h2>
 <p class="lead">A Primeira Luz está em teste com um estúdio-piloto de gestante, recém-nascido, família e datas comemorativas. O produto parte da rotina de quem fotografa, e queremos ouvir mais gente do ramo.</p></div>
-<div class="grade grade-3">
-<div class="cartao cartao-tracejado"><h3>Espaço reservado</h3><p>Depoimento do estúdio-piloto, só se houver vontade e autorização por escrito.</p></div>
-<div class="cartao cartao-tracejado"><h3>Espaço reservado</h3><p>Depoimentos de outras fotógrafas, quando existirem.</p></div>
-<div class="cartao cartao-tracejado"><h3>Espaço reservado</h3><p>Dados reais do piloto, só quando existirem e forem verificáveis.</p></div>
-</div>
 </div></section>
 
 <section class="sec sec-claro" id="perguntas" aria-labelledby="t-faq"><div class="wrap">

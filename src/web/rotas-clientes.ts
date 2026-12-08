@@ -76,7 +76,7 @@ function ficha(s: SessaoAtiva, c: Cliente, salvo: boolean, saude: DadosSaude, co
     conteudo: html`<h1>${c.nome}</h1>
 ${salvo ? alerta("ok", MSG.salvoComSucesso) : ""}
 ${c.arquivado_em ? alerta("warn", "Esta cliente está arquivada.", " Ela não aparece na lista de clientes, mas nada foi apagado.") : ""}
-<div class="actions">${c.arquivado_em ? "" : html`<a class="btn" href="/ensaios/novo?cliente=${c.id}">Agendar ensaio</a>`}<a class="btn btn-secondary" href="/clientes/${c.id}/editar">Editar</a>${c.arquivado_em ? "" : html`<a class="btn btn-danger" href="/clientes/${c.id}/arquivar">Arquivar cliente</a>`}<a class="btn btn-secondary" href="/clientes">Voltar à lista</a></div>
+<div class="actions">${c.arquivado_em ? "" : html`<a class="btn" href="/ensaios/novo?cliente=${c.id}">Agendar ensaio</a>`}<a class="btn btn-secondary" href="/clientes/${c.id}/editar">Editar</a>${c.arquivado_em ? "" : html`<a class="btn btn-danger" href="/clientes/${c.id}/arquivar">Arquivar cliente</a>`}</div>
 <section class="card" aria-labelledby="h-contato"><h2 id="h-contato">Contato e dados gerais</h2>
 <dl class="kv">${linha("WhatsApp", formatarWhatsapp(c.whatsapp))}${linha("E-mail", c.email)}${linha("Tipo de ensaio", rotuloTipo(c.tipo_ensaio))}${linha("Como conheceu", c.como_conheceu)}${linha("Responsáveis", c.responsaveis)}${linha("Observações", c.observacoes)}</dl></section>
 <section class="card" aria-labelledby="h-sens"><h2 id="h-sens">Dados sensíveis <span class="sens">Dado sensível</span></h2>

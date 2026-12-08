@@ -1,0 +1,119 @@
+{
+ "landing": [
+  {
+   "seletor": "div.wrap > a.marca",
+   "texto": "Primeira Luz",
+   "w": 114,
+   "h": 26
+  },
+  {
+   "seletor": "div > a.marca",
+   "texto": "Primeira Luz",
+   "w": 114,
+   "h": 26
+  }
+ ],
+ "login": [],
+ "inicio": [],
+ "clientes": [],
+ "clientes-novo": [],
+ "ficha": [],
+ "saude": [],
+ "consentimentos": [
+  {
+   "seletor": "div.choice > input#a1",
+   "texto": "sim",
+   "w": 22,
+   "h": 22
+  },
+  {
+   "seletor": "div.choice > input#a2",
+   "texto": "nao",
+   "w": 22,
+   "h": 22
+  },
+  {
+   "seletor": "div.choice > input#b1",
+   "texto": "sim",
+   "w": 22,
+   "h": 22
+  },
+  {
+   "seletor": "div.choice > input#b2",
+   "texto": "nao",
+   "w": 22,
+   "h": 22
+  }
+ ],
+ "ensaio": [
+  {
+   "seletor": "dd > a",
+   "texto": "Ana Amostra 081",
+   "w": 36,
+   "h": 94
+  }
+ ],
+ "ensaio-novo": [
+  {
+   "seletor": "div.choice > input#l1",
+   "texto": "estudio",
+   "w": 22,
+   "h": 22
+  },
+  {
+   "seletor": "div.choice > input#l2",
+   "texto": "externo",
+   "w": 22,
+   "h": 22
+  }
+ ],
+ "agenda-dia": [],
+ "agenda-semana": [
+  {
+   "seletor": "h3 > a",
+   "texto": "Seg 07/12",
+   "w": 71,
+   "h": 20
+  },
+  {
+   "seletor": "h3 > a",
+   "texto": "Ter 08/12 (hoje)",
+   "w": 117,
+   "h": 20
+  },
+  {
+   "seletor": "h3 > a",
+   "texto": "Qua 09/12",
+   "w": 76,
+   "h": 20
+  },
+  {
+   "seletor": "h3 > a",
+   "texto": "Qui 10/12",
+   "w": 67,
+   "h": 20
+  },
+  {
+   "seletor": "h3 > a",
+   "texto": "Sex 11/12",
+   "w": 65,
+   "h": 20
+  },
+  {
+   "seletor": "h3 > a",
+   "texto": "Sáb 12/12",
+   "w": 69,
+   "h": 20
+  },
+  {
+   "seletor": "h3 > a",
+   "texto": "Dom 13/12",
+   "w": 76,
+   "h": 20
+  }
+ ],
+ "agenda-mes": [],
+ "mensagem": [],
+ "historico": [],
+ "configuracoes": []
+}

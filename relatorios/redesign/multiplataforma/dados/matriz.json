@@ -698,16 +698,16 @@
     }
   },
   "alvosPequenos": {
-    "android-360": 16,
-    "desktop-chrome-1440": 16,
-    "desktop-safari-1440": 16,
-    "ipad-820": 15,
-    "ipad-mini-768": 16,
-    "iphone-13-390": 16,
-    "iphone-se-375": 16,
-    "notebook-1280": 16,
-    "pixel-7-412": 16,
-    "tablet-android-800": 15
+    "android-360": 6,
+    "desktop-chrome-1440": 6,
+    "desktop-safari-1440": 6,
+    "ipad-820": 6,
+    "ipad-mini-768": 6,
+    "iphone-13-390": 6,
+    "iphone-se-375": 6,
+    "notebook-1280": 6,
+    "pixel-7-412": 6,
+    "tablet-android-800": 6
   },
   "errosPorPerfil": {
     "android-360": 0,

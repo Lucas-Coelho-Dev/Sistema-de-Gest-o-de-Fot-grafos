@@ -44,7 +44,6 @@ export const TRATADORES_ESTATICOS: Record<string, (url: URL, config: Configuraca
   css: () => new Response(CSS_APP, { status: 200, headers: CABECALHOS_CSS }),
   "fonte-sans": respFonte("InstrumentSans-Variable"),
   "fonte-serif": respFonte("InstrumentSerif-Regular"),
-  "fonte-serif-it": respFonte("InstrumentSerif-Italic"),
   icones: () => new Response(SPRITE_ICONES, { status: 200, headers: CABECALHOS_ICONES }),
   exemplo: () => new Response(paginaExemplo(), { status: 200, headers: CABECALHOS_HTML }),
   apresentacao: (_url, config) => new Response(paginaLanding(config.whatsappContato), { status: 200, headers: CABECALHOS_HTML }),

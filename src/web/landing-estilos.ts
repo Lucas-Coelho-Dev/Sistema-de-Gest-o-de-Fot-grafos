@@ -64,7 +64,7 @@ img{display:block;max-width:100%;height:auto}
 /* navbar */
 .nav{position:sticky;top:0;z-index:40;background:var(--nav-vidro);border-bottom:1px solid var(--line);padding-top:var(--sa-t);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .nav-in{display:flex;align-items:center;gap:var(--s-3);min-height:64px}
-.marca{font:400 1.625rem/1 var(--f-display);text-decoration:none;color:var(--tx-1);margin-right:auto;white-space:nowrap}
+.marca{display:inline-flex;align-items:center;min-height:44px;font:400 1.625rem/1 var(--f-display);text-decoration:none;color:var(--tx-1);margin-right:auto;white-space:nowrap}
 .nav-links{display:none}
 .nav-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 var(--s-3);text-decoration:none;color:var(--tx-2);font-size:.9375rem;border-radius:var(--r-2)}
 .nav-links a:hover{color:var(--tx-1);background:var(--bg-2)}
@@ -118,7 +118,6 @@ img{display:block;max-width:100%;height:auto}
 .cartao .ico{width:28px;height:28px;margin-bottom:var(--s-4);color:var(--tx-1)}
 .cartao h3{margin-bottom:var(--s-2)}
 .cartao p{color:var(--tx-2)}
-.cartao-tracejado{background:transparent;border-style:dashed;border-color:var(--line-ui)}
 .chip{display:inline-block;margin-left:var(--s-2);padding:2px 10px;border-radius:999px;border:1px solid var(--line-ui);font:600 .75rem/1.5 var(--f-ui);vertical-align:middle;white-space:nowrap;color:var(--tx-2)}
 .chip-teste{border-color:var(--ok);color:var(--ok)}
 .recurso h3{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-1) 0}
@@ -158,7 +157,7 @@ img{display:block;max-width:100%;height:auto}
 .rodape{padding:var(--s-7) 0 calc(var(--s-7) + var(--sa-b));border-top:1px solid var(--line)}
 .rodape-grade{display:grid;gap:var(--s-6)}
 @media (min-width:768px){.rodape-grade{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}}
-.rodape .marca{display:inline-block;margin-bottom:var(--s-3)}
+.rodape .marca{display:inline-flex;margin-bottom:var(--s-3)}
 .rodape-links{display:flex;flex-wrap:wrap;gap:var(--s-1) var(--s-4)}
 .rodape-links a{display:inline-flex;align-items:center;min-height:44px}
 .rodape small{display:block;color:var(--tx-2);margin-top:var(--s-4)}

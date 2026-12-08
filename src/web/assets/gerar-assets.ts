@@ -3,7 +3,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const AQUI = import.meta.dirname;
-export const FONTES = ["InstrumentSans-Variable", "InstrumentSerif-Regular", "InstrumentSerif-Italic"] as const;
+export const FONTES = ["InstrumentSans-Variable", "InstrumentSerif-Regular"] as const;
 /** id no sprite -> arquivo Phosphor Light */
 export const ICONES: Record<string, string> = {
   inicio: "house", agenda: "calendar-blank", clientes: "users", financeiro: "currency-circle-dollar", galerias: "images",

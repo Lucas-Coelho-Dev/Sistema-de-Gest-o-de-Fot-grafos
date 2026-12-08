@@ -55,7 +55,7 @@ test("o CSS do painel e o da landing trazem os dois temas e o automatico por pre
 // ---- cookie e redirecionamento ----
 test("caminhoInterno aceita so caminho interno simples", () => {
   for (const ok of ["/", "/inicio", "/clientes?q=ana", "/apresentacao"]) assert.equal(caminhoInterno(ok), ok);
-  for (const ruim of ["//evil.com", "/\\evil.com", "https://evil.com", "http://127.0.0.1:4320/", "evil.com", "", "javascript:alert(1)", "/a\\b", "/a b", "/a\nb", "/\tevil", "/preferencias/tema", "/".padEnd(400, "a"), null, undefined, 3]) {
+  for (const ruim of ["//evil.com", "/\\evil.com", "https://evil.com", "http://127.0.0.1:4320/", "evil.com", "", "javascript:alert(1)", "/a\\b", "/a b", "/á", "/ensaios?q=João", "/Ā", "/☃", "/a\nb", "/\tevil", "/preferencias/tema", "/".padEnd(400, "a"), null, undefined, 3]) {
     assert.equal(caminhoInterno(ruim as string), null, String(ruim));
   }
 });
@@ -93,7 +93,7 @@ test("valor fora da lista e ignorado: nenhum cookie gravado", async () => {
 
 test("redirecionamento externo e recusado: cai na tela de origem (Referer) ou na raiz", async () => {
   const app = await montarApp();
-  for (const v of ["https://evil.com", "//evil.com", "/\\evil.com", "http://127.0.0.1:4320/x", "javascript:alert(1)"]) {
+  for (const v of ["https://evil.com", "//evil.com", "/\\evil.com", "http://127.0.0.1:4320/x", "javascript:alert(1)", "/clientes?q=João☃", "/Ā"]) {
     const r = await app.pedir("/preferencias/tema", { metodo: "POST", campos: { tema: "escuro", voltar: v } });
     assert.equal(r.status, 303);
     assert.equal(r.headers.get("location"), "/", v);

@@ -85,3 +85,39 @@ export function vigiarErros(page: Page): string[] {
   page.on("request", (r) => { if (!/^(http:\/\/127\.0\.0\.1:4331|data:|blob:|about:)/.test(r.url())) erros.push(`requisicao externa: ${r.url()}`); });
   return erros;
 }
+
+export interface AlvoPequeno { seletor: string; texto: string; w: number; h: number }
+
+/**
+ * Alvos interativos visiveis com largura ou altura < 44 px (TSK-0048).
+ * Excecoes justificadas (WCAG 2.5.8): link dentro de texto corrido (p, .prosa, li.texto, small);
+ * caixa de marcar/opcao (22 px) cujo rotulo associado (que tambem marca a opcao ao tocar) tem >= 44 px; elementos fora da tela (skip-link).
+ * Os <details> sao abertos antes para medir os itens do menu "Mais".
+ */
+export async function alvosPequenos(page: Page, minimo = 44): Promise<AlvoPequeno[]> {
+  await page.evaluate(() => document.querySelectorAll("details").forEach((d) => ((d as HTMLDetailsElement).open = true)));
+  return page.evaluate((min) => {
+    const sel = "a[href], button, input:not([type=hidden]), select, textarea, summary, [role=button]";
+    const descrever = (e: Element) => {
+      const cls = (e.getAttribute("class") || "").trim().split(/\s+/).filter(Boolean).slice(0, 2).map((c) => "." + c).join("");
+      const id = e.id ? "#" + e.id : "";
+      const pai = e.parentElement ? e.parentElement.tagName.toLowerCase() + (e.parentElement.getAttribute("class") || "").trim().split(/\s+/).filter(Boolean).slice(0, 1).map((c) => "." + c).join("") : "";
+      return `${pai} > ${e.tagName.toLowerCase()}${id}${cls}`;
+    };
+    const lista: { seletor: string; texto: string; w: number; h: number }[] = [];
+    for (const e of document.querySelectorAll(sel)) {
+      const b = e.getBoundingClientRect(); const cs = getComputedStyle(e);
+      if (b.width <= 0 || b.height <= 0 || cs.visibility === "hidden" || cs.display === "none") continue;
+      if (b.right <= 0 || b.left < -1000) continue; // skip-link fora da tela
+      if (e.matches("a") && e.closest("p, .prosa, li.texto, small")) continue; // excecao: link em texto corrido
+      if (e.matches("input[type=checkbox], input[type=radio]")) { // controle equivalente: o rotulo associado (clicavel) e o alvo
+        const rot = (e as HTMLInputElement).labels?.[0];
+        if (rot) { const l = rot.getBoundingClientRect(); if (l.width >= min && l.height >= min) continue; }
+      }
+      if (b.width < min - 0.5 || b.height < min - 0.5) {
+        lista.push({ seletor: descrever(e), texto: (e.textContent || (e as HTMLInputElement).value || e.getAttribute("aria-label") || "").trim().replace(/\s+/g, " ").slice(0, 30), w: Math.round(b.width), h: Math.round(b.height) });
+      }
+    }
+    return lista;
+  }, minimo);
+}
