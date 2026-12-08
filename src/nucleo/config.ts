@@ -1,5 +1,7 @@
 import type { Autenticacao } from "./autenticacao.ts";
 import type { Banco } from "./banco.ts";
+import type { ArmazenamentoObjetos } from "./armazenamento.ts";
+import type { ChavesLinks } from "./links-assinados.ts";
 
 // Configuracao do nucleo. Somente APIs Web: proibido importar modulos do Node aqui.
 export const HOST_PADRAO = "127.0.0.1";
@@ -16,6 +18,8 @@ export interface Configuracao {
   cookieSeguro?: boolean;
   /** Numero do WhatsApp de contato da landing (so digitos, 10 a 15; vem da variavel WHATSAPP_CONTATO no adaptador). Vazio ou invalido: os botoes somem. */
   whatsappContato?: string;
+  /** Rota /arquivos/<token> (fotos): so existe quando informado (exige tambem `banco`). `agora` permite relogio simulado nos testes. */
+  arquivos?: { armazenamento: ArmazenamentoObjetos; chaves: ChavesLinks; agora?: () => Date };
   provas?: { ler(recurso: string): Promise<Uint8Array | null> };
 }
 

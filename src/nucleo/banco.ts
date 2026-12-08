@@ -3,8 +3,11 @@
 
 /** Papel sem privilegio (sem superusuario, sem BYPASSRLS) usado em TODA consulta de dados. */
 export const PAPEL_APP = "app_rls";
+/** Papel das rotas da cliente da galeria (sem login): so enxerga a propria galeria (RLS por estudio E galeria). */
+export const PAPEL_CLIENTE = "app_cliente";
 /** Configuracao de sessao lida pelas politicas RLS. */
 export const CONFIG_ESTUDIO = "app.estudio_id";
+export const CONFIG_GALERIA = "app.galeria_id";
 
 export interface ExecutorSql {
   /** UM comando por chamada, com parametros ($1, $2...); devolve as linhas. */
@@ -31,6 +34,11 @@ export interface Banco {
    * ANTES de chamar fn. Se fn lancar erro, a transacao e desfeita.
    */
   comEstudio<T>(estudioId: string, fn: (tx: ExecutorSql) => Promise<T>): Promise<T>;
+  /**
+   * Rotas da cliente: abre transacao, define app.estudio_id E app.galeria_id e so depois faz SET LOCAL ROLE app_cliente.
+   * Se o papel ou qualquer um dos dois GUCs mudar dentro da transacao, o proximo comando lanca erro e a transacao e desfeita.
+   */
+  comGaleria<T>(estudioId: string, galeriaId: string, fn: (tx: ExecutorSql) => Promise<T>): Promise<T>;
   /**
    * Transacao SEM estudio (estudio_id vazio: a RLS nao mostra nenhuma linha). Existe so para chamar as funcoes
    * SECURITY DEFINER do login (login_buscar, sessao_localizar), que ainda nao sabem o estudio. Mesmo papel app_rls.
@@ -132,25 +140,44 @@ function removerComentariosELiterais(sql: string): string {
   return saida;
 }
 
+export interface OpcoesProtecao {
+  /** Papel esperado em current_user apos cada comando (padrao: app_rls). */
+  papel?: string;
+  /** Valor esperado de app.galeria_id (so papel app_cliente; obrigatorio nele). */
+  galeriaId?: string;
+}
+
 /**
- * Envolve o executor bruto do adaptador; e o que o codigo de dados recebe em comEstudio.
+ * Envolve o executor bruto do adaptador; e o que o codigo de dados recebe em comEstudio/comGaleria.
  * Duas camadas: (1) lista de bloqueio por texto antes de enviar; (2) apos CADA comando, confere que
- * current_user continua app_rls e session_user nao mudou; se mudou, lanca erro (o adaptador desfaz a
- * transacao). Nenhuma das duas e a causa raiz (sessao superusuaria do PGlite): ver relatorios/seguranca-banco.md.
+ * current_user continua sendo o papel esperado (app_rls ou app_cliente), que session_user nao mudou e que
+ * app.estudio_id e app.galeria_id nao mudaram; se mudou, lanca erro (o adaptador desfaz a
+ * transacao). Nenhuma das duas e a causa raiz (sessao PGlite superusuaria): ver relatorios/seguranca-banco.md.
  */
-export function protegerExecutor(bruto: ExecutorSql, estudioId?: string): ExecutorSql {
+export function protegerExecutor(bruto: ExecutorSql, estudioId?: string, opcoes: OpcoesProtecao = {}): ExecutorSql {
+  const papelEsperado = opcoes.papel ?? PAPEL_APP;
+  if (papelEsperado !== PAPEL_APP && papelEsperado !== PAPEL_CLIENTE) throw new Error("papel esperado invalido");
+  if (papelEsperado === PAPEL_CLIENTE && (typeof opcoes.galeriaId !== "string" || opcoes.galeriaId === "")) {
+    throw new Error("galeriaId obrigatorio para o papel app_cliente");
+  }
   let sessaoInicial: string | undefined;
   let estudioEsperado: string | undefined = estudioId;
+  let galeriaEsperada: string | undefined = opcoes.galeriaId;
+  let galeriaFixada = opcoes.galeriaId !== undefined;
   async function conferir(): Promise<void> {
-    const [r] = await bruto.consultar<{ u: string; s: string; e: string | null }>(
-      "select current_user as u, session_user as s, current_setting('app.estudio_id', true) as e");
+    const [r] = await bruto.consultar<{ u: string; s: string; e: string | null; g: string | null }>(
+      "select current_user as u, session_user as s, current_setting('app.estudio_id', true) as e, current_setting('app.galeria_id', true) as g");
     sessaoInicial ??= r?.s;
     estudioEsperado ??= r?.e ?? undefined;
-    if (!r || r.u !== PAPEL_APP || r.s !== sessaoInicial) {
+    if (!galeriaFixada) { galeriaEsperada = r?.g ?? undefined; galeriaFixada = true; }
+    if (!r || r.u !== papelEsperado || r.s !== sessaoInicial) {
       throw new Error(`Violacao de isolamento: o papel da sessao mudou (current_user=${r?.u}); transacao abortada.`);
     }
     if ((r.e ?? undefined) !== estudioEsperado) {
       throw new Error("Violacao de isolamento: o estudio da sessao (app.estudio_id) mudou; transacao abortada.");
+    }
+    if ((r.g ?? undefined) !== galeriaEsperada) {
+      throw new Error("Violacao de isolamento: a galeria da sessao (app.galeria_id) mudou; transacao abortada.");
     }
   }
   return {
@@ -177,12 +204,26 @@ export function validarEstudioId(estudioId: unknown): string {
   return estudioId;
 }
 
+export function validarGaleriaId(galeriaId: unknown): string {
+  if (typeof galeriaId !== "string" || galeriaId.trim() === "" || galeriaId.length > 200) {
+    throw new Error("galeriaId obrigatorio (texto nao vazio)");
+  }
+  return galeriaId;
+}
+
 /** Comandos que todo adaptador deve executar, em ordem, no inicio de comEstudio. */
 export async function prepararSessaoDoEstudio(tx: ExecutorSql /* BRUTO: sem a trava */, estudioId: string): Promise<void> {
   // Ordem importa (RSK-0015): o estudio e definido ainda como superusuario; depois o papel perde o EXECUTE
   // de set_config (migracao 0004) e nao consegue mais trocar de estudio dentro de um comando.
   await tx.consultar("select set_config($1, $2, true)", [CONFIG_ESTUDIO, estudioId]);
   await tx.executar("set local role app_rls"); // literal fixo (= PAPEL_APP): exigido pelo teste estatico
+}
+
+/** Idem para a cliente: os DOIS GUCs sao definidos ainda como superusuario; so depois o papel muda para app_cliente. */
+export async function prepararSessaoDaGaleria(tx: ExecutorSql /* BRUTO: sem a trava */, estudioId: string, galeriaId: string): Promise<void> {
+  await tx.consultar("select set_config($1, $2, true)", [CONFIG_ESTUDIO, estudioId]);
+  await tx.consultar("select set_config($1, $2, true)", [CONFIG_GALERIA, galeriaId]);
+  await tx.executar("set local role app_cliente"); // literal fixo (= PAPEL_CLIENTE): exigido pelo teste estatico
 }
 
 async function resumo(texto: string): Promise<string> {

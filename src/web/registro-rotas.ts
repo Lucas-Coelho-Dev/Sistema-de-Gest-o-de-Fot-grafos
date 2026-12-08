@@ -7,7 +7,10 @@
 // Somente APIs Web. Nao importa tratadores (evita ciclo): a ligacao id -> funcao fica em nucleo/manipulador.ts.
 
 // "publica": responde sem sessao a qualquer metodo declarado no proprio tratador (ex.: preferencia de tema); nao toca em banco.
-export type GrupoRota = "estatica" | "publica" | "app" | "provas";
+// "arquivos": /arquivos/<token> (G02). EXCECAO EXPLICITA: aceita sessao da cliente OU da fotografa; qual vale vem do tipo gravado no
+// token assinado, e tudo e reconferido no banco a cada leitura (src/web/arquivos.ts). Nao tem arquivo "rotas-*.ts" nem cenario da
+// bateria A x B (e coberta por test/arquivos-assinados.test.ts, que o meta-teste de rotas exige).
+export type GrupoRota = "estatica" | "publica" | "app" | "provas" | "arquivos";
 
 export interface EntradaRota {
   id: string;
@@ -45,6 +48,8 @@ export const REGISTRO_ROTAS: readonly EntradaRota[] = [
   { id: "sensivel", grupo: "app", arquivo: "rotas-sensivel.ts", funcao: "rotaSensivel", padrao: /^\/clientes\/([0-9a-f-]{36})\/(saude|consentimentos)$/ },
   { id: "ensaios", grupo: "app", arquivo: "rotas-ensaios.ts", funcao: "rotaEnsaios", padrao: /^\/ensaios\/(novo|[0-9a-f-]{36})(\/status|\/remarcar)?$/ },
   { id: "agenda", grupo: "app", arquivo: "rotas-agenda.ts", funcao: "rotaAgenda", padrao: /^\/agenda$/ },
+  // Token = dados em base64url (ate 2000 caracteres) + "." + HMAC de 32 bytes em base64url (43 caracteres). Qualquer outro formato: 404.
+  { id: "arquivos", grupo: "arquivos", padrao: /^\/arquivos\/([A-Za-z0-9_-]{1,2000}\.[A-Za-z0-9_-]{43})$/ },
   { id: "provas", grupo: "provas", padrao: /^\/provas\/p0b(?:\/|$)/ },
 ];
 

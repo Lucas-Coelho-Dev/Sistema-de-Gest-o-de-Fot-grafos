@@ -1,0 +1,37 @@
+✔ catalogo (app_cliente): nenhuma funcao de SQL dinamico/configuracao executavel (e app_rls segue limpo)
+✔ catalogo (app_cliente) CASO NEGATIVO: com EXECUTE concedido de volta a set_config, ts_stat e query_to_xml a consulta acusa
+✔ catalogo (app_cliente) CASO NEGATIVO: a consulta enxerga as funcoes de risco antes das revogacoes (nao e vazia por engano)
+✔ catalogo (app_cliente): privilegios por tabela sao EXATAMENTE a lista permitida; caso negativo: GRANTs indevidos sao acusados
+✔ catalogo (app_cliente): colunas sensiveis ocultas e funcoes de aplicacao executaveis so as previstas (caso negativo: funcao nova aparece)
+✔ catalogo (app_cliente): sem TEMP no banco, sem USAGE em linguagens, sem CREATE no schema, sem schema_migracoes; caso negativo: TEMP concedido e acusado
+✔ meta-teste de galeria: tabelas reais (galeria, foto, objeto, link, sessao, favorito, selecao, acesso) estao conformes
+✔ meta-teste de galeria FALHA para tabela errada proposital: galeria_id sem politica para app_cliente
+✔ meta-teste de galeria FALHA: politica de app_cliente que exige so o estudio ou so a galeria
+✔ meta-teste de galeria FALHA: politica SEM 'TO' (vale para PUBLIC, logo para app_cliente) so com estudio liberaria a galeria do vizinho
+✔ meta-teste de galeria PASSA para tabela correta proposital (controle positivo); so politica restritiva nao conta como acesso
+✔ meta-teste de galeria: a propria tabela 'galeria' (sem coluna galeria_id) tambem exige politica de app_cliente com os dois GUCs
+✔ G01 migracoes: aplicam do zero (1..20 sem lacunas), sao idempotentes e o resumo de 0001-0014 nao mudou
+✔ G01 migracoes: banco que ja tinha 0001-0014 (como o .dados do fundador) recebe so 0015-0020
+✔ G01 papel app_cliente: sem superusuario, sem BYPASSRLS, sem criar papel/banco, nao herda de ninguem
+✔ app_cliente: SELECT, INSERT, UPDATE e DELETE recusados em cliente, saude, consentimento, ensaio, usuario, sessao, auditoria e demais tabelas fora da galeria
+✔ app_cliente: defesa em profundidade: MESMO com GRANT indevido, a politica restritiva devolve 0 linhas (cliente, saude, ensaio, usuario, sessao, auditoria...)
+✔ app_cliente: nao enxerga funcoes de login nem as de link/sessao que so o app_rls usa (EXECUTE revogado)
+✔ galeria X so ve fotos, objetos e favoritos de X; Y so os de Y (mesmo estudio); B nao cruza
+✔ app_cliente nao altera fotos, objetos, galerias, links nem sessoes (sem INSERT/UPDATE/DELETE)
+✔ colunas ocultas por grant: semente_marca, sha256, bytes_reservados, token_hash, codigo_hash, id da sessao e dados internos da galeria
+✔ fotos e objetos exigem galeria PUBLICADA e previas_expira_em > now() (rascunho, despublicada, encerrada, vencida, sem prazo)
+✔ objeto 'alta': invisivel antes da liberacao; visivel so liberada, dentro do prazo e para foto entregue; some apos entrega_expira_em
+✔ favorito: app_cliente favorita e desfavorita so na propria galeria e so ate enviar a selecao
+✔ acesso_galeria: sem coluna de IP; app_cliente so insere na propria galeria (sem ler, alterar ou apagar)
+✔ acesso_galeria recusa UPDATE, DELETE e TRUNCATE ate para o dono do banco (gatilhos), mesmo vazio de efeito
+✔ galeria_link_localizar: devolve so ids; inexistente, vencido, revogado e galeria nao publicada dao o MESMO resultado (nenhuma linha)
+✔ sessao_cliente_criar: codigo certo cria a sessao; expira no maximo junto com o link; token invalido nao cria
+✔ sessao_cliente_criar: tentativa e CONTADA antes de comparar; 5o erro bloqueia; bloqueio vale ate para o codigo certo; teto de bloqueios revoga o link
+✔ sessao_cliente_criar sem exigir codigo: cria direto; o codigo e ignorado
+✔ sessao_cliente_localizar e _tocar: link revogado ou vencido derruba a sessao na hora; renovar nunca passa do fim do link
+✔ cota_estudio: app_rls le e so atualiza usado/reservado; nao cria nem altera parametros; check de excesso
+✔ texto_marca nao aceita CPF; galeria nao encerrada e unica por ensaio; links e galerias respeitam o estudio (chave composta)
+✔ comGaleria: define os dois GUCs ANTES do papel; ids invalidos recusados antes de qualquer consulta
+✔ comGaleria ABORTA se o papel mudar, se app.estudio_id mudar ou se app.galeria_id mudar dentro da transacao (banco real)
+✔ protegerExecutor com papel esperado: app_cliente x app_rls trocados, GUC alterado e papel invalido (casos negativos propositais, executor simulado)
+✔ trava de texto vale tambem em comGaleria (SET ROLE, set_config, ';', funcoes de SQL dinamico)

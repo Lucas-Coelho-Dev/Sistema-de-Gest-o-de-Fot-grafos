@@ -5,11 +5,12 @@ import { networkInterfaces } from "node:os";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { iniciarServidor } from "../src/adaptadores/local/servidor.ts";
+import { CHAVE_TESTE } from "./chave-teste.ts";
 
 const PORTA = 43210;
 let servidor: Server;
 
-before(async () => { servidor = await iniciarServidor(PORTA); });
+before(async () => { servidor = await iniciarServidor(PORTA, { arquivosChave: CHAVE_TESTE }); });
 after(() => new Promise<void>((r) => servidor.close(() => r())));
 
 function pedir(host: string, hostHeader?: string): Promise<{ status: number; corpo: string }> {

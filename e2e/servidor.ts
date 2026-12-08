@@ -1,6 +1,7 @@
 // Servidor para a suite e2e (TSK-0045): banco TEMPORARIO + semente ficticia, so em 127.0.0.1, porta propria.
 // Nunca toca em .dados/ (banco do fundador). O banco temporario e apagado ao encerrar.
 import { mkdirSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { BancoPGlite } from "../src/adaptadores/local/banco-pglite.ts";
 import { lerMigracoes } from "../src/adaptadores/local/migracoes-arquivos.ts";
@@ -16,7 +17,7 @@ await banco.migrar(lerMigracoes());
 const r = await semear(banco, partesSaoPaulo(new Date()).data);
 if (r.tipo === "recusada") { console.error(`semente recusada: ${r.motivo}`); process.exit(1); }
 // numero CLARAMENTE ficticio, so para a landing exibir os botoes
-const servidor = await iniciarServidor(PORTA_E2E, { banco, whatsappContato: "551100000000" });
+const servidor = await iniciarServidor(PORTA_E2E, { banco, whatsappContato: "551100000000", arquivosChave: btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(32)))), pastaObjetos: join(tmpdir(), "e2e-objetos") });
 console.log(`E2E em http://127.0.0.1:${PORTA_E2E}`);
 const encerrar = async () => {
   servidor.close();

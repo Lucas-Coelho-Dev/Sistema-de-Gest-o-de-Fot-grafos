@@ -4,6 +4,7 @@ import { request, type Server } from "node:http";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { iniciarServidor } from "../src/adaptadores/local/servidor.ts";
+import { CHAVE_TESTE } from "./chave-teste.ts";
 import { criarManipulador } from "../src/nucleo/manipulador.ts";
 import { rotaProvas } from "../src/web/provas.ts";
 
@@ -27,7 +28,7 @@ function pedir(porta: number, caminho: string, metodo = "GET"): Promise<{ status
 }
 
 test("rotas de prova desligadas por padrao (sem PROVAS)", async () => {
-  servidores.push(await iniciarServidor(PORTA_OFF));
+  servidores.push(await iniciarServidor(PORTA_OFF, { arquivosChave: CHAVE_TESTE }));
   for (const c of ["/provas/p0b", "/provas/p0b/imagens/001.jpg", "/provas/p0b/p0b-proc.js"]) {
     assert.equal((await pedir(PORTA_OFF, c)).status, 404, c);
   }
@@ -40,7 +41,7 @@ test("manipulador sem config.provas devolve 404", async () => {
 });
 
 test("com PROVAS: pagina, scripts e CSP sem inline", async () => {
-  servidores.push(await iniciarServidor(PORTA_ON, { provas: true }));
+  servidores.push(await iniciarServidor(PORTA_ON, { provas: true, arquivosChave: CHAVE_TESTE }));
   const p = await pedir(PORTA_ON, "/provas/p0b");
   assert.equal(p.status, 200);
   const html = p.corpo.toString("utf8");

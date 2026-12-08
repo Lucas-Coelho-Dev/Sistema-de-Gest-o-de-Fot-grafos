@@ -1,7 +1,7 @@
 // Adaptador PGlite (Fase 1, local) da interface Banco. Sem caminho: banco em memoria.
 import { PGlite } from "@electric-sql/pglite";
 import {
-  aplicarMigracoes, prepararSessaoDoEstudio, protegerExecutor, validarEstudioId,
+  aplicarMigracoes, PAPEL_CLIENTE, prepararSessaoDaGaleria, prepararSessaoDoEstudio, protegerExecutor, validarEstudioId, validarGaleriaId,
   type AcessoPrivilegiado, type Banco, type ExecutorPrivilegiado, type ExecutorSql, type Migracao,
 } from "../../nucleo/banco.ts";
 
@@ -40,6 +40,16 @@ export class BancoPGlite implements Banco, AcessoPrivilegiado {
       const bruto = executorDe(t as never);
       await prepararSessaoDoEstudio(bruto, id);
       return fn(protegerExecutor(bruto, id)); // codigo de dados nunca recebe o executor bruto
+    });
+  }
+
+  async comGaleria<T>(estudioId: string, galeriaId: string, fn: (tx: ExecutorSql) => Promise<T>): Promise<T> {
+    const e = validarEstudioId(estudioId);
+    const g = validarGaleriaId(galeriaId);
+    return this.db.transaction(async (t) => {
+      const bruto = executorDe(t as never);
+      await prepararSessaoDaGaleria(bruto, e, g);
+      return fn(protegerExecutor(bruto, e, { papel: PAPEL_CLIENTE, galeriaId: g }));
     });
   }
 

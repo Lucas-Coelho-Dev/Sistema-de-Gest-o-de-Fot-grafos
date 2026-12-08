@@ -1,0 +1,54 @@
+✔ contrato memoria: reservar, gravar, ler, tamanhoReal e excluir devolvem exatamente os mesmos bytes (com sha256 correto)
+✔ contrato memoria: o tamanho e contado pelo fluxo REAL (nao pelo declarado); arquivo vazio e aceito e ocupa 0 byte
+✔ contrato memoria: envio ACIMA do reservado e CORTADO e recusado (nada fica gravado, fluxo cancelado, reenvio permitido)
+✔ contrato memoria: gravar sem reserva, regravar e reserva invalida sao recusados
+✔ contrato memoria: chaves hostis (.., ..\, C:\, CON/NUL, ::$DATA, %2e%2e, dupla codificacao, NUL, fora do formato UUID) sao recusadas em TODAS as operacoes
+✔ contrato memoria: objetos de chaves diferentes sao independentes
+✔ contrato memoria: CONTROLE NEGATIVO da propria bateria: um adaptador que nao corta o envio e reprovado
+✔ contrato pasta local: reservar, gravar, ler, tamanhoReal e excluir devolvem exatamente os mesmos bytes (com sha256 correto)
+✔ contrato pasta local: o tamanho e contado pelo fluxo REAL (nao pelo declarado); arquivo vazio e aceito e ocupa 0 byte
+✔ contrato pasta local: envio ACIMA do reservado e CORTADO e recusado (nada fica gravado, fluxo cancelado, reenvio permitido)
+✔ contrato pasta local: gravar sem reserva, regravar e reserva invalida sao recusados
+✔ contrato pasta local: chaves hostis (.., ..\, C:\, CON/NUL, ::$DATA, %2e%2e, dupla codificacao, NUL, fora do formato UUID) sao recusadas em TODAS as operacoes
+✔ contrato pasta local: objetos de chaves diferentes sao independentes
+✔ contrato pasta local: CONTROLE NEGATIVO da propria bateria: um adaptador que nao corta o envio e reprovado
+✔ pasta local: arquivo gravado fica DENTRO da raiz, com nome derivado so da chave (UUID); sem sobras temporarias
+✔ pasta local: caminhoDe() so aceita UUID estrito e SEMPRE fica dentro da raiz (path.resolve + checagem de prefixo)
+✔ pasta local: corte do envio nao deixa arquivo temporario e nao mexe em outros objetos
+✔ pasta local: arquivos alheios na raiz (ex.: pasta .dados vizinha) nao sao alcancaveis por chave
+✔ cliente: abre a propria previa com bytes exatos e cabecalhos de seguranca (image/jpeg fixo, nosniff, CSP sandbox, private com max-age <= validade)
+✔ alta: invisivel antes da liberacao; liberada e no prazo vem com no-store e Content-Disposition attachment; some apos o prazo
+✔ fotografa: token do tipo 'fotografa' abre previa do proprio estudio; cookie da cliente nao serve e vice-versa; tipo de sessao vem do token
+✔ NEGADO (cliente): 1 caractere alterado, vencido (relogio simulado), cookie/sessao diferente do vinculo, outro estudio, outra galeria, variante trocada
+✔ NEGADO na proxima chamada: despublicar, previas vencidas, link revogado/vencido, sessao vencida e foto fora do estado pronto/gravado
+✔ NEGADO: caminhos com '..', '%2e', barra invertida, C:\, CON/NUL, ::$DATA, dupla codificacao, NUL ou chave crua (sem token) -> 404 sem tocar no armazenamento
+✔ tokens assinados com objeto hostil (assinatura valida, conteudo invalido) sao negados e nunca viram caminho
+✔ sem configuracao de arquivos a rota nao existe (404) e o Host estranho e recusado (421)
+✔ a rota /arquivos e a unica excecao declarada: grupo proprio no registro, caminho so por casar(), tipo de sessao vem do token
+✔ lerTudo de um objeto gravado pelo adaptador de teste confere (sanidade do conjunto de dados)
+✔ iniciarServidor NAO inicia sem chave, com chave vazia, nao-base64 ou com menos de 32 bytes (e nao abre a porta)
+✔ processo real: `node servidor.ts` com ARQUIVOS_CHAVE curta sai com erro ANTES de abrir banco ou porta e nao mostra a chave
+✔ prepararChaveArquivos: ambiente valido, curta/invalida (erro, sem trocar em silencio), gerada na primeira execucao e reaproveitada depois
+✔ prepararChaveArquivos: .env existente com outras variaveis e preservado; chave curta no .env e erro e o arquivo fica intacto
+✔ .env e .dados/ ficam FORA do Git (confere o .gitignore) e nenhum segredo fixo esta no codigo
+✔ HTTP real: link assinado da fotografa serve a imagem (bytes exatos, cabecalhos); sem cookie ou com 1 caractere alterado: 404
+✔ NENHUM caminho de .dados (nem das pastas vizinhas do app) e acessivel por URL: tudo 404/redireciona e nunca devolve o conteudo dos arquivos (provas desligadas)
+✔ com PROVAS=1 (rotas de prova): travessia para .dados continua 404; so os nomes da lista fixa respondem
+✔ o servidor so escuta em 127.0.0.1 e o Host estranho e recusado tambem em /arquivos
+✔ pasta de objetos padrao fica em app/.dados/objetos (fora do Git)
+✔ meta: toda rota do REGISTRO CENTRAL tem cenario de camada 1 e o codigo so atende rota declarada (rota nova sem registro/cobertura FALHA)
+✔ meta-meta: a auditoria ACUSA rota nova proposital (url.pathname ===, regex solta, id fora do registro, arquivo novo, manipulador, sem cobertura)
+✔ decodificarChave: aceita base64/base64url com 32 bytes ou mais; recusa curta, vazia, nao-base64 e nao-texto
+✔ HKDF: a chave dos links e DERIVADA e separada da chave do codigo (mesmo segredo, propositos diferentes, MACs diferentes)
+✔ link valido: assina e verifica; carrega estudio, galeria, objeto, variante, tipo de sessao e vinculo
+✔ NEGADO: 1 caractere alterado em QUALQUER posicao do token (dados ou assinatura), inclusive os bits nao usados do ultimo caractere
+✔ NEGADO: link vencido (relogio simulado), inclusive no segundo exato; e link com validade fora do limite nao e assinado
+✔ NEGADO: assinado com OUTRA chave (outro segredo) ou com a chave de outro proposito
+✔ NEGADO: conteudo assinado MAS invalido (objeto fora do formato UUID, variante/tipo desconhecidos, campos faltando) e rejeitado na verificacao
+✔ assinarLink recusa dados invalidos na origem (objeto fora do formato, variante, tipo, sessao vazia)
+✔ tokens de formato estranho (tamanho, caracteres, tipo) sao recusados sem excecao
+✔ HMAC verificado por crypto.subtle.verify (tempo constante): o codigo usa verify e as chaves nao sao extraiveis
+✔ com PROVAS: pagina, scripts e CSP sem inline
+✔ com PROVAS: imagem valida (se gerada) e metodo diferente de GET recusado
+✔ com PROVAS: nome invalido recusado
+✔ com PROVAS: travessia de caminho recusada

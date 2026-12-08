@@ -6,6 +6,9 @@ import { HOST_PADRAO, lerPorta } from "../../nucleo/config.ts";
 import { criarManipulador } from "../../nucleo/manipulador.ts";
 import { Autenticacao, type OpcoesAuth } from "../../nucleo/autenticacao.ts";
 import type { Banco } from "../../nucleo/banco.ts";
+import { ChavesLinks, decodificarChave } from "../../nucleo/links-assinados.ts";
+import { ArmazenamentoPasta } from "./armazenamento-pasta.ts";
+import { prepararChaveArquivos } from "./chave-arquivos.ts";
 
 /** Leitor das rotas de prova (PROVAS=1): nomes validados por regex, sem travessia de caminho. */
 export function leitorProvas(raiz: string = join(import.meta.dirname, "..", "..", "..")) {
@@ -43,12 +46,22 @@ function lerCorpo(req: import("node:http").IncomingMessage): Promise<Buffer> {
   });
 }
 
-export function iniciarServidor(
-  porta: number,
-  opcoes: { provas?: boolean; banco?: Banco; auth?: Partial<OpcoesAuth>; agora?: () => Date; whatsappContato?: string } = {},
-): Promise<Server> {
+export interface OpcoesServidor {
+  provas?: boolean; banco?: Banco; auth?: Partial<OpcoesAuth>; agora?: () => Date; whatsappContato?: string;
+  /** Chave dos links de arquivo (base64, >= 32 bytes). OBRIGATORIA: sem ela (ou com menos de 32 bytes) o servidor NAO inicia. */
+  arquivosChave?: string;
+  /** Pasta dos objetos (fotos). Padrao: app/.dados/objetos (fora do Git; nunca servida por URL). */
+  pastaObjetos?: string;
+}
+
+export const PASTA_OBJETOS_PADRAO = join(import.meta.dirname, "..", "..", "..", ".dados", "objetos");
+
+export async function iniciarServidor(porta: number, opcoes: OpcoesServidor = {}): Promise<Server> {
+  // Falha FECHADA antes de abrir porta: a chave dos links de arquivo e obrigatoria (ErroChave se ausente/curta/invalida).
+  const chaves = await ChavesLinks.derivar(decodificarChave(opcoes.arquivosChave));
   const autenticacao = opcoes.banco ? new Autenticacao(opcoes.banco, opcoes.auth, opcoes.agora) : undefined;
-  const manipulador = criarManipulador({ porta, provas: opcoes.provas ? leitorProvas() : undefined, autenticacao, banco: opcoes.banco, whatsappContato: opcoes.whatsappContato });
+  const arquivos = opcoes.banco ? { armazenamento: new ArmazenamentoPasta(opcoes.pastaObjetos ?? PASTA_OBJETOS_PADRAO), chaves, agora: opcoes.agora } : undefined;
+  const manipulador = criarManipulador({ porta, provas: opcoes.provas ? leitorProvas() : undefined, autenticacao, banco: opcoes.banco, whatsappContato: opcoes.whatsappContato, arquivos });
   const servidor = createServer(async (req, res) => {
     try {
       const url = `http://${req.headers.host ?? "invalido"}${req.url ?? "/"}`;
@@ -76,6 +89,17 @@ export function iniciarServidor(
 if (import.meta.main) {
   const porta = lerPorta(process.env.PORTA);
   const provas = process.env.PROVAS === "1";
+  // Chave dos links de arquivo ANTES de abrir o banco ou a porta: ausente = gerada na primeira execucao (arquivo de ambiente local,
+  // ignorado pelo Git); presente porem curta ou invalida = erro e saida (nunca e trocada em silencio).
+  let arquivosChave: string;
+  try {
+    const r = prepararChaveArquivos({ env: process.env, pastaApp: join(import.meta.dirname, "..", "..", "..") });
+    arquivosChave = r.chave;
+    if (r.origem === "gerada") console.log("Chave dos links de arquivo criada no arquivo .env local (primeira execucao). Ela nao e mostrada aqui e o arquivo nao vai para o Git.");
+  } catch (e) {
+    console.error(`SERVIDOR NAO INICIADO: ${(e as Error).message}\nA chave dos links de arquivo precisa ter pelo menos 32 bytes em base64 (veja o README, secao "Chave dos links de arquivo").`);
+    process.exit(1);
+  }
   // Banco local persistente em .dados/banco (fora do Git). Sem usuarios ate a semente (F1-E1-19).
   const { mkdirSync } = await import("node:fs");
   const { BancoPGlite } = await import("./banco-pglite.ts");
@@ -84,7 +108,7 @@ if (import.meta.main) {
   mkdirSync(pasta, { recursive: true });
   const banco = await BancoPGlite.abrir(join(pasta, "banco"));
   await banco.migrar(lerMigracoes());
-  await iniciarServidor(porta, { provas, banco, whatsappContato: contatoValido(process.env.WHATSAPP_CONTATO) });
+  await iniciarServidor(porta, { provas, banco, whatsappContato: contatoValido(process.env.WHATSAPP_CONTATO), arquivosChave });
   if (provas) console.log("ATENCAO: rotas de prova ativas (PROVAS=1): /provas/p0b");
   console.log(`Servidor em http://${HOST_PADRAO}:${porta}`);
 }

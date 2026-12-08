@@ -1,0 +1,101 @@
+// Rota /arquivos/<token>: UNICA porta de leitura de fotos (G02, TSK-0054). Excecao explicita no registro de rotas
+// (grupo "arquivos"): aceita a sessao da CLIENTE ou da FOTOGRAFA, e qual delas vale vem do TOKEN ASSINADO (dados.tipo),
+// nunca do que o navegador mandar. Nada e servido por caminho de pasta: o caminho do arquivo sai do objeto lido do BANCO.
+//
+// A cada leitura (sem confiar so no token): (1) HMAC valido e nao vencido; (2) vinculo do token confere com o cookie da
+// sessao do pedido; (3) conferencia no banco - cliente: comGaleria + sessao_cliente_localizar (sessao e link validos) +
+// politica RLS do objeto (galeria publicada, previas no prazo, regra da alta); fotografa: sessao ativa do mesmo estudio +
+// comEstudio. Qualquer falha devolve o MESMO 404 (sem dizer o motivo) e o armazenamento nem e consultado.
+import type { Configuracao } from "../nucleo/config.ts";
+import { resumoToken, TOKEN_VALIDO } from "../nucleo/autenticacao.ts";
+import { MAX_VALIDADE_SEG, verificarLink, vinculoConfere, type DadosLink } from "../nucleo/links-assinados.ts";
+import { casar } from "./registro-rotas.ts";
+import { COOKIE, lerCookie } from "./rotas-auth.ts";
+
+/** Cookie da sessao da cliente: nome DISTINTO do cookie da fotografa ("sessao"). */
+export const COOKIE_CLIENTE = "galeria_sessao";
+
+const NEGADO_CABECALHOS = { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store", "x-content-type-options": "nosniff" };
+const negado = () => new Response("Nao encontrado.", { status: 404, headers: NEGADO_CABECALHOS });
+
+/** Cabecalhos fixos de todo arquivo: tipo SEMPRE image/jpeg (nunca o que veio no envio), sem sniffing, sem script/frame. */
+const CABECALHOS_ARQUIVO: Record<string, string> = {
+  "content-type": "image/jpeg",
+  "x-content-type-options": "nosniff",
+  "content-security-policy": "default-src 'none'; sandbox; frame-ancestors 'none'",
+  "x-frame-options": "DENY",
+  "x-robots-tag": "noindex",
+  "cross-origin-resource-policy": "same-origin",
+  "referrer-policy": "same-origin",
+  "accept-ranges": "none",
+  vary: "Cookie",
+};
+
+interface LinhaObjeto { id: string; variante: string; bytes: number | string | null }
+
+async function linhaDoCliente(request: Request, config: Configuracao, dados: DadosLink): Promise<LinhaObjeto | null> {
+  const cookie = lerCookie(request, COOKIE_CLIENTE);
+  if (!cookie || !TOKEN_VALIDO.test(cookie)) return null;
+  const sessaoId = await resumoToken(cookie);
+  if (!(await vinculoConfere(config.arquivos!.chaves, dados, sessaoId))) return null;
+  return config.banco!.comGaleria(dados.estudioId, dados.galeriaId, async (tx) => {
+    // sessao nao vencida E link nao revogado/vencido, da MESMA galeria do token
+    const [sessao] = await tx.consultar<{ estudio_id: string; galeria_id: string }>("select estudio_id, galeria_id from sessao_cliente_localizar($1)", [sessaoId]);
+    if (!sessao || sessao.estudio_id !== dados.estudioId || sessao.galeria_id !== dados.galeriaId) return null;
+    // RLS do app_cliente: galeria publicada, previas no prazo, alta so liberada e no prazo
+    const [linha] = await tx.consultar<LinhaObjeto>("select id, variante, bytes from objeto where id = $1 and galeria_id = $2", [dados.objetoId, dados.galeriaId]);
+    return linha ?? null;
+  });
+}
+
+async function linhaDaFotografa(request: Request, config: Configuracao, dados: DadosLink): Promise<LinhaObjeto | null> {
+  const cookie = lerCookie(request, COOKIE);
+  if (!cookie || !TOKEN_VALIDO.test(cookie) || !config.autenticacao) return null;
+  const sessaoId = await resumoToken(cookie);
+  if (!(await vinculoConfere(config.arquivos!.chaves, dados, sessaoId))) return null;
+  const sessao = await config.autenticacao.sessao(cookie);
+  if (sessao.estado !== "ativa" || sessao.estudioId !== dados.estudioId) return null;
+  return config.banco!.comEstudio(dados.estudioId, async (tx) => {
+    const [linha] = await tx.consultar<LinhaObjeto>("select id, variante, bytes from objeto where id = $1 and galeria_id = $2 and estado = 'gravado'", [dados.objetoId, dados.galeriaId]);
+    return linha ?? null;
+  });
+}
+
+export async function rotaArquivos(request: Request, url: URL, config: Configuracao): Promise<Response | null> {
+  const cfg = config.arquivos;
+  if (!cfg || !config.banco) return null;
+  const m = casar("arquivos", url.pathname);
+  if (!m) return null;
+  if (request.method !== "GET" && request.method !== "HEAD") {
+    return new Response("Metodo nao permitido.", { status: 405, headers: { ...NEGADO_CABECALHOS, allow: "GET, HEAD" } });
+  }
+  const agora = (cfg.agora ?? (() => new Date()))();
+  const verificado = await verificarLink(cfg.chaves, m[1], agora);
+  if (!verificado.ok) return negado();
+  const dados = verificado.dados;
+  let linha: LinhaObjeto | null = null;
+  try {
+    linha = dados.tipo === "cliente" ? await linhaDoCliente(request, config, dados) : await linhaDaFotografa(request, config, dados);
+  } catch {
+    return negado(); // erro de banco/isolamento: mesma resposta, nada servido
+  }
+  if (!linha || linha.variante !== dados.variante) return negado();
+  let objeto;
+  try { objeto = await cfg.armazenamento.ler(linha.id); } catch { return negado(); } // caminho vem do banco (linha.id), nao do token
+  if (!objeto) return negado();
+  const cabecalhos: Record<string, string> = { ...CABECALHOS_ARQUIVO, "content-length": String(objeto.bytes) };
+  if (dados.variante === "alta") {
+    cabecalhos["cache-control"] = "no-store";
+    cabecalhos["content-disposition"] = 'attachment; filename="foto.jpg"';
+  } else {
+    // previa/miniatura: cache so do navegador de quem pediu, nunca alem da validade que resta do link
+    const restante = Math.max(0, Math.min(dados.expiraEm - Math.floor(agora.getTime() / 1000), MAX_VALIDADE_SEG));
+    cabecalhos["cache-control"] = `private, max-age=${restante}`;
+    cabecalhos["content-disposition"] = "inline";
+  }
+  if (request.method === "HEAD") {
+    await objeto.fluxo.cancel().catch(() => {});
+    return new Response(null, { status: 200, headers: cabecalhos });
+  }
+  return new Response(objeto.fluxo, { status: 200, headers: cabecalhos });
+}

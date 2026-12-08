@@ -8,6 +8,7 @@ import { paginaLanding } from "../web/landing.ts";
 import { CSS_LANDING } from "../web/landing-estilos.ts";
 import { IMAGENS_LANDING } from "../web/assets-landing.ts";
 import { rotaProvas } from "../web/provas.ts";
+import { rotaArquivos } from "../web/arquivos.ts";
 import { rotaAuth } from "../web/rotas-auth.ts";
 import { rotaConfiguracao } from "../web/rotas-configuracao.ts";
 import { rotaClientes } from "../web/rotas-clientes.ts";
@@ -85,6 +86,9 @@ export function criarManipulador(config: Configuracao) {
           const r = await tratar(request, url, config);
           if (r) return r;
         }
+      } else if (entrada.grupo === "arquivos") {
+        const r = await rotaArquivos(request, url, config);
+        if (r) return r;
       } else if (entrada.grupo === "provas") {
         if (config.provas) {
           const r = await rotaProvas(url.pathname, request.method, config.provas);

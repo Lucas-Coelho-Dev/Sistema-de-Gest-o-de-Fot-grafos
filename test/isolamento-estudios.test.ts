@@ -27,6 +27,13 @@ const RECURSO_DA_TABELA: Record<string, string> = {
   ensaio: "ensaio", ensaio_status_historico: "ensaio", ensaio_remarcacao: "ensaio",
 };
 
+/**
+ * Tabelas da galeria (migracoes 0015-0020, G01/TSK-0053). A bateria de camada 2 abaixo (semente de A e B por tabela via telas)
+ * ainda nao as cobre; ate a G15 (TSK-0067, isolamento ampliado) elas sao cobertas por test/galeria-rls.test.ts (A x B,
+ * galeria X x Y, alta, acesso_galeria). A lista e EXPLICITA: tabela nova fora dela e fora de RECURSO_DA_TABELA faz a bateria FALHAR.
+ */
+const TABELAS_DA_GALERIA = ["cota_estudio", "galeria", "foto", "objeto", "galeria_link", "sessao_cliente", "favorito", "selecao_envio", "acesso_galeria"];
+
 const DIR_WEB = new URL("../src/web/", import.meta.url);
 const DIR_NUCLEO = new URL("../src/nucleo/", import.meta.url);
 
@@ -65,6 +72,19 @@ function auditarRotas(reg: readonly EntradaRota[], f: Fontes): string[] {
 /** Cada entrada "app" precisa de cenario de camada 1 que cite sua funcao. */
 function semCobertura(reg: readonly EntradaRota[], cobertas: Set<string>): string[] {
   return reg.filter((e) => e.grupo === "app" && !cobertas.has(e.funcao!)).map((e) => `${e.funcao} (${e.arquivo}): nenhum cenario de camada 1 a cobre`);
+}
+
+/** Auditoria da excecao /arquivos: caminho so por casar("arquivos", url.pathname), tipo de sessao vindo do token, nada de URL por fora. */
+function auditarExcecaoArquivos(src: string): string[] {
+  const p: string[] = [];
+  const total = (src.match(/pathname/g) ?? []).length;
+  const usos = (src.match(/\bcasar\(\s*"arquivos"\s*,\s*url\.pathname\s*\)/g) ?? []).length;
+  if (total !== usos) p.push(`${total - usos} uso(s) de pathname fora de casar("arquivos", url.pathname)`);
+  if (/request\.url|\.href\b|new URL\(/.test(src)) p.push("le a URL por fora de url.pathname");
+  if (!/dados\.tipo/.test(src)) p.push("o tipo de sessao nao vem do token (dados.tipo)");
+  if (!/vinculoConfere\(/.test(src)) p.push("sem conferencia do vinculo do link com a sessao");
+  if (!/comGaleria\(/.test(src) || !/comEstudio\(/.test(src)) p.push("sem reconferencia no banco (comGaleria/comEstudio)");
+  return p;
 }
 
 function lerFontes(): Fontes {
@@ -132,11 +152,14 @@ async function preparar(): Promise<Ctx> {
 // ---------------------------------------------------------------------------------------------
 interface Tabela { nome: string; chave: string }
 async function catalogo(app: App): Promise<{ tabelas: Tabela[]; semChave: string[] }> {
-  const linhas = await app.priv<{ nome: string; tem: boolean }>(
+  let linhas = await app.priv<{ nome: string; tem: boolean }>(
     `select c.relname as nome, exists (select 1 from pg_attribute a where a.attrelid = c.oid and a.attname = 'estudio_id' and a.attnum > 0 and not a.attisdropped) as tem
        from pg_class c join pg_namespace n on n.oid = c.relnamespace
       where n.nspname = 'public' and c.relkind in ('r', 'p') and c.relname <> 'schema_migracoes' order by c.relname`);
   for (const l of linhas) assert.match(l.nome, /^[a-z_]+$/, "nome de tabela inesperado");
+  const galeria = linhas.filter((l) => TABELAS_DA_GALERIA.includes(l.nome)).map((l) => l.nome).sort();
+  assert.deepEqual(galeria, [...TABELAS_DA_GALERIA].sort(), "tabelas da galeria declaradas x banco divergem (galeria-rls.test.ts as cobre ate a G15)");
+  linhas = linhas.filter((l) => !TABELAS_DA_GALERIA.includes(l.nome));
   return {
     tabelas: linhas.filter((l) => l.tem || l.nome === "estudio").map((l) => ({ nome: l.nome, chave: l.nome === "estudio" ? "id" : "estudio_id" })),
     semChave: linhas.filter((l) => !l.tem && l.nome !== "estudio").map((l) => l.nome),
@@ -468,6 +491,11 @@ test("meta: toda rota do REGISTRO CENTRAL tem cenario de camada 1 e o codigo so 
     assert.ok(new RegExp(`export async function ${e.funcao}\\(`).test(f.rotas[e.arquivo!]), `${e.arquivo}: funcao ${e.funcao} nao encontrada`);
     assert.ok(f.manipulador.includes(`${e.id}: ${e.funcao}`), `${e.funcao} nao esta ligada ao manipulador`);
   }
+  // G02 (TSK-0054): /arquivos e a UNICA excecao declarada (grupo proprio): aceita sessao da cliente OU da fotografa, com o tipo vindo do
+  // token assinado, e e coberta pelo teste proprio (arquivos-assinados.test.ts), nao pela matriz A x B de telas.
+  assert.deepEqual(REGISTRO_ROTAS.filter((e) => e.grupo === "arquivos").map((e) => e.id), ["arquivos"], "so /arquivos pode ser excecao de grupo");
+  assert.deepEqual(auditarExcecaoArquivos(readFileSync(new URL("arquivos.ts", DIR_WEB), "utf8")), [], "src/web/arquivos.ts fora do padrao da excecao");
+  assert.ok(readFileSync(new URL("arquivos-assinados.test.ts", import.meta.url), "utf8").includes("NEGADO"), "a excecao /arquivos precisa do teste proprio");
   // ids unicos e padroes sem flag global (exec sem estado)
   assert.equal(new Set(REGISTRO_ROTAS.map((e) => e.id)).size, REGISTRO_ROTAS.length);
   for (const e of REGISTRO_ROTAS) assert.ok(!e.padrao.global && !e.padrao.sticky, `${e.id}: padrao com flag g/y`);
@@ -494,6 +522,14 @@ test("meta-meta: a auditoria ACUSA rota nova proposital (url.pathname ===, regex
     const problemas = auditarRotas(REGISTRO_ROTAS, fontes);
     assert.ok(problemas.some((x) => esperado.test(x)), `a auditoria NAO acusou: ${nome} (problemas: ${JSON.stringify(problemas)})`);
   }
+  // a excecao /arquivos tambem e auditada: casos propositais
+  const arq = readFileSync(new URL("arquivos.ts", DIR_WEB), "utf8");
+  assert.deepEqual(auditarExcecaoArquivos(arq), [], "controle: arquivos.ts real limpo");
+  assert.ok(auditarExcecaoArquivos(arq + '\nfunction x(url: URL) { return url.pathname === "/arquivos/livre"; }').some((x) => /fora de casar/.test(x)));
+  assert.ok(auditarExcecaoArquivos(arq + "\nconst u = new URL(r.url);").some((x) => /por fora/.test(x)));
+  assert.ok(auditarExcecaoArquivos(arq.replace(/dados\.tipo/g, "tipoDoCookie")).some((x) => /tipo de sessao/.test(x)));
+  assert.ok(auditarExcecaoArquivos(arq.replace(/vinculoConfere\(/g, "naoConfere(")).some((x) => /vinculo/.test(x)));
+  assert.ok(auditarExcecaoArquivos(arq.replace(/comGaleria\(/g, "outra(")).some((x) => /reconferencia/.test(x)));
   // entrada nova no REGISTRO sem arquivo/cenario: acusada
   const reg: EntradaRota[] = [...REGISTRO_ROTAS, { id: "relatorios", grupo: "app", arquivo: "rotas-relatorios.ts", funcao: "rotaRelatorios", padrao: /^\/relatorios$/ }];
   assert.ok(auditarRotas(reg, real).some((x) => /ausente/.test(x)), "registro novo sem arquivo deve ser acusado");
