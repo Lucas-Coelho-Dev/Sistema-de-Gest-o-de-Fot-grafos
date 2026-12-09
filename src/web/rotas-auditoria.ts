@@ -28,6 +28,10 @@ export const ROTULO_ACAO: Record<string, string> = {
   termo_consentimento_editado: "Texto do termo de consentimento editado",
   saude_cliente_alterada: "Dados sensíveis da cliente alterados",
   config_estudio_alterada: "Configurações do estúdio alteradas",
+  galeria_criada: "Galeria criada",
+  galeria_editada: "Galeria editada",
+  galeria_publicada: "Galeria publicada",
+  galeria_despublicada: "Galeria despublicada",
 };
 
 /** Nomes de campo permitidos nos detalhes (lista fechada; qualquer outro valor e descartado). */
@@ -35,6 +39,8 @@ const ROTULO_CAMPO: Record<string, string> = {
   nome: "nome", whatsapp: "WhatsApp", email: "e-mail", tipo_ensaio: "tipo de ensaio", como_conheceu: "como conheceu", responsaveis: "responsáveis",
   observacoes: "observações", filhos: "filhos", endereco: "endereço", intervalo_externo: "intervalo entre ensaios externos", prazo_sinal: "prazo do sinal",
   modelo_confirmar: "modelo Confirmar", modelo_lembrar: "modelo Lembrar",
+  titulo: "nome da galeria", texto_marca: "texto da marca", intensidade_marca: "intensidade da marca", limite_previas: "limite de prévias",
+  limite_finais: "limite de finais", previas_dias: "prazo das prévias", exige_codigo: "código de acesso",
 };
 const STATUS = ["aguardando_sinal", "confirmado", "realizado", "cancelado", "faltou"];
 
@@ -61,6 +67,7 @@ function ligacao(e: EventoAuditoria): HtmlSeguro {
   if (e.entidade_id && idValido(e.entidade_id)) {
     if (e.entidade === "cliente") return html`<a href="/clientes/${e.entidade_id}">Abrir ficha da cliente</a>`;
     if (e.entidade === "ensaio") return html`<a href="/ensaios/${e.entidade_id}">Abrir ficha do ensaio</a>`;
+    if (e.entidade === "galeria") return html`<a href="/galerias/${e.entidade_id}">Abrir galeria</a>`;
   }
   return html``;
 }

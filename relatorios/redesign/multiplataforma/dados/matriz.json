@@ -28,11 +28,16 @@
     "agenda-mes",
     "mensagem",
     "historico",
-    "configuracoes"
+    "configuracoes",
+    "galerias",
+    "galeria-nova",
+    "galeria-ficha",
+    "galeria-editar",
+    "galeria-ver"
   ],
-  "medidas": 160,
-  "semRolagem": 160,
-  "comparacoes": 160,
+  "medidas": 210,
+  "semRolagem": 210,
+  "comparacoes": 210,
   "diferencas": 0,
   "detalhes": [],
   "matriz": {
@@ -98,6 +103,26 @@
         "paridade": "igual"
       },
       "configuracoes": {
+        "rolagem": "360/360",
+        "paridade": "igual"
+      },
+      "galerias": {
+        "rolagem": "360/360",
+        "paridade": "igual"
+      },
+      "galeria-nova": {
+        "rolagem": "360/360",
+        "paridade": "igual"
+      },
+      "galeria-ficha": {
+        "rolagem": "360/360",
+        "paridade": "igual"
+      },
+      "galeria-editar": {
+        "rolagem": "360/360",
+        "paridade": "igual"
+      },
+      "galeria-ver": {
         "rolagem": "360/360",
         "paridade": "igual"
       }
@@ -166,6 +191,26 @@
       "configuracoes": {
         "rolagem": "1440/1440",
         "paridade": "igual"
+      },
+      "galerias": {
+        "rolagem": "1440/1440",
+        "paridade": "igual"
+      },
+      "galeria-nova": {
+        "rolagem": "1440/1440",
+        "paridade": "igual"
+      },
+      "galeria-ficha": {
+        "rolagem": "1440/1440",
+        "paridade": "igual"
+      },
+      "galeria-editar": {
+        "rolagem": "1440/1440",
+        "paridade": "igual"
+      },
+      "galeria-ver": {
+        "rolagem": "1440/1440",
+        "paridade": "igual"
       }
     },
     "desktop-safari-1440": {
@@ -230,6 +275,26 @@
         "paridade": "igual"
       },
       "configuracoes": {
+        "rolagem": "1440/1440",
+        "paridade": "igual"
+      },
+      "galerias": {
+        "rolagem": "1440/1440",
+        "paridade": "igual"
+      },
+      "galeria-nova": {
+        "rolagem": "1440/1440",
+        "paridade": "igual"
+      },
+      "galeria-ficha": {
+        "rolagem": "1440/1440",
+        "paridade": "igual"
+      },
+      "galeria-editar": {
+        "rolagem": "1440/1440",
+        "paridade": "igual"
+      },
+      "galeria-ver": {
         "rolagem": "1440/1440",
         "paridade": "igual"
       }
@@ -298,6 +363,26 @@
       "configuracoes": {
         "rolagem": "820/820",
         "paridade": "igual"
+      },
+      "galerias": {
+        "rolagem": "820/820",
+        "paridade": "igual"
+      },
+      "galeria-nova": {
+        "rolagem": "820/820",
+        "paridade": "igual"
+      },
+      "galeria-ficha": {
+        "rolagem": "820/820",
+        "paridade": "igual"
+      },
+      "galeria-editar": {
+        "rolagem": "820/820",
+        "paridade": "igual"
+      },
+      "galeria-ver": {
+        "rolagem": "820/820",
+        "paridade": "igual"
       }
     },
     "ipad-mini-768": {
@@ -362,6 +447,26 @@
         "paridade": "igual"
       },
       "configuracoes": {
+        "rolagem": "768/768",
+        "paridade": "igual"
+      },
+      "galerias": {
+        "rolagem": "768/768",
+        "paridade": "igual"
+      },
+      "galeria-nova": {
+        "rolagem": "768/768",
+        "paridade": "igual"
+      },
+      "galeria-ficha": {
+        "rolagem": "768/768",
+        "paridade": "igual"
+      },
+      "galeria-editar": {
+        "rolagem": "768/768",
+        "paridade": "igual"
+      },
+      "galeria-ver": {
         "rolagem": "768/768",
         "paridade": "igual"
       }
@@ -430,6 +535,26 @@
       "configuracoes": {
         "rolagem": "390/390",
         "paridade": "igual"
+      },
+      "galerias": {
+        "rolagem": "390/390",
+        "paridade": "igual"
+      },
+      "galeria-nova": {
+        "rolagem": "390/390",
+        "paridade": "igual"
+      },
+      "galeria-ficha": {
+        "rolagem": "390/390",
+        "paridade": "igual"
+      },
+      "galeria-editar": {
+        "rolagem": "390/390",
+        "paridade": "igual"
+      },
+      "galeria-ver": {
+        "rolagem": "390/390",
+        "paridade": "igual"
       }
     },
     "iphone-se-375": {
@@ -494,6 +619,26 @@
         "paridade": "igual"
       },
       "configuracoes": {
+        "rolagem": "375/375",
+        "paridade": "igual"
+      },
+      "galerias": {
+        "rolagem": "375/375",
+        "paridade": "igual"
+      },
+      "galeria-nova": {
+        "rolagem": "375/375",
+        "paridade": "igual"
+      },
+      "galeria-ficha": {
+        "rolagem": "375/375",
+        "paridade": "igual"
+      },
+      "galeria-editar": {
+        "rolagem": "375/375",
+        "paridade": "igual"
+      },
+      "galeria-ver": {
         "rolagem": "375/375",
         "paridade": "igual"
       }
@@ -562,6 +707,26 @@
       "configuracoes": {
         "rolagem": "1280/1280",
         "paridade": "igual"
+      },
+      "galerias": {
+        "rolagem": "1280/1280",
+        "paridade": "igual"
+      },
+      "galeria-nova": {
+        "rolagem": "1280/1280",
+        "paridade": "igual"
+      },
+      "galeria-ficha": {
+        "rolagem": "1280/1280",
+        "paridade": "igual"
+      },
+      "galeria-editar": {
+        "rolagem": "1280/1280",
+        "paridade": "igual"
+      },
+      "galeria-ver": {
+        "rolagem": "1280/1280",
+        "paridade": "igual"
       }
     },
     "pixel-7-412": {
@@ -626,6 +791,26 @@
         "paridade": "igual"
       },
       "configuracoes": {
+        "rolagem": "412/412",
+        "paridade": "igual"
+      },
+      "galerias": {
+        "rolagem": "412/412",
+        "paridade": "igual"
+      },
+      "galeria-nova": {
+        "rolagem": "412/412",
+        "paridade": "igual"
+      },
+      "galeria-ficha": {
+        "rolagem": "412/412",
+        "paridade": "igual"
+      },
+      "galeria-editar": {
+        "rolagem": "412/412",
+        "paridade": "igual"
+      },
+      "galeria-ver": {
         "rolagem": "412/412",
         "paridade": "igual"
       }
@@ -694,20 +879,40 @@
       "configuracoes": {
         "rolagem": "800/800",
         "paridade": "igual"
+      },
+      "galerias": {
+        "rolagem": "800/800",
+        "paridade": "igual"
+      },
+      "galeria-nova": {
+        "rolagem": "800/800",
+        "paridade": "igual"
+      },
+      "galeria-ficha": {
+        "rolagem": "800/800",
+        "paridade": "igual"
+      },
+      "galeria-editar": {
+        "rolagem": "800/800",
+        "paridade": "igual"
+      },
+      "galeria-ver": {
+        "rolagem": "800/800",
+        "paridade": "igual"
       }
     }
   },
   "alvosPequenos": {
-    "android-360": 6,
-    "desktop-chrome-1440": 6,
-    "desktop-safari-1440": 6,
-    "ipad-820": 6,
-    "ipad-mini-768": 6,
-    "iphone-13-390": 6,
-    "iphone-se-375": 6,
-    "notebook-1280": 6,
-    "pixel-7-412": 6,
-    "tablet-android-800": 6
+    "android-360": 7,
+    "desktop-chrome-1440": 7,
+    "desktop-safari-1440": 7,
+    "ipad-820": 7,
+    "ipad-mini-768": 7,
+    "iphone-13-390": 7,
+    "iphone-se-375": 7,
+    "notebook-1280": 7,
+    "pixel-7-412": 7,
+    "tablet-android-800": 7
   },
   "errosPorPerfil": {
     "android-360": 0,
@@ -749,6 +954,7 @@
     "android-360": {
       "aberto": true,
       "destinos": [
+        "/galerias",
         "/configuracoes#tema",
         "/auditoria",
         "/sair"
@@ -773,6 +979,7 @@
     "iphone-13-390": {
       "aberto": true,
       "destinos": [
+        "/galerias",
         "/configuracoes#tema",
         "/auditoria",
         "/sair"
@@ -781,6 +988,7 @@
     "iphone-se-375": {
       "aberto": true,
       "destinos": [
+        "/galerias",
         "/configuracoes#tema",
         "/auditoria",
         "/sair"
@@ -793,6 +1001,7 @@
     "pixel-7-412": {
       "aberto": true,
       "destinos": [
+        "/galerias",
         "/configuracoes#tema",
         "/auditoria",
         "/sair"

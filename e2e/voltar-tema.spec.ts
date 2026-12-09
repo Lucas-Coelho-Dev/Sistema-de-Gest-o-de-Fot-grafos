@@ -8,7 +8,8 @@ test("toda rota de detalhe tem o link Voltar visivel, antes do titulo, com alvo 
   const d = await descobrir(api);
   await api.dispose();
   const rotas = [d.cliente, `${d.cliente}/editar`, `${d.cliente}/arquivar`, `${d.cliente}/saude`, `${d.cliente}/consentimentos`, "/clientes/novo",
-    d.ensaio, "/ensaios/novo", `/ensaios/novo?cliente=${d.cliente.split("/").pop()}`, `${d.ensaio}/mensagem/confirmar`, `${d.ensaio}/mensagem/lembrar`];
+    d.ensaio, "/ensaios/novo", `/ensaios/novo?cliente=${d.cliente.split("/").pop()}`, `${d.ensaio}/mensagem/confirmar`, `${d.ensaio}/mensagem/lembrar`,
+    "/galerias/nova", d.galeria, `${d.galeria}/editar`, `${d.galeria}/ver`];
   for (const rota of rotas) {
     await page.goto(rota);
     const voltar = page.locator("main a.voltar");

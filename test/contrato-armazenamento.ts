@@ -122,6 +122,29 @@ export function contratoArmazenamento(nome: string, criar: () => Promise<{ armaz
     } finally { await limpar(); }
   });
 
+  test(`contrato ${nome}: DOIS ENVIOS SIMULTANEOS da mesma chave: so um vence (criacao exclusiva), o outro recebe ja_existe e o conteudo e o do vencedor`, async () => {
+    const { armazenamento: a, limpar, contar } = await criar();
+    try {
+      const chave = uuid(40);
+      await a.reservar(chave, 100000);
+      const A = bytes(60000, 3);
+      const B = bytes(60000, 11);
+      // pedacos pequenos entrelacam as duas gravacoes de verdade
+      const em = (d: Uint8Array) => fluxoDe(...Array.from({ length: 60 }, (_, i) => d.slice(i * 1000, (i + 1) * 1000)));
+      const resultados = await Promise.allSettled([a.gravar(chave, em(A)), a.gravar(chave, em(B))]);
+      const ok = resultados.filter((r) => r.status === "fulfilled");
+      const falhas = resultados.filter((r) => r.status === "rejected") as PromiseRejectedResult[];
+      assert.equal(ok.length, 1, "exatamente um envio vence");
+      assert.equal(falhas.length, 1);
+      assert.ok(falhas[0].reason instanceof ErroArmazenamento && falhas[0].reason.codigo === "ja_existe", `perdedor: ${String(falhas[0].reason)}`);
+      const lido = await lerTudo((await a.ler(chave))!.fluxo);
+      const vencedor = resultados[0].status === "fulfilled" ? A : B;
+      assert.deepEqual(lido, vencedor, "o conteudo gravado e inteiro e e o do vencedor (sem mistura)");
+      assert.equal((ok[0] as PromiseFulfilledResult<{ sha256: string }>).value.sha256, hex(await crypto.subtle.digest("SHA-256", vencedor)));
+      if (contar) assert.equal(await contar(), 1, "so o arquivo do vencedor; nenhum temporario sobra");
+    } finally { await limpar(); }
+  });
+
   test(`contrato ${nome}: chaves hostis (.., ..\\, C:\\, CON/NUL, ::$DATA, %2e%2e, dupla codificacao, NUL, fora do formato UUID) sao recusadas em TODAS as operacoes`, async () => {
     const { armazenamento: a, limpar, contar } = await criar();
     try {

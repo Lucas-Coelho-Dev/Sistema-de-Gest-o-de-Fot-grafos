@@ -29,6 +29,11 @@ export const REGISTRO_ROTAS: readonly EntradaRota[] = [
   { id: "fonte-sans", grupo: "estatica", padrao: /^\/assets\/fontes\/InstrumentSans-Variable\.woff2$/ },
   { id: "fonte-serif", grupo: "estatica", padrao: /^\/assets\/fontes\/InstrumentSerif-Regular\.woff2$/ },
   { id: "icones", grupo: "estatica", padrao: /^\/assets\/icones\.svg$/ },
+  // Scripts da galeria do painel (G05/G06): arquivos estaticos declarados (CSP sem inline; o Worker e um arquivo proprio).
+  { id: "js-envio-proc", grupo: "estatica", padrao: /^\/assets\/envio-proc\.js$/ },
+  { id: "js-envio-worker", grupo: "estatica", padrao: /^\/assets\/envio-worker\.js$/ },
+  { id: "js-envio", grupo: "estatica", padrao: /^\/assets\/envio\.js$/ },
+  { id: "js-ver", grupo: "estatica", padrao: /^\/assets\/ver\.js$/ },
   { id: "exemplo", grupo: "estatica", padrao: /^\/exemplo$/ },
   // Landing publica (TSK-0043): sem sessao, sem dados, sem formulario. "/" continua sendo do login/redirecionamento ao painel.
   { id: "apresentacao", grupo: "estatica", padrao: /^\/apresentacao$/ },
@@ -48,6 +53,10 @@ export const REGISTRO_ROTAS: readonly EntradaRota[] = [
   { id: "sensivel", grupo: "app", arquivo: "rotas-sensivel.ts", funcao: "rotaSensivel", padrao: /^\/clientes\/([0-9a-f-]{36})\/(saude|consentimentos)$/ },
   { id: "ensaios", grupo: "app", arquivo: "rotas-ensaios.ts", funcao: "rotaEnsaios", padrao: /^\/ensaios\/(novo|[0-9a-f-]{36})(\/status|\/remarcar)?$/ },
   { id: "agenda", grupo: "app", arquivo: "rotas-agenda.ts", funcao: "rotaAgenda", padrao: /^\/agenda$/ },
+  // Galeria do painel (G03/G06): lista, nova, ficha, editar, publicar, despublicar, "ver como a cliente" (pagina e API JSON).
+  { id: "galerias", grupo: "app", arquivo: "rotas-galerias.ts", funcao: "rotaGalerias", padrao: /^\/galerias(?:\/(nova|[0-9a-f-]{36})(?:\/(editar|publicar|despublicar|ver\/fotos|ver))?)?$/ },
+  // Envio de fotos (G05): reserva, PUT de cada arquivo, concluir, falhar, listar. Os padroes de "galerias" e "fotos" sao disjuntos.
+  { id: "fotos", grupo: "app", arquivo: "rotas-fotos.ts", funcao: "rotaFotos", padrao: /^\/galerias\/([0-9a-f-]{36})\/fotos(?:\/([0-9a-f-]{36})(?:\/(alta|previa|miniatura|concluir|falhar))?)?$/ },
   // Token = dados em base64url (ate 2000 caracteres) + "." + HMAC de 32 bytes em base64url (43 caracteres). Qualquer outro formato: 404.
   { id: "arquivos", grupo: "arquivos", padrao: /^\/arquivos\/([A-Za-z0-9_-]{1,2000}\.[A-Za-z0-9_-]{43})$/ },
   { id: "provas", grupo: "provas", padrao: /^\/provas\/p0b(?:\/|$)/ },

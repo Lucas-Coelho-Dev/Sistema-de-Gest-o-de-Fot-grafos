@@ -7,6 +7,7 @@ import {
   CAMPOS_ENSAIO, STATUS_ENSAIO, alterarStatus, criarEnsaio, obterEnsaio, rotuloStatus, validarEnsaio,
   type Avisos, type EntradaEnsaio, type Ensaio, type EnsaioResumo,
 } from "../nucleo/ensaios.ts";
+import { codigoEnsaio, galeriaDoEnsaio } from "../nucleo/galerias.ts";
 import { listarRemarcacoes, remarcarEnsaio, type Remarcacao } from "../nucleo/agenda.ts";
 import { instanteSaoPaulo, partesSaoPaulo } from "../nucleo/fuso.ts";
 import { formatarWhatsapp } from "../nucleo/validacao.ts";
@@ -86,7 +87,7 @@ ${campoAreaTexto({ id: "obs", nome: "obs", rotulo: "Observações", valor: val("
   });
 }
 
-interface ExtrasFicha { reativar?: { status: string; avisos: Avisos } | null; remarcacoes?: Remarcacao[]; remarcar?: { data: string; hora: string; avisos: Avisos | null; erro: string | null } }
+interface ExtrasFicha { galeria?: { id: string; estado: string } | null; reativar?: { status: string; avisos: Avisos } | null; remarcacoes?: Remarcacao[]; remarcar?: { data: string; hora: string; avisos: Avisos | null; erro: string | null } }
 
 function fichaEnsaio(s: SessaoAtiva, e: Ensaio, salvo: boolean, x: ExtrasFicha = {}): string {
   const reativar = x.reativar ?? null;
@@ -115,6 +116,9 @@ ${campoSelecao({ id: "status", nome: "status", rotulo: "Mudar status para", opco
 <h3>Histórico de status</h3>
 <ul class="hist">${e.historico.map((h, i) => html`<li><strong>${formatarDataHora(h.criado_em)}</strong> · ${rotuloStatus(h.status)}${i === e.historico.length - 1 ? " (criado)" : ""}<br><span class="muted small">registrado por ${h.quem}</span></li>`)}</ul></section>
 </div>
+<section class="card" aria-labelledby="h-gal"><h2 id="h-gal">Galeria</h2>
+<p class="muted">Código do ensaio: <strong>#${codigoEnsaio(e.id)}</strong> (aparece na marca d'água por padrão).</p>
+${x.galeria ? html`<p><a class="btn btn-secondary" href="/galerias/${x.galeria.id}">Abrir a galeria deste ensaio</a></p>` : html`<p><a class="btn btn-secondary" href="/galerias/nova?ensaio=${e.id}">Criar galeria</a></p>`}</section>
 <section class="card" aria-labelledby="h-rm"><h2 id="h-rm">Remarcar</h2>
 <form method="post" action="/ensaios/${e.id}/remarcar" novalidate>
 ${rm.erro ? alerta("error", rm.erro) : ""}
@@ -165,9 +169,11 @@ export async function rotaEnsaios(request: Request, url: URL, config: Configurac
 
   const ensaio = await obterEnsaio(banco, s.estudioId, alvo);
   if (!ensaio) return naoEncontrado(); // inexistente OU de outro estudio: mesma resposta
+  const gal = await galeriaDoEnsaio(banco, s.estudioId, ensaio.id);
+  const fichaCom = (salvo: boolean, x: ExtrasFicha = {}) => fichaEnsaio(s, ensaio, salvo, { galeria: gal, ...x });
   if (!sufixo) {
     if (post) return textoSimples(405, "Metodo nao permitido.");
-    return htmlResp(fichaEnsaio(s, ensaio, url.searchParams.get("salvo") === "1", { remarcacoes: await listarRemarcacoes(banco, s.estudioId, ensaio.id) }));
+    return htmlResp(fichaCom(url.searchParams.get("salvo") === "1", { remarcacoes: await listarRemarcacoes(banco, s.estudioId, ensaio.id) }));
   }
   if (!post) return textoSimples(405, "Metodo nao permitido.");
   const f = await lerFormulario(request);
@@ -178,16 +184,16 @@ export async function rotaEnsaios(request: Request, url: URL, config: Configurac
     const novoInicio = instanteSaoPaulo(data, horaTxt);
     const ano = Number(data.slice(0, 4));
     const remarcacoes = await listarRemarcacoes(banco, s.estudioId, ensaio.id);
-    if (!novoInicio || ano < 2020 || ano > 2100) return htmlResp(fichaEnsaio(s, ensaio, false, { remarcacoes, remarcar: { data, hora: horaTxt, avisos: null, erro: "Nova data e hora: informe uma data e uma hora válidas, como 14/12/2026 e 09:30." } }), 400);
+    if (!novoInicio || ano < 2020 || ano > 2100) return htmlResp(fichaCom(false, { remarcacoes, remarcar: { data, hora: horaTxt, avisos: null, erro: "Nova data e hora: informe uma data e uma hora válidas, como 14/12/2026 e 09:30." } }), 400);
     const r = await remarcarEnsaio(banco, s.estudioId, s.usuarioId, ensaio.id, novoInicio, f.get("confirmar") === "1");
     if (r.tipo === "nao_encontrado") return naoEncontrado();
-    if (r.tipo === "avisos") return htmlResp(fichaEnsaio(s, ensaio, false, { remarcacoes, remarcar: { data, hora: horaTxt, avisos: r.avisos, erro: null } }));
+    if (r.tipo === "avisos") return htmlResp(fichaCom(false, { remarcacoes, remarcar: { data, hora: horaTxt, avisos: r.avisos, erro: null } }));
     return redirecionar(`/ensaios/${ensaio.id}?salvo=1`);
   }
   const novo = f.get("status") ?? "";
   if (!STATUS_ENSAIO.some(([k]) => k === novo)) return textoSimples(400, "Status invalido.");
   const r = await alterarStatus(banco, s.estudioId, s.usuarioId, ensaio.id, novo, f.get("confirmar") === "1");
   if (r === false) return naoEncontrado();
-  if (typeof r === "object") return htmlResp(fichaEnsaio(s, ensaio, false, { reativar: { status: novo, avisos: r.avisos }, remarcacoes: await listarRemarcacoes(banco, s.estudioId, ensaio.id) }));
+  if (typeof r === "object") return htmlResp(fichaCom(false, { reativar: { status: novo, avisos: r.avisos }, remarcacoes: await listarRemarcacoes(banco, s.estudioId, ensaio.id) }));
   return redirecionar(`/ensaios/${ensaio.id}?salvo=1`);
 }

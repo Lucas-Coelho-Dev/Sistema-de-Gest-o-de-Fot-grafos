@@ -31,6 +31,33 @@ export function contatoValido(valor: string | undefined): string {
 }
 
 const LIMITE_CORPO = 16 * 1024;
+/** Depois que o servidor desiste de um envio (limite estourado), descarta no maximo este tanto do que ainda chegar, para poder responder 413. */
+const LIMITE_DESCARTE = 256 * 1024 * 1024;
+
+/**
+ * Corpo de um PUT (envio de foto) como FLUXO: nada e guardado em memoria aqui; quem le conta os bytes de verdade.
+ * Se o leitor cancelar (envio acima do reservado), o resto e descartado (ate LIMITE_DESCARTE) em vez de derrubar a conexao,
+ * para a resposta de erro (413) chegar ao navegador.
+ */
+function corpoComoFluxo(req: import("node:http").IncomingMessage): { fluxo: ReadableStream<Uint8Array>; descartar(): void } {
+  let cancelado = false;
+  let descartado = 0;
+  const fluxo = new ReadableStream<Uint8Array>({
+    start(c) {
+      req.on("data", (d: Buffer) => {
+        if (cancelado) { descartado += d.length; if (descartado > LIMITE_DESCARTE) req.destroy(); return; }
+        c.enqueue(new Uint8Array(d.buffer, d.byteOffset, d.length));
+        if ((c.desiredSize ?? 1) <= 0) req.pause();
+      });
+      req.on("end", () => { if (!cancelado) c.close(); });
+      req.on("error", (e) => { if (!cancelado) c.error(e); });
+      req.on("close", () => { if (!cancelado && !req.complete) { try { c.error(new Error("conexao encerrada")); } catch { /* ja fechado */ } } });
+    },
+    pull() { req.resume(); },
+    cancel() { cancelado = true; req.resume(); },
+  });
+  return { fluxo, descartar() { cancelado = true; req.resume(); } };
+}
 
 function lerCorpo(req: import("node:http").IncomingMessage): Promise<Buffer> {
   return new Promise((resolve, reject) => {
@@ -70,15 +97,32 @@ export async function iniciarServidor(porta: number, opcoes: OpcoesServidor = {}
         if (typeof v === "string") headers.set(k, v);
       }
       const comCorpo = req.method !== "GET" && req.method !== "HEAD";
-      const corpo = comCorpo ? await lerCorpo(req) : undefined;
-      const resp = await manipulador(new Request(url, { method: req.method, headers, body: corpo && corpo.length > 0 ? corpo : undefined }));
+      let pedido: Request;
+      let descartar: () => void = () => {};
+      if (req.method === "PUT") {
+        // envio de foto: corpo em FLUXO (a rota confere assinatura, tamanho e bytes de verdade); os demais metodos ficam em 16 KB
+        const c = corpoComoFluxo(req);
+        descartar = c.descartar;
+        pedido = new Request(url, { method: "PUT", headers, body: c.fluxo, duplex: "half" } as RequestInit);
+      } else {
+        const corpo = comCorpo ? await lerCorpo(req) : undefined;
+        pedido = new Request(url, { method: req.method, headers, body: corpo && corpo.length > 0 ? corpo : undefined });
+      }
+      const resp = await manipulador(pedido);
+      if (req.method === "PUT" && !req.complete) {
+        // a rota respondeu sem ler tudo (recusa/corte): descarta o resto do envio (corpoComoFluxo ja limita o descarte) para a resposta
+        // de erro chegar ao navegador em vez de uma conexao derrubada com o envio em andamento
+        descartar();
+        await new Promise<void>((fim) => { req.once("end", fim); req.once("close", fim); setTimeout(fim, 30_000).unref(); });
+      }
       res.writeHead(resp.status, Object.fromEntries(resp.headers));
       res.end(Buffer.from(await resp.arrayBuffer()));
     } catch {
-      res.writeHead(400, { "content-type": "text/plain; charset=utf-8" });
+      if (!res.headersSent) res.writeHead(400, { "content-type": "text/plain; charset=utf-8" });
       res.end("Requisicao invalida.");
     }
   });
+  servidor.on("clientError", (_e, socket) => { if (socket.writable) socket.end("HTTP/1.1 400 Bad Request" + String.fromCharCode(13, 10, 13, 10)); });
   return new Promise((resolve, reject) => {
     servidor.once("error", reject);
     // Regra inviolavel: SOMENTE 127.0.0.1, nunca 0.0.0.0.

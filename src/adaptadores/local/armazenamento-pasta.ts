@@ -4,7 +4,8 @@
 // e montado so com a chave (sem texto de usuario); (3) path.resolve + checagem de prefixo da raiz antes de tocar no disco.
 import { createHash, randomUUID } from "node:crypto";
 import { createReadStream } from "node:fs";
-import { lstat, mkdir, open, rename, rm, unlink } from "node:fs/promises";
+import { copyFile, link, lstat, mkdir, open, rm, unlink } from "node:fs/promises";
+import { constants } from "node:fs";
 import { dirname, join, resolve, sep } from "node:path";
 import { Readable } from "node:stream";
 import {
@@ -62,12 +63,23 @@ export class ArmazenamentoPasta implements ArmazenamentoObjetos {
       throw e;
     }
     await arquivo.close();
+    // CRIACAO EXCLUSIVA (pendencia da revisao G02): link() falha com EEXIST se o destino ja existe, sem sobrescrever; o conteudo so
+    // aparece completo (o temporario ja estava inteiro). Dois envios simultaneos da mesma chave: so um vence, o outro recebe "ja_existe".
     try {
-      await rename(temporario, destino);
+      try {
+        await link(temporario, destino);
+      } catch (e) {
+        const codigo = (e as NodeJS.ErrnoException).code;
+        if (codigo === "EEXIST") throw new ErroArmazenamento("ja_existe", "Objeto ja gravado.");
+        if (codigo !== "EPERM" && codigo !== "ENOSYS" && codigo !== "ENOTSUP" && codigo !== "EXDEV") throw e;
+        await copyFile(temporario, destino, constants.COPYFILE_EXCL); // sistema sem link rigido: copia exclusiva (falha se existir)
+      }
     } catch (e) {
       await rm(temporario, { force: true });
+      if ((e as NodeJS.ErrnoException).code === "EEXIST") throw new ErroArmazenamento("ja_existe", "Objeto ja gravado.");
       throw e;
     }
+    await rm(temporario, { force: true });
     this.reservas.delete(chave);
     return { bytes: total, sha256: resumo.digest("hex") };
   }

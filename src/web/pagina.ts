@@ -10,7 +10,7 @@ export const MENU: readonly ItemMenu[] = [
   { chave: "agenda", rotulo: "Agenda", href: "/agenda", icone: "agenda" },
   { chave: "clientes", rotulo: "Clientes", href: "/clientes", icone: "clientes" },
   { chave: "financeiro", rotulo: "Financeiro (em breve)", icone: "financeiro", extra: true },
-  { chave: "galerias", rotulo: "Galerias (em breve)", icone: "galerias", extra: true },
+  { chave: "galerias", rotulo: "Galerias", href: "/galerias", icone: "galerias", extra: true },
   { chave: "configuracoes", rotulo: "Configurações", href: "/configuracoes", icone: "config" },
   { chave: "tema", rotulo: "Tema claro ou escuro", href: "/configuracoes#tema", icone: "tema", extra: true },
   { chave: "auditoria", rotulo: "Histórico de ações", href: "/auditoria", icone: "historico", extra: true },

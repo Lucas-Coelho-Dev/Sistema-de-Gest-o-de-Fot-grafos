@@ -1,0 +1,320 @@
+// Telas de galeria do painel (G03 e G06, TSK-0055/TSK-0058): lista, criar a partir do ensaio, ficha, editar, publicar, despublicar e
+// "ver como a cliente". Login obrigatorio, POST com checagem de origem, estudio SEMPRE o da sessao (nenhum campo o define).
+// "Ver como a cliente" usa a sessao da FOTOGRAFA (links de arquivo do tipo "previa"): nunca cria link nem sessao de cliente.
+import type { Configuracao } from "../nucleo/config.ts";
+import { casar } from "./registro-rotas.ts";
+import { formatarTipo } from "../nucleo/clientes.ts";
+import { lerCota, situacaoCota, type SituacaoCota } from "../nucleo/cota.ts";
+import {
+  CAMPOS_GALERIA, MENSAGEM_JA_EXISTE, PADRAO_INTENSIDADE, PADRAO_LIMITE_FINAIS, PADRAO_LIMITE_PREVIAS, PADRAO_PREVIAS_DIAS,
+  codigoEnsaio, criarGaleria, despublicarGaleria, editarGaleria, ensaiosSemGaleria, listarFotosTx, listarGalerias, obterEnsaioParaGaleria,
+  obterGaleria, obterGaleriaTx, publicarGaleria, rotuloEstado, textoMarcaPadrao, validarGaleria,
+  type EntradaGaleria, type FotoDaGaleria, type Galeria,
+} from "../nucleo/galerias.ts";
+import { formatarData } from "./formatar.ts";
+import { html, type HtmlSeguro } from "./html.ts";
+import { assinadorDaFotografa } from "./links-pagina.ts";
+import { MSG } from "./mensagens.ts";
+import { alerta, campoSelecao, campoTexto, icone, pagina, resumoErros } from "./pagina.ts";
+import { jsonErro, jsonResp } from "./respostas.ts";
+import { exigirSessao, htmlResp, lerFormulario, redirecionar, textoSimples, type SessaoAtiva } from "./rotas-auth.ts";
+import { origemConfere } from "./seguranca.ts";
+
+const CLASSE_ESTADO: Record<string, string> = { rascunho: "st-aguardando", publicada: "st-confirmado", despublicada: "gal-despublicada", encerrada: "st-cancelado" };
+const ICONE_ESTADO: Record<string, string> = { rascunho: "…", publicada: "✓", despublicada: "‖", encerrada: "✕" };
+
+export function chipEstadoGaleria(estado: string): HtmlSeguro {
+  return html`<span class="chip ${CLASSE_ESTADO[estado] ?? ""}"><span aria-hidden="true">${ICONE_ESTADO[estado] ?? ""}</span> ${rotuloEstado(estado)}</span>`;
+}
+
+/** Aviso sobre o que a protecao faz e NAO faz (texto honesto; a varredura T3 confere todas as telas). */
+export function avisoProtecao(): HtmlSeguro {
+  return html`<div class="alert alert-info" role="note">${icone("info")}<div class="alert-texto"><strong>O que a proteção faz e o que não faz</strong>
+A marca d'água com o nome da cliente, a prévia reduzida e o registro de acessos dificultam o uso indevido e permitem rastrear. O site não impede print nem foto da tela.</div></div>`;
+}
+
+function blocoCota(s: SituacaoCota): HtmlSeguro {
+  const aviso = s.nivel === "ok" ? "" : alerta(s.nivel === "cheia" ? "error" : "warn", s.nivel === "cheia" ? "Espaço cheio" : s.nivel === "aviso2" ? "Espaço quase no fim" : "Espaço acima de 80%", html` ${s.mensagem}`);
+  return html`<section class="card" aria-labelledby="h-esp"><h2 id="h-esp">Espaço de armazenamento</h2>
+<progress class="cota" max="100" value="${Math.min(100, Math.floor(s.porcento))}" aria-label="Espaço usado do estúdio">${Math.floor(s.porcento)}%</progress>
+<p class="muted small" id="cota-texto">${s.mensagem}</p>${aviso}</section>`;
+}
+
+function listaGalerias(s: SessaoAtiva, itens: Awaited<ReturnType<typeof listarGalerias>>, cota: SituacaoCota | null): string {
+  return pagina({
+    titulo: "Galerias",
+    estudio: s.estudioNome,
+    ativo: "galerias",
+    conteudo: html`<h1>Galerias</h1>
+<p class="muted">Cada ensaio tem uma galeria por vez. Você envia as fotos, confere como a cliente verá e só então publica.</p>
+${avisoProtecao()}
+<div class="actions actions-topo"><a class="btn" href="/galerias/nova">Nova galeria</a></div>
+${cota ? blocoCota(cota) : ""}
+<section class="card" aria-labelledby="h-gals"><h2 id="h-gals">Galerias do estúdio</h2>
+${itens.length === 0 ? html`<p class="muted">Nenhuma galeria ainda. Crie a primeira a partir de um ensaio.</p>`
+    : html`<ul class="list">${itens.map((g) => html`<li><a class="row row-gal" href="/galerias/${g.id}"><span><strong>${g.titulo}</strong><br><span class="muted small">${g.cliente_nome} · ${g.fotos} ${g.fotos === 1 ? "foto" : "fotos"}</span></span>${chipEstadoGaleria(g.estado)}</a></li>`)}</ul>`}
+</section>`,
+  });
+}
+
+interface OpcoesFormulario { titulo: string; acao: string; valores: EntradaGaleria; erros: Record<string, string>; voltar: { rotulo: string; href: string }; botao: string; contexto?: HtmlSeguro; aviso?: HtmlSeguro; ocultos?: HtmlSeguro }
+
+function formularioGaleria(s: SessaoAtiva, o: OpcoesFormulario): string {
+  const v = (k: string) => (o.valores[k] ?? "").slice(0, 300);
+  return pagina({
+    titulo: o.titulo,
+    estudio: s.estudioNome,
+    ativo: "galerias",
+    voltar: o.voltar,
+    conteudo: html`<h1>${o.titulo}</h1>
+${o.contexto ?? ""}${o.aviso ?? ""}
+${resumoErros(CAMPOS_GALERIA.filter((c) => o.erros[c]).map((c) => ({ campo: c, texto: o.erros[c] })))}
+<form method="post" action="${o.acao}" novalidate>${o.ocultos ?? ""}
+<section class="card"><h2>Galeria</h2>
+${campoTexto({ id: "titulo", nome: "titulo", rotulo: "Nome da galeria", valor: v("titulo"), obrigatorio: true, erro: o.erros.titulo, autocompletar: "off" })}
+${campoTexto({ id: "texto_marca", nome: "texto_marca", rotulo: "Texto da marca d'água", valor: v("texto_marca"), obrigatorio: true, erro: o.erros.texto_marca, dica: "Até 80 caracteres. Padrão: nome da cliente e código do ensaio. Não use CPF nem telefone.", autocompletar: "off" })}
+${campoTexto({ id: "intensidade", nome: "intensidade", rotulo: "Intensidade da marca (1 a 100)", tipo: "number", valor: v("intensidade"), erro: o.erros.intensidade, dica: "Quanto maior, mais visível a marca sobre a foto.", autocompletar: "off" })}
+<div class="grid-3">
+${campoTexto({ id: "limite_previas", nome: "limite_previas", rotulo: "Limite de prévias", tipo: "number", valor: v("limite_previas"), erro: o.erros.limite_previas, autocompletar: "off" })}
+${campoTexto({ id: "limite_finais", nome: "limite_finais", rotulo: "Limite de fotos finais", tipo: "number", valor: v("limite_finais"), erro: o.erros.limite_finais, autocompletar: "off" })}
+${campoTexto({ id: "previas_dias", nome: "previas_dias", rotulo: "Prévias disponíveis por (dias)", tipo: "number", valor: v("previas_dias"), erro: o.erros.previas_dias, autocompletar: "off" })}
+</div>
+<div class="choice"><input id="exige_codigo" type="checkbox" name="exige_codigo" value="1"${o.valores.exige_codigo === "1" ? html` checked` : ""}><label for="exige_codigo">Pedir código de 6 dígitos da cliente (enviado em mensagem separada do link)</label></div>
+<div class="actions"><button class="btn" type="submit">${o.botao}</button><a class="btn btn-secondary" href="${o.voltar["href"]}">Cancelar</a></div>
+</section>
+</form>`,
+  });
+}
+
+const entradaDe = (g: Galeria): EntradaGaleria => ({
+  titulo: g.titulo, texto_marca: g.texto_marca, intensidade: String(g.intensidade_marca), limite_previas: String(g.limite_previas),
+  limite_finais: String(g.limite_finais), previas_dias: String(g.previas_dias), exige_codigo: g.exige_codigo ? "1" : "",
+});
+
+function lerCampos(f: URLSearchParams): EntradaGaleria {
+  const e: EntradaGaleria = {};
+  for (const c of CAMPOS_GALERIA) e[c] = f.get(c) ?? ""; // so os campos conhecidos; estudio_id e outros enviados sao ignorados
+  return e;
+}
+
+function fichaGaleria(s: SessaoAtiva, g: Galeria, fotos: FotoDaGaleria[], miniaturas: Record<string, string>, extras: { salvo?: boolean; erroPublicar?: string; nomeDigitado?: string; cota: SituacaoCota | null; envioDisponivel: boolean; maxArquivo: number }): string {
+  const prontas = fotos.filter((f) => f.estado === "pronta");
+  const outras = fotos.filter((f) => f.estado !== "pronta");
+  const restantes = Math.max(0, g.limite_previas - fotos.filter((f) => f.estado === "pronta" || f.estado === "enviando").length);
+  const encerrada = g.estado === "encerrada";
+  const publicavel = g.estado === "rascunho" || g.estado === "despublicada";
+  return pagina({
+    titulo: g.titulo,
+    estudio: s.estudioNome,
+    ativo: "galerias",
+    voltar: { rotulo: "Galerias", href: "/galerias" },
+    conteudo: html`<h1>${g.titulo}</h1>
+${extras.salvo ? alerta("ok", MSG.salvoComSucesso) : ""}
+<p>${chipEstadoGaleria(g.estado)} <span class="muted">${g.cliente_nome} · ${formatarTipo(g.ensaio_tipo)} · ${formatarData(new Date(g.ensaio_inicio))}</span></p>
+<div class="actions actions-topo">${encerrada ? "" : html`<a class="btn btn-secondary" href="/galerias/${g.id}/editar">Editar configuração</a>`}<a class="btn btn-secondary" href="/galerias/${g.id}/ver">Ver como a cliente</a><a class="btn btn-secondary" href="/ensaios/${g.ensaio_id}">Abrir o ensaio</a></div>
+${avisoProtecao()}
+<div class="grid-2">
+<section class="card" aria-labelledby="h-cfg"><h2 id="h-cfg">Configuração</h2>
+<dl class="kv"><dt>Texto da marca</dt><dd>${g.texto_marca}</dd><dt>Intensidade</dt><dd>${g.intensidade_marca} de 100</dd>
+<dt>Limite de prévias</dt><dd>${g.limite_previas}</dd><dt>Limite de finais</dt><dd>${g.limite_finais}</dd>
+<dt>Prévias ficam por</dt><dd>${g.previas_dias} dias após publicar</dd><dt>Código de 6 dígitos</dt><dd>${g.exige_codigo ? "Sim" : "Não"}</dd>
+<dt>Código do ensaio</dt><dd>#${codigoEnsaio(g.ensaio_id)}</dd></dl></section>
+<section class="card" aria-labelledby="h-pub"><h2 id="h-pub">Publicação</h2>
+${g.estado === "publicada" ? html`<p>A galeria está <strong>publicada</strong>${g.previas_expira_em ? html`; as prévias ficam disponíveis até ${formatarData(new Date(g.previas_expira_em))}` : ""}. O envio do link à cliente ainda não está disponível nesta versão.</p>
+<form method="post" action="/galerias/${g.id}/despublicar"><button class="btn btn-danger" type="submit">Despublicar</button></form>`
+    : publicavel ? (g.fotos < 1 ? html`<p class="muted">Envie pelo menos uma foto e espere ela ficar pronta para poder publicar.</p>`
+      : html`${extras.erroPublicar ? alerta("error", extras.erroPublicar) : ""}<form method="post" action="/galerias/${g.id}/publicar" novalidate>
+<p>Antes de publicar, confira em <a href="/galerias/${g.id}/ver">Ver como a cliente</a>. Para confirmar, digite o nome da cliente: <strong>${g.cliente_nome}</strong>.</p>
+${campoTexto({ id: "confirmar_nome", nome: "confirmar_nome", rotulo: "Nome da cliente", valor: extras.nomeDigitado ?? "", obrigatorio: true, autocompletar: "off" })}
+<button class="btn" type="submit">Publicar galeria</button></form>`)
+      : html`<p class="muted">Galeria encerrada.</p>`}
+</section>
+</div>
+${extras.cota ? blocoCota(extras.cota) : ""}
+<section class="card" aria-labelledby="h-fotos"><h2 id="h-fotos">Fotografias</h2>
+<p class="muted" id="contagem-fotos">${prontas.length} de ${g.limite_previas} prévias prontas.</p>
+${prontas.length === 0 ? html`<p class="muted">Nenhuma foto pronta ainda.</p>` : html`<ul class="fotos-grade">${prontas.map((f, i) => html`<li class="foto-item">${miniaturas[f.id] ? html`<img src="${miniaturas[f.id]}" alt="Foto ${i + 1} de ${prontas.length}: ${f.nome_exibicao}" width="${f.largura}" height="${f.altura}" loading="lazy" decoding="async">` : html`<span class="foto-sem">Sem miniatura</span>`}<span class="foto-n">${String(i + 1).padStart(2, "0")}</span></li>`)}</ul>`}
+${outras.length > 0 ? html`<p class="muted small">Envios não concluídos: ${outras.map((f) => `${f.nome_exibicao} (${f.estado === "falhou" ? "falhou" : "enviando"})`).join(", ")}.</p>` : ""}
+</section>
+${encerrada ? "" : extras.envioDisponivel ? html`<section class="card" aria-labelledby="h-env"><h2 id="h-env">Enviar fotos</h2>
+<div id="envio" data-galeria="${g.id}" data-marca="${g.texto_marca}" data-intensidade="${g.intensidade_marca}" data-restantes="${restantes}" data-max-arquivo="${extras.maxArquivo}">
+<p>Escolha as fotos em JPEG. Cada foto gera a prévia com a marca e a miniatura aqui no seu navegador; a original fica guardada só para a entrega. Use o Chrome ou o Edge atualizados, no computador.</p>
+<div class="soltar" id="envio-soltar"><p>Arraste as fotos para cá ou use o botão.</p><button class="btn" type="button" id="envio-escolher">Escolher fotos</button>
+<input type="file" id="envio-arquivos" accept="image/jpeg,.jpg,.jpeg" multiple hidden></div>
+<p id="envio-resumo" role="status" aria-live="polite" class="muted"></p>
+<ul id="envio-lista" class="envio-lista"></ul>
+<div class="actions"><button class="btn btn-secondary" type="button" id="envio-repetir" hidden>Tentar de novo só as que falharam</button><button class="btn" type="button" id="envio-atualizar" hidden>Ver as fotos enviadas</button></div>
+</div></section>
+<script src="/assets/envio.js" defer></script>` : html`<section class="card"><h2>Enviar fotos</h2><p class="muted">O armazenamento de fotos não está configurado neste servidor.</p></section>`}`,
+  });
+}
+
+function paginaVer(s: SessaoAtiva, g: Galeria, fotos: { id: string; previa: string; nome: string }[], publicada: boolean): string {
+  return pagina({
+    titulo: `Ver como a cliente: ${g.titulo}`,
+    estudio: s.estudioNome,
+    ativo: "galerias",
+    voltar: { rotulo: "Galeria", href: `/galerias/${g.id}` },
+    conteudo: html`<h1>Ver como a cliente</h1>
+<div class="alert alert-info" role="note">${icone("info")}<div class="alert-texto"><strong>Só você vê esta tela</strong>É a visão da cliente: apenas as prévias com marca d'água, em tamanho de celular. A foto em alta não aparece aqui. Você está usando a sua própria sessão; nenhum link nem acesso de cliente é criado.</div></div>
+${publicada ? "" : alerta("warn", "A galeria não está publicada.", html` A cliente não vê nada agora. Publique a galeria para conferir as prévias.`)}
+<div class="celular" id="ver" data-api="/galerias/${g.id}/ver/fotos" data-publicada="${publicada ? "1" : "0"}">
+<div class="celular-tela"><p class="celular-titulo">${g.titulo}</p>
+<ul class="ver-grade" id="ver-grade">${publicada ? fotos.map((f, i) => html`<li><img src="${f.previa}" alt="Foto ${i + 1} de ${fotos.length}, com marca d'água" loading="lazy" decoding="async"></li>`) : ""}</ul>
+<p id="ver-aviso" class="muted" role="status"${publicada ? html` hidden` : ""}>${publicada ? "" : "Esta galeria não está publicada. A cliente não a vê."}</p></div></div>
+<script src="/assets/ver.js" defer></script>`,
+  });
+}
+
+export async function rotaGalerias(request: Request, url: URL, config: Configuracao): Promise<Response | null> {
+  const m = casar("galerias", url.pathname);
+  if (!m) return null;
+  const banco = config.banco;
+  if (!banco) return null;
+  const post = request.method === "POST";
+  if (request.method !== "GET" && request.method !== "HEAD" && !post) return textoSimples(405, "Metodo nao permitido.");
+  if (post && !origemConfere(request, config.porta)) return textoSimples(403, "Origem nao permitida.");
+  const g0 = await exigirSessao(request, config);
+  if ("resposta" in g0) return g0.resposta;
+  const s = g0.sessao; // o estudio vem SEMPRE da sessao
+  const [, alvo, sufixo] = m;
+  const naoEncontrado = () => htmlResp(pagina({ titulo: "Não encontrado", estudio: s.estudioNome, ativo: "galerias", conteudo: html`<h1>${MSG.naoEncontrado}</h1><p><a href="/galerias">Voltar</a></p>` }), 404);
+  const cotaDe = async () => { const c = await banco.comEstudio(s.estudioId, (tx) => lerCota(tx)); return c ? situacaoCota(c) : null; };
+
+  if (!alvo) {
+    if (post) return textoSimples(405, "Metodo nao permitido.");
+    return htmlResp(listaGalerias(s, await listarGalerias(banco, s.estudioId), await cotaDe()));
+  }
+
+  if (alvo === "nova") {
+    if (sufixo) return naoEncontrado();
+    const formNova = post ? await lerFormulario(request) : null;
+    if (post && !formNova) return textoSimples(400, "Requisicao invalida.");
+    const ensaioId = (formNova ? formNova.get("ensaio") : url.searchParams.get("ensaio")) ?? "";
+    if (ensaioId === "") {
+      if (post) return textoSimples(400, "Requisicao invalida.");
+      const livres = await ensaiosSemGaleria(banco, s.estudioId);
+      return htmlResp(pagina({
+        titulo: "Nova galeria", estudio: s.estudioNome, ativo: "galerias", voltar: { rotulo: "Galerias", href: "/galerias" },
+        conteudo: html`<h1>Nova galeria</h1><p class="muted">Toda galeria nasce de um ensaio. Escolha o ensaio.</p>
+${livres.length === 0 ? html`<section class="card"><p class="muted">Todos os ensaios já têm galeria, ou ainda não há ensaios. <a href="/ensaios/novo">Agendar um ensaio</a>.</p></section>`
+    : html`<form method="get" action="/galerias/nova"><section class="card">${campoSelecao({ id: "ensaio", nome: "ensaio", rotulo: "Ensaio", opcoes: livres.map((e) => [e.id, `${e.cliente_nome} · ${formatarTipo(e.tipo)} · ${formatarData(new Date(e.inicio))}`] as const), vazio: "Escolha o ensaio" })}
+<div class="actions"><button class="btn" type="submit">Continuar</button><a class="btn btn-secondary" href="/galerias">Cancelar</a></div></section></form>`}`,
+      }));
+    }
+    const e = await obterEnsaioParaGaleria(banco, s.estudioId, ensaioId); // inexistente OU de outro estudio: mesma resposta
+    if (!e) return naoEncontrado();
+    const contexto = html`<p class="muted">Ensaio de <strong>${e.cliente_nome}</strong> · ${formatarTipo(e.tipo)} · ${formatarData(new Date(e.inicio))} · código #${codigoEnsaio(e.id)}</p>`;
+    const padrao: EntradaGaleria = {
+      titulo: `${formatarTipo(e.tipo) || "Ensaio"} - ${e.cliente_nome}`.slice(0, 120), texto_marca: textoMarcaPadrao(e.cliente_nome, e.id), intensidade: String(PADRAO_INTENSIDADE),
+      limite_previas: String(PADRAO_LIMITE_PREVIAS), limite_finais: String(PADRAO_LIMITE_FINAIS), previas_dias: String(PADRAO_PREVIAS_DIAS), exige_codigo: "1",
+    };
+    const montar = (valores: EntradaGaleria, erros: Record<string, string>, aviso?: HtmlSeguro) => formularioGaleria(s, {
+      titulo: "Nova galeria", acao: "/galerias/nova", valores, erros, voltar: { rotulo: "Galerias", href: "/galerias" }, botao: "Criar galeria",
+      contexto, aviso, ocultos: html`<input type="hidden" name="ensaio" value="${e.id}">`,
+    });
+    const ja = (id: string) => html`<div class="alert alert-error" role="alert">${icone("erro")}<div class="alert-texto"><strong>Este ensaio já tem galeria.</strong> ${MENSAGEM_JA_EXISTE} <a href="/galerias/${id}">Abrir a galeria existente</a>.</div></div>`;
+    const existente = await banco.comEstudio(s.estudioId, async (tx) => (await tx.consultar<{ id: string }>("select id from galeria where ensaio_id = $1 and estado <> 'encerrada'", [e.id]))[0] ?? null);
+    if (!post) return htmlResp(montar(padrao, {}, existente ? ja(existente.id) : undefined), existente ? 409 : 200);
+    const entrada = lerCampos(formNova!);
+    const v = validarGaleria(entrada);
+    if (!v.ok) return htmlResp(montar(entrada, v.erros), 400);
+    const r = await criarGaleria(banco, s.estudioId, s.usuarioId, e.id, v.valor);
+    if (r.tipo === "ja_existe") return htmlResp(montar(entrada, {}, ja(r.id)), 409);
+    if (r.tipo === "cota_cheia") return htmlResp(montar(entrada, {}, alerta("error", "Espaço cheio.", html` ${r.mensagem}`)), 409);
+    if (r.tipo === "ensaio_inexistente") return naoEncontrado();
+    return redirecionar(`/galerias/${r.id}?salvo=1`);
+  }
+
+  const galeria = await obterGaleria(banco, s.estudioId, alvo);
+  if (!galeria) {
+    if (sufixo === "ver/fotos") return jsonErro(404, "nao_encontrada", "Galeria não encontrada.");
+    return naoEncontrado(); // inexistente OU de outro estudio: mesma resposta
+  }
+
+  if (!sufixo) {
+    if (post) return textoSimples(405, "Metodo nao permitido.");
+    return htmlResp(await montarFicha(request, config, s, galeria, { salvo: url.searchParams.get("salvo") === "1" }));
+  }
+
+  if (sufixo === "editar") {
+    const voltar = { rotulo: "Galeria", href: `/galerias/${galeria.id}` };
+    if (galeria.estado === "encerrada") return htmlResp(formularioGaleria(s, { titulo: "Editar galeria", acao: `/galerias/${galeria.id}/editar`, valores: entradaDe(galeria), erros: {}, voltar, botao: "Salvar", aviso: alerta("error", "Galeria encerrada.", html` Uma galeria encerrada não pode ser editada.`) }), 409);
+    if (!post) return htmlResp(formularioGaleria(s, { titulo: "Editar galeria", acao: `/galerias/${galeria.id}/editar`, valores: entradaDe(galeria), erros: {}, voltar, botao: "Salvar configuração" }));
+    const f = await lerFormulario(request);
+    if (!f) return textoSimples(400, "Requisicao invalida.");
+    const entrada = lerCampos(f);
+    const v = validarGaleria(entrada);
+    const refazer = (erros: Record<string, string>) => htmlResp(formularioGaleria(s, { titulo: "Editar galeria", acao: `/galerias/${galeria.id}/editar`, valores: entrada, erros, voltar, botao: "Salvar configuração" }), 400);
+    if (!v.ok) return refazer(v.erros);
+    const r = await editarGaleria(banco, s.estudioId, s.usuarioId, galeria.id, v.valor);
+    if (r.tipo === "nao_encontrada") return naoEncontrado();
+    if (r.tipo === "encerrada") return textoSimples(409, "Galeria encerrada.");
+    if (r.tipo === "erro") return refazer(r.erros);
+    return redirecionar(`/galerias/${galeria.id}?salvo=1`);
+  }
+
+  if (sufixo === "publicar" || sufixo === "despublicar") {
+    if (!post) return textoSimples(405, "Metodo nao permitido.");
+    if (sufixo === "despublicar") {
+      const r = await despublicarGaleria(banco, s.estudioId, s.usuarioId, galeria.id);
+      if (r.tipo === "nao_encontrada") return naoEncontrado();
+      if (r.tipo === "estado_invalido") return textoSimples(409, "So uma galeria publicada pode ser despublicada.");
+      return redirecionar(`/galerias/${galeria.id}?salvo=1`);
+    }
+    const f = await lerFormulario(request);
+    if (!f) return textoSimples(400, "Requisicao invalida.");
+    const nome = (f.get("confirmar_nome") ?? "").slice(0, 200);
+    const r = await publicarGaleria(banco, s.estudioId, s.usuarioId, galeria.id, nome);
+    if (r.tipo === "nao_encontrada") return naoEncontrado();
+    if (r.tipo === "estado_invalido") return textoSimples(409, "Esta galeria nao pode ser publicada neste estado.");
+    if (r.tipo === "sem_foto") return htmlResp(await montarFicha(request, config, s, galeria, { erroPublicar: "Envie pelo menos uma foto pronta antes de publicar.", nomeDigitado: nome }), 409);
+    if (r.tipo === "nome_nao_confere") return htmlResp(await montarFicha(request, config, s, galeria, { erroPublicar: "O nome digitado não confere com o da cliente. Digite exatamente o nome mostrado acima para confirmar.", nomeDigitado: nome }), 400);
+    return redirecionar(`/galerias/${galeria.id}?salvo=1`);
+  }
+
+  // "ver" e "ver/fotos": so GET
+  if (post) return textoSimples(405, "Metodo nao permitido.");
+  if (sufixo === "ver/fotos") {
+    // API: reconferida a CADA chamada no banco. Despublicada (ou previas vencidas): recusa, sem listar nada.
+    const lista = await prevaVisivel(request, config, s, galeria);
+    if (!lista) return jsonErro(409, "galeria_nao_publicada", "Esta galeria não está publicada. A cliente não a vê.");
+    return jsonResp(200, { galeria: { id: galeria.id, titulo: galeria.titulo, estado: galeria.estado }, fotos: lista.map((f, i) => ({ id: f.id, ordem: i + 1, nome: f.nome, miniatura: f.miniatura, previa: f.previa })) });
+  }
+  const lista = await prevaVisivel(request, config, s, galeria);
+  return htmlResp(paginaVer(s, galeria, lista ?? [], lista !== null));
+}
+
+interface PreviaFoto { id: string; nome: string; previa: string; miniatura: string }
+
+/** Previas que a cliente veria AGORA (galeria publicada e dentro do prazo, fotos prontas). null = a cliente nao ve nada. Nunca a alta. */
+async function prevaVisivel(request: Request, config: Configuracao, s: SessaoAtiva, g0: Galeria): Promise<PreviaFoto[] | null> {
+  const banco = config.banco!;
+  const dados = await banco.comEstudio(s.estudioId, async (tx) => {
+    const g = await obterGaleriaTx(tx, g0.id);
+    if (!g || g.estado !== "publicada") return null;
+    const [ok] = await tx.consultar<{ ok: boolean }>("select (previas_expira_em is not null and previas_expira_em > now()) as ok from galeria where id = $1", [g.id]);
+    if (!ok?.ok) return null;
+    return listarFotosTx(tx, g.id, true);
+  });
+  if (!dados) return null;
+  const assinar = await assinadorDaFotografa(request, config, s.estudioId, g0.id, "previa");
+  const saida: PreviaFoto[] = [];
+  for (const f of dados) {
+    if (!f.previa_id || !f.miniatura_id || !assinar) continue;
+    saida.push({ id: f.id, nome: f.nome_exibicao, previa: await assinar(f.previa_id, "previa"), miniatura: await assinar(f.miniatura_id, "miniatura") });
+  }
+  return saida;
+}
+
+async function montarFicha(request: Request, config: Configuracao, s: SessaoAtiva, g: Galeria, extras: { salvo?: boolean; erroPublicar?: string; nomeDigitado?: string }): Promise<string> {
+  const banco = config.banco!;
+  const { fotos, cota } = await banco.comEstudio(s.estudioId, async (tx) => ({ fotos: await listarFotosTx(tx, g.id, false), cota: await lerCota(tx) }));
+  const assinar = await assinadorDaFotografa(request, config, s.estudioId, g.id, "fotografa");
+  const miniaturas: Record<string, string> = {};
+  if (assinar) for (const f of fotos) if (f.estado === "pronta" && f.miniatura_id) miniaturas[f.id] = await assinar(f.miniatura_id, "miniatura");
+  return fichaGaleria(s, g, fotos, miniaturas, {
+    ...extras, cota: cota ? situacaoCota(cota) : null, envioDisponivel: !!config.arquivos, maxArquivo: cota?.limiteArquivo ?? 62914560,
+  });
+}
+

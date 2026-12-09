@@ -15,7 +15,7 @@ test("paridade: cada perfil tem exatamente os mesmos links, botoes e formularios
   expect(Object.keys(dados).sort(), "todos os perfis rodaram").toEqual(PERFIS.map((p) => p.name).sort());
   const base = dados[BASE_PERFIL];
   const telas = Object.keys(base.telas);
-  expect(telas.length).toBe(16);
+  expect(telas.length).toBe(21); // landing + login + 14 do painel + 5 da galeria (G03/G06)
 
   const matriz: Record<string, Record<string, { rolagem: string; paridade: string }>> = {};
   let diferencas = 0, medidas = 0, semRolagem = 0, comparacoes = 0;
@@ -29,7 +29,7 @@ test("paridade: cada perfil tem exatamente os mesmos links, botoes e formularios
       const falta: string[] = [];
       for (const campo of ["links", "botoes", "formularios", "soon"]) {
         // Paginacao do historico depende de QUANTOS eventos existem quando o perfil roda (cada login gera eventos): dado, nao interface.
-        const sem = (l: string[]) => l.filter((v) => !/^\/auditoria\?pagina=\d+$/.test(v));
+        const sem = (l: string[]) => l.filter((v) => !/^\/auditoria\?pagina=\d+$/.test(v) && !(tela === "historico" && /^\/galerias\/[0-9a-f-]{36}$/.test(v))) // links de eventos da galeria tambem sao dado, nao interface;
         const x = new Set(sem(t.acoes[campo])), y = new Set(sem(b.acoes[campo]));
         for (const v of y) if (!x.has(v)) falta.push(`${campo} sem '${v}'`);
         for (const v of x) if (!y.has(v)) falta.push(`${campo} a mais '${v}'`);

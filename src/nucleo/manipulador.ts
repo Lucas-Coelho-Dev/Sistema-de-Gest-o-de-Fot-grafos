@@ -1,7 +1,7 @@
 // Manipulador no formato fetch dos Workers. Somente APIs Web (Request/Response/URL).
 import { hostsPermitidos, type Configuracao } from "./config.ts";
 import { CSS_APP } from "../web/estilos.ts";
-import { CABECALHOS_CSS, CABECALHOS_HTML, CABECALHOS_FONTE, CABECALHOS_ICONES } from "../web/seguranca.ts";
+import { CABECALHOS_CSS, CABECALHOS_HTML, CABECALHOS_FONTE, CABECALHOS_ICONES, CABECALHOS_JS } from "../web/seguranca.ts";
 import { FONTES_BASE64, SPRITE_ICONES } from "../web/assets-embutidos.ts";
 import { paginaExemplo } from "../web/exemplo.ts";
 import { paginaLanding } from "../web/landing.ts";
@@ -18,6 +18,9 @@ import { rotaMensagens } from "../web/rotas-mensagens.ts";
 import { rotaAuditoria } from "../web/rotas-auditoria.ts";
 import { rotaInicio } from "../web/rotas-inicio.ts";
 import { rotaAgenda } from "../web/rotas-agenda.ts";
+import { rotaGalerias } from "../web/rotas-galerias.ts";
+import { rotaFotos } from "../web/rotas-fotos.ts";
+import { JS_ENVIO, JS_ENVIO_PROC, JS_ENVIO_WORKER, JS_VER } from "../web/envio-js.ts";
 import { resolverRota } from "../web/registro-rotas.ts";
 import { aplicarTema, rotaTema } from "../web/tema.ts";
 
@@ -31,7 +34,7 @@ type Tratador = (request: Request, url: URL, config: Configuracao) => Promise<Re
 /** id do registro -> funcao. O teste exige uma entrada para cada id "app" do registro (e nenhuma a mais). */
 export const TRATADORES_APP: Record<string, Tratador> = {
   auth: rotaAuth, inicio: rotaInicio, auditoria: rotaAuditoria, mensagens: rotaMensagens, configuracao: rotaConfiguracao,
-  clientes: rotaClientes, sensivel: rotaSensivel, ensaios: rotaEnsaios, agenda: rotaAgenda,
+  clientes: rotaClientes, sensivel: rotaSensivel, ensaios: rotaEnsaios, agenda: rotaAgenda, galerias: rotaGalerias, fotos: rotaFotos,
 };
 const bytesFonte = (nome: string): Uint8Array => Uint8Array.from(atob(FONTES_BASE64[nome]), (c) => c.charCodeAt(0));
 const respFonte = (nome: string) => () => new Response(bytesFonte(nome), { status: 200, headers: CABECALHOS_FONTE });
@@ -46,6 +49,10 @@ export const TRATADORES_ESTATICOS: Record<string, (url: URL, config: Configuraca
   "fonte-sans": respFonte("InstrumentSans-Variable"),
   "fonte-serif": respFonte("InstrumentSerif-Regular"),
   icones: () => new Response(SPRITE_ICONES, { status: 200, headers: CABECALHOS_ICONES }),
+  "js-envio-proc": () => new Response(JS_ENVIO_PROC, { status: 200, headers: CABECALHOS_JS }),
+  "js-envio-worker": () => new Response(JS_ENVIO_WORKER, { status: 200, headers: CABECALHOS_JS }),
+  "js-envio": () => new Response(JS_ENVIO, { status: 200, headers: CABECALHOS_JS }),
+  "js-ver": () => new Response(JS_VER, { status: 200, headers: CABECALHOS_JS }),
   exemplo: () => new Response(paginaExemplo(), { status: 200, headers: CABECALHOS_HTML }),
   apresentacao: (_url, config) => new Response(paginaLanding(config.whatsappContato), { status: 200, headers: CABECALHOS_HTML }),
   "css-landing": () => new Response(CSS_LANDING, { status: 200, headers: CABECALHOS_CSS }),

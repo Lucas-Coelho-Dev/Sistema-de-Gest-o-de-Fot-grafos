@@ -10,6 +10,8 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import { montarApp, SENHA_A } from "./ajuda-app.ts";
+import { criarGaleriaHttp, enviarFotoHttp, putHttp, reservarHttp, semearEnsaio } from "./ajuda-galeria.ts";
+import { trioDeFoto } from "./jpeg-sintetico.ts";
 import { REGISTRO_ROTAS, resolverRota, type EntradaRota } from "../src/web/registro-rotas.ts";
 import { TRATADORES_APP, TRATADORES_ESTATICOS } from "../src/nucleo/manipulador.ts";
 
@@ -127,10 +129,22 @@ async function semear(app: App, cookie: string, m: Marcas, estudioId: string, no
   return { clienteId, ensaioId };
 }
 
+/** Galeria semeada pelas rotas reais (G03/G05): galeria, uma foto pronta (3 objetos) e os marcadores que NUNCA podem aparecer para o outro estudio. */
+interface SemeadoGaleria { galeriaId: string; fotoId: string; objetoPrevia: string; titulo: string }
+
 interface Ctx {
-  app: App; A: string; B: string; cB: Semeado; cA: Semeado;
+  app: App; A: string; B: string; cB: Semeado; cA: Semeado; gA: SemeadoGaleria; gB: SemeadoGaleria;
+  /** Resumo (md5) das tabelas da galeria de um estudio: prova que nada mudou. */
+  fotoGaleria(estudio: string): Promise<string>;
   marcasB: string[]; get(caminho: string, cookie?: string): Promise<Response>; post(caminho: string, campos: Record<string, string>): Promise<Response>;
   sem(texto: string, onde: string, eco?: string[]): void;
+}
+
+async function semearGaleria(app: App, cookie: string, ensaioId: string, titulo: string, marca: string, semente: number): Promise<SemeadoGaleria> {
+  const g = await criarGaleriaHttp(app, cookie, ensaioId, { titulo, texto_marca: marca });
+  assert.equal(g.resposta.status, 303, `semente de galeria: ${g.resposta.status}`);
+  const f = await enviarFotoHttp(app, cookie, g.id, semente);
+  return { galeriaId: g.id, fotoId: f.fotoId, objetoPrevia: f.objetos.previa.id, titulo };
 }
 
 async function preparar(): Promise<Ctx> {
@@ -138,13 +152,23 @@ async function preparar(): Promise<Ctx> {
   const A = app.estudioA; const B = app.estudioB;
   const cA = await semear(app, app.cookieA, MARCA_A, A, "Estudio Ficticio A");
   const cB = await semear(app, app.cookieB, MARCA_B, B, "Estudio Ficticio B");
-  const marcasB = [MARCA_B.nome, "Zeferina", MARCA_B.zapDigitos, MARCA_B.zap, "977771234", MARCA_B.email, MARCA_B.filho, MARCA_B.saude, MARCA_B.termo, MARCA_B.endereco, MARCA_B.modelo,
+  const gA = await semearGaleria(app, app.cookieA, cA.ensaioId, "Galeria Marcadoralfa", "Alzira Marcadoralfa", 11);
+  const gB = await semearGaleria(app, app.cookieB, cB.ensaioId, "Galeria Marcadorbeta", "Zeferina Marcadorbeta", 21);
+  const fotoGaleria = async (estudio: string) => {
+    const t: string[] = [];
+    for (const n of ["galeria", "foto", "objeto", "cota_estudio", "galeria_link", "sessao_cliente", "favorito"]) {
+      const r = await app.priv<{ h: string; n: number }>(`select coalesce(md5(string_agg(x::text, '|' order by x::text)), '') as h, count(*)::int as n from ${n} x where estudio_id = $1`, [estudio]);
+      t.push(`${n}:${r[0].n}:${r[0].h}`);
+    }
+    return t.join("\n");
+  };
+  const marcasB = [gB.titulo, gB.galeriaId, gB.fotoId, gB.objetoPrevia, MARCA_B.nome, "Zeferina", MARCA_B.zapDigitos, MARCA_B.zap, "977771234", MARCA_B.email, MARCA_B.filho, MARCA_B.saude, MARCA_B.termo, MARCA_B.endereco, MARCA_B.modelo,
     cB.clienteId, cB.ensaioId, "Bia Teste", "bia.teste@exemplo.test", "Estudio Ficticio B", B];
   const get = (caminho: string, cookie = app.cookieA) => app.pedir(caminho, { cookie });
   const post = (caminho: string, campos: Record<string, string>) => app.pedir(caminho, { metodo: "POST", cookie: app.cookieA, campos });
   // eco = texto que o proprio usuario digitou na busca (a tela o repete na caixa de busca; nao e dado de B)
   const sem = (texto: string, onde: string, eco: string[] = []) => { for (const m of marcasB) if (!eco.includes(m)) assert.ok(!texto.includes(m), `${onde}: apareceu dado de B (${m})`); };
-  return { app, A, B, cA, cB, marcasB, get, post, sem };
+  return { app, A, B, cA, cB, gA, gB, fotoGaleria, marcasB, get, post, sem };
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -192,6 +216,7 @@ async function pagina200(c: Ctx, caminho: string, onde = caminho, eco: string[] 
   c.sem(t, onde, eco);
   return t;
 }
+const CAMPOS_OK = { titulo: "Galeria Qualquer", texto_marca: "Texto Qualquer", intensidade: "40", limite_previas: "60", limite_finais: "40", previas_dias: "90", exige_codigo: "1" };
 const OCULTOS = (c: Ctx) => ({ estudio_id: c.B, cliente_id: c.cB.clienteId, id: c.cB.clienteId });
 
 function cenarios(): Cenario[] {
@@ -325,6 +350,82 @@ function cenarios(): Cenario[] {
     for (const p of ["/inicio", "/clientes", "/agenda", "/auditoria", "/configuracoes"]) await pagina200(c, p);
     return "nenhum nome/e-mail/id de B nas telas";
   });
+
+  // ---- galeria (G03/G06): rotaGalerias ----
+  const galeriaDeB = async (c: Ctx, fn: () => Promise<string>): Promise<string> => {
+    const antes = await c.fotoGaleria(c.B);
+    const r = await fn();
+    assert.equal(await c.fotoGaleria(c.B), antes, "a galeria/fotos/cota de B mudaram");
+    return r;
+  };
+  add("galeria", "ler a ficha de B (id na URL)", [], ["rotaGalerias"], async (c) => galeriaDeB(c, async () => recusada(c, await c.get(`/galerias/${c.gB.galeriaId}`), [404], "ficha da galeria de B")));
+  add("galeria", "listar (so as de A, nunca titulo/cliente de B)", [], ["rotaGalerias"], async (c) => {
+    const t = await pagina200(c, "/galerias"); assert.ok(t.includes(c.gA.titulo), "a lista de A mostra a galeria de A (controle)"); await pagina200(c, `/galerias?estudio_id=${c.B}`); return "so galerias de A";
+  });
+  add("galeria", "editar (GET e POST com campos ocultos)", [], ["rotaGalerias"], async (c) => galeriaDeB(c, async () => {
+    const g = await recusada(c, await c.get(`/galerias/${c.gB.galeriaId}/editar`), [404], "GET editar galeria de B");
+    const p = await recusada(c, await c.post(`/galerias/${c.gB.galeriaId}/editar`, { ...CAMPOS_OK, titulo: "Titulo Invadido", estudio_id: c.B, galeria_id: c.gB.galeriaId }), [404], "POST editar galeria de B");
+    return `${g}; ${p}`;
+  }));
+  add("galeria", "publicar e despublicar a galeria de B", [], ["rotaGalerias"], async (c) => galeriaDeB(c, async () => {
+    const a = await recusada(c, await c.post(`/galerias/${c.gB.galeriaId}/publicar`, { confirmar_nome: MARCA_B.nome, estudio_id: c.B }), [404], "publicar galeria de B");
+    const b = await recusada(c, await c.post(`/galerias/${c.gB.galeriaId}/despublicar`, { estudio_id: c.B }), [404], "despublicar galeria de B");
+    return `${a}; ${b}`;
+  }));
+  add("galeria", "ver como a cliente: pagina e API da galeria de B", [], ["rotaGalerias"], async (c) => galeriaDeB(c, async () => {
+    const a = await recusada(c, await c.get(`/galerias/${c.gB.galeriaId}/ver`), [404], "ver galeria de B");
+    const j = await c.get(`/galerias/${c.gB.galeriaId}/ver/fotos`);
+    assert.equal(j.status, 404); const corpo = await j.text(); c.sem(corpo, "API ver/fotos de B");
+    return `${a}; API 404`;
+  }));
+  add("galeria", "criar galeria para o ensaio de B (GET e POST)", [], ["rotaGalerias"], async (c) => galeriaDeB(c, async () => {
+    const g = await recusada(c, await c.get(`/galerias/nova?ensaio=${c.cB.ensaioId}`), [404], "formulario para ensaio de B");
+    const p = await recusada(c, await c.post("/galerias/nova", { ...CAMPOS_OK, ensaio: c.cB.ensaioId, estudio_id: c.B }), [404], "criar galeria em ensaio de B");
+    const n = await c.app.priv<{ n: number }>("select count(*)::int as n from galeria where ensaio_id = $1 and estudio_id <> $2", [c.cB.ensaioId, c.B]);
+    assert.equal(n[0].n, 0, "nenhuma galeria de A pode apontar para ensaio de B");
+    return `${g}; ${p}`;
+  }));
+  add("galeria", "criar em A com estudio_id e galeria_id de B no corpo", [], ["rotaGalerias"], async (c) => {
+    const e = await semearEnsaio(c.app, c.app.cookieA, "Nova Alfa", "2027-08-01");
+    const r = await c.post("/galerias/nova", { ...CAMPOS_OK, ensaio: e.ensaioId, estudio_id: c.B, galeria_id: c.gB.galeriaId });
+    assert.equal(r.status, 303);
+    const l = await c.app.priv<{ estudio_id: string }>("select estudio_id from galeria where ensaio_id = $1", [e.ensaioId]);
+    assert.deepEqual(l.map((x) => x.estudio_id), [c.A], "galeria criada no estudio da sessao (A)");
+    return "criada no estudio da sessao (A); campos ocultos ignorados";
+  });
+  add("galeria", "metodos nao previstos (PUT/DELETE)", [], ["rotaGalerias"], async (c) => {
+    for (const metodo of ["PUT", "PATCH", "DELETE"]) {
+      const r = await c.app.pedirCru(`/galerias/${c.gB.galeriaId}`, { metodo, cookie: c.app.cookieA });
+      assert.ok([404, 405, 403].includes(r.status), `${metodo}: ${r.status}`); c.sem(await r.text(), metodo);
+    }
+    return "recusado";
+  });
+
+  // ---- foto (G05): rotaFotos ----
+  const jsonDe = async (c: Ctx, r: Response, status: number[], onde: string) => { assert.ok(status.includes(r.status), `${onde}: esperado ${status.join("/")}, veio ${r.status}`); c.sem(await r.text(), onde); return `recusado (HTTP ${r.status})`; };
+  add("foto", "listar as fotos da galeria de B", [], ["rotaFotos"], async (c) => galeriaDeB(c, async () => jsonDe(c, await c.app.pedirCru(`/galerias/${c.gB.galeriaId}/fotos`, { cookie: c.app.cookieA }), [404], "listar fotos de B")));
+  add("foto", "reservar cota/foto na galeria de B", [], ["rotaFotos"], async (c) => galeriaDeB(c, async () => {
+    const r = await reservarHttp(c.app, c.app.cookieA, c.gB.galeriaId, trioDeFoto(31));
+    assert.equal(r.status, 404, `reservar em B: ${r.status}`); c.sem(JSON.stringify(r.json), "reserva em B");
+    return "recusado (HTTP 404); cota de B intacta";
+  }));
+  add("foto", "PUT de arquivo na foto de B (galeria de B e galeria de A na URL)", [], ["rotaFotos"], async (c) => galeriaDeB(c, async () => {
+    const trio = trioDeFoto(41);
+    const a = await putHttp(c.app, c.app.cookieA, c.gB.galeriaId, c.gB.fotoId, "previa", trio.previa);
+    const b = await putHttp(c.app, c.app.cookieA, c.gA.galeriaId, c.gB.fotoId, "previa", trio.previa);
+    const d = await putHttp(c.app, c.app.cookieA, c.gA.galeriaId, c.gA.fotoId, "alta", trio.alta);
+    assert.deepEqual([a.status, b.status], [404, 404], "PUT na foto de B");
+    assert.equal(d.status, 409, "foto de A ja concluida nao aceita novo arquivo (controle: 409, nao 200)");
+    c.sem(JSON.stringify([a.json, b.json]), "PUT em B");
+    return "recusado (HTTP 404); storage e cota de B intactos";
+  }));
+  add("foto", "concluir e desistir (falhar) da foto de B", [], ["rotaFotos"], async (c) => galeriaDeB(c, async () => {
+    const a = await c.app.pedirCru(`/galerias/${c.gB.galeriaId}/fotos/${c.gB.fotoId}/falhar`, { metodo: "POST", cookie: c.app.cookieA, tipo: "application/json", corpo: "{}" });
+    const b = await c.app.pedirCru(`/galerias/${c.gA.galeriaId}/fotos/${c.gB.fotoId}/concluir`, { metodo: "POST", cookie: c.app.cookieA, tipo: "application/json", corpo: "{}" });
+    assert.deepEqual([a.status, b.status], [404, 404]);
+    c.sem(await a.text() + await b.text(), "falhar/concluir foto de B");
+    return "recusado (HTTP 404); foto de B continua pronta";
+  }));
 
   // ---- sessao (ordem importa: os dois ultimos encerram a sessao de A / tentam login cruzado) ----
   add("sessao", "cookie forjado (resumo da sessao de B, token alterado)", ["sessao"], ["rotaAuth", "rotaInicio"], async (c) => {

@@ -257,6 +257,32 @@ details>summary{min-height:var(--tap);display:flex;align-items:center;cursor:poi
 .note{font-size:var(--t-sm);color:var(--tx-3)}
 .actions-topo{margin:0 0 var(--s-4)}
 
+/* ---------- galerias (G03-G06): lista, fotos, envio em lote e "ver como a cliente" ---------- */
+.row-gal{grid-template-columns:minmax(0,1fr) auto}
+.row>span>a{display:inline-flex;align-items:center;min-height:var(--tap);min-width:var(--tap)}
+.gal-despublicada{border-style:dashed;border-color:var(--warn)}
+progress{accent-color:var(--tx-1)}
+progress.cota{display:block;width:100%;height:14px;margin:0 0 var(--s-2)}
+.fotos-grade{list-style:none;margin:0 0 var(--s-3);padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:var(--s-2)}
+.foto-item{position:relative;border-radius:var(--r-2);overflow:hidden;background:var(--bg-0);border:1px solid var(--line);min-width:0}
+.foto-item img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.foto-n{position:absolute;left:6px;bottom:6px;padding:0 6px;border-radius:var(--r-1);background:var(--bg-0);color:var(--tx-1);font:600 var(--t-xs)/1.6 var(--f-ui);border:1px solid var(--line-ui)}
+.foto-sem{display:flex;align-items:center;justify-content:center;aspect-ratio:3/2;color:var(--tx-3);font-size:var(--t-sm)}
+.soltar{border:2px dashed var(--line-ui);border-radius:var(--r-3);padding:var(--s-5);text-align:center;margin-bottom:var(--s-4)}
+.soltar.sobre{border-color:var(--focus);background:var(--bg-2)}
+.soltar p{margin-bottom:var(--s-3)}
+.envio-lista{list-style:none;margin:0 0 var(--s-4);padding:0}
+.envio-item{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s-1);padding:var(--s-3) 0;border-top:1px solid var(--line)}
+.envio-item progress{display:block;width:100%;height:12px}
+.envio-nome{font-weight:600;min-width:0}
+.envio-item[data-estado="falhou"] .envio-situacao{color:var(--err);font-weight:600}
+@media (min-width:700px){.envio-item{grid-template-columns:minmax(0,2fr) minmax(0,3fr) minmax(0,3fr);align-items:center;gap:var(--s-3)}}
+.celular{max-width:360px;margin:0 auto var(--s-4);border:2px solid var(--line-ui);border-radius:28px;padding:12px;background:var(--bg-1)}
+.celular-tela{border-radius:18px;background:var(--bg-0);padding:var(--s-3);min-height:240px}
+.celular-titulo{font:600 var(--t-sm)/1.3 var(--f-ui);margin:0 0 var(--s-3);text-align:center}
+.ver-grade{list-style:none;margin:0;padding:0;display:grid;gap:var(--s-2)}
+.ver-grade img{display:block;width:100%;height:auto;border-radius:var(--r-1)}
+
 /* sem rolagem horizontal em 360 px */
 html,body{max-width:100%;overflow-x:clip}
 img,svg,video,canvas{max-width:100%;height:auto}

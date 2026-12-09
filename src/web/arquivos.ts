@@ -61,6 +61,29 @@ async function linhaDaFotografa(request: Request, config: Configuracao, dados: D
   });
 }
 
+/**
+ * "Ver como a cliente" (G06): a FOTOGRAFA, com a propria sessao (nenhum link nem sessao de cliente e criado), ve so o que a cliente veria:
+ * galeria PUBLICADA, previas no prazo, foto pronta, e NUNCA a alta. Despublicou: o proximo pedido ja e recusado (reconferido a cada leitura).
+ */
+async function linhaDaPrevia(request: Request, config: Configuracao, dados: DadosLink): Promise<LinhaObjeto | null> {
+  if (dados.variante === "alta") return null;
+  const cookie = lerCookie(request, COOKIE);
+  if (!cookie || !TOKEN_VALIDO.test(cookie) || !config.autenticacao) return null;
+  const sessaoId = await resumoToken(cookie);
+  if (!(await vinculoConfere(config.arquivos!.chaves, dados, sessaoId))) return null;
+  const sessao = await config.autenticacao.sessao(cookie);
+  if (sessao.estado !== "ativa" || sessao.estudioId !== dados.estudioId) return null;
+  return config.banco!.comEstudio(dados.estudioId, async (tx) => {
+    const [linha] = await tx.consultar<LinhaObjeto>(
+      `select o.id, o.variante, o.bytes from objeto o
+         join galeria g on g.estudio_id = o.estudio_id and g.id = o.galeria_id
+         join foto f on f.estudio_id = o.estudio_id and f.galeria_id = o.galeria_id and f.id = o.foto_id
+        where o.id = $1 and o.galeria_id = $2 and o.estado = 'gravado' and o.variante <> 'alta' and f.estado = 'pronta'
+          and g.estado = 'publicada' and g.previas_expira_em > now()`, [dados.objetoId, dados.galeriaId]);
+    return linha ?? null;
+  });
+}
+
 export async function rotaArquivos(request: Request, url: URL, config: Configuracao): Promise<Response | null> {
   const cfg = config.arquivos;
   if (!cfg || !config.banco) return null;
@@ -75,7 +98,8 @@ export async function rotaArquivos(request: Request, url: URL, config: Configura
   const dados = verificado.dados;
   let linha: LinhaObjeto | null = null;
   try {
-    linha = dados.tipo === "cliente" ? await linhaDoCliente(request, config, dados) : await linhaDaFotografa(request, config, dados);
+    linha = dados.tipo === "cliente" ? await linhaDoCliente(request, config, dados)
+      : dados.tipo === "previa" ? await linhaDaPrevia(request, config, dados) : await linhaDaFotografa(request, config, dados);
   } catch {
     return negado(); // erro de banco/isolamento: mesma resposta, nada servido
   }

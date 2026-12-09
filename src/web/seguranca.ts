@@ -63,6 +63,13 @@ export const CABECALHOS_CSS: Record<string, string> = {
   "x-content-type-options": "nosniff",
 };
 
+/** Scripts da galeria (arquivos estaticos declarados). Sempre revalidados; nunca cacheados como imutaveis. */
+export const CABECALHOS_JS: Record<string, string> = {
+  "content-type": "text/javascript; charset=utf-8",
+  "cache-control": "no-cache",
+  "x-content-type-options": "nosniff",
+};
+
 /** Fontes e icones locais: conteudo fixo, cache de 1 dia (os nomes nao tem versao no endereco). */
 export const CABECALHOS_FONTE: Record<string, string> = {
   "content-type": "font/woff2",

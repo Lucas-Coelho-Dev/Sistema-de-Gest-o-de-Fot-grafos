@@ -16,11 +16,12 @@ export const MAX_VALIDADE_SEG = 3600;
 export const VALIDADE_PADRAO_SEG = 300;
 export const BYTES_MINIMOS_CHAVE = 32;
 
-export type TipoSessao = "cliente" | "fotografa";
+/** "previa" = a fotografa vendo a galeria COMO A CLIENTE (G06): vinculo com a sessao da FOTOGRAFA, mas so previa/miniatura de galeria publicada. */
+export type TipoSessao = "cliente" | "fotografa" | "previa";
 export type Variante = "alta" | "previa" | "miniatura";
 const VARIANTES: readonly string[] = ["alta", "previa", "miniatura"];
-const TIPO_PARA_CODIGO: Record<TipoSessao, string> = { cliente: "c", fotografa: "f" };
-const CODIGO_PARA_TIPO: Record<string, TipoSessao> = { c: "cliente", f: "fotografa" };
+const TIPO_PARA_CODIGO: Record<TipoSessao, string> = { cliente: "c", fotografa: "f", previa: "p" };
+const CODIGO_PARA_TIPO: Record<string, TipoSessao> = { c: "cliente", f: "fotografa", p: "previa" };
 
 export class ErroChave extends Error {
   constructor(mensagem: string) { super(mensagem); this.name = "ErroChave"; }
@@ -136,7 +137,7 @@ export async function assinarLink(chaves: ChavesLinks, entrada: EntradaLink, ago
   if (!idValido(entrada.galeriaId)) throw new Error("galeriaId invalido");
   if (typeof entrada.objetoId !== "string" || !CHAVE_OBJETO.test(entrada.objetoId)) throw new Error("objetoId invalido (UUID minusculo)");
   if (!VARIANTES.includes(entrada.variante)) throw new Error("variante invalida");
-  if (entrada.tipo !== "cliente" && entrada.tipo !== "fotografa") throw new Error("tipo de sessao invalido");
+  if (entrada.tipo !== "cliente" && entrada.tipo !== "fotografa" && entrada.tipo !== "previa") throw new Error("tipo de sessao invalido");
   if (!idValido(entrada.sessaoId)) throw new Error("sessaoId invalido");
   const validade = entrada.validadeSeg ?? VALIDADE_PADRAO_SEG;
   if (!Number.isInteger(validade) || validade < 1 || validade > MAX_VALIDADE_SEG) throw new Error(`validade invalida (1 a ${MAX_VALIDADE_SEG} segundos)`);

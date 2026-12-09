@@ -35,6 +35,9 @@ export class ArmazenamentoMemoria implements ArmazenamentoObjetos {
     let deslocamento = 0;
     for (const p of partes) { dados.set(p, deslocamento); deslocamento += p.length; }
     const sha256 = hexDe(await crypto.subtle.digest("SHA-256", dados));
+    // criacao exclusiva: a conferencia e a gravacao ficam no mesmo trecho SINCRONO (sem await entre elas); dois envios simultaneos da
+    // mesma chave: so um vence, o outro recebe "ja_existe" e nada do seu conteudo fica gravado
+    if (this.objetos.has(chave)) throw new ErroArmazenamento("ja_existe", "Objeto ja gravado.");
     this.objetos.set(chave, dados);
     this.reservas.delete(chave);
     return { bytes: total, sha256 };

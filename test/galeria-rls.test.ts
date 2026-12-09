@@ -83,10 +83,10 @@ const RESUMO_0001_0014: Record<number, string> = {
   13: "aad86330f654948f39d3da0bde632eaa2c7445fcb5f7cf08725cf2ea522eda83", 14: "536dfc0be077f39c6a9e2907331e67c50322d9785a2de54e5a09a0a704246a5e",
 };
 
-test("G01 migracoes: aplicam do zero (1..20 sem lacunas), sao idempotentes e o resumo de 0001-0014 nao mudou", async () => {
+test("G01 migracoes: aplicam do zero (1..21 sem lacunas), sao idempotentes e o resumo de 0001-0014 nao mudou", async () => {
   const lista = lerMigracoes();
-  assert.deepEqual(lista.map((m) => m.versao), Array.from({ length: 20 }, (_, i) => i + 1));
-  assert.deepEqual(lista.slice(14).map((m) => m.nome), ["cota_estudio", "galeria", "foto_objeto", "link_cliente", "selecao_acesso", "papel_cliente"]);
+  assert.deepEqual(lista.map((m) => m.versao), Array.from({ length: 21 }, (_, i) => i + 1));
+  assert.deepEqual(lista.slice(14).map((m) => m.nome), ["cota_estudio", "galeria", "foto_objeto", "link_cliente", "selecao_acesso", "papel_cliente", "galeria_parametros"]);
   const b = await BancoPGlite.abrir();
   try {
     assert.deepEqual((await b.migrar(lista)).aplicadas, lista.map((m) => m.versao));
@@ -102,13 +102,13 @@ test("G01 migracoes: aplicam do zero (1..20 sem lacunas), sao idempotentes e o r
   } finally { await b.fechar(); }
 });
 
-test("G01 migracoes: banco que ja tinha 0001-0014 (como o .dados do fundador) recebe so 0015-0020", async () => {
+test("G01 migracoes: banco que ja tinha 0001-0014 (como o .dados do fundador) recebe so 0015-0021", async () => {
   const lista = lerMigracoes();
   const b = await BancoPGlite.abrir();
   try {
     assert.deepEqual((await b.migrar(lista.slice(0, 14))).aplicadas.length, 14);
     await b.comEstudio("X", (tx) => tx.consultar("select 1"));
-    assert.deepEqual((await b.migrar(lista)).aplicadas, [15, 16, 17, 18, 19, 20]);
+    assert.deepEqual((await b.migrar(lista)).aplicadas, [15, 16, 17, 18, 19, 20, 21]);
     assert.deepEqual((await b.migrar(lista)).aplicadas, []);
   } finally { await b.fechar(); }
 });
@@ -528,7 +528,7 @@ test("sessao_cliente_localizar e _tocar: link revogado ou vencido derruba a sess
 test("cota_estudio: app_rls le e so atualiza usado/reservado; nao cria nem altera parametros; check de excesso", async () => {
   const b = await semear();
   try {
-    await priv(b, "insert into cota_estudio(estudio_id, cota_base_bytes) values ($1, 1000), ($2, 2000)", [A, B]);
+    await priv(b, "insert into cota_estudio(estudio_id, cota_base_bytes) values ($1, 1000), ($2, 2000) on conflict (estudio_id) do update set cota_base_bytes = excluded.cota_base_bytes, excedente_bytes = 0", [A, B]);
     assert.equal((await b.comEstudio(A, (tx) => tx.consultar("select * from cota_estudio"))).length, 1);
     assert.equal((await b.comEstudio(A, (tx) => tx.consultar("update cota_estudio set usado_bytes = 10 returning 1 as x"))).length, 1);
     await assert.rejects(b.comEstudio(A, (tx) => tx.consultar("update cota_estudio set cota_base_bytes = 99999999")), NEGADO);

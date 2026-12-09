@@ -25,7 +25,7 @@ const reEnsaio = /href="(\/ensaios\/[0-9a-f-]{36})"/;
 const reCliente = /href="(\/clientes\/[0-9a-f-]{36})"/g;
 
 /** Primeiro cliente e primeiro ensaio (achado pela ficha de algum cliente) do usuario logado em `ctx`. */
-export async function descobrir(ctx: APIRequestContext): Promise<{ cliente: string; nomeCliente: string; ensaio: string }> {
+export async function descobrir(ctx: APIRequestContext): Promise<{ cliente: string; nomeCliente: string; ensaio: string; galeria: string }> {
   const lista = await (await ctx.get("/clientes")).text();
   const links = [...new Set([...lista.matchAll(reCliente)].map((m) => m[1]))];
   expect(links.length).toBeGreaterThan(0);
@@ -34,19 +34,38 @@ export async function descobrir(ctx: APIRequestContext): Promise<{ cliente: stri
   for (const c of links) {
     const ficha = await (await ctx.get(c)).text();
     const e = reEnsaio.exec(ficha)?.[1];
-    if (e) return { cliente: c, nomeCliente, ensaio: e };
+    if (e) return { cliente: c, nomeCliente, ensaio: e, galeria: await galeriaDoEnsaio(ctx, e) };
   }
   throw new Error("nenhum ensaio encontrado na semente");
 }
 
-/** As 15 telas do painel (login incluso) das TSK-0041, com os caminhos reais. */
-export function telasPainel(d: { cliente: string; ensaio: string }): [string, string][] {
+const reGaleria = /href="(\/galerias\/[0-9a-f-]{36})"/;
+
+/** Galeria do ensaio (G03): a que ja existe ou, se nao houver, cria pela tela (POST real). Varios perfis podem chamar ao mesmo tempo. */
+export async function galeriaDoEnsaio(ctx: APIRequestContext, ensaio: string): Promise<string> {
+  for (let tentativa = 0; tentativa < 5; tentativa++) {
+    const existente = reGaleria.exec(await (await ctx.get(ensaio)).text())?.[1];
+    if (existente) return existente;
+    const id = ensaio.split("/").pop()!;
+    const r = await ctx.post("/galerias/nova", {
+      form: { ensaio: id, titulo: "Galeria do ensaio (e2e)", texto_marca: `Cliente Ficticia · #${id.replace(/-/g, "").slice(0, 6).toUpperCase()}`, intensidade: "40", limite_previas: "60", limite_finais: "40", previas_dias: "90", exige_codigo: "1" },
+      headers: { origin: BASE }, maxRedirects: 0,
+    });
+    const criada = /\/galerias\/([0-9a-f-]{36})/.exec(r.headers().location ?? "")?.[0];
+    if (r.status() === 303 && criada) return criada;
+  }
+  throw new Error("nao foi possivel obter a galeria do ensaio");
+}
+
+/** As telas do painel (login incluso) das TSK-0041, com os caminhos reais. */
+export function telasPainel(d: { cliente: string; ensaio: string; galeria: string }): [string, string][] {
   return [
     ["inicio", "/inicio"], ["clientes", "/clientes"], ["clientes-novo", "/clientes/novo"], ["ficha", d.cliente],
     ["saude", `${d.cliente}/saude`], ["consentimentos", `${d.cliente}/consentimentos`],
     ["ensaio", d.ensaio], ["ensaio-novo", "/ensaios/novo"],
     ["agenda-dia", "/agenda?visao=dia"], ["agenda-semana", "/agenda?visao=semana"], ["agenda-mes", "/agenda?visao=mes"],
     ["mensagem", `${d.ensaio}/mensagem/confirmar`], ["historico", "/auditoria"], ["configuracoes", "/configuracoes"],
+    ["galerias", "/galerias"], ["galeria-nova", "/galerias/nova"], ["galeria-ficha", d.galeria], ["galeria-editar", `${d.galeria}/editar`], ["galeria-ver", `${d.galeria}/ver`],
   ];
 }
 
