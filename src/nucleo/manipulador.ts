@@ -21,6 +21,7 @@ import { rotaAgenda } from "../web/rotas-agenda.ts";
 import { rotaGalerias } from "../web/rotas-galerias.ts";
 import { rotaFotos } from "../web/rotas-fotos.ts";
 import { rotaClienteGaleria, rotaClienteLink } from "../web/rotas-cliente.ts";
+import { rotaClienteApi } from "../web/rotas-cliente-api.ts";
 import { JS_ENVIO, JS_ENVIO_PROC, JS_ENVIO_WORKER, JS_VER } from "../web/envio-js.ts";
 import { resolverRota } from "../web/registro-rotas.ts";
 import { aplicarTema, rotaTema } from "../web/tema.ts";
@@ -38,7 +39,7 @@ export const TRATADORES_APP: Record<string, Tratador> = {
   clientes: rotaClientes, sensivel: rotaSensivel, ensaios: rotaEnsaios, agenda: rotaAgenda, galerias: rotaGalerias, fotos: rotaFotos,
 };
 /** Rotas da cliente (grupo "cliente", G07): nao dependem de login da fotografa. O teste exige uma entrada para cada id "cliente" do registro. */
-export const TRATADORES_CLIENTE: Record<string, Tratador> = { "cliente-link": rotaClienteLink, "cliente-galeria": rotaClienteGaleria };
+export const TRATADORES_CLIENTE: Record<string, Tratador> = { "cliente-link": rotaClienteLink, "cliente-galeria": rotaClienteGaleria, "cliente-api": rotaClienteApi };
 const bytesFonte = (nome: string): Uint8Array => Uint8Array.from(atob(FONTES_BASE64[nome]), (c) => c.charCodeAt(0));
 const respFonte = (nome: string) => () => new Response(bytesFonte(nome), { status: 200, headers: CABECALHOS_FONTE });
 const CABECALHOS_IMAGEM = { "content-type": "image/jpeg", "cache-control": "public, max-age=86400", "x-content-type-options": "nosniff" };

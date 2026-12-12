@@ -294,7 +294,7 @@ ${livres.length === 0 ? html`<section class="card"><p class="muted">Todos os ens
     if (r.tipo === "nao_encontrada") return naoEncontrado();
     if (r.tipo === "encerrada") return textoSimples(409, "Galeria encerrada.");
     if (r.tipo === "erro") return refazer(r.erros);
-    return redirecionar(`/galerias/${galeria.id}?salvo=1`);
+    return redirecionar(`/galerias/${galeria.id}?salvo=1${r.linksRevogados > 0 ? "&link=cancelado" : ""}`);
   }
 
   if (sufixo === "publicar" || sufixo === "despublicar") {

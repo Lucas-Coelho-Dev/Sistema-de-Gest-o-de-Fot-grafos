@@ -165,7 +165,7 @@ export async function criarGaleria(banco: Banco, estudioId: string, usuarioId: s
   }
 }
 
-export type ResultadoEditarGaleria = { tipo: "ok"; alterados: string[] } | { tipo: "nao_encontrada" } | { tipo: "encerrada" } | { tipo: "erro"; erros: Record<string, string> };
+export type ResultadoEditarGaleria = { tipo: "ok"; alterados: string[]; linksRevogados: number } | { tipo: "nao_encontrada" } | { tipo: "encerrada" } | { tipo: "erro"; erros: Record<string, string> };
 
 /** Edita a configuracao. Os limites nao podem ficar abaixo do que ja foi enviado. Auditoria so com os NOMES dos campos alterados. */
 export async function editarGaleria(banco: Banco, estudioId: string, usuarioId: string, id: string, v: DadosGaleria): Promise<ResultadoEditarGaleria> {
@@ -184,8 +184,16 @@ export async function editarGaleria(banco: Banco, estudioId: string, usuarioId: 
     await tx.executar(
       `update galeria set titulo = $2, texto_marca = $3, intensidade_marca = $4, limite_previas = $5, limite_finais = $6, previas_dias = $7, exige_codigo = $8, atualizado_em = now() where id = $1`,
       [id, v.titulo, v.texto_marca, v.intensidade_marca, v.limite_previas, v.limite_finais, v.previas_dias, v.exige_codigo]);
-    await registrarAuditoria(tx, { estudioId, usuarioId, acao: "galeria_editada", entidade: "galeria", entidadeId: id, detalhes: { campos: alterados } });
-    return { tipo: "ok", alterados };
+    // Trocar a exigencia do codigo muda a regra de entrada: o link ativo foi gerado com a regra ANTIGA (com ou sem resumo do codigo). Revoga-o
+    // (as sessoes dele caem junto, pois a sessao e conferida com o link a cada chamada); a fotografa gera um link novo, ja com a regra nova.
+    let linksRevogados = 0;
+    if (g.exige_codigo !== v.exige_codigo) {
+      const r = await tx.consultar<{ id: string }>(
+        "update galeria_link set revogado_em = now(), revogado_por = $2 where galeria_id = $1 and revogado_em is null and expira_em > now() returning id", [id, usuarioId]);
+      linksRevogados = r.length;
+    }
+    await registrarAuditoria(tx, { estudioId, usuarioId, acao: "galeria_editada", entidade: "galeria", entidadeId: id, detalhes: { campos: alterados, links_revogados: linksRevogados } });
+    return { tipo: "ok", alterados, linksRevogados };
   });
 }
 

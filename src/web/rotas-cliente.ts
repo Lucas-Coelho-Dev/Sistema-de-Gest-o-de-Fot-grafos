@@ -19,6 +19,7 @@ import { html, bruto, type HtmlSeguro } from "./html.ts";
 import { CABECA, alerta } from "./pagina.ts";
 import { COOKIE_CLIENTE } from "./arquivos.ts";
 import { lerCookie, lerFormulario, textoSimples } from "./rotas-auth.ts";
+import { jsonErro } from "./respostas.ts";
 import { CABECALHOS_CLIENTE, origemConfere } from "./seguranca.ts";
 import { MARCADOR_TEMA } from "./tema.ts";
 
@@ -117,11 +118,19 @@ ${alerta("warn", "Muitas tentativas com código incorreto.", html` Por seguranç
 }
 
 /** Resultado do guarda da sessao da cliente: a sessao (e o cookie renovado) ou a resposta de recusa. */
-export async function exigirSessaoCliente(request: Request, config: Configuracao): Promise<{ sessao: SessaoCliente; cookie: string } | { resposta: Response }> {
+export async function exigirSessaoCliente(request: Request, config: Configuracao, formato: "html" | "json" = "html"): Promise<{ sessao: SessaoCliente; cookie: string } | { resposta: Response }> {
   const banco = config.banco!;
   const cookie = lerCookie(request, COOKIE_CLIENTE);
   const s = await sessaoDaCliente(banco, cookie, parametrosCliente(config.galeriaCliente));
-  if (!s) return { resposta: paginaIndisponivel(401, cookie ? { "set-cookie": cookieClienteLimpo(config) } : {}) };
+  if (!s) {
+    // API (G08): 401 em JSON, sem HTML. A mesma resposta para cookie ausente, falso, de outra pessoa, vencido ou de link revogado.
+    if (formato === "json") {
+      const r = jsonErro(401, "nao_autenticada", "Sessão inexistente ou vencida. Abra o link da galeria de novo.");
+      if (cookie) r.headers.append("set-cookie", cookieClienteLimpo(config));
+      return { resposta: r };
+    }
+    return { resposta: paginaIndisponivel(401, cookie ? { "set-cookie": cookieClienteLimpo(config) } : {}) };
+  }
   return { sessao: s, cookie: cookieSessaoCliente(cookie!, s.expiraEm, config) };
 }
 

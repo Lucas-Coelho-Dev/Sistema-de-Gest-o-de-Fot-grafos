@@ -59,10 +59,13 @@ export const REGISTRO_ROTAS: readonly EntradaRota[] = [
   { id: "galerias", grupo: "app", arquivo: "rotas-galerias.ts", funcao: "rotaGalerias", padrao: /^\/galerias(?:\/(nova|[0-9a-f-]{36})(?:\/(editar|publicar|despublicar|ver\/fotos|ver|link\/revogar|link))?)?$/ },
   // Envio de fotos (G05): reserva, PUT de cada arquivo, concluir, falhar, listar. Os padroes de "galerias" e "fotos" sao disjuntos.
   { id: "fotos", grupo: "app", arquivo: "rotas-fotos.ts", funcao: "rotaFotos", padrao: /^\/galerias\/([0-9a-f-]{36})\/fotos(?:\/([0-9a-f-]{36})(?:\/(alta|previa|miniatura|concluir|falhar))?)?$/ },
-  // Cliente da galeria (G07): /g/<token> (pagina e troca por sessao) e /galeria (galeria aberta). O token cabe em 300 caracteres de qualquer forma:
-  // formato errado cai na MESMA resposta de link indisponivel (nao em 404 diferente).
-  { id: "cliente-link", grupo: "cliente", arquivo: "rotas-cliente.ts", funcao: "rotaClienteLink", padrao: /^\/g\/([^\/]{0,300})$/ },
+  // Cliente da galeria (G07): /g/<token> (pagina e troca por sessao) e /galeria (galeria aberta). QUALQUER coisa depois de "/g/" (token longo, com barras,
+  // vazio, malformado) cai aqui e recebe a MESMA resposta de link indisponivel (nunca um 404 diferente): o tratador valida o formato do token e o valor
+  // capturado nunca e escrito em resposta, log nem auditoria. Nenhum outro padrao comeca com "/g/".
+  { id: "cliente-link", grupo: "cliente", arquivo: "rotas-cliente.ts", funcao: "rotaClienteLink", padrao: /^\/g\/([\s\S]*)$/ },
   { id: "cliente-galeria", grupo: "cliente", arquivo: "rotas-cliente.ts", funcao: "rotaClienteGaleria", padrao: /^\/galeria$/ },
+  // API v1 da cliente (G08): JSON versionado, so cookie "galeria_sessao" na Fase 1. O nome do recurso e validado pelo tratador (desconhecido: 404 JSON, depois da sessao).
+  { id: "cliente-api", grupo: "cliente", arquivo: "rotas-cliente-api.ts", funcao: "rotaClienteApi", padrao: /^\/api\/v1\/cliente(?:\/([A-Za-z0-9_-]{1,40}))?$/ },
   // Token = dados em base64url (ate 2000 caracteres) + "." + HMAC de 32 bytes em base64url (43 caracteres). Qualquer outro formato: 404.
   { id: "arquivos", grupo: "arquivos", padrao: /^\/arquivos\/([A-Za-z0-9_-]{1,2000}\.[A-Za-z0-9_-]{43})$/ },
   { id: "provas", grupo: "provas", padrao: /^\/provas\/p0b(?:\/|$)/ },
