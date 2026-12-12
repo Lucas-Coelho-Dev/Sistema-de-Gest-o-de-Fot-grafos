@@ -10,14 +10,16 @@
 // "arquivos": /arquivos/<token> (G02). EXCECAO EXPLICITA: aceita sessao da cliente OU da fotografa; qual vale vem do tipo gravado no
 // token assinado, e tudo e reconferido no banco a cada leitura (src/web/arquivos.ts). Nao tem arquivo "rotas-*.ts" nem cenario da
 // bateria A x B (e coberta por test/arquivos-assinados.test.ts, que o meta-teste de rotas exige).
-export type GrupoRota = "estatica" | "publica" | "app" | "provas" | "arquivos";
+// "cliente" (G07): rotas da CLIENTE da galeria (sem login; sessao propria no cookie "galeria_sessao"). Ficam em src/web/rotas-cliente.ts, que NAO
+// importa a sessao da fotografa; rotas "app" nao importam a da cliente (meta-teste confere o codigo-fonte). Tratadores em TRATADORES_CLIENTE.
+export type GrupoRota = "estatica" | "publica" | "app" | "cliente" | "provas" | "arquivos";
 
 export interface EntradaRota {
   id: string;
   grupo: GrupoRota;
-  /** Arquivo em src/web/ que atende (so "app"). */
+  /** Arquivo em src/web/ que atende (so "app" e "cliente"). */
   arquivo?: string;
-  /** Funcao exportada que atende (so "app"). */
+  /** Funcao exportada que atende (so "app" e "cliente"). */
   funcao?: string;
   padrao: RegExp;
 }
@@ -54,9 +56,13 @@ export const REGISTRO_ROTAS: readonly EntradaRota[] = [
   { id: "ensaios", grupo: "app", arquivo: "rotas-ensaios.ts", funcao: "rotaEnsaios", padrao: /^\/ensaios\/(novo|[0-9a-f-]{36})(\/status|\/remarcar)?$/ },
   { id: "agenda", grupo: "app", arquivo: "rotas-agenda.ts", funcao: "rotaAgenda", padrao: /^\/agenda$/ },
   // Galeria do painel (G03/G06): lista, nova, ficha, editar, publicar, despublicar, "ver como a cliente" (pagina e API JSON).
-  { id: "galerias", grupo: "app", arquivo: "rotas-galerias.ts", funcao: "rotaGalerias", padrao: /^\/galerias(?:\/(nova|[0-9a-f-]{36})(?:\/(editar|publicar|despublicar|ver\/fotos|ver))?)?$/ },
+  { id: "galerias", grupo: "app", arquivo: "rotas-galerias.ts", funcao: "rotaGalerias", padrao: /^\/galerias(?:\/(nova|[0-9a-f-]{36})(?:\/(editar|publicar|despublicar|ver\/fotos|ver|link\/revogar|link))?)?$/ },
   // Envio de fotos (G05): reserva, PUT de cada arquivo, concluir, falhar, listar. Os padroes de "galerias" e "fotos" sao disjuntos.
   { id: "fotos", grupo: "app", arquivo: "rotas-fotos.ts", funcao: "rotaFotos", padrao: /^\/galerias\/([0-9a-f-]{36})\/fotos(?:\/([0-9a-f-]{36})(?:\/(alta|previa|miniatura|concluir|falhar))?)?$/ },
+  // Cliente da galeria (G07): /g/<token> (pagina e troca por sessao) e /galeria (galeria aberta). O token cabe em 300 caracteres de qualquer forma:
+  // formato errado cai na MESMA resposta de link indisponivel (nao em 404 diferente).
+  { id: "cliente-link", grupo: "cliente", arquivo: "rotas-cliente.ts", funcao: "rotaClienteLink", padrao: /^\/g\/([^\/]{0,300})$/ },
+  { id: "cliente-galeria", grupo: "cliente", arquivo: "rotas-cliente.ts", funcao: "rotaClienteGaleria", padrao: /^\/galeria$/ },
   // Token = dados em base64url (ate 2000 caracteres) + "." + HMAC de 32 bytes em base64url (43 caracteres). Qualquer outro formato: 404.
   { id: "arquivos", grupo: "arquivos", padrao: /^\/arquivos\/([A-Za-z0-9_-]{1,2000}\.[A-Za-z0-9_-]{43})$/ },
   { id: "provas", grupo: "provas", padrao: /^\/provas\/p0b(?:\/|$)/ },

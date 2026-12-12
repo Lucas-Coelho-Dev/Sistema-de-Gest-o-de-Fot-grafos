@@ -2,6 +2,7 @@ import type { Autenticacao } from "./autenticacao.ts";
 import type { Banco } from "./banco.ts";
 import type { ArmazenamentoObjetos } from "./armazenamento.ts";
 import type { ChavesLinks } from "./links-assinados.ts";
+import type { ParametrosCliente } from "./galeria-cliente.ts";
 
 // Configuracao do nucleo. Somente APIs Web: proibido importar modulos do Node aqui.
 export const HOST_PADRAO = "127.0.0.1";
@@ -20,6 +21,10 @@ export interface Configuracao {
   whatsappContato?: string;
   /** Rota /arquivos/<token> (fotos): so existe quando informado (exige tambem `banco`). `agora` permite relogio simulado nos testes. */
   arquivos?: { armazenamento: ArmazenamentoObjetos; chaves: ChavesLinks; agora?: () => Date };
+  /** Link/sessao da cliente (G07): validades configuraveis (padroes da DEC-0025: link 30 dias, sessao 7 dias sem uso, bloqueio 15 min). Exige `arquivos` (chave do codigo). */
+  galeriaCliente?: Partial<ParametrosCliente>;
+  /** Endereco publico para montar o link enviado a cliente (sem barra final). Padrao: http://127.0.0.1:<porta>; na Fase 2, o dominio https. */
+  urlPublica?: string;
   provas?: { ler(recurso: string): Promise<Uint8Array | null> };
 }
 

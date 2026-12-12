@@ -77,7 +77,7 @@ async function montar() {
     const hashLink = await resumoToken(`link-${linkId}`);
     const hashSessao = await resumoToken(cookie);
     const r = await banco.semEstudio((tx) => tx.consultar<{ resultado: string }>(
-      "select * from sessao_cliente_criar($1, null, $2, 'aparelho-teste-1', 'web', 604800, 5, 900, 3)", [hashLink, hashSessao]));
+      "select * from sessao_cliente_criar($1, null, $2, 'aparelho-teste-1', 'web', 604800, 900)", [hashLink, hashSessao]));
     assert.equal(r[0].resultado, "ok");
     return { cookie, id: await resumoToken(cookie), linkId };
   };

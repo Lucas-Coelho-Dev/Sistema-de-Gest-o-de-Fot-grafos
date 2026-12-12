@@ -3,7 +3,7 @@
 // nunca do que o navegador mandar. Nada e servido por caminho de pasta: o caminho do arquivo sai do objeto lido do BANCO.
 //
 // A cada leitura (sem confiar so no token): (1) HMAC valido e nao vencido; (2) vinculo do token confere com o cookie da
-// sessao do pedido; (3) conferencia no banco - cliente: comGaleria + sessao_cliente_localizar (sessao e link validos) +
+// sessao do pedido; (3) conferencia no banco - cliente: comGaleria + sessao_cliente_da_galeria (sessao DESTA galeria e link validos; a galeria vem da transacao, nao do chamador) +
 // politica RLS do objeto (galeria publicada, previas no prazo, regra da alta); fotografa: sessao ativa do mesmo estudio +
 // comEstudio. Qualquer falha devolve o MESMO 404 (sem dizer o motivo) e o armazenamento nem e consultado.
 import type { Configuracao } from "../nucleo/config.ts";
@@ -40,7 +40,7 @@ async function linhaDoCliente(request: Request, config: Configuracao, dados: Dad
   if (!(await vinculoConfere(config.arquivos!.chaves, dados, sessaoId))) return null;
   return config.banco!.comGaleria(dados.estudioId, dados.galeriaId, async (tx) => {
     // sessao nao vencida E link nao revogado/vencido, da MESMA galeria do token
-    const [sessao] = await tx.consultar<{ estudio_id: string; galeria_id: string }>("select estudio_id, galeria_id from sessao_cliente_localizar($1)", [sessaoId]);
+    const [sessao] = await tx.consultar<{ estudio_id: string; galeria_id: string }>("select estudio_id, galeria_id from sessao_cliente_da_galeria($1)", [sessaoId]);
     if (!sessao || sessao.estudio_id !== dados.estudioId || sessao.galeria_id !== dados.galeriaId) return null;
     // RLS do app_cliente: galeria publicada, previas no prazo, alta so liberada e no prazo
     const [linha] = await tx.consultar<LinhaObjeto>("select id, variante, bytes from objeto where id = $1 and galeria_id = $2", [dados.objetoId, dados.galeriaId]);

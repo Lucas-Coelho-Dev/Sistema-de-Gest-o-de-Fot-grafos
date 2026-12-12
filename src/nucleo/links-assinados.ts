@@ -92,12 +92,17 @@ export async function derivarChave(segredo: Uint8Array, proposito: string): Prom
   );
 }
 
-/** Chaves usadas pelos links de arquivo (uma so hoje: assinatura e vinculo). */
+/**
+ * Chaves derivadas do mesmo segredo, uma por PROPOSITO: "links" (assinatura e vinculo dos links de arquivo) e "codigo"
+ * (HMAC do codigo de 6 digitos da cliente, G07). Chaves independentes: quem obtiver uma nao deriva a outra.
+ */
 export class ChavesLinks {
   readonly links: CryptoKey;
-  constructor(links: CryptoKey) { this.links = links; }
+  /** So existe quando criada por derivar(); o codigo da cliente exige esta chave (nunca a dos links). */
+  readonly codigo: CryptoKey | undefined;
+  constructor(links: CryptoKey, codigo?: CryptoKey) { this.links = links; this.codigo = codigo; }
   static async derivar(segredo: Uint8Array): Promise<ChavesLinks> {
-    return new ChavesLinks(await derivarChave(segredo, PROPOSITO_LINKS));
+    return new ChavesLinks(await derivarChave(segredo, PROPOSITO_LINKS), await derivarChave(segredo, PROPOSITO_CODIGO));
   }
 }
 

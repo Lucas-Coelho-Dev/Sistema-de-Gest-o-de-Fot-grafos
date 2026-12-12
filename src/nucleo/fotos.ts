@@ -50,13 +50,13 @@ export function validarPedidoFoto(corpo: unknown, limiteArquivo: number): { ok: 
 /** Envios que ficaram 'enviando' por mais de 2 horas sao considerados abandonados: a reserva volta para a cota. */
 export const HORAS_ENVIO_ABANDONADO = 2;
 
-/** Libera a reserva/uso de uma foto 'enviando' e a marca 'falhou'. Devolve os objetos a apagar do armazenamento (depois do commit). */
+/** Libera a reserva/uso de uma foto 'enviando' e a marca 'falhou'. Devolve os objetos a apagar do armazenamento (gravados e reservados, pois um PUT em andamento pode ter gravado; depois do commit; excluir de arquivo inexistente e inofensivo). */
 async function abandonarFotoTx(tx: ExecutorSql, fotoId: string): Promise<string[]> {
   const apagar: string[] = [];
   const objetos = await tx.consultar<{ id: string; estado: string; bytes: number | string | null; bytes_reservados: number | string }>(
     "select id, estado, bytes, bytes_reservados from objeto where foto_id = $1 and estado <> 'excluido'", [fotoId]);
   for (const o of objetos) {
-    if (o.estado === "reservado") await liberarReserva(tx, Number(o.bytes_reservados));
+    if (o.estado === "reservado") { await liberarReserva(tx, Number(o.bytes_reservados)); apagar.push(o.id); } // um PUT em andamento pode ja ter gravado o arquivo
     else if (o.estado === "gravado") { await devolverUso(tx, Number(o.bytes ?? 0)); apagar.push(o.id); }
     await tx.executar("update objeto set estado = 'excluido' where id = $1", [o.id]);
   }

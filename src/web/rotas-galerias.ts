@@ -11,14 +11,17 @@ import {
   obterGaleria, obterGaleriaTx, publicarGaleria, rotuloEstado, textoMarcaPadrao, validarGaleria,
   type EntradaGaleria, type FotoDaGaleria, type Galeria,
 } from "../nucleo/galerias.ts";
-import { formatarData } from "./formatar.ts";
+import {
+  dadosParaMensagemTx, gerarLinkGaleria, listarLinksTx, mensagensDoLink, parametrosCliente, revogarLinkGaleria, type LinkResumo, type ResultadoGerarLink,
+} from "../nucleo/galeria-cliente.ts";
+import { formatarData, formatarDataHora } from "./formatar.ts";
 import { html, type HtmlSeguro } from "./html.ts";
 import { assinadorDaFotografa } from "./links-pagina.ts";
 import { MSG } from "./mensagens.ts";
 import { alerta, campoSelecao, campoTexto, icone, pagina, resumoErros } from "./pagina.ts";
 import { jsonErro, jsonResp } from "./respostas.ts";
 import { exigirSessao, htmlResp, lerFormulario, redirecionar, textoSimples, type SessaoAtiva } from "./rotas-auth.ts";
-import { origemConfere } from "./seguranca.ts";
+import { hrefSeguro, origemConfere } from "./seguranca.ts";
 
 const CLASSE_ESTADO: Record<string, string> = { rascunho: "st-aguardando", publicada: "st-confirmado", despublicada: "gal-despublicada", encerrada: "st-cancelado" };
 const ICONE_ESTADO: Record<string, string> = { rascunho: "…", publicada: "✓", despublicada: "‖", encerrada: "✕" };
@@ -97,7 +100,7 @@ function lerCampos(f: URLSearchParams): EntradaGaleria {
   return e;
 }
 
-function fichaGaleria(s: SessaoAtiva, g: Galeria, fotos: FotoDaGaleria[], miniaturas: Record<string, string>, extras: { salvo?: boolean; erroPublicar?: string; nomeDigitado?: string; cota: SituacaoCota | null; envioDisponivel: boolean; maxArquivo: number }): string {
+function fichaGaleria(s: SessaoAtiva, g: Galeria, fotos: FotoDaGaleria[], miniaturas: Record<string, string>, extras: { salvo?: boolean; linkCancelado?: boolean; links?: LinkResumo[]; erroPublicar?: string; nomeDigitado?: string; cota: SituacaoCota | null; envioDisponivel: boolean; maxArquivo: number }): string {
   const prontas = fotos.filter((f) => f.estado === "pronta");
   const outras = fotos.filter((f) => f.estado !== "pronta");
   const restantes = Math.max(0, g.limite_previas - fotos.filter((f) => f.estado === "pronta" || f.estado === "enviando").length);
@@ -109,7 +112,7 @@ function fichaGaleria(s: SessaoAtiva, g: Galeria, fotos: FotoDaGaleria[], miniat
     ativo: "galerias",
     voltar: { rotulo: "Galerias", href: "/galerias" },
     conteudo: html`<h1>${g.titulo}</h1>
-${extras.salvo ? alerta("ok", MSG.salvoComSucesso) : ""}
+${extras.salvo ? alerta("ok", MSG.salvoComSucesso) : ""}${extras.linkCancelado ? alerta("ok", "Link cancelado.", html` Quem estava com a galeria aberta perde o acesso na próxima vez que tocar em qualquer coisa.`) : ""}
 <p>${chipEstadoGaleria(g.estado)} <span class="muted">${g.cliente_nome} · ${formatarTipo(g.ensaio_tipo)} · ${formatarData(new Date(g.ensaio_inicio))}</span></p>
 <div class="actions actions-topo">${encerrada ? "" : html`<a class="btn btn-secondary" href="/galerias/${g.id}/editar">Editar configuração</a>`}<a class="btn btn-secondary" href="/galerias/${g.id}/ver">Ver como a cliente</a><a class="btn btn-secondary" href="/ensaios/${g.ensaio_id}">Abrir o ensaio</a></div>
 ${avisoProtecao()}
@@ -120,7 +123,7 @@ ${avisoProtecao()}
 <dt>Prévias ficam por</dt><dd>${g.previas_dias} dias após publicar</dd><dt>Código de 6 dígitos</dt><dd>${g.exige_codigo ? "Sim" : "Não"}</dd>
 <dt>Código do ensaio</dt><dd>#${codigoEnsaio(g.ensaio_id)}</dd></dl></section>
 <section class="card" aria-labelledby="h-pub"><h2 id="h-pub">Publicação</h2>
-${g.estado === "publicada" ? html`<p>A galeria está <strong>publicada</strong>${g.previas_expira_em ? html`; as prévias ficam disponíveis até ${formatarData(new Date(g.previas_expira_em))}` : ""}. O envio do link à cliente ainda não está disponível nesta versão.</p>
+${g.estado === "publicada" ? html`<p>A galeria está <strong>publicada</strong>${g.previas_expira_em ? html`; as prévias ficam disponíveis até ${formatarData(new Date(g.previas_expira_em))}` : ""}. Use o bloco "Link da cliente" abaixo para enviar o acesso.</p>
 <form method="post" action="/galerias/${g.id}/despublicar"><button class="btn btn-danger" type="submit">Despublicar</button></form>`
     : publicavel ? (g.fotos < 1 ? html`<p class="muted">Envie pelo menos uma foto e espere ela ficar pronta para poder publicar.</p>`
       : html`${extras.erroPublicar ? alerta("error", extras.erroPublicar) : ""}<form method="post" action="/galerias/${g.id}/publicar" novalidate>
@@ -130,6 +133,7 @@ ${campoTexto({ id: "confirmar_nome", nome: "confirmar_nome", rotulo: "Nome da cl
       : html`<p class="muted">Galeria encerrada.</p>`}
 </section>
 </div>
+${g.estado === "publicada" ? blocoLinkCliente(g, extras.links ?? []) : ""}
 ${extras.cota ? blocoCota(extras.cota) : ""}
 <section class="card" aria-labelledby="h-fotos"><h2 id="h-fotos">Fotografias</h2>
 <p class="muted" id="contagem-fotos">${prontas.length} de ${g.limite_previas} prévias prontas.</p>
@@ -146,6 +150,45 @@ ${encerrada ? "" : extras.envioDisponivel ? html`<section class="card" aria-labe
 <div class="actions"><button class="btn btn-secondary" type="button" id="envio-repetir" hidden>Tentar de novo só as que falharam</button><button class="btn" type="button" id="envio-atualizar" hidden>Ver as fotos enviadas</button></div>
 </div></section>
 <script src="/assets/envio.js" defer></script>` : html`<section class="card"><h2>Enviar fotos</h2><p class="muted">O armazenamento de fotos não está configurado neste servidor.</p></section>`}`,
+  });
+}
+
+function descricaoLink(l: LinkResumo): string {
+  if (l.revogado_em) return `Link cancelado em ${formatarDataHora(l.revogado_em)}.`;
+  if (new Date(l.expira_em).getTime() <= Date.now()) return `Link vencido em ${formatarDataHora(l.expira_em)}.`;
+  const bloq = l.bloqueado_ate && new Date(l.bloqueado_ate).getTime() > Date.now() ? ` Bloqueado por tentativas de código erradas até ${formatarDataHora(l.bloqueado_ate)}.` : "";
+  return `Link ativo até ${formatarDataHora(l.expira_em)}. ${l.sessoes} ${l.sessoes === 1 ? "aparelho com acesso" : "aparelhos com acesso"}.${bloq}`;
+}
+
+/** Bloco da ficha: estado do link e botoes (gerar, gerar novo, cancelar). O link em si NUNCA e mostrado aqui: o banco so guarda o resumo. */
+function blocoLinkCliente(g: Galeria, links: LinkResumo[]): HtmlSeguro {
+  const ativo = links.find((l) => l.ativo);
+  return html`<section class="card" aria-labelledby="h-link"><h2 id="h-link">Link da cliente</h2>
+<p class="muted">${ativo ? descricaoLink(ativo) : links.length > 0 ? descricaoLink(links[0]) : "Nenhum link gerado ainda."}</p>
+<p class="muted small">O link e o código (${g.exige_codigo ? "ligado para esta galeria" : "desligado para esta galeria"}) são mostrados só uma vez, na hora de gerar. Gerar um novo link cancela o anterior.</p>
+<div class="actions"><form method="post" action="/galerias/${g.id}/link"><button class="btn" type="submit">${ativo ? "Gerar novo link (cancela o atual)" : "Gerar link para a cliente"}</button></form>
+${ativo ? html`<form method="post" action="/galerias/${g.id}/link/revogar"><button class="btn btn-danger" type="submit">Cancelar o link</button></form>` : ""}</div>
+</section>`;
+}
+
+function paginaLinkGerado(s: SessaoAtiva, g: Galeria, r: Extract<ResultadoGerarLink, { tipo: "ok" }>, url: string, m: ReturnType<typeof mensagensDoLink>): string {
+  const botaoWa = (wa: string | null, rotulo: string) => wa
+    ? html`<a class="btn" href="${hrefSeguro(wa)}" target="_blank" rel="noopener noreferrer">${rotulo}</a>`
+    : html`<p class="muted">Não foi possível montar o WhatsApp: confira o número da cliente na ficha dela.</p>`;
+  return pagina({
+    titulo: "Link da galeria", estudio: s.estudioNome, ativo: "galerias", voltar: { rotulo: "Galeria", href: `/galerias/${g.id}` },
+    conteudo: html`<h1>Link e código da galeria</h1>
+${alerta("warn", "Copie ou envie agora.", html` Por segurança, o sistema não guarda o link completo e não consegue mostrá-lo de novo. Se perder, gere um novo link (o anterior deixa de valer).`)}
+<section class="card" aria-labelledby="h-l1"><h2 id="h-l1">${r.codigo ? "1. Mensagem com o link" : "Mensagem com o link"}</h2>
+<div class="field"><label for="link-url">Link da galeria</label><input type="text" id="link-url" readonly value="${url}"></div>
+<p class="muted small">Vale até ${formatarDataHora(r.expiraEm)}. A cliente vê um botão para abrir; as fotos só aparecem depois de ela tocar nele.</p>
+${botaoWa(m.link.wa, "Enviar o link pelo WhatsApp")}</section>
+${r.codigo ? html`<section class="card" aria-labelledby="h-l2"><h2 id="h-l2">2. Mensagem com o código</h2>
+<p>Código de 6 números: <strong id="link-codigo">${r.codigo}</strong></p>
+<p class="muted small">Envie em uma mensagem SEPARADA, depois do link. Depois de 5 erros seguidos o link fica bloqueado por um tempo.</p>
+${botaoWa(m.codigo?.wa ?? null, "Enviar o código pelo WhatsApp")}</section>` : ""}
+<p class="muted small">O sistema não envia nada sozinho: o WhatsApp abre com a mensagem pronta e você toca em enviar.</p>
+<div class="actions"><a class="btn btn-secondary" href="/galerias/${g.id}">Voltar para a galeria</a></div>`,
   });
 }
 
@@ -234,7 +277,7 @@ ${livres.length === 0 ? html`<section class="card"><p class="muted">Todos os ens
 
   if (!sufixo) {
     if (post) return textoSimples(405, "Metodo nao permitido.");
-    return htmlResp(await montarFicha(request, config, s, galeria, { salvo: url.searchParams.get("salvo") === "1" }));
+    return htmlResp(await montarFicha(request, config, s, galeria, { salvo: url.searchParams.get("salvo") === "1", linkCancelado: url.searchParams.get("link") === "cancelado" }));
   }
 
   if (sufixo === "editar") {
@@ -273,6 +316,26 @@ ${livres.length === 0 ? html`<section class="card"><p class="muted">Todos os ens
     return redirecionar(`/galerias/${galeria.id}?salvo=1`);
   }
 
+  if (sufixo === "link") {
+    if (!post) return textoSimples(405, "Metodo nao permitido.");
+    if (!config.arquivos) return textoSimples(409, "O armazenamento de fotos nao esta configurado neste servidor.");
+    const r = await gerarLinkGaleria(banco, config.arquivos.chaves, s.estudioId, s.usuarioId, galeria.id, parametrosCliente(config.galeriaCliente));
+    if (r.tipo === "nao_encontrada") return naoEncontrado();
+    if (r.tipo === "nao_publicada") return htmlResp(await montarFicha(request, config, s, galeria, { erroPublicar: "Publique a galeria antes de gerar o link para a cliente." }), 409);
+    const dados = await banco.comEstudio(s.estudioId, (tx) => dadosParaMensagemTx(tx, galeria.id));
+    const base = config.urlPublica ?? `http://127.0.0.1:${config.porta}`;
+    const url = `${base}/g/${r.token}`;
+    const m = mensagensDoLink({ nomeCliente: dados?.cliente_nome ?? galeria.cliente_nome, whatsapp: dados?.cliente_whatsapp ?? "", link: url, codigo: r.codigo, nomeEstudio: s.estudioNome });
+    return htmlResp(paginaLinkGerado(s, galeria, r, url, m));
+  }
+  if (sufixo === "link/revogar") {
+    if (!post) return textoSimples(405, "Metodo nao permitido.");
+    const r = await revogarLinkGaleria(banco, s.estudioId, s.usuarioId, galeria.id);
+    if (r.tipo === "nao_encontrada") return naoEncontrado();
+    if (r.tipo === "sem_link") return textoSimples(409, "Nao ha link ativo para cancelar.");
+    return redirecionar(`/galerias/${galeria.id}?link=cancelado`);
+  }
+
   // "ver" e "ver/fotos": so GET
   if (post) return textoSimples(405, "Metodo nao permitido.");
   if (sufixo === "ver/fotos") {
@@ -307,14 +370,14 @@ async function prevaVisivel(request: Request, config: Configuracao, s: SessaoAti
   return saida;
 }
 
-async function montarFicha(request: Request, config: Configuracao, s: SessaoAtiva, g: Galeria, extras: { salvo?: boolean; erroPublicar?: string; nomeDigitado?: string }): Promise<string> {
+async function montarFicha(request: Request, config: Configuracao, s: SessaoAtiva, g: Galeria, extras: { salvo?: boolean; linkCancelado?: boolean; erroPublicar?: string; nomeDigitado?: string }): Promise<string> {
   const banco = config.banco!;
-  const { fotos, cota } = await banco.comEstudio(s.estudioId, async (tx) => ({ fotos: await listarFotosTx(tx, g.id, false), cota: await lerCota(tx) }));
+  const { fotos, cota, links } = await banco.comEstudio(s.estudioId, async (tx) => ({ fotos: await listarFotosTx(tx, g.id, false), cota: await lerCota(tx), links: await listarLinksTx(tx, g.id) }));
   const assinar = await assinadorDaFotografa(request, config, s.estudioId, g.id, "fotografa");
   const miniaturas: Record<string, string> = {};
   if (assinar) for (const f of fotos) if (f.estado === "pronta" && f.miniatura_id) miniaturas[f.id] = await assinar(f.miniatura_id, "miniatura");
   return fichaGaleria(s, g, fotos, miniaturas, {
-    ...extras, cota: cota ? situacaoCota(cota) : null, envioDisponivel: !!config.arquivos, maxArquivo: cota?.limiteArquivo ?? 62914560,
+    ...extras, links, cota: cota ? situacaoCota(cota) : null, envioDisponivel: !!config.arquivos, maxArquivo: cota?.limiteArquivo ?? 62914560,
   });
 }
 

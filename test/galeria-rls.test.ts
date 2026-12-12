@@ -83,10 +83,10 @@ const RESUMO_0001_0014: Record<number, string> = {
   13: "aad86330f654948f39d3da0bde632eaa2c7445fcb5f7cf08725cf2ea522eda83", 14: "536dfc0be077f39c6a9e2907331e67c50322d9785a2de54e5a09a0a704246a5e",
 };
 
-test("G01 migracoes: aplicam do zero (1..21 sem lacunas), sao idempotentes e o resumo de 0001-0014 nao mudou", async () => {
+test("G01 migracoes: aplicam do zero (1..22 sem lacunas), sao idempotentes e o resumo de 0001-0014 nao mudou", async () => {
   const lista = lerMigracoes();
-  assert.deepEqual(lista.map((m) => m.versao), Array.from({ length: 21 }, (_, i) => i + 1));
-  assert.deepEqual(lista.slice(14).map((m) => m.nome), ["cota_estudio", "galeria", "foto_objeto", "link_cliente", "selecao_acesso", "papel_cliente", "galeria_parametros"]);
+  assert.deepEqual(lista.map((m) => m.versao), Array.from({ length: 22 }, (_, i) => i + 1));
+  assert.deepEqual(lista.slice(14).map((m) => m.nome), ["cota_estudio", "galeria", "foto_objeto", "link_cliente", "selecao_acesso", "papel_cliente", "galeria_parametros", "cliente_sessao_endurecida"]);
   const b = await BancoPGlite.abrir();
   try {
     assert.deepEqual((await b.migrar(lista)).aplicadas, lista.map((m) => m.versao));
@@ -102,13 +102,13 @@ test("G01 migracoes: aplicam do zero (1..21 sem lacunas), sao idempotentes e o r
   } finally { await b.fechar(); }
 });
 
-test("G01 migracoes: banco que ja tinha 0001-0014 (como o .dados do fundador) recebe so 0015-0021", async () => {
+test("G01 migracoes: banco que ja tinha 0001-0014 (como o .dados do fundador) recebe so 0015-0022", async () => {
   const lista = lerMigracoes();
   const b = await BancoPGlite.abrir();
   try {
     assert.deepEqual((await b.migrar(lista.slice(0, 14))).aplicadas.length, 14);
     await b.comEstudio("X", (tx) => tx.consultar("select 1"));
-    assert.deepEqual((await b.migrar(lista)).aplicadas, [15, 16, 17, 18, 19, 20, 21]);
+    assert.deepEqual((await b.migrar(lista)).aplicadas, [15, 16, 17, 18, 19, 20, 21, 22]);
     assert.deepEqual((await b.migrar(lista)).aplicadas, []);
   } finally { await b.fechar(); }
 });
@@ -176,7 +176,11 @@ test("app_cliente: nao enxerga funcoes de login nem as de link/sessao que so o a
     await assert.rejects(cliente(b, A, GX, "select * from login_buscar('a@b.c')"), NEGADO);
     await assert.rejects(cliente(b, A, GX, "select * from sessao_localizar('x')"), NEGADO);
     await assert.rejects(cliente(b, A, GX, "select * from galeria_link_localizar('x')"), NEGADO);
-    await assert.rejects(cliente(b, A, GX, "select * from sessao_cliente_criar('x','x','x','x','web',60,5,60,3)"), NEGADO);
+    await assert.rejects(cliente(b, A, GX, "select * from sessao_cliente_criar('x','x','x','x','web',60,60)"), NEGADO);
+    // 0022: as funcoes de 1 argumento (descoberta pelo cookie) so servem ao app_rls; dentro de comGaleria vale a que confere a galeria da transacao
+    await assert.rejects(cliente(b, A, GX, "select * from sessao_cliente_localizar('x')"), NEGADO);
+    await assert.rejects(cliente(b, A, GX, "select sessao_cliente_tocar('x', 60)"), NEGADO);
+    await assert.rejects(cliente(b, A, GX, "select sessao_cliente_encerrar('x')"), NEGADO);
     await assert.rejects(cliente(b, A, GX, "select set_config('app.galeria_id', 'galeria-y', true)"), /Comando recusado/); // trava de texto
     await assert.rejects(b.transacaoPrivilegiada(async (tx) => {
       await tx.consultar("select set_config('app.estudio_id', $1, true)", [A]);
@@ -400,10 +404,11 @@ const TOKEN_H = "1".repeat(64);
 const CODIGO_OK = "c".repeat(64);
 const CODIGO_RUIM = "d".repeat(64);
 const SESSAO_1 = "5".repeat(64);
-const criarSessao = (b: Banco, o: Partial<{ token: string; codigo: string | null; sessao: string; maxTent: number; bloqSeg: number; maxBloq: number; validade: number }> = {}) =>
-  b.semEstudio((tx) => tx.consultar<{ resultado: string; estudio_id: string | null; galeria_id: string | null; expira_em: Date | null }>(
-    "select * from sessao_cliente_criar($1, $2, $3, 'aparelho-web-1', 'web', $4, $5, $6, $7)",
-    [o.token ?? TOKEN_H, o.codigo === undefined ? CODIGO_OK : o.codigo, o.sessao ?? SESSAO_1, o.validade ?? 604800, o.maxTent ?? 5, o.bloqSeg ?? 900, o.maxBloq ?? 3]));
+// 0022: limites FIXOS no banco (5 erros por bloqueio, 3 bloqueios revogam o link); o chamador so informa a validade da sessao e a duracao do bloqueio
+const criarSessao = (b: Banco, o: Partial<{ token: string; codigo: string | null; sessao: string; bloqSeg: number; validade: number }> = {}) =>
+  b.semEstudio((tx) => tx.consultar<{ resultado: string; estudio_id: string | null; galeria_id: string | null; expira_em: Date | null; bloqueio_fim: Date | null }>(
+    "select * from sessao_cliente_criar($1, $2, $3, 'aparelho-web-1', 'web', $4, $5)",
+    [o.token ?? TOKEN_H, o.codigo === undefined ? CODIGO_OK : o.codigo, o.sessao ?? SESSAO_1, o.validade ?? 604800, o.bloqSeg ?? 900]));
 
 async function comLink(opts: { exigeCodigo?: boolean; linkDias?: number } = {}): Promise<Banco> {
   const b = await semear();
@@ -456,7 +461,8 @@ test("sessao_cliente_criar: codigo certo cria a sessao; expira no maximo junto c
     const [d] = await priv<{ dias: number }>(b, "select round(extract(epoch from (expira_em - now())) / 86400)::int as dias from sessao_cliente");
     assert.equal(d.dias, 7);
     // parametros absurdos sao recusados
-    await assert.rejects(criarSessao(b, { sessao: "6".repeat(64), maxTent: 0 }), /parametros invalidos/);
+    await assert.rejects(criarSessao(b, { sessao: "6".repeat(64), bloqSeg: 10 }), /parametros invalidos/, "bloqueio menor que 60 s (minimo fixo no banco)");
+    await assert.rejects(criarSessao(b, { sessao: "6".repeat(64), bloqSeg: 86401 }), /parametros invalidos/);
     await assert.rejects(criarSessao(b, { sessao: "6".repeat(64), validade: 10 }), /parametros invalidos/);
     // sessao com id fora do formato e recusada pelo banco
     await assert.rejects(criarSessao(b, { sessao: "nao-e-hash" }), /check|violates/i);
@@ -470,12 +476,16 @@ test("sessao_cliente_criar: tentativa e CONTADA antes de comparar; 5o erro bloqu
       assert.equal((await criarSessao(b, { codigo: CODIGO_RUIM }))[0].resultado, "codigo_errado");
       assert.equal((await priv<{ t: number }>(b, "select tentativas_codigo as t from galeria_link"))[0].t, i);
     }
-    assert.equal((await criarSessao(b, { codigo: CODIGO_RUIM }))[0].resultado, "bloqueado", "5o erro");
+    const quinto = (await criarSessao(b, { codigo: CODIGO_RUIM }))[0];
+    assert.equal(quinto.resultado, "bloqueou", "5o erro: este erro acionou o bloqueio");
+    assert.deepEqual([quinto.estudio_id, quinto.galeria_id], [A, GX], "a rota recebe o estudio/galeria para registrar 'codigo_errado'");
+    assert.ok(quinto.bloqueio_fim && quinto.bloqueio_fim > new Date());
     const [l1] = await priv<{ b: boolean; n: number; t: number; rev: boolean }>(b, "select bloqueado_ate > now() as b, bloqueios_total as n, tentativas_codigo as t, revogado_em is not null as rev from galeria_link");
     assert.deepEqual(l1, { b: true, n: 1, t: 0, rev: false });
     // bloqueado: ate o codigo CERTO e recusado e nenhuma sessao nasce
-    assert.equal((await criarSessao(b, { codigo: CODIGO_OK }))[0].resultado, "bloqueado");
+    assert.equal((await criarSessao(b, { codigo: CODIGO_OK }))[0].resultado, "bloqueado", "ja bloqueado: nao conta de novo");
     assert.equal((await priv(b, "select 1 from sessao_cliente")).length, 0);
+    assert.equal((await priv<{ t: number }>(b, "select tentativas_codigo as t from galeria_link"))[0].t, 0, "bloqueado nao acumula tentativas");
     assert.equal((await b.semEstudio((tx) => tx.consultar<{ bloqueado_ate: Date }>("select * from galeria_link_localizar($1)", [TOKEN_H])))[0].bloqueado_ate > new Date(), true);
     // fim do bloqueio: o codigo certo volta a valer; outro ciclo de erros eleva o contador de bloqueios; o 3o revoga o link
     for (let ciclo = 2; ciclo <= 3; ciclo++) {
@@ -500,19 +510,32 @@ test("sessao_cliente_localizar e _tocar: link revogado ou vencido derruba a sess
   const b = await comLink({ linkDias: 3 });
   try {
     await criarSessao(b);
-    const achar = (e: string = A, g: string = GX) => b.comGaleria(e, g, (tx) => tx.consultar<Record<string, unknown>>("select * from sessao_cliente_localizar($1)", [SESSAO_1]));
+    const achar = (e: string = A, g: string = GX) => b.comGaleria(e, g, (tx) => tx.consultar<Record<string, unknown>>("select * from sessao_cliente_da_galeria($1)", [SESSAO_1]));
+    const tocar = (e: string = A, g: string = GX, seg = 604800) => b.comGaleria(e, g, (tx) => tx.consultar<{ r: boolean }>("select sessao_cliente_renovar($1, $2) as r", [SESSAO_1, seg]));
     const [s] = await achar();
     assert.deepEqual({ e: s.estudio_id, g: s.galeria_id, l: s.link_id, a: s.aparelho_id, c: s.canal }, { e: A, g: GX, l: "link-1", a: "aparelho-web-1", c: "web" });
     assert.deepEqual((await b.semEstudio((tx) => tx.consultar("select * from sessao_cliente_localizar($1)", ["f".repeat(64)]))), []);
+    // 0022: a versao de descoberta (app_rls, antes de saber a galeria) acha a mesma sessao; a de dentro de comGaleria so reconhece a galeria da transacao
+    assert.deepEqual((await b.semEstudio((tx) => tx.consultar<{ estudio_id: string; galeria_id: string }>("select estudio_id, galeria_id from sessao_cliente_localizar($1)", [SESSAO_1])))[0], { estudio_id: A, galeria_id: GX });
+    assert.deepEqual(await achar(A, GY), [], "sessao da galeria X NAO e reconhecida dentro da galeria Y (mesmo estudio)");
+    assert.equal((await tocar(A, GY))[0].r, false, "nem renovada por Y");
+    assert.deepEqual(await achar(B, GX), [], "nem dentro de outro estudio");
     // renovar: 7 dias pedidos, mas o link acaba em 3
-    assert.equal((await b.comGaleria(A, GX, (tx) => tx.consultar<{ r: boolean }>("select sessao_cliente_tocar($1, 604800) as r", [SESSAO_1])))[0].r, true);
+    assert.equal((await tocar())[0].r, true);
     const [x] = await priv<{ ok: boolean }>(b, "select s.expira_em <= l.expira_em as ok from sessao_cliente s join galeria_link l on l.id = s.link_id");
     assert.equal(x.ok, true);
-    await assert.rejects(b.comGaleria(A, GX, (tx) => tx.consultar("select sessao_cliente_tocar($1, 5)", [SESSAO_1])), /validade da sessao invalida/);
+    await assert.rejects(tocar(A, GX, 5), /validade da sessao invalida/);
     // revogar o link derruba a sessao
     await priv(b, "update galeria_link set revogado_em = now()");
     assert.deepEqual(await achar(), []);
-    assert.equal((await b.comGaleria(A, GX, (tx) => tx.consultar<{ r: boolean }>("select sessao_cliente_tocar($1, 604800) as r", [SESSAO_1])))[0].r, false);
+    assert.equal((await tocar())[0].r, false);
+    // encerrar (troca de sessao no aparelho): so por app_rls, so o id exato
+    await priv(b, "update galeria_link set revogado_em = null");
+    assert.equal((await b.semEstudio((tx) => tx.consultar<{ r: boolean }>("select sessao_cliente_encerrar($1) as r", ["0".repeat(64)])))[0].r, false);
+    assert.equal((await b.semEstudio((tx) => tx.consultar<{ r: boolean }>("select sessao_cliente_encerrar($1) as r", [SESSAO_1])))[0].r, true);
+    assert.equal((await priv(b, "select 1 from sessao_cliente")).length, 0);
+    await criarSessao(b, {});
+    await priv(b, "update galeria_link set revogado_em = now()");
     // link vencido tambem
     await priv(b, "update galeria_link set revogado_em = null");
     assert.equal((await achar()).length, 1);

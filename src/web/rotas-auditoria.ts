@@ -32,6 +32,8 @@ export const ROTULO_ACAO: Record<string, string> = {
   galeria_editada: "Galeria editada",
   galeria_publicada: "Galeria publicada",
   galeria_despublicada: "Galeria despublicada",
+  galeria_link_gerado: "Link da galeria gerado",
+  galeria_link_revogado: "Link da galeria cancelado",
 };
 
 /** Nomes de campo permitidos nos detalhes (lista fechada; qualquer outro valor e descartado). */

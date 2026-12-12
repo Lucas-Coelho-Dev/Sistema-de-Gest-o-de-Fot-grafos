@@ -1,0 +1,181 @@
+
+> app-fotografos@0.0.1 test:e2e
+> playwright test
+
+
+Running 171 tests using 3 workers
+
+  ok   3 [desktop-chrome-1440] › e2e\galeria-envio.spec.ts:46:1 › foto com EXIF e GPS: previa e miniatura saem sem metadados, dentro dos limites, com a marca cobrindo o centro (navegador real, Worker) (4.3s)
+  ok   1 [desktop-chrome-1440] › e2e\galeria-cliente.spec.ts:41:1 › fluxo completo da cliente: link -> pagina intermediaria -> codigo errado -> codigo certo -> 303 -> /galeria sem token; cookie e cabecalhos; revogar derruba (5.5s)
+  -    5 [desktop-chrome-1440] › e2e\galeria-telas.spec.ts:10:1 › 360 px: lista de galerias, nova galeria, ficha e edicao sem rolagem horizontal; captura da tela de galerias
+  ok   2 [desktop-chrome-1440] › e2e\alvos.spec.ts:11:1 › nenhum alvo interativo abaixo de 44 px em nenhuma tela (7.4s)
+  ok   6 [desktop-chrome-1440] › e2e\galeria-telas.spec.ts:44:1 › texto da marca com CPF e recusado na tela, com mensagem e foco no campo (todos os perfis) (3.4s)
+  ok   8 [desktop-chrome-1440] › e2e\seguranca.spec.ts:7:1 › pagina protegida sem sessao volta ao login (na tela, em todos os perfis) (917ms)
+  ok   9 [desktop-chrome-1440] › e2e\seguranca.spec.ts:15:1 › sem sessao: GET e POST protegidos recebem a mesma recusa (303 para /entrar) (28ms)
+  ok  10 [desktop-chrome-1440] › e2e\seguranca.spec.ts:28:1 › estudio A nao abre dado do estudio B: mesma recusa que um id inexistente, sem vazar nada (3.1s)
+  ok   7 [desktop-chrome-1440] › e2e\matriz.spec.ts:11:1 › todas as telas do perfil: sem rolagem horizontal, sem erros, acoes registradas (8.3s)
+  ok  11 [desktop-chrome-1440] › e2e\seguranca.spec.ts:67:1 › POST sem origem valida e recusado (origem externa, referer externo, sem origem), logado ou nao (2.9s)
+  ok  13 [desktop-chrome-1440] › e2e\seguranca.spec.ts:90:1 › cookie de sessao: HttpOnly, SameSite=Strict, invisivel ao JavaScript da pagina (3.1s)
+  ok  14 [desktop-chrome-1440] › e2e\seguranca.spec.ts:109:1 › rotas estaticas so aceitam GET e HEAD (405 com Allow) e nao criam sessao (23ms)
+  ok  15 [desktop-chrome-1440] › e2e\seguranca.spec.ts:120:1 › host estranho (anti-rebinding) e recusado com 421 (28ms)
+  ok  12 [desktop-chrome-1440] › e2e\voltar-tema.spec.ts:5:1 › toda rota de detalhe tem o link Voltar visivel, antes do titulo, com alvo >= 44 px e destino valido (10.4s)
+  ok  17 [desktop-chrome-1440] › e2e\voltar-tema.spec.ts:42:1 › tema: escolher Claro e Escuro pelo formulario muda a pagina, persiste e vale no login e na landing (3.9s)
+  ok  18 [desktop-safari-1440] › e2e\alvos.spec.ts:11:1 › nenhum alvo interativo abaixo de 44 px em nenhuma tela (11.3s)
+  -   19 [desktop-safari-1440] › e2e\galeria-cliente.spec.ts:41:1 › fluxo completo da cliente: link -> pagina intermediaria -> codigo errado -> codigo certo -> 303 -> /galeria sem token; cookie e cabecalhos; revogar derruba
+  -   20 [desktop-safari-1440] › e2e\galeria-envio.spec.ts:46:1 › foto com EXIF e GPS: previa e miniatura saem sem metadados, dentro dos limites, com a marca cobrindo o centro (navegador real, Worker)
+  -   21 [desktop-safari-1440] › e2e\galeria-envio.spec.ts:110:1 › lote de 40 fotos sinteticas de ~25 MB, com 1 falha forcada: termina com 40 enviadas, reenviando so a que falhou (relatorio + 10 amostras)
+  -   22 [desktop-safari-1440] › e2e\galeria-telas.spec.ts:10:1 › 360 px: lista de galerias, nova galeria, ficha e edicao sem rolagem horizontal; captura da tela de galerias
+  ok  23 [desktop-safari-1440] › e2e\galeria-telas.spec.ts:44:1 › texto da marca com CPF e recusado na tela, com mensagem e foco no campo (todos os perfis) (5.4s)
+  ok  24 [desktop-safari-1440] › e2e\matriz.spec.ts:11:1 › todas as telas do perfil: sem rolagem horizontal, sem erros, acoes registradas (25.2s)
+  ok  16 [desktop-chrome-1440] › e2e\zoom-horizontal.spec.ts:40:1 › zoom 200% e celular na horizontal: sem rolagem horizontal, sem acao perdida, sem alvo < 44 px (58.4s)
+  ok  25 [desktop-safari-1440] › e2e\seguranca.spec.ts:7:1 › pagina protegida sem sessao volta ao login (na tela, em todos os perfis) (1.6s)
+  ok  26 [desktop-safari-1440] › e2e\seguranca.spec.ts:15:1 › sem sessao: GET e POST protegidos recebem a mesma recusa (303 para /entrar) (67ms)
+  ok  27 [desktop-safari-1440] › e2e\seguranca.spec.ts:28:1 › estudio A nao abre dado do estudio B: mesma recusa que um id inexistente, sem vazar nada (3.2s)
+  ok  29 [desktop-safari-1440] › e2e\seguranca.spec.ts:67:1 › POST sem origem valida e recusado (origem externa, referer externo, sem origem), logado ou nao (4.5s)
+  ok  30 [desktop-safari-1440] › e2e\seguranca.spec.ts:90:1 › cookie de sessao: HttpOnly, SameSite=Strict, invisivel ao JavaScript da pagina (3.7s)
+  ok  31 [desktop-safari-1440] › e2e\seguranca.spec.ts:109:1 › rotas estaticas so aceitam GET e HEAD (405 com Allow) e nao criam sessao (66ms)
+  ok  32 [desktop-safari-1440] › e2e\seguranca.spec.ts:120:1 › host estranho (anti-rebinding) e recusado com 421 (16ms)
+  -   33 [desktop-safari-1440] › e2e\zoom-horizontal.spec.ts:40:1 › zoom 200% e celular na horizontal: sem rolagem horizontal, sem acao perdida, sem alvo < 44 px
+  ok  28 [desktop-safari-1440] › e2e\voltar-tema.spec.ts:5:1 › toda rota de detalhe tem o link Voltar visivel, antes do titulo, com alvo >= 44 px e destino valido (12.8s)
+  ok  35 [desktop-safari-1440] › e2e\voltar-tema.spec.ts:42:1 › tema: escolher Claro e Escuro pelo formulario muda a pagina, persiste e vale no login e na landing (5.0s)
+  ok  34 [notebook-1280] › e2e\alvos.spec.ts:11:1 › nenhum alvo interativo abaixo de 44 px em nenhuma tela (7.2s)
+  -   36 [notebook-1280] › e2e\galeria-envio.spec.ts:46:1 › foto com EXIF e GPS: previa e miniatura saem sem metadados, dentro dos limites, com a marca cobrindo o centro (navegador real, Worker)
+  -   37 [notebook-1280] › e2e\galeria-envio.spec.ts:110:1 › lote de 40 fotos sinteticas de ~25 MB, com 1 falha forcada: termina com 40 enviadas, reenviando so a que falhou (relatorio + 10 amostras)
+  -   38 [notebook-1280] › e2e\galeria-telas.spec.ts:10:1 › 360 px: lista de galerias, nova galeria, ficha e edicao sem rolagem horizontal; captura da tela de galerias
+  -   40 [notebook-1280] › e2e\galeria-cliente.spec.ts:41:1 › fluxo completo da cliente: link -> pagina intermediaria -> codigo errado -> codigo certo -> 303 -> /galeria sem token; cookie e cabecalhos; revogar derruba
+  ok  39 [notebook-1280] › e2e\galeria-telas.spec.ts:44:1 › texto da marca com CPF e recusado na tela, com mensagem e foco no campo (todos os perfis) (3.5s)
+  ok  42 [notebook-1280] › e2e\seguranca.spec.ts:7:1 › pagina protegida sem sessao volta ao login (na tela, em todos os perfis) (1.2s)
+  ok  43 [notebook-1280] › e2e\seguranca.spec.ts:15:1 › sem sessao: GET e POST protegidos recebem a mesma recusa (303 para /entrar) (113ms)
+  ok  44 [notebook-1280] › e2e\seguranca.spec.ts:28:1 › estudio A nao abre dado do estudio B: mesma recusa que um id inexistente, sem vazar nada (2.8s)
+  ok  41 [notebook-1280] › e2e\matriz.spec.ts:11:1 › todas as telas do perfil: sem rolagem horizontal, sem erros, acoes registradas (8.5s)
+  ok  45 [notebook-1280] › e2e\seguranca.spec.ts:67:1 › POST sem origem valida e recusado (origem externa, referer externo, sem origem), logado ou nao (2.3s)
+  ok  47 [notebook-1280] › e2e\seguranca.spec.ts:90:1 › cookie de sessao: HttpOnly, SameSite=Strict, invisivel ao JavaScript da pagina (2.6s)
+  ok  48 [notebook-1280] › e2e\seguranca.spec.ts:109:1 › rotas estaticas so aceitam GET e HEAD (405 com Allow) e nao criam sessao (66ms)
+  ok  49 [notebook-1280] › e2e\seguranca.spec.ts:120:1 › host estranho (anti-rebinding) e recusado com 421 (32ms)
+  -   50 [notebook-1280] › e2e\zoom-horizontal.spec.ts:40:1 › zoom 200% e celular na horizontal: sem rolagem horizontal, sem acao perdida, sem alvo < 44 px
+  ok  46 [notebook-1280] › e2e\voltar-tema.spec.ts:5:1 › toda rota de detalhe tem o link Voltar visivel, antes do titulo, com alvo >= 44 px e destino valido (7.5s)
+  ok  52 [notebook-1280] › e2e\voltar-tema.spec.ts:42:1 › tema: escolher Claro e Escuro pelo formulario muda a pagina, persiste e vale no login e na landing (4.9s)
+  -   53 [ipad-820] › e2e\galeria-cliente.spec.ts:41:1 › fluxo completo da cliente: link -> pagina intermediaria -> codigo errado -> codigo certo -> 303 -> /galeria sem token; cookie e cabecalhos; revogar derruba
+  -   54 [ipad-820] › e2e\galeria-envio.spec.ts:46:1 › foto com EXIF e GPS: previa e miniatura saem sem metadados, dentro dos limites, com a marca cobrindo o centro (navegador real, Worker)
+  -   55 [ipad-820] › e2e\galeria-envio.spec.ts:110:1 › lote de 40 fotos sinteticas de ~25 MB, com 1 falha forcada: termina com 40 enviadas, reenviando so a que falhou (relatorio + 10 amostras)
+  ok  51 [ipad-820] › e2e\alvos.spec.ts:11:1 › nenhum alvo interativo abaixo de 44 px em nenhuma tela (12.0s)
+  -   56 [ipad-820] › e2e\galeria-telas.spec.ts:10:1 › 360 px: lista de galerias, nova galeria, ficha e edicao sem rolagem horizontal; captura da tela de galerias
+  ok  58 [ipad-820] › e2e\galeria-telas.spec.ts:44:1 › texto da marca com CPF e recusado na tela, com mensagem e foco no campo (todos os perfis) (6.7s)
+  ok  59 [ipad-820] › e2e\seguranca.spec.ts:7:1 › pagina protegida sem sessao volta ao login (na tela, em todos os perfis) (1.9s)
+  ok  60 [ipad-820] › e2e\seguranca.spec.ts:15:1 › sem sessao: GET e POST protegidos recebem a mesma recusa (303 para /entrar) (67ms)
+  ok   4 [desktop-chrome-1440] › e2e\galeria-envio.spec.ts:110:1 › lote de 40 fotos sinteticas de ~25 MB, com 1 falha forcada: termina com 40 enviadas, reenviando so a que falhou (relatorio + 10 amostras) (2.2m)
+  ok  61 [ipad-820] › e2e\seguranca.spec.ts:28:1 › estudio A nao abre dado do estudio B: mesma recusa que um id inexistente, sem vazar nada (4.8s)
+  ok  62 [ipad-820] › e2e\seguranca.spec.ts:67:1 › POST sem origem valida e recusado (origem externa, referer externo, sem origem), logado ou nao (3.4s)
+  ok  64 [ipad-820] › e2e\seguranca.spec.ts:90:1 › cookie de sessao: HttpOnly, SameSite=Strict, invisivel ao JavaScript da pagina (4.7s)
+  ok  57 [ipad-820] › e2e\matriz.spec.ts:11:1 › todas as telas do perfil: sem rolagem horizontal, sem erros, acoes registradas (22.3s)
+  ok  65 [ipad-820] › e2e\seguranca.spec.ts:109:1 › rotas estaticas so aceitam GET e HEAD (405 com Allow) e nao criam sessao (77ms)
+  -   66 [ipad-820] › e2e\zoom-horizontal.spec.ts:40:1 › zoom 200% e celular na horizontal: sem rolagem horizontal, sem acao perdida, sem alvo < 44 px
+  ok  67 [ipad-820] › e2e\seguranca.spec.ts:120:1 › host estranho (anti-rebinding) e recusado com 421 (62ms)
+  -   69 [ipad-mini-768] › e2e\galeria-cliente.spec.ts:41:1 › fluxo completo da cliente: link -> pagina intermediaria -> codigo errado -> codigo certo -> 303 -> /galeria sem token; cookie e cabecalhos; revogar derruba
+  -   70 [ipad-mini-768] › e2e\galeria-envio.spec.ts:46:1 › foto com EXIF e GPS: previa e miniatura saem sem metadados, dentro dos limites, com a marca cobrindo o centro (navegador real, Worker)
+  -   71 [ipad-mini-768] › e2e\galeria-envio.spec.ts:110:1 › lote de 40 fotos sinteticas de ~25 MB, com 1 falha forcada: termina com 40 enviadas, reenviando so a que falhou (relatorio + 10 amostras)
+  -   72 [ipad-mini-768] › e2e\galeria-telas.spec.ts:10:1 › 360 px: lista de galerias, nova galeria, ficha e edicao sem rolagem horizontal; captura da tela de galerias
+  ok  63 [ipad-820] › e2e\voltar-tema.spec.ts:5:1 › toda rota de detalhe tem o link Voltar visivel, antes do titulo, com alvo >= 44 px e destino valido (12.7s)
+  ok  73 [ipad-mini-768] › e2e\galeria-telas.spec.ts:44:1 › texto da marca com CPF e recusado na tela, com mensagem e foco no campo (todos os perfis) (5.1s)
+  ok  74 [ipad-820] › e2e\voltar-tema.spec.ts:42:1 › tema: escolher Claro e Escuro pelo formulario muda a pagina, persiste e vale no login e na landing (5.2s)
+  ok  68 [ipad-mini-768] › e2e\alvos.spec.ts:11:1 › nenhum alvo interativo abaixo de 44 px em nenhuma tela (10.2s)
+  ok  77 [ipad-mini-768] › e2e\seguranca.spec.ts:7:1 › pagina protegida sem sessao volta ao login (na tela, em todos os perfis) (1.8s)
+  ok  78 [ipad-mini-768] › e2e\seguranca.spec.ts:15:1 › sem sessao: GET e POST protegidos recebem a mesma recusa (303 para /entrar) (62ms)
+  ok  79 [ipad-mini-768] › e2e\seguranca.spec.ts:28:1 › estudio A nao abre dado do estudio B: mesma recusa que um id inexistente, sem vazar nada (3.7s)
+  ok  80 [ipad-mini-768] › e2e\seguranca.spec.ts:67:1 › POST sem origem valida e recusado (origem externa, referer externo, sem origem), logado ou nao (3.5s)
+  ok  76 [ipad-mini-768] › e2e\voltar-tema.spec.ts:5:1 › toda rota de detalhe tem o link Voltar visivel, antes do titulo, com alvo >= 44 px e destino valido (10.8s)
+  ok  75 [ipad-mini-768] › e2e\matriz.spec.ts:11:1 › todas as telas do perfil: sem rolagem horizontal, sem erros, acoes registradas (16.8s)
+  -   83 [ipad-mini-768] › e2e\zoom-horizontal.spec.ts:40:1 › zoom 200% e celular na horizontal: sem rolagem horizontal, sem acao perdida, sem alvo < 44 px
+  ok  81 [ipad-mini-768] › e2e\seguranca.spec.ts:90:1 › cookie de sessao: HttpOnly, SameSite=Strict, invisivel ao JavaScript da pagina (3.3s)
+  ok  84 [ipad-mini-768] › e2e\seguranca.spec.ts:109:1 › rotas estaticas so aceitam GET e HEAD (405 com Allow) e nao criam sessao (36ms)
+  ok  85 [ipad-mini-768] › e2e\seguranca.spec.ts:120:1 › host estranho (anti-rebinding) e recusado com 421 (8ms)
+  ok  82 [ipad-mini-768] › e2e\voltar-tema.spec.ts:42:1 › tema: escolher Claro e Escuro pelo formulario muda a pagina, persiste e vale no login e na landing (3.9s)
+  -   87 [tablet-android-800] › e2e\galeria-cliente.spec.ts:41:1 › fluxo completo da cliente: link -> pagina intermediaria -> codigo errado -> codigo certo -> 303 -> /galeria sem token; cookie e cabecalhos; revogar derruba
+  -   88 [tablet-android-800] › e2e\galeria-telas.spec.ts:10:1 › 360 px: lista de galerias, nova galeria, ficha e edicao sem rolagem horizontal; captura da tela de galerias
+  -   90 [tablet-android-800] › e2e\galeria-envio.spec.ts:46:1 › foto com EXIF e GPS: previa e miniatura saem sem metadados, dentro dos limites, com a marca cobrindo o centro (navegador real, Worker)
+  -   91 [tablet-android-800] › e2e\galeria-envio.spec.ts:110:1 › lote de 40 fotos sinteticas de ~25 MB, com 1 falha forcada: termina com 40 enviadas, reenviando so a que falhou (relatorio + 10 amostras)
+  ok  89 [tablet-android-800] › e2e\galeria-telas.spec.ts:44:1 › texto da marca com CPF e recusado na tela, com mensagem e foco no campo (todos os perfis) (4.1s)
+  ok  93 [tablet-android-800] › e2e\seguranca.spec.ts:7:1 › pagina protegida sem sessao volta ao login (na tela, em todos os perfis) (1.2s)
+  ok  94 [tablet-android-800] › e2e\seguranca.spec.ts:15:1 › sem sessao: GET e POST protegidos recebem a mesma recusa (303 para /entrar) (73ms)
+  ok  86 [tablet-android-800] › e2e\alvos.spec.ts:11:1 › nenhum alvo interativo abaixo de 44 px em nenhuma tela (8.5s)
+  ok  95 [tablet-android-800] › e2e\seguranca.spec.ts:28:1 › estudio A nao abre dado do estudio B: mesma recusa que um id inexistente, sem vazar nada (3.6s)
+  ok  97 [tablet-android-800] › e2e\seguranca.spec.ts:67:1 › POST sem origem valida e recusado (origem externa, referer externo, sem origem), logado ou nao (3.3s)
+  ok  98 [tablet-android-800] › e2e\seguranca.spec.ts:90:1 › cookie de sessao: HttpOnly, SameSite=Strict, invisivel ao JavaScript da pagina (4.1s)
+  ok  99 [tablet-android-800] › e2e\seguranca.spec.ts:109:1 › rotas estaticas so aceitam GET e HEAD (405 com Allow) e nao criam sessao (37ms)
+  ok 100 [tablet-android-800] › e2e\seguranca.spec.ts:120:1 › host estranho (anti-rebinding) e recusado com 421 (18ms)
+  -  101 [tablet-android-800] › e2e\zoom-horizontal.spec.ts:40:1 › zoom 200% e celular na horizontal: sem rolagem horizontal, sem acao perdida, sem alvo < 44 px
+  ok  96 [tablet-android-800] › e2e\voltar-tema.spec.ts:5:1 › toda rota de detalhe tem o link Voltar visivel, antes do titulo, com alvo >= 44 px e destino valido (9.9s)
+  ok  92 [tablet-android-800] › e2e\matriz.spec.ts:11:1 › todas as telas do perfil: sem rolagem horizontal, sem erros, acoes registradas (15.6s)
+  -  104 [android-360] › e2e\galeria-cliente.spec.ts:41:1 › fluxo completo da cliente: link -> pagina intermediaria -> codigo errado -> codigo certo -> 303 -> /galeria sem token; cookie e cabecalhos; revogar derruba
+  -  105 [android-360] › e2e\galeria-envio.spec.ts:46:1 › foto com EXIF e GPS: previa e miniatura saem sem metadados, dentro dos limites, com a marca cobrindo o centro (navegador real, Worker)
+  -  106 [android-360] › e2e\galeria-envio.spec.ts:110:1 › lote de 40 fotos sinteticas de ~25 MB, com 1 falha forcada: termina com 40 enviadas, reenviando so a que falhou (relatorio + 10 amostras)
+  ok 102 [tablet-android-800] › e2e\voltar-tema.spec.ts:42:1 › tema: escolher Claro e Escuro pelo formulario muda a pagina, persiste e vale no login e na landing (2.7s)
+  ok 107 [android-360] › e2e\galeria-telas.spec.ts:10:1 › 360 px: lista de galerias, nova galeria, ficha e edicao sem rolagem horizontal; captura da tela de galerias (6.0s)
+  ok 103 [android-360] › e2e\alvos.spec.ts:11:1 › nenhum alvo interativo abaixo de 44 px em nenhuma tela (8.1s)
+  ok 110 [android-360] › e2e\seguranca.spec.ts:7:1 › pagina protegida sem sessao volta ao login (na tela, em todos os perfis) (741ms)
+  ok 111 [android-360] › e2e\seguranca.spec.ts:15:1 › sem sessao: GET e POST protegidos recebem a mesma recusa (303 para /entrar) (93ms)
+  ok 109 [android-360] › e2e\galeria-telas.spec.ts:44:1 › texto da marca com CPF e recusado na tela, com mensagem e foco no campo (todos os perfis) (3.8s)
+  ok 112 [android-360] › e2e\seguranca.spec.ts:28:1 › estudio A nao abre dado do estudio B: mesma recusa que um id inexistente, sem vazar nada (4.7s)
+  ok 114 [android-360] › e2e\seguranca.spec.ts:67:1 › POST sem origem valida e recusado (origem externa, referer externo, sem origem), logado ou nao (3.0s)
+  ok 108 [android-360] › e2e\matriz.spec.ts:11:1 › todas as telas do perfil: sem rolagem horizontal, sem erros, acoes registradas (14.5s)
+  -  116 [android-360] › e2e\zoom-horizontal.spec.ts:40:1 › zoom 200% e celular na horizontal: sem rolagem horizontal, sem acao perdida, sem alvo < 44 px
+  ok 115 [android-360] › e2e\seguranca.spec.ts:90:1 › cookie de sessao: HttpOnly, SameSite=Strict, invisivel ao JavaScript da pagina (2.6s)
+  ok 118 [android-360] › e2e\seguranca.spec.ts:109:1 › rotas estaticas so aceitam GET e HEAD (405 com Allow) e nao criam sessao (64ms)
+  ok 119 [android-360] › e2e\seguranca.spec.ts:120:1 › host estranho (anti-rebinding) e recusado com 421 (34ms)
+  ok 113 [android-360] › e2e\voltar-tema.spec.ts:5:1 › toda rota de detalhe tem o link Voltar visivel, antes do titulo, com alvo >= 44 px e destino valido (9.4s)
+  -  121 [pixel-7-412] › e2e\galeria-cliente.spec.ts:41:1 › fluxo completo da cliente: link -> pagina intermediaria -> codigo errado -> codigo certo -> 303 -> /galeria sem token; cookie e cabecalhos; revogar derruba
+  -  122 [pixel-7-412] › e2e\galeria-envio.spec.ts:46:1 › foto com EXIF e GPS: previa e miniatura saem sem metadados, dentro dos limites, com a marca cobrindo o centro (navegador real, Worker)
+  -  123 [pixel-7-412] › e2e\galeria-envio.spec.ts:110:1 › lote de 40 fotos sinteticas de ~25 MB, com 1 falha forcada: termina com 40 enviadas, reenviando so a que falhou (relatorio + 10 amostras)
+  -  124 [pixel-7-412] › e2e\galeria-telas.spec.ts:10:1 › 360 px: lista de galerias, nova galeria, ficha e edicao sem rolagem horizontal; captura da tela de galerias
+  ok 120 [android-360] › e2e\voltar-tema.spec.ts:42:1 › tema: escolher Claro e Escuro pelo formulario muda a pagina, persiste e vale no login e na landing (3.2s)
+  ok 117 [pixel-7-412] › e2e\alvos.spec.ts:11:1 › nenhum alvo interativo abaixo de 44 px em nenhuma tela (6.1s)
+  ok 125 [pixel-7-412] › e2e\galeria-telas.spec.ts:44:1 › texto da marca com CPF e recusado na tela, com mensagem e foco no campo (todos os perfis) (4.3s)
+  ok 126 [pixel-7-412] › e2e\seguranca.spec.ts:7:1 › pagina protegida sem sessao volta ao login (na tela, em todos os perfis) (1.4s)
+  ok 129 [pixel-7-412] › e2e\seguranca.spec.ts:15:1 › sem sessao: GET e POST protegidos recebem a mesma recusa (303 para /entrar) (59ms)
+  ok 130 [pixel-7-412] › e2e\seguranca.spec.ts:28:1 › estudio A nao abre dado do estudio B: mesma recusa que um id inexistente, sem vazar nada (2.9s)
+  ok 131 [pixel-7-412] › e2e\seguranca.spec.ts:67:1 › POST sem origem valida e recusado (origem externa, referer externo, sem origem), logado ou nao (2.6s)
+  ok 128 [pixel-7-412] › e2e\voltar-tema.spec.ts:5:1 › toda rota de detalhe tem o link Voltar visivel, antes do titulo, com alvo >= 44 px e destino valido (7.9s)
+  ok 132 [pixel-7-412] › e2e\seguranca.spec.ts:90:1 › cookie de sessao: HttpOnly, SameSite=Strict, invisivel ao JavaScript da pagina (4.8s)
+  ok 134 [pixel-7-412] › e2e\seguranca.spec.ts:109:1 › rotas estaticas so aceitam GET e HEAD (405 com Allow) e nao criam sessao (66ms)
+  ok 135 [pixel-7-412] › e2e\seguranca.spec.ts:120:1 › host estranho (anti-rebinding) e recusado com 421 (14ms)
+  -  136 [pixel-7-412] › e2e\zoom-horizontal.spec.ts:40:1 › zoom 200% e celular na horizontal: sem rolagem horizontal, sem acao perdida, sem alvo < 44 px
+  ok 127 [pixel-7-412] › e2e\matriz.spec.ts:11:1 › todas as telas do perfil: sem rolagem horizontal, sem erros, acoes registradas (12.4s)
+  ok 133 [pixel-7-412] › e2e\voltar-tema.spec.ts:42:1 › tema: escolher Claro e Escuro pelo formulario muda a pagina, persiste e vale no login e na landing (5.3s)
+  -  137 [iphone-13-390] › e2e\galeria-cliente.spec.ts:41:1 › fluxo completo da cliente: link -> pagina intermediaria -> codigo errado -> codigo certo -> 303 -> /galeria sem token; cookie e cabecalhos; revogar derruba
+  -  140 [iphone-13-390] › e2e\galeria-envio.spec.ts:46:1 › foto com EXIF e GPS: previa e miniatura saem sem metadados, dentro dos limites, com a marca cobrindo o centro (navegador real, Worker)
+  -  141 [iphone-13-390] › e2e\galeria-envio.spec.ts:110:1 › lote de 40 fotos sinteticas de ~25 MB, com 1 falha forcada: termina com 40 enviadas, reenviando so a que falhou (relatorio + 10 amostras)
+  -  139 [iphone-13-390] › e2e\galeria-telas.spec.ts:10:1 › 360 px: lista de galerias, nova galeria, ficha e edicao sem rolagem horizontal; captura da tela de galerias
+  ok 143 [iphone-13-390] › e2e\galeria-telas.spec.ts:44:1 › texto da marca com CPF e recusado na tela, com mensagem e foco no campo (todos os perfis) (5.4s)
+  ok 144 [iphone-13-390] › e2e\seguranca.spec.ts:7:1 › pagina protegida sem sessao volta ao login (na tela, em todos os perfis) (2.7s)
+  ok 145 [iphone-13-390] › e2e\seguranca.spec.ts:15:1 › sem sessao: GET e POST protegidos recebem a mesma recusa (303 para /entrar) (57ms)
+  ok 138 [iphone-13-390] › e2e\alvos.spec.ts:11:1 › nenhum alvo interativo abaixo de 44 px em nenhuma tela (11.5s)
+  ok 146 [iphone-13-390] › e2e\seguranca.spec.ts:28:1 › estudio A nao abre dado do estudio B: mesma recusa que um id inexistente, sem vazar nada (4.5s)
+  ok 148 [iphone-13-390] › e2e\seguranca.spec.ts:67:1 › POST sem origem valida e recusado (origem externa, referer externo, sem origem), logado ou nao (3.1s)
+  ok 142 [iphone-13-390] › e2e\matriz.spec.ts:11:1 › todas as telas do perfil: sem rolagem horizontal, sem erros, acoes registradas (17.9s)
+  ok 149 [iphone-13-390] › e2e\seguranca.spec.ts:90:1 › cookie de sessao: HttpOnly, SameSite=Strict, invisivel ao JavaScript da pagina (3.4s)
+  ok 151 [iphone-13-390] › e2e\seguranca.spec.ts:109:1 › rotas estaticas so aceitam GET e HEAD (405 com Allow) e nao criam sessao (29ms)
+  ok 152 [iphone-13-390] › e2e\seguranca.spec.ts:120:1 › host estranho (anti-rebinding) e recusado com 421 (45ms)
+  ok 147 [iphone-13-390] › e2e\voltar-tema.spec.ts:5:1 › toda rota de detalhe tem o link Voltar visivel, antes do titulo, com alvo >= 44 px e destino valido (9.6s)
+  ok 153 [iphone-13-390] › e2e\voltar-tema.spec.ts:42:1 › tema: escolher Claro e Escuro pelo formulario muda a pagina, persiste e vale no login e na landing (4.3s)
+  -  155 [iphone-se-375] › e2e\galeria-cliente.spec.ts:41:1 › fluxo completo da cliente: link -> pagina intermediaria -> codigo errado -> codigo certo -> 303 -> /galeria sem token; cookie e cabecalhos; revogar derruba
+  -  156 [iphone-se-375] › e2e\galeria-envio.spec.ts:46:1 › foto com EXIF e GPS: previa e miniatura saem sem metadados, dentro dos limites, com a marca cobrindo o centro (navegador real, Worker)
+  -  157 [iphone-se-375] › e2e\galeria-envio.spec.ts:110:1 › lote de 40 fotos sinteticas de ~25 MB, com 1 falha forcada: termina com 40 enviadas, reenviando so a que falhou (relatorio + 10 amostras)
+  -  158 [iphone-se-375] › e2e\galeria-telas.spec.ts:10:1 › 360 px: lista de galerias, nova galeria, ficha e edicao sem rolagem horizontal; captura da tela de galerias
+  ok 154 [iphone-se-375] › e2e\alvos.spec.ts:11:1 › nenhum alvo interativo abaixo de 44 px em nenhuma tela (7.8s)
+  ok 159 [iphone-se-375] › e2e\galeria-telas.spec.ts:44:1 › texto da marca com CPF e recusado na tela, com mensagem e foco no campo (todos os perfis) (3.8s)
+  ok 161 [iphone-se-375] › e2e\seguranca.spec.ts:7:1 › pagina protegida sem sessao volta ao login (na tela, em todos os perfis) (1.6s)
+  ok 162 [iphone-se-375] › e2e\seguranca.spec.ts:15:1 › sem sessao: GET e POST protegidos recebem a mesma recusa (303 para /entrar) (33ms)
+  ok 163 [iphone-se-375] › e2e\seguranca.spec.ts:28:1 › estudio A nao abre dado do estudio B: mesma recusa que um id inexistente, sem vazar nada (3.2s)
+  ok 164 [iphone-se-375] › e2e\seguranca.spec.ts:67:1 › POST sem origem valida e recusado (origem externa, referer externo, sem origem), logado ou nao (3.5s)
+  ok 160 [iphone-se-375] › e2e\matriz.spec.ts:11:1 › todas as telas do perfil: sem rolagem horizontal, sem erros, acoes registradas (14.2s)
+  ok 165 [iphone-se-375] › e2e\seguranca.spec.ts:90:1 › cookie de sessao: HttpOnly, SameSite=Strict, invisivel ao JavaScript da pagina (3.9s)
+  ok 167 [iphone-se-375] › e2e\seguranca.spec.ts:109:1 › rotas estaticas so aceitam GET e HEAD (405 com Allow) e nao criam sessao (85ms)
+  ok 168 [iphone-se-375] › e2e\seguranca.spec.ts:120:1 › host estranho (anti-rebinding) e recusado com 421 (11ms)
+  -  169 [iphone-se-375] › e2e\zoom-horizontal.spec.ts:40:1 › zoom 200% e celular na horizontal: sem rolagem horizontal, sem acao perdida, sem alvo < 44 px
+  ok 166 [iphone-se-375] › e2e\voltar-tema.spec.ts:5:1 › toda rota de detalhe tem o link Voltar visivel, antes do titulo, com alvo >= 44 px e destino valido (8.5s)
+  ok 170 [iphone-se-375] › e2e\voltar-tema.spec.ts:42:1 › tema: escolher Claro e Escuro pelo formulario muda a pagina, persiste e vale no login e na landing (3.5s)
+  ok 150 [iphone-13-390] › e2e\zoom-horizontal.spec.ts:40:1 › zoom 200% e celular na horizontal: sem rolagem horizontal, sem acao perdida, sem alvo < 44 px (45.7s)
+  ok 171 [consolidacao] › e2e\consolidar.spec.ts:12:1 › paridade: cada perfil tem exatamente os mesmos links, botoes e formularios do desktop; matriz sem rolagem horizontal (222ms)
+
+  44 skipped
+  127 passed (5.4m)

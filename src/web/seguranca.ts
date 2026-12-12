@@ -26,6 +26,17 @@ export const CABECALHOS_HTML: Record<string, string> = {
   "referrer-policy": "same-origin",
 };
 
+/**
+ * Paginas da CLIENTE (/g/<token>, /galeria): nunca em cache, fora dos buscadores, sem moldura (frame-ancestors 'none' na CSP) e com
+ * Referrer-Policy "origin": o navegador envia so a ORIGEM, nunca o caminho com o token (same-origin enviaria /g/<token> ate nos pedidos
+ * de CSS e fonte do proprio site). Tambem NAO usa "no-referrer": ele faz o Chrome mandar "Origin: null" no POST do formulario (licao da E1).
+ */
+export const CABECALHOS_CLIENTE: Record<string, string> = {
+  ...CABECALHOS_HTML,
+  "referrer-policy": "origin",
+  "x-robots-tag": "noindex, nofollow",
+};
+
 /** Esquemas permitidos em href (https://wa.me esta incluido em https). */
 export const ESQUEMAS_HREF: readonly string[] = ["http:", "https:"];
 

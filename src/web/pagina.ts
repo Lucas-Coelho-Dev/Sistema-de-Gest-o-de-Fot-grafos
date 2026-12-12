@@ -33,7 +33,7 @@ export function icone(id: string): HtmlSeguro {
   return html`<svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/icones.svg#${id}"/></svg>`;
 }
 
-const CABECA = `<meta charset="utf-8">
+export const CABECA = `<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">

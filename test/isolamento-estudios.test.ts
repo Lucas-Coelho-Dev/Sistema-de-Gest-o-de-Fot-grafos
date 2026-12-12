@@ -13,7 +13,7 @@ import { montarApp, SENHA_A } from "./ajuda-app.ts";
 import { criarGaleriaHttp, enviarFotoHttp, putHttp, reservarHttp, semearEnsaio } from "./ajuda-galeria.ts";
 import { trioDeFoto } from "./jpeg-sintetico.ts";
 import { REGISTRO_ROTAS, resolverRota, type EntradaRota } from "../src/web/registro-rotas.ts";
-import { TRATADORES_APP, TRATADORES_ESTATICOS } from "../src/nucleo/manipulador.ts";
+import { TRATADORES_APP, TRATADORES_CLIENTE, TRATADORES_ESTATICOS } from "../src/nucleo/manipulador.ts";
 
 type App = Awaited<ReturnType<typeof montarApp>>;
 
@@ -47,7 +47,8 @@ interface Fontes { rotas: Record<string, string>; manipulador: string }
 
 function auditarRotas(reg: readonly EntradaRota[], f: Fontes): string[] {
   const p: string[] = [];
-  const esperados = reg.filter((e) => e.grupo === "app").map((e) => e.arquivo!).sort();
+  // "app" (sessao da fotografa) e "cliente" (G07, sessao da cliente) tem arquivo rotas-*.ts proprio; ambos passam pela mesma auditoria de caminho
+  const esperados = [...new Set(reg.filter((e) => e.grupo === "app" || e.grupo === "cliente").map((e) => e.arquivo!))].sort();
   const reais = Object.keys(f.rotas).sort();
   for (const a of reais) if (!esperados.includes(a)) p.push(`${a}: arquivo de rotas sem entrada no registro`);
   for (const a of esperados) if (!reais.includes(a)) p.push(`${a}: declarado no registro mas ausente`);
@@ -74,6 +75,22 @@ function auditarRotas(reg: readonly EntradaRota[], f: Fontes): string[] {
 /** Cada entrada "app" precisa de cenario de camada 1 que cite sua funcao. */
 function semCobertura(reg: readonly EntradaRota[], cobertas: Set<string>): string[] {
   return reg.filter((e) => e.grupo === "app" && !cobertas.has(e.funcao!)).map((e) => `${e.funcao} (${e.arquivo}): nenhum cenario de camada 1 a cobre`);
+}
+
+/**
+ * G07 (TSK-0059): NENHUMA rota aceita as duas sessoes (a unica excecao e /arquivos, auditada a parte). O arquivo da cliente nao pode usar a
+ * sessao da fotografa (exigirSessao, autenticacao, cookie "sessao"); os arquivos da fotografa nao podem usar a da cliente.
+ */
+function auditarSeparacaoDeSessoes(rotas: Record<string, string>, reg: readonly EntradaRota[]): string[] {
+  const p: string[] = [];
+  const doCliente = new Set(reg.filter((e) => e.grupo === "cliente").map((e) => e.arquivo!));
+  for (const [arq, src] of Object.entries(rotas)) {
+    if (doCliente.has(arq)) {
+      if (/\bexigirSessao\b|config\.autenticacao|(?<![\w-])auth\.\w+\(|lerCookie\(\s*request\s*,\s*COOKIE\s*\)|import[^;]*\bCOOKIE\b[^_]/.test(src)) p.push(`${arq}: rota da CLIENTE usa a sessao da FOTOGRAFA`);
+      if (!/COOKIE_CLIENTE/.test(src)) p.push(`${arq}: rota da cliente sem o cookie proprio da cliente`);
+    } else if (/COOKIE_CLIENTE|sessaoDaCliente|exigirSessaoCliente|rotas-cliente/.test(src)) p.push(`${arq}: rota da FOTOGRAFA usa a sessao da CLIENTE`);
+  }
+  return p;
 }
 
 /** Auditoria da excecao /arquivos: caminho so por casar("arquivos", url.pathname), tipo de sessao vindo do token, nada de URL por fora. */
@@ -588,6 +605,14 @@ test("meta: toda rota do REGISTRO CENTRAL tem cenario de camada 1 e o codigo so 
   // todo tratador ligado ao manipulador esta declarado, e toda rota declarada tem tratador
   assert.deepEqual(Object.keys(TRATADORES_APP).sort(), REGISTRO_ROTAS.filter((e) => e.grupo === "app").map((e) => e.id).sort());
   assert.deepEqual(Object.keys(TRATADORES_ESTATICOS).sort(), REGISTRO_ROTAS.filter((e) => e.grupo === "estatica").map((e) => e.id).sort());
+  // G07: rotas da cliente (grupo "cliente"): tratador ligado ao manipulador, funcao existente, caminho so por casar() e separacao de sessoes
+  assert.deepEqual(Object.keys(TRATADORES_CLIENTE).sort(), REGISTRO_ROTAS.filter((e) => e.grupo === "cliente").map((e) => e.id).sort());
+  for (const e of REGISTRO_ROTAS.filter((x) => x.grupo === "cliente")) {
+    assert.ok(new RegExp(`export async function ${e.funcao}\\(`).test(f.rotas[e.arquivo!]), `${e.arquivo}: funcao ${e.funcao} nao encontrada`);
+    assert.ok(f.manipulador.includes(`"${e.id}": ${e.funcao}`), `${e.funcao} nao esta ligada ao manipulador`);
+  }
+  assert.deepEqual(auditarSeparacaoDeSessoes(f.rotas, REGISTRO_ROTAS), [], "alguma rota aceita as duas sessoes (fotografa e cliente)");
+  assert.ok(readFileSync(new URL("galeria-cliente.test.ts", import.meta.url), "utf8").includes("NAO cria sessao"), "as rotas da cliente precisam do teste proprio (galeria-cliente.test.ts)");
   for (const e of REGISTRO_ROTAS.filter((x) => x.grupo === "app")) {
     assert.ok(new RegExp(`export async function ${e.funcao}\\(`).test(f.rotas[e.arquivo!]), `${e.arquivo}: funcao ${e.funcao} nao encontrada`);
     assert.ok(f.manipulador.includes(`${e.id}: ${e.funcao}`), `${e.funcao} nao esta ligada ao manipulador`);
@@ -623,6 +648,12 @@ test("meta-meta: a auditoria ACUSA rota nova proposital (url.pathname ===, regex
     const problemas = auditarRotas(REGISTRO_ROTAS, fontes);
     assert.ok(problemas.some((x) => esperado.test(x)), `a auditoria NAO acusou: ${nome} (problemas: ${JSON.stringify(problemas)})`);
   }
+  // separacao de sessoes: a auditoria ACUSA mistura proposital nos dois sentidos
+  assert.deepEqual(auditarSeparacaoDeSessoes(real.rotas, REGISTRO_ROTAS), [], "controle: separacao real limpa");
+  assert.ok(auditarSeparacaoDeSessoes({ ...real.rotas, "rotas-cliente.ts": real.rotas["rotas-cliente.ts"] + "\nconst x = await exigirSessao(request, config);" }, REGISTRO_ROTAS).some((x) => /da CLIENTE usa a sessao da FOTOGRAFA/.test(x)));
+  assert.ok(auditarSeparacaoDeSessoes({ ...real.rotas, "rotas-cliente.ts": real.rotas["rotas-cliente.ts"] + "\nconst y = config.autenticacao;" }, REGISTRO_ROTAS).some((x) => /da CLIENTE usa a sessao da FOTOGRAFA/.test(x)));
+  assert.ok(auditarSeparacaoDeSessoes({ ...real.rotas, "rotas-agenda.ts": real.rotas["rotas-agenda.ts"] + "\nimport { COOKIE_CLIENTE } from './arquivos.ts';" }, REGISTRO_ROTAS).some((x) => /da FOTOGRAFA usa a sessao da CLIENTE/.test(x)));
+  assert.ok(auditarSeparacaoDeSessoes({ ...real.rotas, "rotas-cliente.ts": real.rotas["rotas-cliente.ts"].replace(/COOKIE_CLIENTE/g, "OUTRO") }, REGISTRO_ROTAS).some((x) => /sem o cookie proprio/.test(x)));
   // a excecao /arquivos tambem e auditada: casos propositais
   const arq = readFileSync(new URL("arquivos.ts", DIR_WEB), "utf8");
   assert.deepEqual(auditarExcecaoArquivos(arq), [], "controle: arquivos.ts real limpo");

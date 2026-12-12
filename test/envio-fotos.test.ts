@@ -163,8 +163,8 @@ test("criterio 3 e 4: previa/miniatura com APP1/Exif/GPS (cabecalho, comentario)
   const g = await galeriaPronta(app, app.cookieA);
   const casos: Array<[string, Uint8Array, RegExp]> = [
     ["APP1/Exif", jpegSintetico({ largura: 1536, altura: 1024, bytes: 2000, app1: true }), /jpeg_app1_exif/],
-    ["Exif no comentario", jpegSintetico({ largura: 1536, altura: 1024, bytes: 2000, exifNoComentario: true }), /jpeg_texto_de_localizacao/],
-    ["GPS no comentario", jpegSintetico({ largura: 1536, altura: 1024, bytes: 2000, gpsNoComentario: true }), /jpeg_texto_de_localizacao/],
+    ["Exif no comentario (COM e sempre recusado)", jpegSintetico({ largura: 1536, altura: 1024, bytes: 2000, exifNoComentario: true }), /jpeg_segmento_proibido/],
+    ["GPS no comentario", jpegSintetico({ largura: 1536, altura: 1024, bytes: 2000, gpsNoComentario: true }), /jpeg_segmento_proibido/],
     ["APP13", jpegSintetico({ largura: 1536, altura: 1024, bytes: 2000, app13: true }), /jpeg_segmento_proibido/],
     ["sem EOI", jpegSintetico({ largura: 1536, altura: 1024, bytes: 2000, semEoi: true }), /jpeg_sem_eoi/],
     ["bytes depois do EOI", jpegSintetico({ largura: 1536, altura: 1024, bytes: 2000, bytesDepoisDoEoi: true }), /jpeg_bytes_apos_eoi/],

@@ -121,7 +121,7 @@ export async function rotaFotos(request: Request, url: URL, config: Configuracao
 
   let fluxo: ReadableStream<Uint8Array>;
   if (variante === "alta") {
-    // a alta passa pelo fluxo sem ficar na memoria; assinatura no inicio e marcador de fim (EOI) no fim, conferidos pelo proprio fluxo
+    // a alta passa pelo fluxo sem ficar na memoria (LIMITE CONHECIDO: so a assinatura FF D8 FF e o EOI final sao conferidos, nao a estrutura interna; a alta so e entregue a cliente apos a liberacao manual e nao e exibida no navegador); assinatura no inicio e marcador de fim (EOI) no fim, conferidos pelo proprio fluxo
     const v = validadorFluxoJpeg();
     fluxo = request.body.pipeThrough(new TransformStream<Uint8Array, Uint8Array>({
       transform(parte, c) {
@@ -146,12 +146,20 @@ export async function rotaFotos(request: Request, url: URL, config: Configuracao
     fluxo = umaParte(bytes);
   }
 
+  let gravou = false;
   try {
     const r = await arq.armazenamento.gravar(objeto.objeto_id, fluxo);
+    gravou = true;
     const registrado = await registrarGravacao(banco, s.estudioId, objeto.objeto_id, r.bytes, r.sha256);
-    if (!registrado) return jsonErro(409, "ja_enviado", "Este arquivo já foi enviado.");
+    if (!registrado) {
+      // falhar() ou a varredura de 2 h marcaram o objeto 'excluido' durante este PUT: o arquivo recem-gravado e orfao e e apagado
+      await arq.armazenamento.excluir(objeto.objeto_id).catch(() => false);
+      return jsonErro(409, "ja_enviado", "Este arquivo já foi enviado.");
+    }
     return jsonResp(200, { ok: true, bytes: r.bytes });
   } catch (e) {
+    // gravar() ja concluiu mas o registro falhou: o arquivo nao tem dono no banco, entao nao pode ficar no disco
+    if (gravou) await arq.armazenamento.excluir(objeto.objeto_id).catch(() => false);
     if (e instanceof ErroJpegFluxo) return jsonErro(422, `jpeg_${e.message}`, e.message === "assinatura" ? MENSAGEM_JPEG.assinatura : MENSAGEM_JPEG.sem_eoi);
     if (e instanceof ErroArmazenamento) {
       if (e.codigo === "limite_excedido") return jsonErro(413, "acima_do_reservado", "O arquivo passou do tamanho reservado e foi cortado. Nada foi guardado.");

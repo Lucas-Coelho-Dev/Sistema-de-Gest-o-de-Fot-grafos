@@ -52,7 +52,7 @@ async function subir() {
   };
   const put = (fotoId: string, variante: string, corpo: Uint8Array | ReadableStream<Uint8Array>) =>
     f(`/galerias/${galeriaId}/fotos/${fotoId}/${variante}`, { method: "PUT", headers: { "content-type": "image/jpeg" }, body: corpo as BodyInit, ...(corpo instanceof ReadableStream ? { duplex: "half" } : {}) } as RequestInit);
-  return { pasta, objetos: join(pasta, "objetos"), galeriaId, reservar, put, f, encerrar };
+  return { cookie, pasta, objetos: join(pasta, "objetos"), galeriaId, reservar, put, f, encerrar };
 }
 
 test("servidor real: o envio das 3 variantes de uma foto (corpo em fluxo) grava na pasta com o tamanho exato; sem arquivo temporario sobrando", async () => {
@@ -114,14 +114,41 @@ test("servidor real: conexao cortada no meio do envio nao deixa arquivo nem cons
     const r = await s.reservar(trio);
     // abre um PUT cru, manda so um pedaco e derruba o socket
     await new Promise<void>((resolve) => {
-      const req = http.request({ host: "127.0.0.1", port: PORTA, method: "PUT", path: `/galerias/${s.galeriaId}/fotos/${r.foto.id}/alta`, headers: { "content-type": "image/jpeg", "content-length": String(trio.alta.length), origin: BASE, cookie: "sessao=invalida" } });
+      const req = http.request({ host: "127.0.0.1", port: PORTA, method: "PUT", path: `/galerias/${s.galeriaId}/fotos/${r.foto.id}/alta`, headers: { "content-type": "image/jpeg", "content-length": String(trio.alta.length), origin: BASE, cookie: s.cookie } });
       req.on("error", () => resolve());
       req.on("response", () => resolve());
       req.write(trio.alta.slice(0, 1000));
       setTimeout(() => { req.destroy(); resolve(); }, 100);
     });
-    // (a sessao acima e invalida de proposito: o servidor responde sem tocar em disco; o reenvio abaixo, com a sessao certa, funciona)
+    // sessao VALIDA: o servidor chegou a ler o corpo e a gravacao foi abortada; o reenvio abaixo funciona
+    await new Promise((r) => setTimeout(r, 150));
     assert.deepEqual(arquivosEm(s.objetos), []);
     assert.equal((await s.put(r.foto.id, "alta", trio.alta)).status, 200);
+  } finally { await s.encerrar(); }
+});
+
+test("servidor real: falhar() durante um PUT em andamento: o PUT recebe 409 e NAO sobra arquivo no disco; a cota volta ao que era", async () => {
+  const s = await subir();
+  try {
+    const trio = trioDeFoto(7, { alta: 600_000, previa: 3000, miniatura: 900 });
+    const r = await s.reservar(trio);
+    let solta: () => void = () => {};
+    const portao = new Promise<void>((res) => { solta = res; });
+    let enviou = false;
+    const lento = new ReadableStream<Uint8Array>({
+      async pull(c) {
+        if (!enviou) { enviou = true; c.enqueue(trio.alta.slice(0, 300_000)); return; }
+        await portao; // segura o resto ate a fotografa desistir
+        c.enqueue(trio.alta.slice(300_000)); c.close();
+      },
+    });
+    const emAndamento = s.put(r.foto.id, "alta", lento);
+    await new Promise((res) => setTimeout(res, 300)); // o PUT ja esta lendo o corpo
+    const falhou = await s.f(`/galerias/${s.galeriaId}/fotos/${r.foto.id}/falhar`, { method: "POST", json: {} });
+    assert.equal(falhou.status, 200);
+    solta();
+    const p = await emAndamento;
+    assert.equal(p.status, 409);
+    assert.deepEqual(arquivosEm(s.objetos), [], "nenhum arquivo orfao (nem temporario)");
   } finally { await s.encerrar(); }
 });
