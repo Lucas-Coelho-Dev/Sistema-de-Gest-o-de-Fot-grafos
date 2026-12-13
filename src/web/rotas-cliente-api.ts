@@ -26,6 +26,15 @@ export const LIMITE_EVENTOS = { maximo: 120, janelaMs: 600_000 } as const;
 export const LIMITE_ACOES = { maximo: 100, janelaMs: 600_000 } as const;
 const limiteEventos = new LimitePorSessao(LIMITE_EVENTOS.maximo, LIMITE_EVENTOS.janelaMs);
 const limiteAcoes = new LimitePorSessao(LIMITE_ACOES.maximo, LIMITE_ACOES.janelaMs);
+/**
+ * Limites por LINK (todas as sessoes do link somadas, mesma janela): sem eles, abrir sessoes novas multiplicaria os limites por sessao
+ * (G08b, TSK-0071). 400 eventos = pouco mais de 3 sessoes no limite individual; 300 acoes. Com o teto de 10 sessoes por link (banco, 0023),
+ * o total por link nunca passa destes numeros em 10 minutos.
+ */
+export const LIMITE_EVENTOS_LINK = { maximo: 400, janelaMs: 600_000 } as const;
+export const LIMITE_ACOES_LINK = { maximo: 300, janelaMs: 600_000 } as const;
+const limiteEventosLink = new LimitePorSessao(LIMITE_EVENTOS_LINK.maximo, LIMITE_EVENTOS_LINK.janelaMs);
+const limiteAcoesLink = new LimitePorSessao(LIMITE_ACOES_LINK.maximo, LIMITE_ACOES_LINK.janelaMs);
 
 const iso = (d: Date | string | null): string | null => (d === null ? null : new Date(d).toISOString());
 
@@ -42,9 +51,10 @@ const indisponivel = (cookie: string) => erro(404, "galeria_indisponivel", "Esta
 /** A MESMA resposta para foto inexistente, de outra galeria, ainda nao pronta ou com id malformado (F13). */
 const fotoNaoEncontrada = (cookie: string) => erro(404, "foto_nao_encontrada", "Foto não encontrada.", cookie);
 
-const METODOS: Record<string, readonly string[]> = {
-  galeria: ["GET", "HEAD"], fotos: ["GET", "HEAD"], favoritos: ["GET", "HEAD", "POST"], selecao: ["GET", "HEAD", "POST"], eventos: ["POST"],
-};
+/** Map (nao objeto): "__proto__", "constructor" e "toString" nao existem aqui e recebem o mesmo 404 de qualquer recurso desconhecido (G08b). */
+const METODOS: ReadonlyMap<string, readonly string[]> = new Map([
+  ["galeria", ["GET", "HEAD"]], ["fotos", ["GET", "HEAD"]], ["favoritos", ["GET", "HEAD", "POST"]], ["selecao", ["GET", "HEAD", "POST"]], ["eventos", ["POST"]],
+]);
 
 type Corpo = { ok: true; valor: Record<string, unknown> } | { ok: false; resposta: Response };
 
@@ -104,7 +114,7 @@ export async function rotaClienteApi(request: Request, url: URL, config: Configu
   }
   const { sessao, cookie } = g;
 
-  const permitidos = METODOS[recurso];
+  const permitidos = METODOS.get(recurso);
   if (!permitidos) return erro(404, "nao_encontrada", "Recurso não encontrado.", cookie);
   if (!permitidos.includes(metodo)) return erro(405, "metodo_nao_permitido", "Método não permitido.", cookie, { allow: permitidos.join(", ") });
 
@@ -142,20 +152,20 @@ export async function rotaClienteApi(request: Request, url: URL, config: Configu
   if (recurso === "favoritos") {
     if (!escrita) {
       const d = await listarFavoritosApi(banco, sessao);
-      return d ? ok({ favoritos: d.fotos, total: d.total, limite: d.limite, selecao_enviada: d.selecao_enviada }, cookie) : indisponivel(cookie);
+      return d ? ok({ favoritos: d.fotos, extras: d.extras, total: d.total, limite: d.limite, selecao_enviada: d.selecao_enviada }, cookie) : indisponivel(cookie);
     }
     const c = await lerCorpo(request, ["foto_id", "favorita"], cookie);
     if (!c.ok) return c.resposta;
     const { foto_id: fotoId, favorita } = c.valor;
     if (typeof fotoId !== "string" || typeof favorita !== "boolean") return erro(400, "pedido_invalido", "Informe foto_id (texto) e favorita (verdadeiro ou falso).", cookie);
-    const lim = excedeu(limiteAcoes, sessao, cookie);
+    const lim = excedeu(limiteAcoes, limiteAcoesLink, sessao, cookie);
     if (lim) return lim;
     const r = await alterarFavoritoApi(banco, sessao, fotoId, favorita);
     if (r.tipo === "indisponivel") return indisponivel(cookie);
     if (r.tipo === "nao_encontrada") return fotoNaoEncontrada(cookie);
     if (r.tipo === "selecao_enviada") return erro(409, "selecao_ja_enviada", "A seleção já foi enviada; os favoritos não podem mais mudar.", cookie);
     if (r.tipo === "limite") return erro(409, "limite_de_favoritos", `Você já escolheu o máximo de ${r.limite} fotos.`, cookie);
-    return ok({ foto_id: fotoId, favorita: r.favorita, total: r.total, limite: r.limite }, cookie);
+    return ok({ foto_id: fotoId, favorita: r.favorita, total: r.total, limite: r.limite, extras: r.extras }, cookie);
   }
 
   if (recurso === "selecao") {
@@ -165,7 +175,7 @@ export async function rotaClienteApi(request: Request, url: URL, config: Configu
     }
     const c = await lerCorpo(request, [], cookie);
     if (!c.ok) return c.resposta;
-    const lim = excedeu(limiteAcoes, sessao, cookie);
+    const lim = excedeu(limiteAcoes, limiteAcoesLink, sessao, cookie);
     if (lim) return lim;
     const r = await enviarSelecaoApi(banco, sessao);
     if (r.tipo === "indisponivel") return indisponivel(cookie);
@@ -183,7 +193,7 @@ export async function rotaClienteApi(request: Request, url: URL, config: Configu
   if ((TIPOS_EVENTO_SO_APP as readonly string[]).includes(tipo)) return erro(403, "evento_so_do_app", "Este tipo de evento só é aceito pelo aplicativo.", cookie);
   if (!(TIPOS_EVENTO_WEB as readonly string[]).includes(tipo)) return erro(422, "tipo_invalido", "Tipo de evento inválido.", cookie);
   if ((tipo === "abriu_foto") !== (fotoId !== undefined)) return erro(400, "pedido_invalido", "abriu_foto exige foto_id; viu_galeria não aceita foto_id.", cookie);
-  const lim = excedeu(limiteEventos, sessao, cookie);
+  const lim = excedeu(limiteEventos, limiteEventosLink, sessao, cookie);
   if (lim) return lim;
   const r = await registrarEventoApi(banco, sessao, tipo as TipoEventoWeb, fotoId ?? null);
   if (r.tipo === "indisponivel") return indisponivel(cookie);
@@ -191,7 +201,10 @@ export async function rotaClienteApi(request: Request, url: URL, config: Configu
   return ok({ registrado: true }, cookie, 201);
 }
 
-function excedeu(limite: LimitePorSessao, sessao: SessaoCliente, cookie: string): Response | null {
-  const r = limite.tentar(sessao.resumo);
+/** Limite da sessao E do link (o mais restritivo vale). O pedido recusado pelo link nao conta na sessao e vice-versa. */
+function excedeu(porSessao: LimitePorSessao, porLink: LimitePorSessao, sessao: SessaoCliente, cookie: string): Response | null {
+  const l = porLink.tentar(sessao.linkId);
+  if (!l.ok) return erro(429, "muitos_pedidos", "Muitos pedidos em pouco tempo neste link. Tente de novo daqui a pouco.", cookie, { "retry-after": String(l.esperarSeg) });
+  const r = porSessao.tentar(sessao.resumo);
   return r.ok ? null : erro(429, "muitos_pedidos", "Muitos pedidos em pouco tempo. Tente de novo daqui a pouco.", cookie, { "retry-after": String(r.esperarSeg) });
 }

@@ -5,13 +5,14 @@
 //  GET  /g/<token>  -> so uma PAGINA (botao e campo do codigo). Nao cria sessao, nao registra acesso, nao conta tentativa: o
 //                      pre-visualizador do WhatsApp e o antivirus abrem o link sozinhos (plano, secao 11 item 1).
 //  POST /g/<token>  -> troca token (+ codigo) por sessao NOVA e responde 303 para /galeria (endereco SEM token).
-//  GET  /galeria    -> pagina minima de "galeria aberta" (a galeria completa e a G09).
+//  GET  /galeria    -> a galeria da cliente (G09): HTML gerado aqui SEM nenhuma consulta de fotos + modulo JS proprio (/assets/galeria.js) que busca
+//                      tudo pela API v1. Este arquivo so confere a SESSAO; despublicada/vencida/revogada sao tratadas pela tela a partir das respostas da API.
 //
 // Token inexistente, vencido, revogado ou de galeria nao publicada: UMA resposta (mesmo status e mesmo corpo). O token nunca e escrito
 // em corpo de resposta, log, auditoria nem registro de acesso: o formulario envia para o proprio endereco (action vazia).
 import type { Configuracao } from "../nucleo/config.ts";
 import {
-  encerrarSessaoCliente, lerGaleriaDaCliente, localizarLink, parametrosCliente, sessaoDaCliente, trocarPorSessao,
+  APARELHO_COOKIE_VALIDO, classificarAparelho, encerrarSessaoCliente, localizarLink, parametrosCliente, sessaoDaCliente, trocarPorSessao,
   type LinkEncontrado, type SessaoCliente,
 } from "../nucleo/galeria-cliente.ts";
 import { casar } from "./registro-rotas.ts";
@@ -22,6 +23,7 @@ import { lerCookie, lerFormulario, textoSimples } from "./rotas-auth.ts";
 import { jsonErro } from "./respostas.ts";
 import { CABECALHOS_CLIENTE, origemConfere } from "./seguranca.ts";
 import { MARCADOR_TEMA } from "./tema.ts";
+import { paginaGaleriaCliente } from "./galeria-cliente-pagina.ts";
 
 /** Atributos do cookie da cliente. Path=/ e necessario: ele precisa chegar a /galeria, /api/v1/cliente e /arquivos (um unico Path nao cobre os tres prefixos). */
 function atributos(config: Configuracao, maxAgeSeg?: number): string {
@@ -30,6 +32,11 @@ function atributos(config: Configuracao, maxAgeSeg?: number): string {
 export const cookieSessaoCliente = (token: string, expiraEm: Date | string, config: Configuracao): string =>
   `${COOKIE_CLIENTE}=${token}; ${atributos(config, Math.max(0, Math.floor((new Date(expiraEm).getTime() - Date.now()) / 1000)))}`;
 export const cookieClienteLimpo = (config: Configuracao): string => `${COOKIE_CLIENTE}=; ${atributos(config, 0)}`;
+
+/** Cookie PROPRIO do aparelho (G11): identificador aleatorio de 128 bits, HttpOnly, sem dado pessoal. Serve so para contar aparelhos distintos de um link. */
+export const COOKIE_APARELHO = "galeria_aparelho";
+const APARELHO_MAX_AGE_SEG = 400 * 86400;
+export const cookieAparelho = (segredo: string, config: Configuracao): string => `${COOKIE_APARELHO}=${segredo}; ${atributos(config, APARELHO_MAX_AGE_SEG)}`;
 
 function paginaCliente(titulo: string, conteudo: HtmlSeguro): string {
   return html`<!doctype html>
@@ -49,9 +56,9 @@ ${bruto(CABECA)}
 function htmlCliente(corpo: string, status: number, extras: Record<string, string> = {}): Response {
   return new Response(corpo, { status, headers: { ...CABECALHOS_CLIENTE, ...extras } });
 }
-function redirecionarCliente(para: string, cookie: string): Response {
+function redirecionarCliente(para: string, ...cookies: string[]): Response {
   const h = new Headers({ location: para, "cache-control": "no-store", "x-robots-tag": "noindex, nofollow", "referrer-policy": "origin" });
-  h.append("set-cookie", cookie);
+  for (const c of cookies) h.append("set-cookie", c);
   return new Response(null, { status: 303, headers: h });
 }
 
@@ -94,15 +101,25 @@ export async function rotaClienteLink(request: Request, url: URL, config: Config
   if (!origemConfere(request, config.porta)) return textoSimples(403, "Origem nao permitida.");
   const f = await lerFormulario(request);
   if (!f) return textoSimples(400, "Requisicao invalida.");
-  const r = await trocarPorSessao(banco, chaves, token, (f.get("codigo") ?? "").slice(0, 40), p);
+  const cookieAnterior = lerCookie(request, COOKIE_CLIENTE);
+  const segredoLido = lerCookie(request, COOKIE_APARELHO);
+  const r = await trocarPorSessao(banco, chaves, token, (f.get("codigo") ?? "").slice(0, 40), p, {
+    segredoAparelho: segredoLido && APARELHO_COOKIE_VALIDO.test(segredoLido) ? segredoLido : null,
+    tipoAparelho: classificarAparelho(request.headers.get("user-agent")), // so a CLASSE (celular, tablet...) e guardada; o texto do navegador nao
+    cookieAnterior,
+  });
   if (r.tipo === "invalido") return paginaIndisponivel(404);
+  if (r.tipo === "teto_sessoes") {
+    return htmlCliente(paginaCliente("Aparelhos demais neste link", html`<div class="card"><h1>Este link já foi aberto em muitos aparelhos</h1>
+${alerta("warn", "Por segurança, este link não aceita mais aparelhos.", html` Ele já está aberto no número máximo de aparelhos. Peça um novo link à sua fotógrafa; se foi você quem abriu, use o aparelho em que já abriu.`)}</div>`), 429, { "retry-after": "3600" });
+  }
   if (r.tipo === "codigo_errado") {
     return htmlCliente(formularioLink({ exigeCodigo: true, aviso: alerta("error", "Código incorreto.", " Confira o código e tente de novo. Depois de 5 erros seguidos o link fica bloqueado por um tempo.") }), 401);
   }
   if (r.tipo === "bloqueado") return htmlCliente(paginaBloqueado(r.ate), 429, { "retry-after": String(Math.max(1, Math.ceil((r.ate ? new Date(r.ate).getTime() - Date.now() : p.bloqueioSeg * 1000) / 1000))) });
   // sessao nova SEMPRE; se o aparelho ja trazia uma sessao, ela e encerrada (cookie antigo deixa de valer)
-  await encerrarSessaoCliente(banco, lerCookie(request, COOKIE_CLIENTE));
-  return redirecionarCliente("/galeria", cookieSessaoCliente(r.sessaoToken, r.expiraEm, config));
+  await encerrarSessaoCliente(banco, cookieAnterior);
+  return redirecionarCliente("/galeria", cookieSessaoCliente(r.sessaoToken, r.expiraEm, config), cookieAparelho(r.segredoAparelho, config));
 }
 
 function paginaDoLink(l: LinkEncontrado, bloqueioSeg: number): Response {
@@ -139,15 +156,8 @@ export async function rotaClienteGaleria(request: Request, url: URL, config: Con
   if (!m) return null;
   if (!config.banco || !config.arquivos) return null;
   if (request.method !== "GET" && request.method !== "HEAD") return textoSimples(405, "Metodo nao permitido.");
+  // So a sessao e conferida aqui. NENHUMA consulta de fotos/galeria: a tela busca tudo pela API v1 (teste confere os comandos SQL desta rota).
   const g = await exigirSessaoCliente(request, config);
   if ("resposta" in g) return g.resposta;
-  const dados = await lerGaleriaDaCliente(config.banco, g.sessao);
-  if (!dados) {
-    // galeria despublicada (ou previas vencidas): a sessao continua, mas nao ha nada para mostrar. Mensagem humana.
-    return htmlCliente(paginaCliente("Galeria indisponível", html`<div class="card"><h1>Galeria indisponível no momento</h1>
-<p>A sua fotógrafa tirou esta galeria do ar por enquanto. Fale com ela para saber quando as fotos voltam a ficar disponíveis.</p></div>`), 404, { "set-cookie": g.cookie });
-  }
-  return htmlCliente(paginaCliente(`Galeria: ${dados.titulo}`, html`<div class="card"><h1>${dados.titulo}</h1>
-<p>Galeria aberta. ${dados.fotos === 1 ? "Há 1 foto" : `Há ${dados.fotos} fotos`} para você ver.</p>
-<p class="muted">A visualização das fotos chega na próxima atualização.</p></div>`), 200, { "set-cookie": g.cookie });
+  return htmlCliente(paginaGaleriaCliente(), 200, { "set-cookie": g.cookie });
 }

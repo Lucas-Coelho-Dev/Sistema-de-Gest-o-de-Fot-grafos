@@ -14,6 +14,10 @@ import {
 import {
   dadosParaMensagemTx, gerarLinkGaleria, listarLinksTx, mensagensDoLink, parametrosCliente, revogarLinkGaleria, type LinkResumo, type ResultadoGerarLink,
 } from "../nucleo/galeria-cliente.ts";
+import {
+  LIMITE_LINHA_DO_TEMPO, ROTULO_TIPO_APARELHO, TEXTO_O_QUE_NAO_FAZ, TIPOS_ACESSO_ROTULO, linhaDoTempoTx, resumoAcessosTx, selecaoDaGaleriaTx, textoDaSelecao,
+  type LinhaDoTempo, type ResumoAcessos, type SelecaoDaGaleria,
+} from "../nucleo/galeria-acessos.ts";
 import { formatarData, formatarDataHora } from "./formatar.ts";
 import { html, type HtmlSeguro } from "./html.ts";
 import { assinadorDaFotografa } from "./links-pagina.ts";
@@ -100,7 +104,7 @@ function lerCampos(f: URLSearchParams): EntradaGaleria {
   return e;
 }
 
-function fichaGaleria(s: SessaoAtiva, g: Galeria, fotos: FotoDaGaleria[], miniaturas: Record<string, string>, extras: { salvo?: boolean; linkCancelado?: boolean; links?: LinkResumo[]; erroPublicar?: string; nomeDigitado?: string; cota: SituacaoCota | null; envioDisponivel: boolean; maxArquivo: number }): string {
+function fichaGaleria(s: SessaoAtiva, g: Galeria, fotos: FotoDaGaleria[], miniaturas: Record<string, string>, extras: { salvo?: boolean; linkCancelado?: boolean; links?: LinkResumo[]; erroPublicar?: string; nomeDigitado?: string; cota: SituacaoCota | null; envioDisponivel: boolean; maxArquivo: number; resumo?: ResumoAcessos; selecao?: SelecaoDaGaleria }): string {
   const prontas = fotos.filter((f) => f.estado === "pronta");
   const outras = fotos.filter((f) => f.estado !== "pronta");
   const restantes = Math.max(0, g.limite_previas - fotos.filter((f) => f.estado === "pronta" || f.estado === "enviando").length);
@@ -133,7 +137,9 @@ ${campoTexto({ id: "confirmar_nome", nome: "confirmar_nome", rotulo: "Nome da cl
       : html`<p class="muted">Galeria encerrada.</p>`}
 </section>
 </div>
+${g.estado === "publicada" && extras.resumo ? alertaDeAparelhos(g, extras.resumo) : ""}
 ${g.estado === "publicada" ? blocoLinkCliente(g, extras.links ?? []) : ""}
+${g.estado !== "rascunho" && extras.resumo && extras.selecao ? blocoAcessosESelecao(g, extras.resumo, extras.selecao) : ""}
 ${extras.cota ? blocoCota(extras.cota) : ""}
 <section class="card" aria-labelledby="h-fotos"><h2 id="h-fotos">Fotografias</h2>
 <p class="muted" id="contagem-fotos">${prontas.length} de ${g.limite_previas} prévias prontas.</p>
@@ -150,6 +156,92 @@ ${encerrada ? "" : extras.envioDisponivel ? html`<section class="card" aria-labe
 <div class="actions"><button class="btn btn-secondary" type="button" id="envio-repetir" hidden>Tentar de novo só as que falharam</button><button class="btn" type="button" id="envio-atualizar" hidden>Ver as fotos enviadas</button></div>
 </div></section>
 <script src="/assets/envio.js" defer></script>` : html`<section class="card"><h2>Enviar fotos</h2><p class="muted">O armazenamento de fotos não está configurado neste servidor.</p></section>`}`,
+  });
+}
+
+/** Alerta de aparelhos (G11): aparece quando os aparelhos distintos passam do limiar. Revogar e Novo link funcionam daqui (mesmas rotas da ficha). */
+export function alertaDeAparelhos(g: Galeria, r: ResumoAcessos): HtmlSeguro {
+  if (!r.alerta) return html``;
+  return html`<div class="alert alert-warn" role="alert" id="alerta-aparelhos">${icone("aviso")}<div class="alert-texto"><strong>Este link foi aberto em ${r.aparelhos.length} aparelhos diferentes.</strong>
+O alerta dispara acima de ${r.limiar} aparelhos. Pode ser a família olhando junto ou o link ter sido repassado. Se não for esperado, revogue o link ou gere um novo: quem estava com o link antigo perde o acesso.
+<div class="actions"><form method="post" action="/galerias/${g.id}/link/revogar"><button class="btn btn-danger" type="submit">Revogar</button></form><form method="post" action="/galerias/${g.id}/link"><button class="btn" type="submit">Novo link</button></form></div></div></div>`;
+}
+
+function resumoDeTipos(r: ResumoAcessos): string {
+  const partes = Object.entries(r.porTipo).map(([t, n]) => `${n} ${ROTULO_TIPO_APARELHO[t] ?? t}`);
+  return partes.length === 0 ? "nenhum aparelho ainda" : partes.join(", ");
+}
+
+function blocoAcessosESelecao(g: Galeria, r: ResumoAcessos, s: SelecaoDaGaleria): HtmlSeguro {
+  return html`<section class="card" aria-labelledby="h-acessos"><h2 id="h-acessos">Acessos e seleção da cliente</h2>
+<p>${r.aparelhos.length === 0 ? "Ninguém abriu o link atual ainda." : html`${r.aparelhos.length} ${r.aparelhos.length === 1 ? "aparelho abriu" : "aparelhos abriram"} o link atual (${resumoDeTipos(r)}).`}
+${s.enviada ? html` A cliente <strong>enviou a seleção</strong>: ${s.total} ${s.total === 1 ? "foto" : "fotos"}${s.extras > 0 ? html`, ${s.extras} ${s.extras === 1 ? "extra" : "extras"}` : ""}.` : html` A seleção ainda não foi enviada${s.atuais.length > 0 ? html` (${s.atuais.length} ${s.atuais.length === 1 ? "foto escolhida" : "fotos escolhidas"} até agora)` : ""}.`}</p>
+<div class="actions"><a class="btn btn-secondary" href="/galerias/${g.id}/selecao">Ver a seleção</a><a class="btn btn-secondary" href="/galerias/${g.id}/acessos">Ver os acessos</a><a class="btn btn-secondary" href="/galerias/${g.id}/protecao">Proteção desta galeria</a></div></section>`;
+}
+
+function paginaSelecao(s: SessaoAtiva, g: Galeria, sel: SelecaoDaGaleria): string {
+  return pagina({
+    titulo: `Seleção: ${g.titulo}`, estudio: s.estudioNome, ativo: "galerias", voltar: { rotulo: "Galeria", href: `/galerias/${g.id}` },
+    conteudo: html`<h1>Seleção da cliente</h1>
+<p class="muted">${g.titulo} · ${g.cliente_nome}</p>
+${sel.enviada ? html`<section class="card" aria-labelledby="h-sel"><h2 id="h-sel">Seleção enviada em ${formatarDataHora(sel.enviada_em!)}</h2>
+<p>${sel.total} ${sel.total === 1 ? "foto escolhida" : "fotos escolhidas"}: ${sel.pacote} no pacote de ${g.limite_finais}${sel.extras > 0 ? html` e <strong>${sel.extras} ${sel.extras === 1 ? "extra" : "extras"}</strong>` : ""}.</p>
+${sel.extras > 0 ? html`<p class="muted small">As fotos extras ficam só marcadas. O sistema não calcula nem cobra nenhum valor por elas (o financeiro vem em outra etapa).</p>` : ""}
+<ol class="sel-lista" id="sel-lista">${sel.itens.map((x, i) => html`<li><span class="sel-n">${i + 1}.</span><strong>${x.nome}</strong><span class="chip${x.extra ? " chip-extra" : ""}">${x.extra ? "Extra" : "Pacote"}</span></li>`)}</ol>
+<div class="actions"><a class="btn" href="/galerias/${g.id}/selecao/exportar" download>Exportar texto com os nomes dos arquivos</a></div></section>`
+    : html`${alerta("info", "A cliente ainda não enviou a seleção.", html` ${sel.atuais.length === 0 ? "Ela ainda não escolheu nenhuma foto." : html`Escolhas até agora (podem mudar até o envio): ${sel.atuais.length}.`}`)}
+${sel.atuais.length > 0 ? html`<section class="card" aria-labelledby="h-atuais"><h2 id="h-atuais">Escolhas até agora</h2><ol class="sel-lista">${sel.atuais.map((x, i) => html`<li><span class="sel-n">${i + 1}.</span><strong>${x.nome}</strong></li>`)}</ol></section>` : ""}`}`,
+  });
+}
+
+function paginaAcessos(s: SessaoAtiva, g: Galeria, r: ResumoAcessos, lt: LinhaDoTempo): string {
+  return pagina({
+    titulo: `Acessos: ${g.titulo}`, estudio: s.estudioNome, ativo: "galerias", voltar: { rotulo: "Galeria", href: `/galerias/${g.id}` },
+    conteudo: html`<h1>Acessos da galeria</h1>
+<p class="muted">${g.titulo} · ${g.cliente_nome}</p>
+${alertaDeAparelhos(g, r)}
+<section class="card" aria-labelledby="h-ap"><h2 id="h-ap">Aparelhos</h2>
+<p id="resumo-aparelhos"><strong>${r.aparelhos.length}</strong> ${r.aparelhos.length === 1 ? "aparelho distinto abriu" : "aparelhos distintos abriram"} o link atual (${resumoDeTipos(r)}). Alerta acima de ${r.limiar}.
+${r.codigosErrados > 0 ? html` Códigos incorretos digitados: ${r.codigosErrados}.` : ""}</p>
+${r.aparelhos.length === 0 ? "" : html`<ul class="list">${r.aparelhos.map((a) => html`<li class="row"><span><strong>Aparelho ${a.numero}</strong> · ${ROTULO_TIPO_APARELHO[a.tipo_aparelho] ?? a.tipo_aparelho}<br><span class="muted small">Primeiro acesso ${formatarDataHora(a.primeiro)} · último ${formatarDataHora(a.ultimo)} · ${a.eventos} ${a.eventos === 1 ? "registro" : "registros"}</span></span></li>`)}</ul>`}
+<p class="muted small">O aparelho é um identificador aleatório guardado num cookie da cliente. Não há IP, nome nem dado pessoal. Se a cliente limpar o navegador, o mesmo aparelho pode aparecer como um novo.</p></section>
+<section class="card" aria-labelledby="h-lt"><h2 id="h-lt">Linha do tempo</h2>
+<p class="muted small">Em ordem, do mais antigo ao mais novo. ${lt.total > lt.eventos.length ? `Mostrando os últimos ${LIMITE_LINHA_DO_TEMPO} de ${lt.total} registros.` : `${lt.total} ${lt.total === 1 ? "registro" : "registros"}.`} O registro não pode ser editado nem apagado.</p>
+${lt.eventos.length === 0 ? html`<p class="muted">Nada foi registrado ainda.</p>` : html`<ol class="linha-tempo" id="linha-tempo">${lt.eventos.map((e) => html`<li><time datetime="${new Date(e.criado_em).toISOString()}">${formatarDataHora(e.criado_em)}</time><span>${TIPOS_ACESSO_ROTULO[e.tipo] ?? e.tipo}${e.foto_ordem !== null ? html` (foto ${e.foto_ordem}: ${e.foto_nome})` : ""} · Aparelho ${e.aparelho} (${ROTULO_TIPO_APARELHO[e.tipo_aparelho] ?? e.tipo_aparelho})</span></li>`)}</ol>`}
+</section>`,
+  });
+}
+
+function paginaProtecao(s: SessaoAtiva, g: Galeria, r: ResumoAcessos, links: LinkResumo[], p: { sessaoDias: number; linkDias: number }): string {
+  const ativo = links.find((l) => l.ativo);
+  const item = (ligado: boolean, titulo: string, texto: HtmlSeguro | string) => html`<li><span class="chip ${ligado ? "st-confirmado" : "st-faltou"}"><span aria-hidden="true">${ligado ? "✓" : "✕"}</span> ${ligado ? "Ativo" : "Desligado"}</span> <strong>${titulo}.</strong> ${texto}</li>`;
+  return pagina({
+    titulo: `Proteção: ${g.titulo}`, estudio: s.estudioNome, ativo: "galerias", voltar: { rotulo: "Galeria", href: `/galerias/${g.id}` },
+    conteudo: html`<h1>Proteção desta galeria</h1>
+<p class="muted">${g.titulo} · ${g.cliente_nome}</p>
+${alertaDeAparelhos(g, r)}
+${avisoProtecao()}
+<section class="card" aria-labelledby="h-ativo"><h2 id="h-ativo">O que está ativo</h2>
+<ul class="protecao-lista" id="protecao-ativos">
+${item(true, "Marca d'água", html`Texto "${g.texto_marca}", intensidade ${g.intensidade_marca} de 100, sobre todas as prévias.`)}
+${item(true, "Prévia reduzida", "A cliente só recebe prévia (2048 px) e miniatura. A foto em alta não é servida por esta tela.")}
+${item(ativo !== undefined, "Link temporário", ativo ? `Vale até ${formatarDataHora(ativo.expira_em)} e pode ser cancelado a qualquer hora.` : "Não há link ativo agora: ninguém consegue abrir a galeria até você gerar um.")}
+${item(g.exige_codigo, "Código de 6 números", g.exige_codigo ? "Enviado em mensagem separada. Depois de 5 erros seguidos o link fica bloqueado por um tempo; 3 bloqueios cancelam o link." : "A galeria abre só com o link. Ligue o código em Editar configuração.")}
+${item(true, "Sessão por aparelho", `Cada aparelho abre uma sessão própria, que vence depois de ${p.sessaoDias} dias sem uso. Um link aceita no máximo 10 aparelhos ao mesmo tempo.`)}
+${item(true, "Alerta de aparelhos", `Aviso aqui na galeria quando o link passa de ${r.limiar} aparelhos distintos (hoje: ${r.aparelhos.length}). Ele vem antes do limite de 10 aparelhos.`)}
+${item(true, "Registro de acessos", "Fica guardado sem IP e não pode ser editado nem apagado, nem por esta tela nem pelo banco.")}
+${item(true, "Arquivos com prazo", "Os links das fotos duram poucos minutos e só funcionam no aparelho que os pediu.")}
+${item(true, "Seleção travada", "Depois que a cliente envia a seleção, as escolhas não mudam mais.")}
+${item(true, "Botão direito e arrastar desligados", "É só um incômodo: não impede que alguém salve a imagem de outro jeito.")}
+</ul>
+<div class="actions"><a class="btn btn-secondary" href="/galerias/${g.id}/acessos">Ver os acessos</a><a class="btn btn-secondary" href="/galerias/${g.id}">Voltar para a galeria</a></div></section>
+<section class="card" aria-labelledby="h-nao"><h2 id="h-nao">O que a proteção não faz</h2>
+<p>Texto pronto para você copiar e mandar à cliente ou guardar no contrato.</p>
+<div class="field"><label for="protecao-texto">Texto para copiar</label>
+<textarea class="protecao-texto" id="protecao-texto" readonly rows="12">${TEXTO_O_QUE_NAO_FAZ}</textarea></div>
+<div class="actions"><button type="button" class="btn" data-copiar="protecao-texto" hidden>Copiar texto</button></div>
+<p id="protecao-texto-estado" class="muted small" role="status"></p></section>
+<script src="/assets/copiar.js" defer></script>`,
   });
 }
 
@@ -336,6 +428,26 @@ ${livres.length === 0 ? html`<section class="card"><p class="muted">Todos os ens
     return redirecionar(`/galerias/${galeria.id}?link=cancelado`);
   }
 
+  if (sufixo === "selecao" || sufixo === "selecao/exportar" || sufixo === "acessos" || sufixo === "protecao") {
+    if (post) return textoSimples(405, "Metodo nao permitido.");
+    const cp = parametrosCliente(config.galeriaCliente);
+    if (sufixo === "selecao" || sufixo === "selecao/exportar") {
+      const sel = await banco.comEstudio(s.estudioId, (tx) => selecaoDaGaleriaTx(tx, galeria.id));
+      if (sufixo === "selecao") return htmlResp(paginaSelecao(s, galeria, sel));
+      if (!sel.enviada) return textoSimples(409, "A cliente ainda nao enviou a selecao.");
+      const texto = textoDaSelecao({ titulo: galeria.titulo, limite: galeria.limite_finais, formatarDataHora }, sel);
+      return new Response(texto, { status: 200, headers: {
+        "content-type": "text/plain; charset=utf-8", "cache-control": "no-store", "x-content-type-options": "nosniff", "x-robots-tag": "noindex",
+        "content-disposition": `attachment; filename="selecao-${galeria.id.slice(0, 8)}.txt"`,
+      } });
+    }
+    const dados = await banco.comEstudio(s.estudioId, async (tx) => ({
+      resumo: await resumoAcessosTx(tx, galeria.id, cp.alertaAparelhos), linha: await linhaDoTempoTx(tx, galeria.id), links: await listarLinksTx(tx, galeria.id),
+    }));
+    if (sufixo === "acessos") return htmlResp(paginaAcessos(s, galeria, dados.resumo, dados.linha));
+    return htmlResp(paginaProtecao(s, galeria, dados.resumo, dados.links, cp));
+  }
+
   // "ver" e "ver/fotos": so GET
   if (post) return textoSimples(405, "Metodo nao permitido.");
   if (sufixo === "ver/fotos") {
@@ -372,12 +484,16 @@ async function prevaVisivel(request: Request, config: Configuracao, s: SessaoAti
 
 async function montarFicha(request: Request, config: Configuracao, s: SessaoAtiva, g: Galeria, extras: { salvo?: boolean; linkCancelado?: boolean; erroPublicar?: string; nomeDigitado?: string }): Promise<string> {
   const banco = config.banco!;
-  const { fotos, cota, links } = await banco.comEstudio(s.estudioId, async (tx) => ({ fotos: await listarFotosTx(tx, g.id, false), cota: await lerCota(tx), links: await listarLinksTx(tx, g.id) }));
+  const alertaAparelhos = parametrosCliente(config.galeriaCliente).alertaAparelhos;
+  const { fotos, cota, links, resumo, selecao } = await banco.comEstudio(s.estudioId, async (tx) => ({
+    fotos: await listarFotosTx(tx, g.id, false), cota: await lerCota(tx), links: await listarLinksTx(tx, g.id),
+    resumo: await resumoAcessosTx(tx, g.id, alertaAparelhos), selecao: await selecaoDaGaleriaTx(tx, g.id),
+  }));
   const assinar = await assinadorDaFotografa(request, config, s.estudioId, g.id, "fotografa");
   const miniaturas: Record<string, string> = {};
   if (assinar) for (const f of fotos) if (f.estado === "pronta" && f.miniatura_id) miniaturas[f.id] = await assinar(f.miniatura_id, "miniatura");
   return fichaGaleria(s, g, fotos, miniaturas, {
-    ...extras, links, cota: cota ? situacaoCota(cota) : null, envioDisponivel: !!config.arquivos, maxArquivo: cota?.limiteArquivo ?? 62914560,
+    ...extras, links, resumo, selecao, cota: cota ? situacaoCota(cota) : null, envioDisponivel: !!config.arquivos, maxArquivo: cota?.limiteArquivo ?? 62914560,
   });
 }
 

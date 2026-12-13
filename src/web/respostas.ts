@@ -13,7 +13,11 @@ export function jsonResp(status: number, corpo: unknown): Response {
 /** Erro padrao das APIs: { erro: "codigo", mensagem: "texto para a pessoa" }. */
 export const jsonErro = (status: number, erro: string, mensagem: string): Response => jsonResp(status, { erro, mensagem });
 
-/** O corpo e JSON? So aceita application/json (um formulario de outro site nao consegue enviar esse tipo sem passar pela checagem de origem). */
+/**
+ * O corpo e JSON? So aceita o tipo MIME EXATO application/json (parametros como "; charset=utf-8" sao ignorados). application/jsonp,
+ * application/json-patch+json e afins sao recusados (G08b). Um formulario de outro site nao consegue enviar esse tipo sem passar pela checagem de origem.
+ */
 export function ehJson(request: Request): boolean {
-  return (request.headers.get("content-type") ?? "").toLowerCase().startsWith("application/json");
+  const tipo = (request.headers.get("content-type") ?? "").split(";")[0].trim().toLowerCase();
+  return tipo === "application/json";
 }

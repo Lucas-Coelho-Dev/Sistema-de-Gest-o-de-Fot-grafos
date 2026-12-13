@@ -23,6 +23,8 @@ import { rotaFotos } from "../web/rotas-fotos.ts";
 import { rotaClienteGaleria, rotaClienteLink } from "../web/rotas-cliente.ts";
 import { rotaClienteApi } from "../web/rotas-cliente-api.ts";
 import { JS_ENVIO, JS_ENVIO_PROC, JS_ENVIO_WORKER, JS_VER } from "../web/envio-js.ts";
+import { JS_GALERIA_CLIENTE } from "../web/galeria-cliente-js.ts";
+import { JS_COPIAR } from "../web/copiar-js.ts";
 import { resolverRota } from "../web/registro-rotas.ts";
 import { aplicarTema, rotaTema } from "../web/tema.ts";
 
@@ -57,6 +59,8 @@ export const TRATADORES_ESTATICOS: Record<string, (url: URL, config: Configuraca
   "js-envio-worker": () => new Response(JS_ENVIO_WORKER, { status: 200, headers: CABECALHOS_JS }),
   "js-envio": () => new Response(JS_ENVIO, { status: 200, headers: CABECALHOS_JS }),
   "js-ver": () => new Response(JS_VER, { status: 200, headers: CABECALHOS_JS }),
+  "js-galeria": () => new Response(JS_GALERIA_CLIENTE, { status: 200, headers: CABECALHOS_JS }),
+  "js-copiar": () => new Response(JS_COPIAR, { status: 200, headers: CABECALHOS_JS }),
   exemplo: () => new Response(paginaExemplo(), { status: 200, headers: CABECALHOS_HTML }),
   apresentacao: (_url, config) => new Response(paginaLanding(config.whatsappContato), { status: 200, headers: CABECALHOS_HTML }),
   "css-landing": () => new Response(CSS_LANDING, { status: 200, headers: CABECALHOS_CSS }),

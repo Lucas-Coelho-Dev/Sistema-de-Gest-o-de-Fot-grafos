@@ -30,7 +30,7 @@ export const TOKENS_CLAROS: Tokens = {
   "sombra-3": "0 24px 64px -16px rgba(0,0,0,.35)",
 };
 
-const declaracoes = (t: Tokens): string => Object.entries(t).map(([k, v]) => `--${k}:${v}`).join(";");
+export const declaracoes = (t: Tokens): string => Object.entries(t).map(([k, v]) => `--${k}:${v}`).join(";");
 
 /**
  * Regras de tema. O servidor sempre escreve data-tema="automatico|claro|escuro" no <html>.

@@ -5,13 +5,35 @@ import { Autenticacao } from "../src/nucleo/autenticacao.ts";
 import { criarManipulador } from "../src/nucleo/manipulador.ts";
 import { ArmazenamentoMemoria } from "../src/nucleo/armazenamento-memoria.ts";
 import { ChavesLinks } from "../src/nucleo/links-assinados.ts";
+import type { Banco, ExecutorSql } from "../src/nucleo/banco.ts";
+import type { ParametrosCliente } from "../src/nucleo/galeria-cliente.ts";
 
 export const PORTA = 4320;
 export const ORIGEM = `http://127.0.0.1:${PORTA}`;
 export const SENHA_A = "Senha-Ficticia-A-123";
 export const SENHA_B = "Senha-Ficticia-B-456";
 
-export interface OpcoesApp { agora?: () => Date }
+export interface OpcoesApp {
+  agora?: () => Date;
+  /** Se informado, recebe TODO comando SQL que o codigo de dados executa (comEstudio/comGaleria/semEstudio): prova do que uma rota consulta. */
+  espiarSql?: string[];
+  galeriaCliente?: Partial<ParametrosCliente>;
+}
+
+/** Envolve o banco para registrar os comandos SQL que as rotas executam (so para teste). */
+export function espiarBanco(banco: Banco, log: string[]): Banco {
+  const envolver = (tx: ExecutorSql): ExecutorSql => ({
+    consultar: (sql, p) => { log.push(sql); return tx.consultar(sql, p); },
+    executar: (sql, p) => { log.push(sql); return tx.executar(sql, p); },
+  });
+  return {
+    comEstudio: (e, fn) => banco.comEstudio(e, (tx) => fn(envolver(tx))),
+    comGaleria: (e, g, fn) => banco.comGaleria(e, g, (tx) => fn(envolver(tx))),
+    semEstudio: (fn) => banco.semEstudio((tx) => fn(envolver(tx))),
+    migrar: (m) => banco.migrar(m),
+    fechar: () => banco.fechar(),
+  };
+}
 
 export async function montarApp(opcoes: OpcoesApp = {}) {
   const banco = await BancoPGlite.abrir();
@@ -24,7 +46,10 @@ export async function montarApp(opcoes: OpcoesApp = {}) {
   // armazenamento em MEMORIA e chave FICTICIA: a galeria (G03-G06) e a rota /arquivos funcionam nos testes sem disco
   const armazenamento = new ArmazenamentoMemoria();
   const chaves = await ChavesLinks.derivar(new Uint8Array(32).map((_, i) => (i * 5 + 9) & 255));
-  const manipulador = criarManipulador({ porta: PORTA, autenticacao: auth, banco, arquivos: { armazenamento, chaves, agora: opcoes.agora } });
+  const manipulador = criarManipulador({
+    porta: PORTA, autenticacao: auth, banco: opcoes.espiarSql ? espiarBanco(banco, opcoes.espiarSql) : banco,
+    arquivos: { armazenamento, chaves, agora: opcoes.agora }, galeriaCliente: opcoes.galeriaCliente,
+  });
   type Opcoes = { metodo?: string; cookie?: string; campos?: Record<string, string>; origin?: string | null; tipo?: string };
   const pedir = (caminho: string, o: Opcoes = {}) => {
     const headers: Record<string, string> = { host: `127.0.0.1:${PORTA}` };

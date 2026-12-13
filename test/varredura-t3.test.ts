@@ -9,6 +9,10 @@ import { enviarFotoHttp, galeriaPronta } from "./ajuda-galeria.ts";
 import { MODELOS_PADRAO } from "../src/nucleo/modelos-mensagem.ts";
 import { paginaLanding } from "../src/web/landing.ts";
 import { JS_ENVIO, JS_ENVIO_PROC, JS_VER } from "../src/web/envio-js.ts";
+import { JS_GALERIA_CLIENTE } from "../src/web/galeria-cliente-js.ts";
+import { JS_COPIAR } from "../src/web/copiar-js.ts";
+import { TEXTO_O_QUE_NAO_FAZ } from "../src/nucleo/galeria-acessos.ts";
+import { api, cenario } from "./ajuda-cliente.ts";
 
 /** Verbos de "impedir/bloquear/proteger" + o objeto "print/captura/foto da tela/copia". */
 const PROMETE = [
@@ -72,7 +76,8 @@ test("T3: telas do painel, da galeria e da landing (HTML) nao prometem impedir p
   await app.pedir(`/galerias/${g.galeriaId}/publicar`, { metodo: "POST", cookie: app.cookieA, campos: { confirmar_nome: g.nome } });
   const telas = ["/apresentacao", "/entrar", "/inicio", "/clientes", `/clientes/${g.clienteId}`, `/clientes/${g.clienteId}/saude`, `/clientes/${g.clienteId}/consentimentos`, "/clientes/novo",
     "/agenda", "/auditoria", "/configuracoes", `/ensaios/${g.ensaioId}`, "/ensaios/novo", `/ensaios/${g.ensaioId}/mensagem/confirmar`, `/ensaios/${g.ensaioId}/mensagem/lembrar`,
-    "/galerias", "/galerias/nova", `/galerias/nova?ensaio=${g.ensaioId}`, `/galerias/${g.galeriaId}`, `/galerias/${g.galeriaId}/editar`, `/galerias/${g.galeriaId}/ver`, "/exemplo"];
+    "/galerias", "/galerias/nova", `/galerias/nova?ensaio=${g.ensaioId}`, `/galerias/${g.galeriaId}`, `/galerias/${g.galeriaId}/editar`, `/galerias/${g.galeriaId}/ver`, "/exemplo",
+    `/galerias/${g.galeriaId}/selecao`, `/galerias/${g.galeriaId}/acessos`, `/galerias/${g.galeriaId}/protecao`];
   let total = 0;
   for (const t of telas) {
     const r = await app.pedir(t, { cookie: app.cookieA });
@@ -113,7 +118,23 @@ test("T3: JSON da API (reserva, erros, ver/fotos), modelos wa.me e landing nao p
   // landing publica (HTML gerado) com e sem WhatsApp de contato
   for (const zap of ["", "551100000000"]) assert.deepEqual(frasesProibidas(textoVisivel(paginaLanding(zap))), [], "landing");
   // textos que o JavaScript mostra na tela da fotografa (mensagens de progresso/erro)
-  for (const js of [JS_ENVIO, JS_ENVIO_PROC, JS_VER]) assert.deepEqual(frasesProibidas([...js.matchAll(/"([^"\n]{12,})"/g)].map((m) => m[1]).join(". ")), [], "textos dos scripts");
+  for (const js of [JS_ENVIO, JS_ENVIO_PROC, JS_VER, JS_GALERIA_CLIENTE, JS_COPIAR]) assert.deepEqual(frasesProibidas([...js.matchAll(/"([^"\n]{12,})"/g)].map((m) => m[1]).join(". ")), [], "textos dos scripts");
+});
+
+test("T3 (G09-G11): pagina e modulo da cliente, selecao, exportacao, acessos e protecao nao prometem impedir print; a frase honesta esta nos 3 lugares", async () => {
+  const { app, g, cookie } = await cenario({ fotos: 2 });
+  await api(app, "favoritos", { metodo: "POST", cookie, corpo: { foto_id: g.fotos[0], favorita: true } });
+  await api(app, "selecao", { metodo: "POST", cookie });
+  const cliente = textoVisivel(await (await app.pedir("/galeria", { cookie })).text());
+  assert.deepEqual(frasesProibidas(cliente), [], "pagina da cliente");
+  assert.match(cliente, /O site não impede print nem foto da tela/, "aviso inicial da galeria");
+  const exp = await (await app.pedir(`/galerias/${g.galeriaId}/selecao/exportar`, { cookie: app.cookieA })).text();
+  assert.deepEqual(frasesProibidas(exp), [], "texto exportado");
+  assert.deepEqual(frasesProibidas(TEXTO_O_QUE_NAO_FAZ), [], "texto copiavel do painel de protecao");
+  const protecao = textoVisivel(await (await app.pedir(`/galerias/${g.galeriaId}/protecao`, { cookie: app.cookieA })).text());
+  assert.match(protecao, /O site não impede print nem foto da tela/, "painel de protecao");
+  assert.match(TEXTO_O_QUE_NAO_FAZ, /o site não impede print nem foto da tela/);
+  for (const js of [JS_GALERIA_CLIENTE]) assert.deepEqual(frasesProibidas(js.replace(/\/\/.*$/gm, "").replace(/"([^"\n]{12,})"/g, "$1. ")), [], "textos do modulo");
 });
 
 test("T3: varredura do codigo-fonte dos textos (src/web e src/nucleo, incluindo comentarios): nenhuma frase prometendo impedir print", () => {

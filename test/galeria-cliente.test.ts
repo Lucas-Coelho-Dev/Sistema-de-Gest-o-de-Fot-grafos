@@ -20,7 +20,7 @@ async function publicada(app: App, cookie: string, nome = "Mariana Souza", data 
   return { ...e, galeriaId: g.id };
 }
 
-/** Gera o link pela tela da fotografa (como a Jessika faria) e le o endereco e o codigo da pagina de resultado. */
+/** Gera o link pela tela da fotografa (como a fotografa do Estudio-Piloto faria) e le o endereco e o codigo da pagina de resultado. */
 async function gerarLink(app: App, cookie: string, galeriaId: string) {
   const r = await app.pedir(`/galerias/${galeriaId}/link`, { metodo: "POST", cookie, campos: {} });
   const corpo = await r.text();
@@ -29,8 +29,10 @@ async function gerarLink(app: App, cookie: string, galeriaId: string) {
   return { status: r.status, corpo, url, caminho: url ? new URL(url).pathname : undefined, token: url ? new URL(url).pathname.slice(3) : undefined, codigo };
 }
 
-const atributosDoCookie = (r: Response) => (r.headers.get("set-cookie") ?? "").split(";").map((x) => x.trim());
-const cookieDe = (r: Response) => /galeria_sessao=([A-Za-z0-9_-]{43})/.exec(r.headers.get("set-cookie") ?? "")?.[1];
+// G11: a troca grava DOIS cookies (sessao e aparelho). Estes ajudantes olham o cookie da SESSAO.
+const cookieSessaoHeader = (r: Response) => r.headers.getSetCookie().find((c) => c.startsWith("galeria_sessao=")) ?? "";
+const atributosDoCookie = (r: Response) => cookieSessaoHeader(r).split(";").map((x) => x.trim());
+const cookieDe = (r: Response) => /galeria_sessao=([A-Za-z0-9_-]{43})/.exec(cookieSessaoHeader(r))?.[1];
 const corpoDe = async (r: Response) => ({ status: r.status, corpo: await r.text() });
 
 test("L1: token errado, vencido, revogado, galeria despublicada e token malformado recebem EXATAMENTE a mesma resposta (status e corpo), no GET e no POST", async () => {
@@ -326,14 +328,18 @@ test("galeria despublicada com a cliente dentro: mensagem humana (sessao continu
   const cookie = `${COOKIE_CLIENTE}=${cookieDe(post)}`;
   const aberta = await app.pedir("/galeria", { cookie });
   assert.equal(aberta.status, 200);
-  assert.match(await aberta.text(), /Galeria aberta/);
+  assert.match(await aberta.text(), /id="gal-grade"/, "a galeria (G09) abre; as fotos vem da API");
+  assert.equal((await app.pedirCru("/api/v1/cliente/galeria", { cookie })).status, 200);
   assert.equal((await app.pedir(`/galerias/${g.galeriaId}/despublicar`, { metodo: "POST", cookie: app.cookieA, campos: {} })).status, 303);
-  const fora = await app.pedir("/galeria", { cookie });
+  // G09: a tela e a mesma (a sessao continua); quem decide e a API, que passa a responder "galeria indisponivel" (404) e a tela mostra a mensagem humana
+  assert.equal((await app.pedir("/galeria", { cookie })).status, 200);
+  const fora = await app.pedirCru("/api/v1/cliente/galeria", { cookie });
   assert.equal(fora.status, 404);
-  const texto = await fora.text();
-  assert.match(texto, /Galeria indisponível no momento/);
-  assert.match(texto, /Fale com ela/);
-  assert.ok(!/undefined|null|Error|erro interno/i.test(texto), "mensagem humana, sem termo tecnico");
+  assert.equal(((await fora.json()) as { erro: string }).erro, "galeria_indisponivel");
+  const js = await (await app.pedir("/assets/galeria.js")).text();
+  assert.match(js, /tirou a galeria do ar por enquanto/);
+  assert.match(js, /Fale com ela/);
+  assert.ok(!/undefined|null|Error|erro interno/i.test(js.match(/var FIM = \{[\s\S]*?\n  \};/)![0]), "mensagem humana, sem termo tecnico");
   // o link tambem passa a dar a resposta de indisponivel e o painel nao gera link para galeria nao publicada
   assert.equal((await app.pedir(l.caminho!)).status, 404);
   const nova = await app.pedir(`/galerias/${g.galeriaId}/link`, { metodo: "POST", cookie: app.cookieA, campos: {} });
@@ -357,7 +363,8 @@ test("L7 parcial: o link da galeria X abre so X (nem outra do mesmo estudio, nem
   };
   const [cx, cy, cb] = [await abrir(lx), await abrir(ly), await abrir(lb)];
   for (const [cookie, titulo, outros] of [[cx, "Galeria do X", ["Galeria do Y", "Galeria do B"]], [cy, "Galeria do Y", ["Galeria do X", "Galeria do B"]], [cb, "Galeria do B", ["Galeria do X", "Galeria do Y"]]] as const) {
-    const t = await (await app.pedir("/galeria", { cookie })).text();
+    assert.equal((await app.pedir("/galeria", { cookie })).status, 200);
+    const t = await (await app.pedirCru("/api/v1/cliente/galeria", { cookie })).text(); // G09: o titulo vem da API
     assert.match(t, new RegExp(titulo));
     for (const o of outros) assert.ok(!t.includes(o), `${titulo} nao pode mostrar ${o}`);
   }

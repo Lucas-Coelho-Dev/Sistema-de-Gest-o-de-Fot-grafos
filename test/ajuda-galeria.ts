@@ -35,9 +35,9 @@ export async function galeriaPronta(app: App, cookie: string, nome = "Mariana So
 export interface FotoEnviada { fotoId: string; objetos: Record<"alta" | "previa" | "miniatura", { id: string; bytes: number }>; trio: ReturnType<typeof trioDeFoto> }
 
 /** Reserva + 3 PUTs + concluir. Devolve a foto pronta (ou lanca se alguma etapa for recusada). */
-export async function enviarFotoHttp(app: App, cookie: string, galeriaId: string, semente: number, tamanhos?: { alta: number; previa: number; miniatura: number }): Promise<FotoEnviada> {
+export async function enviarFotoHttp(app: App, cookie: string, galeriaId: string, semente: number, tamanhos?: { alta: number; previa: number; miniatura: number }, nome?: string): Promise<FotoEnviada> {
   const trio = trioDeFoto(semente, tamanhos);
-  const r = await reservarHttp(app, cookie, galeriaId, trio, semente);
+  const r = await reservarHttp(app, cookie, galeriaId, trio, semente, nome ? { nome } : {});
   assert.equal(r.status, 201, `reserva: ${r.status} ${JSON.stringify(r.json)}`);
   const objetos = (r.json as { objetos: FotoEnviada["objetos"] }).objetos;
   const fotoId = (r.json as { foto: { id: string } }).foto.id;

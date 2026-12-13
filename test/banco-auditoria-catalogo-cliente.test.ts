@@ -115,7 +115,7 @@ test("catalogo (app_cliente): colunas sensiveis ocultas e funcoes de aplicacao e
       assert.ok(!vistas.includes(oculta), `${oculta} nao pode ser legivel por app_cliente`);
     }
     for (const visivel of ["foto.nome_exibicao", "objeto.variante", "galeria.titulo", "galeria.previas_expira_em"]) assert.ok(vistas.includes(visivel), visivel);
-    assert.deepEqual((await priv<{ f: string }>(banco, FUNCOES_PUBLIC)).map((x) => x.f), ["sessao_cliente_da_galeria(text)", "sessao_cliente_renovar(text,integer)"]);
+    assert.deepEqual((await priv<{ f: string }>(banco, FUNCOES_PUBLIC)).map((x) => x.f), ["galeria_travar_cliente()", "sessao_cliente_da_galeria(text)", "sessao_cliente_renovar(text,integer)"]);
     await script(banco, "create function public.nova_fn() returns int language sql as 'select 1'");
     assert.ok((await priv<{ f: string }>(banco, FUNCOES_PUBLIC)).some((x) => x.f === "nova_fn()"), "o controle enxerga funcao nova executavel");
   } finally { await banco.fechar(); }

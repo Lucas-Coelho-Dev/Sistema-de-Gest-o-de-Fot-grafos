@@ -18,8 +18,12 @@ export const LINK_DIAS_PADRAO = 30; // DEC-0025 D2
 export const SESSAO_DIAS_PADRAO = 7; // DEC-0025 D2: vence apos 7 dias SEM USO
 export const BLOQUEIO_SEG_PADRAO = 900;
 export const MINIMO_BLOQUEIO_SEG = 60; // o banco tambem recusa menos que isso
+/** Teto de sessoes ativas por link, FIXO no banco (migracao 0023, sessao_cliente_criar). Esta copia serve so para documentacao e testes. */
+export const TETO_SESSOES_POR_LINK = 10;
+/** Alerta de aparelhos da fotografa: avisa quando os aparelhos distintos passam deste numero (padrao 5). Deve ser MENOR que o teto de sessoes, para o alerta vir antes da recusa. */
+export const ALERTA_APARELHOS_PADRAO = 5;
 
-export interface ParametrosCliente { linkDias: number; sessaoDias: number; bloqueioSeg: number }
+export interface ParametrosCliente { linkDias: number; sessaoDias: number; bloqueioSeg: number; alertaAparelhos: number }
 
 function inteiro(v: unknown, min: number, max: number, padrao: number, nome: string): number {
   if (v === undefined) return padrao;
@@ -32,6 +36,8 @@ export function parametrosCliente(c: Partial<ParametrosCliente> = {}): Parametro
     linkDias: inteiro(c.linkDias, 1, 365, LINK_DIAS_PADRAO, "linkDias"),
     sessaoDias: inteiro(c.sessaoDias, 1, 90, SESSAO_DIAS_PADRAO, "sessaoDias"),
     bloqueioSeg: inteiro(c.bloqueioSeg, MINIMO_BLOQUEIO_SEG, 86400, BLOQUEIO_SEG_PADRAO, "bloqueioSeg"),
+    // o alerta tem de aparecer ANTES do teto de sessoes (a recusa): limiar maximo = teto - 1
+    alertaAparelhos: inteiro(c.alertaAparelhos, 1, TETO_SESSOES_POR_LINK - 1, ALERTA_APARELHOS_PADRAO, "alertaAparelhos"),
   };
 }
 
@@ -157,22 +163,56 @@ export async function localizarLink(banco: Banco, token: string): Promise<LinkEn
 export type TipoAcesso = "abriu_link" | "codigo_errado";
 
 /** Registro de acesso da cliente (so insercao; sem IP). Falha de registro nunca derruba a requisicao. */
-export async function registrarAcesso(banco: Banco, estudioId: string, galeriaId: string, tipo: TipoAcesso, aparelhoId: string): Promise<void> {
+export async function registrarAcesso(banco: Banco, estudioId: string, galeriaId: string, tipo: TipoAcesso, aparelhoId: string, tipoAparelho: TipoAparelho = "desconhecido"): Promise<void> {
   try {
     await banco.comGaleria(estudioId, galeriaId, (tx) => tx.executar(
-      "insert into acesso_galeria(estudio_id, galeria_id, tipo, canal, aparelho_id) values ($1, $2, $3, 'web', $4)", [estudioId, galeriaId, tipo, aparelhoId]));
+      "insert into acesso_galeria(estudio_id, galeria_id, tipo, canal, aparelho_id, tipo_aparelho) values ($1, $2, $3, 'web', $4, $5)", [estudioId, galeriaId, tipo, aparelhoId, tipoAparelho]));
   } catch { /* o registro e auxiliar; a decisao de acesso ja foi tomada pelo banco */ }
 }
 
+export type TipoAparelho = "celular" | "tablet" | "computador" | "desconhecido";
+
+/**
+ * Classe do aparelho a partir do texto do navegador (User-Agent). So a CLASSE e guardada (celular, tablet, computador ou desconhecido):
+ * o texto do navegador nunca vai para o banco nem para registro nenhum. Limite conhecido: iPad com iPadOS recente se apresenta como Mac
+ * ("computador"); e uma estimativa para a fotografa, nao uma prova.
+ */
+export function classificarAparelho(userAgent: string | null | undefined): TipoAparelho {
+  if (typeof userAgent !== "string" || userAgent === "") return "desconhecido";
+  const u = userAgent.slice(0, 400).toLowerCase();
+  if (/ipad|tablet|kindle|silk\/|playbook/.test(u) || (/android/.test(u) && !/mobile/.test(u))) return "tablet";
+  if (/iphone|ipod|mobile|android|windows phone/.test(u)) return "celular";
+  if (/windows nt|macintosh|x11|cros|linux/.test(u)) return "computador";
+  return "desconhecido";
+}
+
+/** Cookie PROPRIO do aparelho: identificador aleatorio (128 bits), sem dado pessoal. HttpOnly. O banco NAO guarda este valor: guarda so um resumo ligado ao link. */
+export const APARELHO_COOKIE_VALIDO = /^[0-9a-f]{32}$/;
+export function novoSegredoAparelho(): string { return hex(crypto.getRandomValues(new Uint8Array(16))); }
+
+/** Identificador do aparelho gravado nos registros: resumo (SHA-256) de [link + segredo do cookie]. Muda quando o link muda; nao revela o cookie. */
+export async function aparelhoDoLink(tokenHash: string, segredo: string): Promise<string> {
+  const buf = await crypto.subtle.digest("SHA-256", codificador.encode(`aparelho.v1|${tokenHash}|${segredo}`) as BufferSource);
+  return hex(new Uint8Array(buf)).slice(0, 32);
+}
+
+export interface OpcoesTroca {
+  /** Valor do cookie do aparelho (ja validado) ou null: nasce um novo. */
+  segredoAparelho?: string | null;
+  tipoAparelho?: TipoAparelho;
+  /** Cookie da sessao anterior deste aparelho: ela e substituida (nao consome vaga do teto de sessoes do link). */
+  cookieAnterior?: string | null;
+}
+
 export type ResultadoTroca =
-  | { tipo: "ok"; sessaoToken: string; expiraEm: Date | string }
-  | { tipo: "invalido" } | { tipo: "codigo_errado" } | { tipo: "bloqueado"; ate: Date | string | null };
+  | { tipo: "ok"; sessaoToken: string; expiraEm: Date | string; segredoAparelho: string }
+  | { tipo: "invalido" } | { tipo: "codigo_errado" } | { tipo: "bloqueado"; ate: Date | string | null } | { tipo: "teto_sessoes" };
 
 /**
  * Troca token (+ codigo) por uma sessao NOVA. O token da sessao nasce aqui, no servidor (nunca aceita valor vindo do navegador).
  * "bloqueado" vale ate para o codigo certo. Nenhum caminho lanca excecao por erro de codigo.
  */
-export async function trocarPorSessao(banco: Banco, chaves: ChavesLinks, token: string, codigoDigitado: string, p: ParametrosCliente): Promise<ResultadoTroca> {
+export async function trocarPorSessao(banco: Banco, chaves: ChavesLinks, token: string, codigoDigitado: string, p: ParametrosCliente, o: OpcoesTroca = {}): Promise<ResultadoTroca> {
   if (typeof token !== "string" || !TOKEN_VALIDO.test(token)) return { tipo: "invalido" };
   const tokenHash = await resumoToken(token);
   const codigo = typeof codigoDigitado === "string" ? codigoDigitado.replace(/\s/g, "") : "";
@@ -180,23 +220,28 @@ export async function trocarPorSessao(banco: Banco, chaves: ChavesLinks, token: 
   const codigoHash = /^\d{6}$/.test(codigo) ? await hashCodigo(chaves, tokenHash, codigo) : null;
   const sessaoToken = gerarToken();
   const sessaoId = await resumoToken(sessaoToken);
-  const aparelho = hex(crypto.getRandomValues(new Uint8Array(16))); // identificador opaco do aparelho (sem IP, sem user-agent)
+  // identificador do aparelho: cookie proprio aleatorio (HttpOnly) + resumo ligado ao link; sem IP e sem texto do navegador
+  const segredo = o.segredoAparelho && APARELHO_COOKIE_VALIDO.test(o.segredoAparelho) ? o.segredoAparelho : novoSegredoAparelho();
+  const aparelho = await aparelhoDoLink(tokenHash, segredo);
+  const tipoAparelho: TipoAparelho = o.tipoAparelho ?? "desconhecido";
+  const substitui = o.cookieAnterior && TOKEN_VALIDO.test(o.cookieAnterior) ? await resumoToken(o.cookieAnterior) : null;
   const [r] = await banco.semEstudio((tx) => tx.consultar<{ resultado: string; estudio_id: string | null; galeria_id: string | null; expira_em: Date | string | null; bloqueio_fim: Date | string | null }>(
-    "select resultado, estudio_id, galeria_id, expira_em, bloqueio_fim from sessao_cliente_criar($1, $2, $3, $4, 'web', $5, $6)",
-    [tokenHash, codigoHash, sessaoId, aparelho, p.sessaoDias * 86400, p.bloqueioSeg]));
+    "select resultado, estudio_id, galeria_id, expira_em, bloqueio_fim from sessao_cliente_criar($1, $2, $3, $4, 'web', $5, $6, $7, $8)",
+    [tokenHash, codigoHash, sessaoId, aparelho, p.sessaoDias * 86400, p.bloqueioSeg, tipoAparelho, substitui]));
   if (!r || r.resultado === "invalido") return { tipo: "invalido" };
   if (r.resultado === "ok") {
-    await registrarAcesso(banco, r.estudio_id!, r.galeria_id!, "abriu_link", aparelho);
-    return { tipo: "ok", sessaoToken, expiraEm: r.expira_em! };
+    await registrarAcesso(banco, r.estudio_id!, r.galeria_id!, "abriu_link", aparelho, tipoAparelho);
+    return { tipo: "ok", sessaoToken, expiraEm: r.expira_em!, segredoAparelho: segredo };
   }
+  if (r.resultado === "teto_sessoes") return { tipo: "teto_sessoes" }; // nada foi criado; a rota explica com uma mensagem clara
   if (r.resultado === "codigo_errado" || r.resultado === "bloqueou") {
-    await registrarAcesso(banco, r.estudio_id!, r.galeria_id!, "codigo_errado", aparelho);
+    await registrarAcesso(banco, r.estudio_id!, r.galeria_id!, "codigo_errado", aparelho, tipoAparelho);
     return r.resultado === "bloqueou" ? { tipo: "bloqueado", ate: r.bloqueio_fim } : { tipo: "codigo_errado" };
   }
   return { tipo: "bloqueado", ate: r.bloqueio_fim }; // 'bloqueado': ja estava bloqueado (nao registra: evita encher o historico)
 }
 
-export interface SessaoCliente { estudioId: string; galeriaId: string; linkId: string; aparelhoId: string; canal: string; expiraEm: Date | string; resumo: string }
+export interface SessaoCliente { estudioId: string; galeriaId: string; linkId: string; aparelhoId: string; canal: string; tipoAparelho: TipoAparelho; expiraEm: Date | string; resumo: string }
 
 /** Encerra uma sessao pelo token do cookie (troca de sessao no mesmo aparelho). Token invalido: nada acontece. */
 export async function encerrarSessaoCliente(banco: Banco, cookie: string | null): Promise<void> {
@@ -218,20 +263,8 @@ export async function sessaoDaCliente(banco: Banco, cookie: string | null | unde
   return banco.comGaleria(achada.estudio_id, achada.galeria_id, async (tx) => {
     const [renovou] = await tx.consultar<{ ok: boolean }>("select sessao_cliente_renovar($1, $2) as ok", [id, p.sessaoDias * 86400]);
     if (!renovou?.ok) return null;
-    const [s] = await tx.consultar<{ estudio_id: string; galeria_id: string; link_id: string; aparelho_id: string; canal: string; expira_em: Date | string }>(
-      "select estudio_id, galeria_id, link_id, aparelho_id, canal, expira_em from sessao_cliente_da_galeria($1)", [id]);
-    return s ? { estudioId: s.estudio_id, galeriaId: s.galeria_id, linkId: s.link_id, aparelhoId: s.aparelho_id, canal: s.canal, expiraEm: s.expira_em, resumo: id } : null;
-  });
-}
-
-export interface GaleriaDaCliente { titulo: string; fotos: number }
-
-/** Dados minimos da galeria da sessao. A RLS do app_cliente esconde galeria nao publicada/previas vencidas: null = indisponivel. */
-export async function lerGaleriaDaCliente(banco: Banco, s: SessaoCliente): Promise<GaleriaDaCliente | null> {
-  return banco.comGaleria(s.estudioId, s.galeriaId, async (tx) => {
-    const [g] = await tx.consultar<{ titulo: string }>("select titulo from galeria where id = $1", [s.galeriaId]);
-    if (!g) return null;
-    const [n] = await tx.consultar<{ n: number | string }>("select count(*)::int as n from foto where galeria_id = $1", [s.galeriaId]);
-    return { titulo: g.titulo, fotos: Number(n?.n ?? 0) };
+    const [s] = await tx.consultar<{ estudio_id: string; galeria_id: string; link_id: string; aparelho_id: string; canal: string; tipo_aparelho: TipoAparelho; expira_em: Date | string }>(
+      "select estudio_id, galeria_id, link_id, aparelho_id, canal, tipo_aparelho, expira_em from sessao_cliente_da_galeria($1)", [id]);
+    return s ? { estudioId: s.estudio_id, galeriaId: s.galeria_id, linkId: s.link_id, aparelhoId: s.aparelho_id, canal: s.canal, tipoAparelho: s.tipo_aparelho, expiraEm: s.expira_em, resumo: id } : null;
   });
 }

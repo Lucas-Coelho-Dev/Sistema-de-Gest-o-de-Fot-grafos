@@ -145,6 +145,13 @@ test("1) contrato: cada rota devolve exatamente os campos e tipos de docs/api-cl
   assert.equal(f1.status, 200);
   const fav1 = await api(app, "favoritos", { cookie });
   assert.deepEqual(fav1.json.favoritos, [g.fotos[0]]);
+  // G10: com o pacote reduzido para 1 foto, a 2a escolha vira extra (amostra de `extras` para o contrato)
+  await app.priv("update galeria set limite_finais = 1 where id = $1", [g.galeriaId]);
+  const f2 = await api(app, "favoritos", { cookie, metodo: "POST", corpo: { foto_id: g.fotos[1], favorita: true } });
+  assert.equal(f2.status, 200);
+  assert.deepEqual(f2.json.extras, [g.fotos[1]]);
+  const fav2 = await api(app, "favoritos", { cookie });
+  assert.deepEqual(fav2.json.extras, [g.fotos[1]]);
   const ev = await api(app, "eventos", { cookie, metodo: "POST", corpo: { tipo: "abriu_foto", foto_id: g.fotos[0] } });
   assert.equal(ev.status, 201);
   const env = await api(app, "selecao", { cookie, metodo: "POST" });
@@ -154,9 +161,9 @@ test("1) contrato: cada rota devolve exatamente os campos e tipos de docs/api-cl
   assert.equal(gal2.json.galeria.selecao_enviada, true);
   conferirContrato("GET", "galeria", [gal.json, gal2.json]);
   conferirContrato("GET", "fotos", [fotos.json]);
-  conferirContrato("GET", "favoritos", [fav1.json]);
+  conferirContrato("GET", "favoritos", [fav1.json, fav2.json]);
   assert.equal(fav0.json.total, 0);
-  conferirContrato("POST", "favoritos", [f1.json]);
+  conferirContrato("POST", "favoritos", [f1.json, f2.json]);
   conferirContrato("GET", "selecao", [sel0.json, sel1.json]);
   conferirContrato("POST", "selecao", [env.json]);
   conferirContrato("POST", "eventos", [ev.json]);
@@ -452,6 +459,12 @@ test("7) limites por SESSAO: eventos passam de N -> 429 com Retry-After; outra s
   assert.equal((await fav(g.fotos[0])).status, 200);
   assert.equal((await fav(g.fotos[0])).status, 200, "idempotente");
   assert.equal((await fav(g.fotos[1])).status, 200);
+  // G10: acima do PACOTE (limite_finais = 2) a foto continua escolhida e vira EXTRA; o 409 so vale no teto de seguranca (= limite de previas da galeria)
+  const extra = await fav(g.fotos[2]);
+  assert.equal(extra.status, 200);
+  assert.deepEqual(extra.json.extras, [g.fotos[2]]);
+  assert.equal((await fav(g.fotos[2], false)).status, 200);
+  await app.priv("update galeria set limite_previas = 2 where id = $1", [g.galeriaId]);
   const cheio = await fav(g.fotos[2]);
   assert.equal(cheio.status, 409);
   assert.equal(cheio.json.erro, "limite_de_favoritos");
@@ -461,7 +474,7 @@ test("7) limites por SESSAO: eventos passam de N -> 429 com Retry-After; outra s
   assert.equal((await fav(g.fotos[2], false)).status, 200);
   assert.equal((await fav(g.fotos[2], false)).status, 200, "desfavoritar de novo: idempotente");
   const reg = await app.priv<{ tipo: string }>("select tipo from acesso_galeria where tipo in ('favoritou', 'desfavoritou') order by id");
-  assert.deepEqual(reg.map((x) => x.tipo), ["favoritou", "favoritou", "desfavoritou", "favoritou", "desfavoritou"], "repeticoes nao registram de novo");
+  assert.deepEqual(reg.map((x) => x.tipo), ["favoritou", "favoritou", "favoritou", "desfavoritou", "desfavoritou", "favoritou", "desfavoritou"], "repeticoes nao registram de novo");
   // eventos: janela e maximo
   for (let i = 0; i < LIMITE_EVENTOS.maximo; i++) {
     const r = await api(app, "eventos", { metodo: "POST", cookie, corpo: { tipo: "viu_galeria" } });
@@ -564,8 +577,11 @@ test("(a) XSS: titulo, texto da marca e nome exibido com <script>, <img onerror>
   assert.equal(gal.status, 200);
   await get("GET /galeria sem sessao", app.pedir("/galeria"));
   const corpoGaleria = paginas.find((p) => p[0] === "GET /galeria")![1];
-  assert.ok(corpoGaleria.includes("&lt;script&gt;alert(1)&lt;/script&gt;"), "titulo escapado no HTML");
-  assert.ok((corpoGaleria.match(/<title>([^<]*)<\/title>/)?.[1] ?? "").includes("&lt;script&gt;"), "titulo escapado dentro de <title>");
+  // G09: a pagina /galeria nao leva nenhum dado da galeria (o titulo e as fotos vem da API e entram na tela por textContent)
+  assert.ok(!corpoGaleria.includes("alert(1)") && !corpoGaleria.includes(TITULO), "titulo nem aparece no HTML do servidor");
+  assert.equal(corpoGaleria.match(/<title>([^<]*)<\/title>/)?.[1], "Sua galeria - Primeira Luz");
+  const jsGaleria = await (await app.pedir("/assets/galeria.js")).text();
+  assert.ok(!/innerHTML|outerHTML|insertAdjacentHTML|document\.write|eval\(/.test(jsGaleria), "o modulo da galeria so escreve texto com textContent");
   for (const [rotulo, corpo] of paginas) for (const p of perigosos) assert.ok(!corpo.includes(p), `${rotulo} contem "${p}" sem escapar`);
   // API: JSON com dado literal; tipo JSON + nosniff impedem o navegador de tratar como HTML
   const galApi = await api(app, "galeria", { cookie });

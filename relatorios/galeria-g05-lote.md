@@ -12,10 +12,10 @@ Medido em 2026-12-12 pelo teste automático `e2e/galeria-envio.spec.ts` (Playwri
 | Depois do reenvio | **40 de 40** enviadas, 0 falhas |
 | Reenvio tocou só no que falhou? | sim: 1 alta, 1 prévia e 1 miniatura reenviadas; reservas de espaço no total: 40 (uma por foto; o reenvio reaproveita a reserva) |
 | Requisições de envio no total | 41 altas, 40 prévias, 40 miniaturas, 40 conclusões |
-| Tempo da 1ª rodada (39 fotos + 1 falha) | 74,2 s |
-| Tempo do reenvio | 1,0 s |
-| Tempo total | 75,3 s (1,88 s por foto, preparar + enviar) |
-| Maior atraso da tela (ticks de 100 ms) | 19 ms (meta: <= 1000 ms) |
+| Tempo da 1ª rodada (39 fotos + 1 falha) | 84,4 s |
+| Tempo do reenvio | 1,3 s |
+| Tempo total | 85,8 s (2,15 s por foto, preparar + enviar) |
+| Maior atraso da tela (ticks de 100 ms) | 23 ms (meta: <= 1000 ms) |
 | Heap JS no fim (indicativo, só Chrome) | 10,00 MB |
 | Pico de memória da aba (Shift+Esc) | **sem registro**: o teste automático não lê o Gerenciador de Tarefas; medir no roteiro de aceite (G16) |
 | Erros de página no console | 0 |
@@ -24,7 +24,7 @@ Medido em 2026-12-12 pelo teste automático `e2e/galeria-envio.spec.ts` (Playwri
 
 | Medida | Prévia | Miniatura | Limite |
 |---|---|---|---|
-| Tamanho (mín / média / máx) | 0,39 / 0,40 / 0,41 MB | 10,8 / 11,2 / 11,9 KB | prévia <= 0,6 MB; miniatura <= 60 KB |
+| Tamanho (mín / média / máx) | 0,38 / 0,40 / 0,41 MB | 10,8 / 11,2 / 11,8 KB | prévia <= 0,6 MB; miniatura <= 60 KB |
 | Lado maior (máx) | 2048 px | 400 px | 2048 px / 400 px |
 | JPEG válido (marcadores, EOI) | 80 de 80 | | todos |
 | Com Exif/APP1/GPS | 0 de 80 | | nenhum |

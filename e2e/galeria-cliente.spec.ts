@@ -92,8 +92,8 @@ test("fluxo completo da cliente: link -> pagina intermediaria -> codigo errado -
     await Promise.all([cliente.waitForURL(`${BASE}/galeria`), cliente.getByRole("button", { name: "Abrir a galeria" }).click()]);
     expect(cliente.url()).toBe(`${BASE}/galeria`);
     expect(cliente.url()).not.toContain(token);
-    await expect(cliente.getByText("Galeria aberta.")).toBeVisible();
-    await expect(cliente.getByRole("heading", { name: "Familia Prado" })).toBeVisible();
+    await expect(cliente.getByRole("heading", { name: "Familia Prado" })).toBeVisible(); // G09: o titulo vem da API v1
+    await expect(cliente.locator(".gal-item")).toHaveCount(1);
     await cliente.screenshot({ path: join(RELATORIOS, "galeria-g07-galeria-aberta.jpg"), type: "jpeg", quality: 80 });
 
     // atributos do cookie no navegador real

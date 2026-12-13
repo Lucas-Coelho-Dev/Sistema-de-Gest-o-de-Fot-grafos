@@ -21,7 +21,14 @@ os campos e os tipos de cada resposta abaixo são comparados com as respostas re
 - **Dados da cliente:** a API não devolve nome, WhatsApp, e-mail, ensaio nem identificador interno do estúdio. Só aparece o que é exibido na galeria: título, texto da marca d'água e nome de exibição das fotos.
 - **Erros:** `{ "erro": "<codigo>", "mensagem": "<texto para a pessoa>" }` (sem `versao`). Lista na seção Erros.
 - **Limites por sessão (janela de 10 minutos):** 120 eventos e 100 ações (favoritar, desfavoritar, enviar seleção). Excedeu: `429 muitos_pedidos` com `Retry-After`.
-  Favoritos: no máximo `limite_favoritos` (o limite de fotos finais da galeria).
+- **Limites por link (G08b; todas as sessões do link somadas, mesma janela):** 400 eventos e 300 ações. Sem eles, abrir sessões novas multiplicaria os limites por sessão.
+  Excedeu: o mesmo `429 muitos_pedidos` (mensagem fala em "neste link"). Um link também aceita no máximo **10 sessões ativas** ao mesmo tempo: a 11ª troca de link por sessão
+  (`POST /g/<token>`) é recusada com `429` e uma página de mensagem clara; o limite fica no banco (migração 0023) e é maior que o limiar do alerta de aparelhos da fotógrafa (padrão 5, no máximo 9).
+  Por que 10: uma cliente real usa 2 ou 3 aparelhos (celular, computador, tablet); 10 deixa folga para a família olhar junto e ainda limita o estrago de um link repassado. O alerta (padrão 5)
+  dispara antes da recusa (11ª). O aparelho que reabre o link substitui a própria sessão e não gasta vaga nova; sessões vencidas do mesmo link são apagadas na troca seguinte.
+- **Favoritos e extras (G10):** `limite_favoritos` / `limite` é o tamanho do **pacote** (fotos finais da galeria). A cliente pode escolher mais fotos que isso: as que passam do pacote
+  ficam marcadas como **extras** (a lista `extras`; são as últimas escolhidas, na ordem em que foram escolhidas). É só uma marca: nada é calculado nem cobrado. O teto de segurança
+  é o limite de prévias da galeria (`409 limite_de_favoritos`).
 - **Foto inexistente, foto de outra galeria, foto ainda não pronta e identificador malformado recebem exatamente a mesma resposta** (`404 foto_nao_encontrada`): a API não deixa descobrir identificadores.
 
 ## GET /api/v1/cliente/galeria
@@ -38,7 +45,7 @@ Dados da galeria da sessão (texto da marca d'água incluído, para a galeria de
 | `galeria.texto_marca` | texto | Texto da marca d'água |
 | `galeria.intensidade_marca` | inteiro | 1 a 100 |
 | `galeria.total_fotos` | inteiro | Fotos prontas |
-| `galeria.limite_favoritos` | inteiro | Quantas fotos a cliente pode escolher |
+| `galeria.limite_favoritos` | inteiro | Tamanho do pacote: fotos escolhidas além dele viram extras |
 | `galeria.total_favoritos` | inteiro | Quantas já escolheu |
 | `galeria.previas_expira_em` | data | Até quando as prévias ficam disponíveis |
 | `galeria.selecao_enviada` | booleano | A seleção já foi enviada? |
@@ -77,9 +84,11 @@ Fotos prontas, em ordem, com links assinados de miniatura e prévia (ambas com m
 |---|---|---|
 | `versao` | inteiro | Sempre 1 |
 | `favoritos` | lista | Identificadores das fotos favoritas |
-| `favoritos[]` | texto | UUID da foto |
+| `favoritos[]` | texto | UUID da foto (ordem das fotos) |
+| `extras` | lista | Identificadores dos favoritos que passam do pacote |
+| `extras[]` | texto | UUID da foto |
 | `total` | inteiro | Quantidade de favoritos |
-| `limite` | inteiro | Máximo de favoritos |
+| `limite` | inteiro | Tamanho do pacote |
 | `selecao_enviada` | booleano | Depois do envio da seleção os favoritos não mudam mais |
 
 ## POST /api/v1/cliente/favoritos
@@ -101,7 +110,9 @@ Favorita ou desfavorita uma foto. Repetir o mesmo pedido não muda nada.
 | `foto_id` | texto | A foto pedida |
 | `favorita` | booleano | Estado final |
 | `total` | inteiro | Favoritos depois da mudança |
-| `limite` | inteiro | Máximo de favoritos |
+| `limite` | inteiro | Tamanho do pacote |
+| `extras` | lista | Favoritos que passam do pacote, depois da mudança |
+| `extras[]` | texto | UUID da foto |
 
 ## GET /api/v1/cliente/selecao
 
@@ -161,22 +172,22 @@ Formato: `{ "erro": "<codigo>", "mensagem": "<texto>" }`.
 | 400 | `pedido_invalido` | JSON inválido, não é objeto ou campo obrigatório ausente ou de tipo errado |
 | 401 | `nao_autenticada` | Sem sessão da cliente, sessão vencida, falsa ou de link revogado (a sessão da fotógrafa não vale) |
 | 403 | `origem_nao_permitida` | POST com `Origin`/`Referer` de outro endereço ou ausente |
-| 403 | `tipo_de_conteudo_invalido` | POST sem `Content-Type: application/json` |
+| 403 | `tipo_de_conteudo_invalido` | POST sem `Content-Type: application/json` (tipo MIME exato: `application/jsonp` e parecidos são recusados) |
 | 403 | `evento_so_do_app` | `print_detectado` ou `gravacao_detectada` em `/eventos` |
 | 403 | `canal_nao_aceito` | Sessão de canal diferente de `web` (app) na Fase 1 |
-| 404 | `nao_encontrada` | Recurso desconhecido |
+| 404 | `nao_encontrada` | Recurso desconhecido (inclui nomes como `__proto__`, `constructor` e `toString`) |
 | 404 | `galeria_indisponivel` | Galeria despublicada ou com prévias vencidas |
 | 404 | `foto_nao_encontrada` | Foto inexistente, de outra galeria, não pronta ou id malformado (resposta idêntica) |
 | 405 | `metodo_nao_permitido` | Método não previsto (cabeçalho `Allow` informa os aceitos) |
 | 409 | `selecao_ja_enviada` | Mudar favorito ou reenviar a seleção depois do envio |
-| 409 | `limite_de_favoritos` | Passou do limite de fotos finais |
+| 409 | `limite_de_favoritos` | Passou do teto de escolhas (o limite de prévias da galeria); acima do pacote, mas dentro do teto, a foto entra como extra |
 | 409 | `sem_favoritos` | Enviar a seleção sem nenhum favorito |
 | 413 | `corpo_grande_demais` | Corpo acima de 2048 bytes |
 | 422 | `campo_nao_permitido` | Campo desconhecido no corpo (inclui `canal`, `aparelho_id`, `tipo_aparelho`) |
 | 422 | `tipo_invalido` | Tipo de evento desconhecido |
-| 429 | `muitos_pedidos` | Limite por sessão excedido (`Retry-After` em segundos) |
+| 429 | `muitos_pedidos` | Limite por sessão ou por link excedido (`Retry-After` em segundos) |
 
 ## Fica para a fase do app (não existe agora)
 
 `Authorization: Bearer` (troca do token do link por sessão com canal `app_android`); `print_detectado` e `gravacao_detectada` vindos do app; download da alta resolução;
-contagem de pedidos por sessão no banco (hoje em memória do processo, reinicia com ele).
+contagem de pedidos por sessão e por link no banco (hoje em memória do processo, reinicia com ele).

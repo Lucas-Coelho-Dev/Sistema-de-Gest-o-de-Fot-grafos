@@ -115,7 +115,12 @@ export async function iniciarServidor(porta: number, opcoes: OpcoesServidor = {}
         descartar();
         await new Promise<void>((fim) => { req.once("end", fim); req.once("close", fim); setTimeout(fim, 30_000).unref(); });
       }
-      res.writeHead(resp.status, Object.fromEntries(resp.headers));
+      // Varios Set-Cookie (sessao + aparelho da cliente, G11) precisam sair como CABECALHOS SEPARADOS: Object.fromEntries manteria so o ultimo.
+      const cabecalhos: Record<string, string | string[]> = {};
+      for (const [nome, valor] of resp.headers) if (nome !== "set-cookie") cabecalhos[nome] = valor;
+      const cookies = resp.headers.getSetCookie();
+      if (cookies.length > 0) cabecalhos["set-cookie"] = cookies;
+      res.writeHead(resp.status, cabecalhos);
       res.end(Buffer.from(await resp.arrayBuffer()));
     } catch {
       if (!res.headersSent) res.writeHead(400, { "content-type": "text/plain; charset=utf-8" });

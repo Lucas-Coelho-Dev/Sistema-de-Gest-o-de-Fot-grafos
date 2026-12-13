@@ -36,6 +36,9 @@ export const REGISTRO_ROTAS: readonly EntradaRota[] = [
   { id: "js-envio-worker", grupo: "estatica", padrao: /^\/assets\/envio-worker\.js$/ },
   { id: "js-envio", grupo: "estatica", padrao: /^\/assets\/envio\.js$/ },
   { id: "js-ver", grupo: "estatica", padrao: /^\/assets\/ver\.js$/ },
+  // Modulo da galeria da cliente (G09/G10) e botao de copiar do painel (G11): arquivos estaticos (CSP sem inline); nao contem dado nenhum.
+  { id: "js-galeria", grupo: "estatica", padrao: /^\/assets\/galeria\.js$/ },
+  { id: "js-copiar", grupo: "estatica", padrao: /^\/assets\/copiar\.js$/ },
   { id: "exemplo", grupo: "estatica", padrao: /^\/exemplo$/ },
   // Landing publica (TSK-0043): sem sessao, sem dados, sem formulario. "/" continua sendo do login/redirecionamento ao painel.
   { id: "apresentacao", grupo: "estatica", padrao: /^\/apresentacao$/ },
@@ -55,8 +58,8 @@ export const REGISTRO_ROTAS: readonly EntradaRota[] = [
   { id: "sensivel", grupo: "app", arquivo: "rotas-sensivel.ts", funcao: "rotaSensivel", padrao: /^\/clientes\/([0-9a-f-]{36})\/(saude|consentimentos)$/ },
   { id: "ensaios", grupo: "app", arquivo: "rotas-ensaios.ts", funcao: "rotaEnsaios", padrao: /^\/ensaios\/(novo|[0-9a-f-]{36})(\/status|\/remarcar)?$/ },
   { id: "agenda", grupo: "app", arquivo: "rotas-agenda.ts", funcao: "rotaAgenda", padrao: /^\/agenda$/ },
-  // Galeria do painel (G03/G06): lista, nova, ficha, editar, publicar, despublicar, "ver como a cliente" (pagina e API JSON).
-  { id: "galerias", grupo: "app", arquivo: "rotas-galerias.ts", funcao: "rotaGalerias", padrao: /^\/galerias(?:\/(nova|[0-9a-f-]{36})(?:\/(editar|publicar|despublicar|ver\/fotos|ver|link\/revogar|link))?)?$/ },
+  // Galeria do painel (G03/G06): lista, nova, ficha, editar, publicar, despublicar, "ver como a cliente" (pagina e API JSON). G10/G11: selecao da cliente (+ exportar texto), acessos e protecao (so leitura; o estudio vem da sessao).
+  { id: "galerias", grupo: "app", arquivo: "rotas-galerias.ts", funcao: "rotaGalerias", padrao: /^\/galerias(?:\/(nova|[0-9a-f-]{36})(?:\/(editar|publicar|despublicar|ver\/fotos|ver|link\/revogar|link|selecao\/exportar|selecao|acessos|protecao))?)?$/ },
   // Envio de fotos (G05): reserva, PUT de cada arquivo, concluir, falhar, listar. Os padroes de "galerias" e "fotos" sao disjuntos.
   { id: "fotos", grupo: "app", arquivo: "rotas-fotos.ts", funcao: "rotaFotos", padrao: /^\/galerias\/([0-9a-f-]{36})\/fotos(?:\/([0-9a-f-]{36})(?:\/(alta|previa|miniatura|concluir|falhar))?)?$/ },
   // Cliente da galeria (G07): /g/<token> (pagina e troca por sessao) e /galeria (galeria aberta). QUALQUER coisa depois de "/g/" (token longo, com barras,

@@ -60,6 +60,6 @@ test("CSS usa as fontes locais, sem CDN, sem inline; fontes fora do CSS sao so a
 
 test("ambar so em acao principal, favorito e selecao: --acc nao aparece em texto de link, borda de cartao ou chip", () => {
   const usos = [...CSS_APP.replace(/\/\*[\s\S]*?\*\//g, "").matchAll(/([^{}]+)\{[^}]*var\(--acc(?:-hi)?\)[^}]*\}/g)].map((x) => x[1].trim().replace(/\s+/g, " "));
-  for (const sel of usos) assert.ok(/^(\.btn(:hover|:active)?|\.choice input|:root)$/.test(sel), `uso inesperado do destaque em: ${sel}`);
+  for (const sel of usos) assert.ok(/^(\.btn(:hover|:active)?|\.choice input|:root|\.gal-progresso|\.gal-item\.gal-escolhida|\.gal-fav\[aria-pressed="true"\])$/.test(sel), `uso inesperado do destaque em: ${sel}`);
   assert.ok(existsSync(join(RAIZ, "design/sistema/prototipo/fonts/InstrumentSans-Variable.woff2")));
 });
