@@ -13,6 +13,7 @@ import type { ArmazenamentoObjetos } from "./armazenamento.ts";
 import type { Banco, ExecutorSql } from "./banco.ts";
 import { registrarAuditoria } from "./auditoria.ts";
 import { devolverUso, liberarReserva } from "./cota.ts";
+import { excluirComTentativas } from "./orfaos.ts";
 import { abandonarFotoTx, HORAS_ENVIO_ABANDONADO } from "./fotos.ts";
 
 export type ModoExpiracao = "simulacao" | "real";
@@ -42,7 +43,7 @@ export interface RelatorioExpiracao {
   substituicoesAbandonadas: number;
   linksCancelados: number;
   sessoesVencidas: number;
-  /** Falhas ao apagar o ARQUIVO no armazenamento depois da linha ja marcada (o espaco ja voltou; o arquivo fica orfao e e relatado). */
+  /** Falhas ao apagar o ARQUIVO no armazenamento depois da linha ja marcada (o espaco ja voltou; depois de 3 tentativas o arquivo fica orfao: relatado aqui e achado/apagado por varrerOrfaos, orfaos.ts). */
   falhasArmazenamento: number;
   galerias: ItemGaleria[];
 }
@@ -98,7 +99,7 @@ export async function executarExpiracoes(banco: Banco, armazenamento: Armazename
   };
   const estudios = await banco.semEstudio((tx) => tx.consultar<{ estudio_id: string }>("select estudio_id from expiracao_estudios_pendentes($1::timestamptz, $2::int)", [iso, HORAS_ENVIO_ABANDONADO]));
   rel.estudiosComTrabalho = estudios.length;
-  const apagarArquivos = async (ids: string[]) => { for (const id of ids) { try { await armazenamento.excluir(id); } catch { rel.falhasArmazenamento++; } } };
+  const apagarArquivos = async (ids: string[]) => { for (const id of ids) { if (!(await excluirComTentativas(armazenamento, id))) rel.falhasArmazenamento++; } };
 
   for (const { estudio_id: estudioId } of estudios) {
     // ---- 1) arquivos vencidos (alta e previas) ----

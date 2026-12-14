@@ -70,6 +70,7 @@ ${miniaturas[f.id] ? html`<img src="${miniaturas[f.id]}" alt="Foto ${i + 1} de $
 <button type="button" class="btn btn-secondary btn-sm subst-botao" data-galeria="${g.id}" data-foto="${f.id}" hidden aria-label="Substituir a alta da foto ${i + 1} pela versão editada">Substituir a alta</button></div>
 <details><summary>Excluir foto</summary>
 <form method="post" action="/galerias/${g.id}/fotos/${f.id}/excluir"><p class="muted small">Apaga a prévia, a miniatura e a alta desta foto e devolve o espaço. Não dá para desfazer.</p>
+<div class="choice"><input type="checkbox" id="exc-${f.id}" name="confirmar" value="sim" required><label for="exc-${f.id}">Entendi: a foto ${i + 1} será apagada e não dá para recuperar</label></div>
 <button class="btn btn-danger btn-sm" type="submit" aria-label="Confirmar a exclusão da foto ${i + 1}">Excluir esta foto</button></form></details>
 </li>`)}</ul>`}
 <script src="/assets/entrega-painel.js" defer></script></section>`;

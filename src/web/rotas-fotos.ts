@@ -12,6 +12,7 @@
 // lidas do SOF, teto de bytes por variante; gravacao em arquivo temporario e criacao exclusiva (armazenamento).
 import type { Configuracao } from "../nucleo/config.ts";
 import { ErroArmazenamento } from "../nucleo/armazenamento.ts";
+import { excluirComTentativas } from "../nucleo/orfaos.ts";
 import { casar } from "./registro-rotas.ts";
 import {
   LADO_MAXIMO_MINIATURA, LADO_MAXIMO_PREVIA, MINIATURA_MAX_BYTES, PREVIA_MAX_BYTES, VARIANTES_ENVIO,
@@ -22,7 +23,7 @@ import { listarFotosTx } from "../nucleo/galerias.ts";
 import { MENSAGEM_JPEG, inspecionarJpeg, validadorFluxoJpeg } from "../nucleo/jpeg.ts";
 import { assinadorDaFotografa } from "./links-pagina.ts";
 import { ehJson, jsonErro, jsonResp } from "./respostas.ts";
-import { exigirSessao, textoSimples } from "./rotas-auth.ts";
+import { exigirSessao, lerFormulario, redirecionar, textoSimples } from "./rotas-auth.ts";
 import { origemConfere } from "./seguranca.ts";
 
 const LIMITE_CORPO_JSON = 8192;
@@ -118,10 +119,16 @@ export async function rotaFotos(request: Request, url: URL, config: Configuracao
       const ok = await cancelarSubstituicaoAlta(banco, s.estudioId, galeriaId, fotoId, arq?.armazenamento);
       return ok ? jsonResp(200, { ok: true }) : naoEncontrada();
     }
-    const r = await excluirFoto(banco, s.estudioId, s.usuarioId, galeriaId, fotoId, arq?.armazenamento);
+    // Confirmacao explicita (TSK-0072): formulario do painel = campo confirmar=sim (caixa marcada); JSON = {"confirmar": true}. Sem ela, nada e apagado.
+    const formulario = (request.headers.get("content-type") ?? "").toLowerCase().startsWith("application/x-www-form-urlencoded");
+    let confirmado = false;
+    if (formulario) { const f = await lerFormulario(request); confirmado = f?.get("confirmar") === "sim"; }
+    else { const corpo = await lerJson(request); confirmado = typeof corpo === "object" && corpo !== null && (corpo as { confirmar?: unknown }).confirmar === true; }
+    const r = await excluirFoto(banco, s.estudioId, s.usuarioId, galeriaId, fotoId, confirmado, arq?.armazenamento);
     if (r.tipo === "nao_encontrada") return naoEncontrada();
-    if (r.tipo === "ja_excluida") return jsonErro(409, "ja_excluida", "Esta foto já foi excluída.");
-    return jsonResp(200, { ok: true, bytes_liberados: r.bytesLiberados });
+    if (r.tipo === "ja_excluida") return formulario ? redirecionar(`/galerias/${galeriaId}/entrega?erro=foto-ja-excluida`) : jsonErro(409, "ja_excluida", "Esta foto já foi excluída.");
+    if (r.tipo === "sem_confirmacao") return formulario ? redirecionar(`/galerias/${galeriaId}/entrega?erro=foto-sem-confirmacao`) : jsonErro(400, "confirmacao_necessaria", "Confirme a exclusão da foto: ela não pode ser recuperada.");
+    return formulario ? redirecionar(`/galerias/${galeriaId}/entrega?ok=foto-excluida`) : jsonResp(200, { ok: true, bytes_liberados: r.bytesLiberados });
   }
 
   // ---- PUT /galerias/<g>/fotos/<f>/<variante> (ou alta-nova, a alta editada que substitui a atual) ----
@@ -178,14 +185,14 @@ export async function rotaFotos(request: Request, url: URL, config: Configuracao
     gravou = true;
     if (substituta) {
       const troca = await concluirSubstituicaoAlta(banco, s.estudioId, s.usuarioId, objeto.objeto_id, r.bytes, r.sha256);
-      if (!troca) { await arq.armazenamento.excluir(objeto.objeto_id).catch(() => false); return jsonErro(409, "substituicao_cancelada", "A substituição foi cancelada durante o envio."); }
-      await arq.armazenamento.excluir(troca.antigoId).catch(() => false); // a alta antiga ja nao vale no banco; o arquivo sai do disco
+      if (!troca) { await excluirComTentativas(arq.armazenamento, objeto.objeto_id); return jsonErro(409, "substituicao_cancelada", "A substituição foi cancelada durante o envio."); }
+      await excluirComTentativas(arq.armazenamento, troca.antigoId); // a alta antiga ja nao vale no banco; o arquivo sai do disco
       return jsonResp(200, { ok: true, bytes: r.bytes });
     }
     const registrado = await registrarGravacao(banco, s.estudioId, objeto.objeto_id, r.bytes, r.sha256);
     if (!registrado) {
       // falhar() ou a varredura de 2 h marcaram o objeto 'excluido' durante este PUT: o arquivo recem-gravado e orfao e e apagado
-      await arq.armazenamento.excluir(objeto.objeto_id).catch(() => false);
+      await excluirComTentativas(arq.armazenamento, objeto.objeto_id);
       return jsonErro(409, "ja_enviado", "Este arquivo já foi enviado.");
     }
     return jsonResp(200, { ok: true, bytes: r.bytes });

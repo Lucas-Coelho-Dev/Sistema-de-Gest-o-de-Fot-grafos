@@ -437,8 +437,10 @@ ${livres.length === 0 ? html`<section class="card"><p class="muted">Todos os ens
     const mostrar = async (m: MensagensEntrega, status = 200) => htmlResp(await montarEntrega(request, config, s, galeria, m), status);
     if (sufixo === "entrega") {
       if (post) return textoSimples(405, "Metodo nao permitido.");
-      const OK: Record<string, string> = { liberada: "Entrega liberada. A cliente já pode baixar as fotos marcadas.", prorrogada: "Prazo prorrogado.", marcada: "Marcação salva." };
-      return mostrar({ ok: OK[url.searchParams.get("ok") ?? ""] });
+      const OK: Record<string, string> = { liberada: "Entrega liberada. A cliente já pode baixar as fotos marcadas.", prorrogada: "Prazo prorrogado.", marcada: "Marcação salva.", "foto-excluida": "Foto excluída. O espaço foi devolvido." };
+      const ERRO: Record<string, string> = { "foto-sem-confirmacao": "A foto NÃO foi excluída: marque a confirmação antes.", "foto-ja-excluida": "Esta foto já tinha sido excluída." };
+      const pega = (t: Record<string, string>, k: string | null) => (k !== null && Object.hasOwn(t, k) ? t[k] : undefined); // chave da URL nunca alcanca o prototipo
+      return mostrar({ ok: pega(OK, url.searchParams.get("ok")), erro: pega(ERRO, url.searchParams.get("erro")) });
     }
     if (!post) return textoSimples(405, "Metodo nao permitido.");
     const f = await lerFormulario(request);

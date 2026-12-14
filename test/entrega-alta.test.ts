@@ -266,7 +266,7 @@ test("download: cada clique gera um link NOVO, vinculado a sessao, com attachmen
     const r = await app.pedir(link, { cookie });
     assert.equal(r.status, 200);
     assert.equal(r.headers.get("cache-control"), "no-store");
-    assert.match(r.headers.get("content-disposition") ?? "", /^attachment; filename="IMG_0001\.jpg"$/);
+    assert.match(r.headers.get("content-disposition") ?? "", /^attachment; filename="IMG_0001\.jpg"; filename\*=UTF-8''IMG_0001\.jpg$/);
     assert.equal(r.headers.get("content-type"), "image/jpeg");
     assert.equal(r.headers.get("x-content-type-options"), "nosniff");
     assert.equal(r.headers.get("accept-ranges"), "none");

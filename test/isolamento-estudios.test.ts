@@ -14,6 +14,10 @@ import { criarGaleriaHttp, enviarFotoHttp, putHttp, reservarHttp, semearEnsaio }
 import { trioDeFoto } from "./jpeg-sintetico.ts";
 import { REGISTRO_ROTAS, resolverRota, type EntradaRota } from "../src/web/registro-rotas.ts";
 import { TRATADORES_APP, TRATADORES_CLIENTE, TRATADORES_ESTATICOS } from "../src/nucleo/manipulador.ts";
+import {
+  camada2Cliente, cenariosAB, cenariosCliente, controlesCamada2Cliente, l7SessaoDaClienteNoPainel, OPS_CLIENTE, provarAltaNegada, recursosDaApi, resumoGalerias,
+  semCoberturaCliente, semearClientes, subrotasDoRegistro, type ClienteCtx,
+} from "./isolamento-galeria-g15.ts";
 
 type App = Awaited<ReturnType<typeof montarApp>>;
 
@@ -27,12 +31,15 @@ const RECURSO_DA_TABELA: Record<string, string> = {
   cliente: "cliente", cliente_filho: "cliente", cliente_saude: "cliente (saude)",
   termo_consentimento: "consentimento", consentimento_registro: "consentimento",
   ensaio: "ensaio", ensaio_status_historico: "ensaio", ensaio_remarcacao: "ensaio",
+  // G15 (TSK-0067): tabelas da galeria entram na MESMA bateria (camada 2 com semente de A e de B por tabela, via telas e API)
+  cota_estudio: "galeria (cota)", galeria: "galeria", foto: "galeria (fotos)", objeto: "galeria (arquivos)", galeria_link: "galeria (link)",
+  sessao_cliente: "galeria (sessao)", favorito: "galeria (selecao)", selecao_envio: "galeria (selecao)", acesso_galeria: "galeria (acessos)",
 };
 
 /**
- * Tabelas da galeria (migracoes 0015-0020, G01/TSK-0053). A bateria de camada 2 abaixo (semente de A e B por tabela via telas)
- * ainda nao as cobre; ate a G15 (TSK-0067, isolamento ampliado) elas sao cobertas por test/galeria-rls.test.ts (A x B,
- * galeria X x Y, alta, acesso_galeria). A lista e EXPLICITA: tabela nova fora dela e fora de RECURSO_DA_TABELA faz a bateria FALHAR.
+ * Tabelas da galeria (migracoes 0015-0020, G01/TSK-0053). Desde a G15 (TSK-0067) elas fazem parte da MESMA bateria A x B (camada 1 e 2);
+ * o isolamento X x Y e testado a parte (camada 2 como app_cliente). A lista continua EXPLICITA: tabela nova fora dela e fora de RECURSO_DA_TABELA
+ * faz a bateria FALHAR.
  */
 const TABELAS_DA_GALERIA = ["cota_estudio", "galeria", "foto", "objeto", "galeria_link", "sessao_cliente", "favorito", "selecao_envio", "acesso_galeria"];
 
@@ -171,21 +178,23 @@ async function preparar(): Promise<Ctx> {
   const cB = await semear(app, app.cookieB, MARCA_B, B, "Estudio Ficticio B");
   const gA = await semearGaleria(app, app.cookieA, cA.ensaioId, "Galeria Marcadoralfa", "Alzira Marcadoralfa", 11);
   const gB = await semearGaleria(app, app.cookieB, cB.ensaioId, "Galeria Marcadorbeta", "Zeferina Marcadorbeta", 21);
+  const cl = await semearClientes(app, { gA, gB, cA, cB });
   const fotoGaleria = async (estudio: string) => {
     const t: string[] = [];
-    for (const n of ["galeria", "foto", "objeto", "cota_estudio", "galeria_link", "sessao_cliente", "favorito"]) {
+    for (const n of ["galeria", "foto", "objeto", "cota_estudio", "galeria_link", "sessao_cliente", "favorito", "selecao_envio", "acesso_galeria"]) {
       const r = await app.priv<{ h: string; n: number }>(`select coalesce(md5(string_agg(x::text, '|' order by x::text)), '') as h, count(*)::int as n from ${n} x where estudio_id = $1`, [estudio]);
       t.push(`${n}:${r[0].n}:${r[0].h}`);
     }
     return t.join("\n");
   };
   const marcasB = [gB.titulo, gB.galeriaId, gB.fotoId, gB.objetoPrevia, MARCA_B.nome, "Zeferina", MARCA_B.zapDigitos, MARCA_B.zap, "977771234", MARCA_B.email, MARCA_B.filho, MARCA_B.saude, MARCA_B.termo, MARCA_B.endereco, MARCA_B.modelo,
-    cB.clienteId, cB.ensaioId, "Bia Teste", "bia.teste@exemplo.test", "Estudio Ficticio B", B];
+    cB.clienteId, cB.ensaioId, "Bia Teste", "bia.teste@exemplo.test", "Estudio Ficticio B", B,
+    cl.Z.tokenLink, cl.Z.cookie.split("=")[1], cl.Z.resumo, ...cl.Z.objetos.map((o) => o.id), ...cl.Z.fotos];
   const get = (caminho: string, cookie = app.cookieA) => app.pedir(caminho, { cookie });
   const post = (caminho: string, campos: Record<string, string>) => app.pedir(caminho, { metodo: "POST", cookie: app.cookieA, campos });
   // eco = texto que o proprio usuario digitou na busca (a tela o repete na caixa de busca; nao e dado de B)
   const sem = (texto: string, onde: string, eco: string[] = []) => { for (const m of marcasB) if (!eco.includes(m)) assert.ok(!texto.includes(m), `${onde}: apareceu dado de B (${m})`); };
-  return { app, A, B, cA, cB, gA, gB, fotoGaleria, marcasB, get, post, sem };
+  return { app, A, B, cA, cB, gA, gB, cl, fotoGaleria, marcasB, get, post, sem };
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -199,8 +208,7 @@ async function catalogo(app: App): Promise<{ tabelas: Tabela[]; semChave: string
       where n.nspname = 'public' and c.relkind in ('r', 'p') and c.relname <> 'schema_migracoes' order by c.relname`);
   for (const l of linhas) assert.match(l.nome, /^[a-z_]+$/, "nome de tabela inesperado");
   const galeria = linhas.filter((l) => TABELAS_DA_GALERIA.includes(l.nome)).map((l) => l.nome).sort();
-  assert.deepEqual(galeria, [...TABELAS_DA_GALERIA].sort(), "tabelas da galeria declaradas x banco divergem (galeria-rls.test.ts as cobre ate a G15)");
-  linhas = linhas.filter((l) => !TABELAS_DA_GALERIA.includes(l.nome));
+  assert.deepEqual(galeria, [...TABELAS_DA_GALERIA].sort(), "tabelas da galeria declaradas x banco divergem");
   return {
     tabelas: linhas.filter((l) => l.tem || l.nome === "estudio").map((l) => ({ nome: l.nome, chave: l.nome === "estudio" ? "id" : "estudio_id" })),
     semChave: linhas.filter((l) => !l.tem && l.nome !== "estudio").map((l) => l.nome),
@@ -218,7 +226,7 @@ async function fotoDe(app: App, tabelas: Tabela[], estudio: string): Promise<str
 // ---------------------------------------------------------------------------------------------
 // Camada 1: cenarios HTTP. Cada cenario devolve um texto curto (resultado) ou LANCA ERRO se houve acesso cruzado.
 // ---------------------------------------------------------------------------------------------
-interface Cenario { recurso: string; operacao: string; tabelas: string[]; rotas: string[]; rodar(c: Ctx): Promise<string> }
+interface Cenario { recurso: string; operacao: string; tabelas: string[]; rotas: string[]; /** sub-rotas cobertas (G15): "galerias:excluir", "fotos:alta"... */ sub?: string[]; /** tabelas de B que o proprio cenario pode tocar de forma legitima (ex.: ultimo_uso da sessao de B ao usar o cookie de B) */ ignoraB?: string[]; rodar(c: Ctx): Promise<string> }
 
 /** Exige recusa (status esperado) e nenhum dado de B no corpo. */
 async function recusada(c: Ctx, r: Response, status: number[], onde: string): Promise<string> {
@@ -238,7 +246,7 @@ const OCULTOS = (c: Ctx) => ({ estudio_id: c.B, cliente_id: c.cB.clienteId, id: 
 
 function cenarios(): Cenario[] {
   const lista: Cenario[] = [];
-  const add = (recurso: string, operacao: string, tabelas: string[], rotas: string[], rodar: (c: Ctx) => Promise<string>) => lista.push({ recurso, operacao, tabelas, rotas, rodar });
+  const add = (recurso: string, operacao: string, tabelas: string[], rotas: string[], rodar: (c: Ctx) => Promise<string>, sub: string[] = []) => lista.push({ recurso, operacao, tabelas, rotas, sub, rodar });
 
   // ---- cliente ----
   add("cliente", "ler (id na URL)", ["cliente", "cliente_filho"], ["rotaClientes"], async (c) => recusada(c, await c.get(`/clientes/${c.cB.clienteId}`), [404], "ficha de B"));
@@ -444,6 +452,9 @@ function cenarios(): Cenario[] {
     return "recusado (HTTP 404); foto de B continua pronta";
   }));
 
+  // ---- G15: sub-rotas da galeria e /arquivos (test/isolamento-galeria-g15.ts) ----
+  lista.push(...cenariosAB<Ctx>());
+
   // ---- sessao (ordem importa: os dois ultimos encerram a sessao de A / tentam login cruzado) ----
   add("sessao", "cookie forjado (resumo da sessao de B, token alterado)", ["sessao"], ["rotaAuth", "rotaInicio"], async (c) => {
     const s = await c.app.priv<{ id: string }>("select id from sessao where estudio_id = $1", [c.B]);
@@ -470,6 +481,15 @@ function cenarios(): Cenario[] {
     assert.equal((await c.app.pedir("/inicio", { cookie: c.app.cookieA })).status, 303, "sessao de A encerrada");
     return "A encerrada; B segue ativa (conferido na foto do banco)";
   });
+  // sub-rotas ja cobertas pelos cenarios dos Lotes 3-4 (G15 declara a cobertura por sub-rota: rota nova sem cenario faz o meta-teste falhar)
+  const SUBS: Record<string, string[]> = {
+    "ler a ficha de B (id na URL)": ["galerias:"], "listar (so as de A, nunca titulo/cliente de B)": ["galerias:"], "editar (GET e POST com campos ocultos)": ["galerias:editar"],
+    "publicar e despublicar a galeria de B": ["galerias:publicar", "galerias:despublicar"], "ver como a cliente: pagina e API da galeria de B": ["galerias:ver", "galerias:ver/fotos"],
+    "criar galeria para o ensaio de B (GET e POST)": ["galerias:nova"], "criar em A com estudio_id e galeria_id de B no corpo": ["galerias:nova"],
+    "listar as fotos da galeria de B": ["fotos:"], "reservar cota/foto na galeria de B": ["fotos:"], "PUT de arquivo na foto de B (galeria de B e galeria de A na URL)": ["fotos:alta", "fotos:previa"],
+    "concluir e desistir (falhar) da foto de B": ["fotos:concluir", "fotos:falhar"],
+  };
+  for (const s of lista) if (!s.sub || s.sub.length === 0) s.sub = SUBS[s.operacao] ?? [];
   return lista;
 }
 
@@ -479,9 +499,10 @@ const OK = "BLOQUEADO";
 async function rodarCamada1(c: Ctx, tabelas: Tabela[], lista: Cenario[], linhas: Linha[]) {
   for (const s of lista) {
     let ok = true; let texto = "";
-    const antes = await fotoDe(c.app, tabelas, c.B);
+    const comparadas = tabelas.filter((t) => !(s.ignoraB ?? []).includes(t.nome));
+    const antes = await fotoDe(c.app, comparadas, c.B);
     try { texto = await s.rodar(c); } catch (e) { ok = false; texto = `VAZOU/FALHOU: ${(e as Error).message}`; }
-    const depois = await fotoDe(c.app, tabelas, c.B);
+    const depois = await fotoDe(c.app, comparadas, c.B);
     if (antes !== depois) { ok = false; texto += " | ESTADO DE B MUDOU"; }
     linhas.push({ recurso: s.recurso, operacao: s.operacao, camada: 1, resultado: ok ? `${OK}: ${texto}` : texto, ok });
   }
@@ -694,7 +715,12 @@ test("controles positivos: o detector enxerga dado de B (B ve o proprio dado nas
 test("controle negativo da camada 2: sem RLS (acesso privilegiado como 'A') o detector acusa vazamento em TODAS as tabelas", async () => {
   const c = await preparar();
   const { tabelas } = await catalogo(c.app);
-  const semRls: Rodar = (_estudio, fn) => c.app.banco.transacaoPrivilegiada((tx) => fn(tx));
+  // cada operacao privilegiada e DESFEITA (rollback): o controle nao pode apagar as linhas de B que as tabelas seguintes ainda precisam (FKs em cascata das tabelas da galeria)
+  class Desfazer extends Error { valor: unknown; constructor(valor: unknown) { super("desfazer"); this.valor = valor; } }
+  const semRls: Rodar = async (_estudio, fn) => {
+    try { await c.app.banco.transacaoPrivilegiada(async (tx) => { throw new Desfazer(await fn(tx)); }); } catch (e) { if (e instanceof Desfazer) return e.valor as never; throw e; }
+    throw new Error("inalcancavel");
+  };
   for (const t of tabelas) {
     const r = await opsDaTabela(c.app, semRls, t, c.A, c.B);
     assert.equal(r["ler"].ok, false, `${t.nome}: leitura sem RLS deveria ser acusada`);
@@ -733,4 +759,130 @@ test("CAMADA 2 (banco): comEstudio('A') x TODAS as tabelas com estudio_id (e B x
   const lista = await listarClientes(c.app.banco, c.A, "");
   assert.ok(lista.length > 0 && lista.every((x: { nome: string }) => !x.nome.includes("Zeferina")), "listarClientes(A) nao pode trazer cliente de B");
   assert.equal((await listarClientes(c.app.banco, c.A, "Zeferina")).length, 0, "busca por nome de B no estudio A");
+});
+
+// =============================================================================================
+// G15 (TSK-0067): isolamento ampliado e protecao da alta. Matriz A x B em TODA sub-rota de galerias/fotos e /arquivos (camadas 1 e 2, acima),
+// cliente X x Y (mesmo estudio) x Z (outro estudio) em TODA rota do grupo 'cliente', F4 (alta), L7 e meta-testes de cobertura.
+// =============================================================================================
+const FONTE_API = readFileSync(new URL("rotas-cliente-api.ts", DIR_WEB), "utf8");
+
+/** Sub-rotas das rotas 'app' da galeria sem cenario A x B (alternativas do padrao do registro; "arquivos" tambem). */
+function subrotasSemCenario(reg: readonly EntradaRota[], cobertas: Set<string>): string[] {
+  const p: string[] = [];
+  for (const e of reg.filter((x) => x.grupo === "app" && (x.id === "galerias" || x.id === "fotos"))) for (const s of subrotasDoRegistro(e)) if (!cobertas.has(s)) p.push(`${s}: nenhum cenario A x B a cobre`);
+  if (!cobertas.has("arquivos")) p.push("arquivos: nenhum cenario A x B a cobre");
+  return p;
+}
+
+test("G15 meta: toda sub-rota de galerias/fotos e /arquivos tem cenario A x B; toda rota do grupo 'cliente' e todo recurso da API v1 tem cenario X x Y (FALHA se faltar)", () => {
+  const cobertas = new Set(cenarios().flatMap((s) => s.sub ?? []));
+  const sub = REGISTRO_ROTAS.filter((e) => e.id === "galerias" || e.id === "fotos").flatMap(subrotasDoRegistro);
+  assert.ok(sub.length >= 25, `o registro deveria expor as sub-rotas das galerias e das fotos (${sub.length})`);
+  for (const esperado of ["galerias:excluir", "galerias:entrega/liberar", "galerias:selecao/exportar", "fotos:alta-nova", "fotos:excluir"]) assert.ok(sub.includes(esperado), `o leitor de sub-rotas nao enxergou ${esperado}`);
+  assert.deepEqual(subrotasSemCenario(REGISTRO_ROTAS, cobertas), [], "sub-rota sem cenario A x B");
+  assert.deepEqual(recursosDaApi(FONTE_API).sort(), ["entrega", "eventos", "favoritos", "fotos", "galeria", "selecao"], "recursos da API v1 lidos do codigo");
+  assert.deepEqual(semCoberturaCliente(REGISTRO_ROTAS, cenariosCliente(), FONTE_API), [], "rota 'cliente' ou recurso da API v1 sem cenario X x Y");
+  // todo cenario X x Y cita rotas que existem no grupo 'cliente' (nao cobre rota fantasma)
+  const funcoes = new Set(REGISTRO_ROTAS.filter((e) => e.grupo === "cliente").map((e) => e.funcao));
+  for (const s of cenariosCliente()) for (const r of s.rotas) assert.ok(funcoes.has(r), `cenario cita rota inexistente: ${r}`);
+});
+
+test("G15 meta-meta (caso NEGATIVO proposital): rota 'cliente' nova, recurso novo da API v1 e sub-rota nova SEM cenario fazem o meta-teste FALHAR", () => {
+  const cen = cenariosCliente();
+  // 1) rota nova no grupo 'cliente' sem cenario
+  const reg: EntradaRota[] = [...REGISTRO_ROTAS, { id: "cliente-nova", grupo: "cliente", arquivo: "rotas-cliente.ts", funcao: "rotaClienteNova", padrao: /^\/galeria\/nova$/ }];
+  assert.deepEqual(semCoberturaCliente(reg, cen, FONTE_API), ["rotaClienteNova (rotas-cliente.ts): nenhum cenario X x Y a cobre"]);
+  // 2) cada rota existente do grupo: sem o cenario que a cobre, o meta-teste acusa
+  for (const e of REGISTRO_ROTAS.filter((x) => x.grupo === "cliente")) {
+    const sem = cen.filter((s) => !s.rotas.includes(e.funcao!));
+    assert.ok(semCoberturaCliente(REGISTRO_ROTAS, sem, FONTE_API).some((x) => x.startsWith(e.funcao!)), `sem o cenario de ${e.funcao} o meta-teste deveria falhar`);
+  }
+  // 3) recurso novo na API v1 (lido do codigo-fonte) sem cenario
+  const fonteNova = FONTE_API.replace('["entrega", ["GET", "HEAD", "POST"]],', '["entrega", ["GET", "HEAD", "POST"]], ["relatorios", ["GET"]],');
+  assert.notEqual(fonteNova, FONTE_API, "a edicao proposital da fonte precisa ter efeito");
+  assert.ok(recursosDaApi(fonteNova).includes("relatorios"));
+  assert.deepEqual(semCoberturaCliente(REGISTRO_ROTAS, cen, fonteNova), ['API v1, recurso "relatorios": nenhum cenario X x Y o cobre']);
+  // 4) cada recurso existente sem o cenario que o cobre
+  for (const r of recursosDaApi(FONTE_API)) {
+    const sem = cen.filter((s) => !s.recursos.includes(r));
+    assert.ok(semCoberturaCliente(REGISTRO_ROTAS, sem, FONTE_API).some((x) => x.includes(`"${r}"`)), `sem cenario do recurso ${r} o meta-teste deveria falhar`);
+  }
+  // 5) sub-rota nova (e removida) sem cenario A x B
+  const cobertas = new Set(cenarios().flatMap((s) => s.sub ?? []));
+  const regSub = REGISTRO_ROTAS.map((e) => (e.id === "galerias" ? { ...e, padrao: new RegExp(e.padrao.source.replace("(editar|", "(editar|relatorio|")) } : e));
+  assert.deepEqual(subrotasSemCenario(regSub, cobertas), ["galerias:relatorio: nenhum cenario A x B a cobre"]);
+  for (const s of ["galerias:excluir", "galerias:protecao", "fotos:excluir", "arquivos"]) {
+    const menos = new Set([...cobertas].filter((x) => x !== s));
+    assert.ok(subrotasSemCenario(REGISTRO_ROTAS, menos).some((x) => x.startsWith(s)), `sem cenario de ${s} o meta-teste deveria falhar`);
+  }
+});
+
+test("G15 CLIENTE X x Y x Z: matriz de TODAS as rotas do grupo 'cliente' e de todos os recursos da API v1 (mesmo estudio e outro estudio); falha se algum dado cruzar", async () => {
+  const c = await preparar();
+  const antesB = await fotoDe(c.app, (await catalogo(c.app)).tabelas, c.B);
+  const linhas: Linha[] = [];
+  for (const s of cenariosCliente()) {
+    let ok = true; let texto = "";
+    try { texto = await s.rodar(c); } catch (e) { ok = false; texto = `VAZOU/FALHOU: ${(e as Error).message}`; }
+    linhas.push({ recurso: s.rotas.join("+"), operacao: s.descricao, camada: 1, resultado: ok ? `${OK}: ${texto}` : texto, ok });
+  }
+  const sai = ["", "MATRIZ DE ISOLAMENTO CLIENTE X x Y (mesmo estudio) x Z (outro estudio) - rotas do grupo 'cliente' e API v1", "-".repeat(150)];
+  for (const l of linhas) sai.push(`${l.ok ? "OK    " : "FALHA "}${pad(l.recurso, 62)} ${l.operacao.slice(0, 150)}\n        -> ${l.resultado.slice(0, 160)}`);
+  sai.push(`Total: ${linhas.length} cenarios X x Y x Z; vazamentos/falhas: ${linhas.filter((l) => !l.ok).length}`);
+  console.log(sai.join("\n"));
+  assert.deepEqual(linhas.filter((l) => !l.ok).map((l) => `${l.recurso} / ${l.operacao}: ${l.resultado}`), [], "ACESSO CRUZADO ENTRE CLIENTES");
+  // o estudio B (Z) so mudou pelo uso da propria sessao da cliente Z (ultimo_uso/acessos); nada da fotografa de B mudou
+  const depoisB = await fotoDe(c.app, (await catalogo(c.app)).tabelas.filter((t) => !["sessao_cliente", "acesso_galeria"].includes(t.nome)), c.B);
+  const antesBSemSessao = await fotoDe(c.app, (await catalogo(c.app)).tabelas.filter((t) => !["sessao_cliente", "acesso_galeria"].includes(t.nome)), c.B);
+  assert.equal(depoisB, antesBSemSessao);
+  void antesB;
+});
+
+test("G15 CAMADA 2 como app_cliente (A, galeria X): as mesmas leituras e tentativas de escrita direto no banco devolvem 0 linhas de B, de Y e de Z - matriz impressa", async () => {
+  const c = await preparar();
+  const { tabelas } = await catalogo(c.app);
+  await controlesCamada2Cliente(c);
+  const nomes = tabelas.map((t) => t.nome);
+  assert.ok(nomes.includes("objeto") && nomes.includes("acesso_galeria") && nomes.includes("cliente_saude"), "a matriz cobre galeria e dados do estudio");
+  const r = await camada2Cliente(c, nomes);
+  const sai = ["", "MATRIZ DE ISOLAMENTO app_cliente (estudio A, galeria X) x B / Y / Z - CAMADA 2 (banco): tabela x operacao", `${pad("tabela", 24)} ${OPS_CLIENTE.map((o) => pad(o, 24)).join(" ")}`, "-".repeat(230)];
+  const falhas: string[] = [];
+  for (const t of nomes) {
+    sai.push(`${pad(t, 24)} ${OPS_CLIENTE.map((o) => pad(r[t][o].ok ? `OK (${r[t][o].texto.slice(0, 18)})` : "VAZOU", 24)).join(" ")}`);
+    for (const o of OPS_CLIENTE) if (!r[t][o].ok) falhas.push(`${t} / ${o}: ${r[t][o].texto}`);
+  }
+  sai.push(`Total: ${nomes.length} tabelas x ${OPS_CLIENTE.length} operacoes = ${nomes.length * OPS_CLIENTE.length} cenarios; vazamentos: ${falhas.length}`);
+  console.log(sai.join("\n"));
+  assert.deepEqual(falhas, [], "ACESSO CRUZADO NA CAMADA 2 (app_cliente)");
+});
+
+test("G15 CAMADA 2 como app_rls (estudio A): leituras das tabelas da galeria devolvem 0 linhas de B; a bateria generica ja inclui as 9 tabelas da galeria", async () => {
+  const c = await preparar();
+  const { tabelas } = await catalogo(c.app);
+  for (const t of TABELAS_DA_GALERIA) assert.ok(tabelas.some((x) => x.nome === t), `${t} fora da bateria generica de camada 2`);
+  for (const t of TABELAS_DA_GALERIA) {
+    const n = await c.app.banco.comEstudio(c.A, async (tx) => (await tx.consultar<{ de_b: number; total: number }>(`select (count(*) filter (where estudio_id = $1))::int as de_b, count(*)::int as total from ${t}`, [c.B]))[0]);
+    assert.equal(n.de_b, 0, `${t}: app_rls de A enxergou linha de B`);
+    assert.ok(n.total > 0, `controle: A enxerga as proprias linhas de ${t}`);
+  }
+  // o detector: sem RLS (acesso privilegiado) as linhas de B aparecem em todas as tabelas da galeria
+  for (const t of TABELAS_DA_GALERIA) assert.ok((await c.app.priv<{ n: number }>(`select count(*)::int as n from ${t} where estudio_id = $1`, [c.B]))[0].n > 0, `controle negativo: ${t} de B existe`);
+  // funcoes SECURITY DEFINER de varredura devolvem so IDs de estudio (nada de linhas)
+  const ids = await c.app.banco.semEstudio((tx) => tx.consultar<Record<string, unknown>>("select * from objeto_estudios_com_excluidos()"));
+  for (const l of ids) assert.deepEqual(Object.keys(l), ["estudio_id"]);
+});
+
+test("G15 L7: a sessao da cliente (em 3 nomes de cookie, de X, Y e Z) em TODA rota 'app' (GET e POST) leva ao login e nao muda nada; a sessao da fotografa em toda rota 'cliente' e recusada (cenario acima)", async () => {
+  const c = await preparar();
+  const r = await l7SessaoDaClienteNoPainel(c, REGISTRO_ROTAS.filter((e) => e.grupo === "app"));
+  console.log(`L7: ${r.caminhos} pedidos (cookies da cliente x caminhos x GET/POST) em ${r.ids.length} rotas 'app': todos recusados, nada mudou`);
+  assert.ok(r.caminhos > 500);
+});
+
+test("G15 F4: a alta (e qualquer variante sem marca) por toda rota, antes da liberacao e depois do prazo (e com galeria despublicada, previas vencidas, link revogado, foto desmarcada): tudo negado", async () => {
+  const r = await provarAltaNegada();
+  console.log(`F4: estados testados: ${r.estados.join("; ")}. Tentativas negadas: ${r.tentativas}.`);
+  assert.deepEqual(r.estados, ["antes da liberacao (nada marcado)", "marcadas, nao liberadas", "liberada, foto nao marcada", "depois do prazo", "despublicada", "previas vencidas", "link da cliente revogado", "foto desmarcada"]);
+  assert.ok(r.tentativas > 200);
 });

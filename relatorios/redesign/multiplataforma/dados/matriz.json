@@ -38,8 +38,37 @@
   "medidas": 210,
   "semRolagem": 210,
   "comparacoes": 210,
-  "diferencas": 0,
-  "detalhes": [],
+  "diferencas": 28,
+  "detalhes": [
+    "android-360/inicio: links a mais '/ensaios/5d46db6b-e6f1-4a26-bb24-6e4a9e413041'; links a mais '/ensaios/62d413ea-7aa7-4e33-a169-9cc67764dcd6'; links a mais '/ensaios/82591799-9355-4c22-a297-4b5c5d420f66'; links a mais '/ensaios/b44caa67-fef4-45e8-a8cd-3bd1a8e316f7'",
+    "android-360/agenda-dia: links sem '/agenda?visao=dia&data=2026-12-12'; links sem '/agenda?visao=mes&data=2026-12-13'; links sem '/agenda?visao=semana&data=2026-12-13'; links a mais '/agenda?visao=dia&data=2026-12-15'; links a mais '/agenda?visao=mes&data=2026-12-14'; links a mais '/agenda?visao=semana&data=2026-12-14'; links a mais '/ensaios/640236c4-70d4-4dd4-8fa9-5fa583a5eba8'; links a mais '/ensaios/9facff18-d884-4647-8262-8a7a94abb209'; links a mais '/ensaios/b528fad0-3b5f-49c2-9f7b-aa9183069c7d'; links a mais '/ensaios/f9fe110a-e967-4b89-b16b-1d2df8894fd9'",
+    "android-360/agenda-semana: links sem '/agenda?visao=dia&data=2026-12-07'; links sem '/agenda?visao=dia&data=2026-12-08'; links sem '/agenda?visao=dia&data=2026-12-09'; links sem '/agenda?visao=dia&data=2026-12-10'; links sem '/agenda?visao=dia&data=2026-12-11'; links sem '/agenda?visao=dia&data=2026-12-12'; links sem '/agenda?visao=dia&data=2026-12-13'; links sem '/agenda?visao=mes&data=2026-12-13'; links sem '/agenda?visao=semana&data=2026-11-30'; links sem '/agenda?visao=semana&data=2026-12-13'; links sem '/ensaios/0af302c2-ff65-4f67-8ab4-75185a9882e9'; links sem '/ensaios/17f2e529-d8a3-4ea9-b3e2-d17282b53af5'; links sem '/ensaios/28c71312-403e-42d1-b032-6573cb967728'; links sem '/ensaios/2a2139c5-8c99-48ce-9f9b-d86f28e2871d'; links sem '/ensaios/46d31ecf-0a79-40ba-a258-985c8efd1640'; links sem '/ensaios/47ff6324-bc13-4470-98af-94f0bb4b86d4'; links sem '/ensaios/4b65794d-a4f1-4a66-af21-d0a51977864d'; links sem '/ensaios/54421343-3b48-48e7-9840-6b2d38d7d9c4'; links sem '/ensaios/555471ec-68ad-4cc5-8b7a-8b39deee7842'; links sem '/ensaios/5f3b40a0-aae5-4a26-a0f6-1db5bd73e43d'; links sem '/ensaios/62214245-ca0a-42a8-86ec-6851018a0799'; links sem '/ensaios/641f9f40-4e83-4792-8961-61dc1c9bff14'; links sem '/ensaios/8955b58a-07df-48bf-bee7-7a31394cc1de'; links sem '/ensaios/8e34d7da-c212-4278-a76f-b22e84724d64'; links sem '/ensaios/9c99377e-16cc-4c55-a4a2-4cded178f700'; links sem '/ensaios/a4501f22-1f09-4e26-bae2-9487c7bcd46c'; links sem '/ensaios/af62cba3-5867-49a0-a927-d24767fadae4'; links sem '/ensaios/b39c2119-116f-40dc-b68f-565c712497bb'; links sem '/ensaios/bca851cb-0657-4845-8c2f-45735a91181f'; links sem '/ensaios/c9f01a6f-db59-45af-8062-cb981c6cc5e9'; links sem '/ensaios/e128ca37-7fb2-413d-a65f-403ef9eddd2f'; links sem '/ensaios/e80b0bca-c0f9-4ada-807c-f5a4a0838e30'; links sem '/ensaios/ea495ae2-931c-40d1-b6cd-dd3dfd96ff2d'; links sem '/ensaios/fdb0c3a8-1dcb-48cf-aecf-bd9f1b07f449'; links a mais '/agenda?visao=dia&data=2026-12-14'; links a mais '/agenda?visao=dia&data=2026-12-15'; links a mais '/agenda?visao=dia&data=2026-12-16'; links a mais '/agenda?visao=dia&data=2026-12-17'; links a mais '/agenda?visao=dia&data=2026-12-18'; links a mais '/agenda?visao=dia&data=2026-12-19'; links a mais '/agenda?visao=dia&data=2026-12-20'; links a mais '/agenda?visao=mes&data=2026-12-14'; links a mais '/agenda?visao=semana&data=2026-12-07'; links a mais '/agenda?visao=semana&data=2026-12-21'; links a mais '/ensaios/01a0533a-360d-4c9d-bb4a-277e953ceddb'; links a mais '/ensaios/16310c27-9b21-405b-9d86-525a3aeab00c'; links a mais '/ensaios/2764ce8f-8c74-4a55-bb46-123690d4a186'; links a mais '/ensaios/3311af93-3e44-4fd8-884c-397a3f33b8bf'; links a mais '/ensaios/3a2b7d85-e44e-4fc3-a2d7-0f1e3e50ae0b'; links a mais '/ensaios/4849abbc-550a-484c-b996-d8bd04779e27'; links a mais '/ensaios/491f828e-c969-43de-aa4f-0554129f97e6'; links a mais '/ensaios/4b66af57-ee4f-4f1a-b949-de5ff5069ce8'; links a mais '/ensaios/640236c4-70d4-4dd4-8fa9-5fa583a5eba8'; links a mais '/ensaios/6547e756-31b1-4e7d-b2ee-52abb14b9d5c'; links a mais '/ensaios/77d0d59e-445c-45f4-bf72-01330bb3947d'; links a mais '/ensaios/7ab9b6bd-7524-4731-8c36-9ebbe3431cf5'; links a mais '/ensaios/91a53b56-c1e5-4805-b95d-4bac86ff9a66'; links a mais '/ensaios/951ed9aa-de99-45dc-ac35-20b42b723d25'; links a mais '/ensaios/9facff18-d884-4647-8262-8a7a94abb209'; links a mais '/ensaios/ae7cdf7e-e4bc-4765-b5c7-c647b5cf0df8'; links a mais '/ensaios/afa1b6b8-53fe-4692-9207-1a450de03f54'; links a mais '/ensaios/b528fad0-3b5f-49c2-9f7b-aa9183069c7d'; links a mais '/ensaios/ea31ec99-899a-4538-9820-0677fb07f3e6'; links a mais '/ensaios/f3e2cb99-9563-41df-aea7-4a9dbb91f207'; links a mais '/ensaios/f6979aaa-f39b-4b41-8934-82fc044a2941'; links a mais '/ensaios/f802db12-de5b-4da7-89bd-dc4f26c1d86f'; links a mais '/ensaios/f9fe110a-e967-4b89-b16b-1d2df8894fd9'; links a mais '/ensaios/fbc5f323-4f12-4dd9-a210-e49e2c1f14b8'",
+    "android-360/agenda-mes: links sem '/agenda?visao=mes&data=2026-12-13'; links sem '/agenda?visao=semana&data=2026-12-13'; links a mais '/agenda?visao=mes&data=2026-12-14'; links a mais '/agenda?visao=semana&data=2026-12-14'",
+    "ipad-820/inicio: links a mais '/ensaios/5d46db6b-e6f1-4a26-bb24-6e4a9e413041'; links a mais '/ensaios/62d413ea-7aa7-4e33-a169-9cc67764dcd6'; links a mais '/ensaios/82591799-9355-4c22-a297-4b5c5d420f66'; links a mais '/ensaios/b44caa67-fef4-45e8-a8cd-3bd1a8e316f7'",
+    "ipad-820/agenda-dia: links sem '/agenda?visao=dia&data=2026-12-12'; links sem '/agenda?visao=mes&data=2026-12-13'; links sem '/agenda?visao=semana&data=2026-12-13'; links a mais '/agenda?visao=dia&data=2026-12-15'; links a mais '/agenda?visao=mes&data=2026-12-14'; links a mais '/agenda?visao=semana&data=2026-12-14'; links a mais '/ensaios/640236c4-70d4-4dd4-8fa9-5fa583a5eba8'; links a mais '/ensaios/9facff18-d884-4647-8262-8a7a94abb209'; links a mais '/ensaios/b528fad0-3b5f-49c2-9f7b-aa9183069c7d'; links a mais '/ensaios/f9fe110a-e967-4b89-b16b-1d2df8894fd9'",
+    "ipad-820/agenda-semana: links sem '/agenda?visao=dia&data=2026-12-07'; links sem '/agenda?visao=dia&data=2026-12-08'; links sem '/agenda?visao=dia&data=2026-12-09'; links sem '/agenda?visao=dia&data=2026-12-10'; links sem '/agenda?visao=dia&data=2026-12-11'; links sem '/agenda?visao=dia&data=2026-12-12'; links sem '/agenda?visao=dia&data=2026-12-13'; links sem '/agenda?visao=mes&data=2026-12-13'; links sem '/agenda?visao=semana&data=2026-11-30'; links sem '/agenda?visao=semana&data=2026-12-13'; links sem '/ensaios/0af302c2-ff65-4f67-8ab4-75185a9882e9'; links sem '/ensaios/17f2e529-d8a3-4ea9-b3e2-d17282b53af5'; links sem '/ensaios/28c71312-403e-42d1-b032-6573cb967728'; links sem '/ensaios/2a2139c5-8c99-48ce-9f9b-d86f28e2871d'; links sem '/ensaios/46d31ecf-0a79-40ba-a258-985c8efd1640'; links sem '/ensaios/47ff6324-bc13-4470-98af-94f0bb4b86d4'; links sem '/ensaios/4b65794d-a4f1-4a66-af21-d0a51977864d'; links sem '/ensaios/54421343-3b48-48e7-9840-6b2d38d7d9c4'; links sem '/ensaios/555471ec-68ad-4cc5-8b7a-8b39deee7842'; links sem '/ensaios/5f3b40a0-aae5-4a26-a0f6-1db5bd73e43d'; links sem '/ensaios/62214245-ca0a-42a8-86ec-6851018a0799'; links sem '/ensaios/641f9f40-4e83-4792-8961-61dc1c9bff14'; links sem '/ensaios/8955b58a-07df-48bf-bee7-7a31394cc1de'; links sem '/ensaios/8e34d7da-c212-4278-a76f-b22e84724d64'; links sem '/ensaios/9c99377e-16cc-4c55-a4a2-4cded178f700'; links sem '/ensaios/a4501f22-1f09-4e26-bae2-9487c7bcd46c'; links sem '/ensaios/af62cba3-5867-49a0-a927-d24767fadae4'; links sem '/ensaios/b39c2119-116f-40dc-b68f-565c712497bb'; links sem '/ensaios/bca851cb-0657-4845-8c2f-45735a91181f'; links sem '/ensaios/c9f01a6f-db59-45af-8062-cb981c6cc5e9'; links sem '/ensaios/e128ca37-7fb2-413d-a65f-403ef9eddd2f'; links sem '/ensaios/e80b0bca-c0f9-4ada-807c-f5a4a0838e30'; links sem '/ensaios/ea495ae2-931c-40d1-b6cd-dd3dfd96ff2d'; links sem '/ensaios/fdb0c3a8-1dcb-48cf-aecf-bd9f1b07f449'; links a mais '/agenda?visao=dia&data=2026-12-14'; links a mais '/agenda?visao=dia&data=2026-12-15'; links a mais '/agenda?visao=dia&data=2026-12-16'; links a mais '/agenda?visao=dia&data=2026-12-17'; links a mais '/agenda?visao=dia&data=2026-12-18'; links a mais '/agenda?visao=dia&data=2026-12-19'; links a mais '/agenda?visao=dia&data=2026-12-20'; links a mais '/agenda?visao=mes&data=2026-12-14'; links a mais '/agenda?visao=semana&data=2026-12-07'; links a mais '/agenda?visao=semana&data=2026-12-21'; links a mais '/ensaios/01a0533a-360d-4c9d-bb4a-277e953ceddb'; links a mais '/ensaios/16310c27-9b21-405b-9d86-525a3aeab00c'; links a mais '/ensaios/2764ce8f-8c74-4a55-bb46-123690d4a186'; links a mais '/ensaios/3311af93-3e44-4fd8-884c-397a3f33b8bf'; links a mais '/ensaios/3a2b7d85-e44e-4fc3-a2d7-0f1e3e50ae0b'; links a mais '/ensaios/4849abbc-550a-484c-b996-d8bd04779e27'; links a mais '/ensaios/491f828e-c969-43de-aa4f-0554129f97e6'; links a mais '/ensaios/4b66af57-ee4f-4f1a-b949-de5ff5069ce8'; links a mais '/ensaios/640236c4-70d4-4dd4-8fa9-5fa583a5eba8'; links a mais '/ensaios/6547e756-31b1-4e7d-b2ee-52abb14b9d5c'; links a mais '/ensaios/77d0d59e-445c-45f4-bf72-01330bb3947d'; links a mais '/ensaios/7ab9b6bd-7524-4731-8c36-9ebbe3431cf5'; links a mais '/ensaios/91a53b56-c1e5-4805-b95d-4bac86ff9a66'; links a mais '/ensaios/951ed9aa-de99-45dc-ac35-20b42b723d25'; links a mais '/ensaios/9facff18-d884-4647-8262-8a7a94abb209'; links a mais '/ensaios/ae7cdf7e-e4bc-4765-b5c7-c647b5cf0df8'; links a mais '/ensaios/afa1b6b8-53fe-4692-9207-1a450de03f54'; links a mais '/ensaios/b528fad0-3b5f-49c2-9f7b-aa9183069c7d'; links a mais '/ensaios/ea31ec99-899a-4538-9820-0677fb07f3e6'; links a mais '/ensaios/f3e2cb99-9563-41df-aea7-4a9dbb91f207'; links a mais '/ensaios/f6979aaa-f39b-4b41-8934-82fc044a2941'; links a mais '/ensaios/f802db12-de5b-4da7-89bd-dc4f26c1d86f'; links a mais '/ensaios/f9fe110a-e967-4b89-b16b-1d2df8894fd9'; links a mais '/ensaios/fbc5f323-4f12-4dd9-a210-e49e2c1f14b8'",
+    "ipad-820/agenda-mes: links sem '/agenda?visao=mes&data=2026-12-13'; links sem '/agenda?visao=semana&data=2026-12-13'; links a mais '/agenda?visao=mes&data=2026-12-14'; links a mais '/agenda?visao=semana&data=2026-12-14'",
+    "ipad-mini-768/inicio: links a mais '/ensaios/5d46db6b-e6f1-4a26-bb24-6e4a9e413041'; links a mais '/ensaios/62d413ea-7aa7-4e33-a169-9cc67764dcd6'; links a mais '/ensaios/82591799-9355-4c22-a297-4b5c5d420f66'; links a mais '/ensaios/b44caa67-fef4-45e8-a8cd-3bd1a8e316f7'",
+    "ipad-mini-768/agenda-dia: links sem '/agenda?visao=dia&data=2026-12-12'; links sem '/agenda?visao=mes&data=2026-12-13'; links sem '/agenda?visao=semana&data=2026-12-13'; links a mais '/agenda?visao=dia&data=2026-12-15'; links a mais '/agenda?visao=mes&data=2026-12-14'; links a mais '/agenda?visao=semana&data=2026-12-14'; links a mais '/ensaios/640236c4-70d4-4dd4-8fa9-5fa583a5eba8'; links a mais '/ensaios/9facff18-d884-4647-8262-8a7a94abb209'; links a mais '/ensaios/b528fad0-3b5f-49c2-9f7b-aa9183069c7d'; links a mais '/ensaios/f9fe110a-e967-4b89-b16b-1d2df8894fd9'",
+    "ipad-mini-768/agenda-semana: links sem '/agenda?visao=dia&data=2026-12-07'; links sem '/agenda?visao=dia&data=2026-12-08'; links sem '/agenda?visao=dia&data=2026-12-09'; links sem '/agenda?visao=dia&data=2026-12-10'; links sem '/agenda?visao=dia&data=2026-12-11'; links sem '/agenda?visao=dia&data=2026-12-12'; links sem '/agenda?visao=dia&data=2026-12-13'; links sem '/agenda?visao=mes&data=2026-12-13'; links sem '/agenda?visao=semana&data=2026-11-30'; links sem '/agenda?visao=semana&data=2026-12-13'; links sem '/ensaios/0af302c2-ff65-4f67-8ab4-75185a9882e9'; links sem '/ensaios/17f2e529-d8a3-4ea9-b3e2-d17282b53af5'; links sem '/ensaios/28c71312-403e-42d1-b032-6573cb967728'; links sem '/ensaios/2a2139c5-8c99-48ce-9f9b-d86f28e2871d'; links sem '/ensaios/46d31ecf-0a79-40ba-a258-985c8efd1640'; links sem '/ensaios/47ff6324-bc13-4470-98af-94f0bb4b86d4'; links sem '/ensaios/4b65794d-a4f1-4a66-af21-d0a51977864d'; links sem '/ensaios/54421343-3b48-48e7-9840-6b2d38d7d9c4'; links sem '/ensaios/555471ec-68ad-4cc5-8b7a-8b39deee7842'; links sem '/ensaios/5f3b40a0-aae5-4a26-a0f6-1db5bd73e43d'; links sem '/ensaios/62214245-ca0a-42a8-86ec-6851018a0799'; links sem '/ensaios/641f9f40-4e83-4792-8961-61dc1c9bff14'; links sem '/ensaios/8955b58a-07df-48bf-bee7-7a31394cc1de'; links sem '/ensaios/8e34d7da-c212-4278-a76f-b22e84724d64'; links sem '/ensaios/9c99377e-16cc-4c55-a4a2-4cded178f700'; links sem '/ensaios/a4501f22-1f09-4e26-bae2-9487c7bcd46c'; links sem '/ensaios/af62cba3-5867-49a0-a927-d24767fadae4'; links sem '/ensaios/b39c2119-116f-40dc-b68f-565c712497bb'; links sem '/ensaios/bca851cb-0657-4845-8c2f-45735a91181f'; links sem '/ensaios/c9f01a6f-db59-45af-8062-cb981c6cc5e9'; links sem '/ensaios/e128ca37-7fb2-413d-a65f-403ef9eddd2f'; links sem '/ensaios/e80b0bca-c0f9-4ada-807c-f5a4a0838e30'; links sem '/ensaios/ea495ae2-931c-40d1-b6cd-dd3dfd96ff2d'; links sem '/ensaios/fdb0c3a8-1dcb-48cf-aecf-bd9f1b07f449'; links a mais '/agenda?visao=dia&data=2026-12-14'; links a mais '/agenda?visao=dia&data=2026-12-15'; links a mais '/agenda?visao=dia&data=2026-12-16'; links a mais '/agenda?visao=dia&data=2026-12-17'; links a mais '/agenda?visao=dia&data=2026-12-18'; links a mais '/agenda?visao=dia&data=2026-12-19'; links a mais '/agenda?visao=dia&data=2026-12-20'; links a mais '/agenda?visao=mes&data=2026-12-14'; links a mais '/agenda?visao=semana&data=2026-12-07'; links a mais '/agenda?visao=semana&data=2026-12-21'; links a mais '/ensaios/01a0533a-360d-4c9d-bb4a-277e953ceddb'; links a mais '/ensaios/16310c27-9b21-405b-9d86-525a3aeab00c'; links a mais '/ensaios/2764ce8f-8c74-4a55-bb46-123690d4a186'; links a mais '/ensaios/3311af93-3e44-4fd8-884c-397a3f33b8bf'; links a mais '/ensaios/3a2b7d85-e44e-4fc3-a2d7-0f1e3e50ae0b'; links a mais '/ensaios/4849abbc-550a-484c-b996-d8bd04779e27'; links a mais '/ensaios/491f828e-c969-43de-aa4f-0554129f97e6'; links a mais '/ensaios/4b66af57-ee4f-4f1a-b949-de5ff5069ce8'; links a mais '/ensaios/640236c4-70d4-4dd4-8fa9-5fa583a5eba8'; links a mais '/ensaios/6547e756-31b1-4e7d-b2ee-52abb14b9d5c'; links a mais '/ensaios/77d0d59e-445c-45f4-bf72-01330bb3947d'; links a mais '/ensaios/7ab9b6bd-7524-4731-8c36-9ebbe3431cf5'; links a mais '/ensaios/91a53b56-c1e5-4805-b95d-4bac86ff9a66'; links a mais '/ensaios/951ed9aa-de99-45dc-ac35-20b42b723d25'; links a mais '/ensaios/9facff18-d884-4647-8262-8a7a94abb209'; links a mais '/ensaios/ae7cdf7e-e4bc-4765-b5c7-c647b5cf0df8'; links a mais '/ensaios/afa1b6b8-53fe-4692-9207-1a450de03f54'; links a mais '/ensaios/b528fad0-3b5f-49c2-9f7b-aa9183069c7d'; links a mais '/ensaios/ea31ec99-899a-4538-9820-0677fb07f3e6'; links a mais '/ensaios/f3e2cb99-9563-41df-aea7-4a9dbb91f207'; links a mais '/ensaios/f6979aaa-f39b-4b41-8934-82fc044a2941'; links a mais '/ensaios/f802db12-de5b-4da7-89bd-dc4f26c1d86f'; links a mais '/ensaios/f9fe110a-e967-4b89-b16b-1d2df8894fd9'; links a mais '/ensaios/fbc5f323-4f12-4dd9-a210-e49e2c1f14b8'",
+    "ipad-mini-768/agenda-mes: links sem '/agenda?visao=mes&data=2026-12-13'; links sem '/agenda?visao=semana&data=2026-12-13'; links a mais '/agenda?visao=mes&data=2026-12-14'; links a mais '/agenda?visao=semana&data=2026-12-14'",
+    "iphone-13-390/inicio: links a mais '/ensaios/5d46db6b-e6f1-4a26-bb24-6e4a9e413041'; links a mais '/ensaios/62d413ea-7aa7-4e33-a169-9cc67764dcd6'; links a mais '/ensaios/82591799-9355-4c22-a297-4b5c5d420f66'; links a mais '/ensaios/b44caa67-fef4-45e8-a8cd-3bd1a8e316f7'",
+    "iphone-13-390/agenda-dia: links sem '/agenda?visao=dia&data=2026-12-12'; links sem '/agenda?visao=mes&data=2026-12-13'; links sem '/agenda?visao=semana&data=2026-12-13'; links a mais '/agenda?visao=dia&data=2026-12-15'; links a mais '/agenda?visao=mes&data=2026-12-14'; links a mais '/agenda?visao=semana&data=2026-12-14'; links a mais '/ensaios/640236c4-70d4-4dd4-8fa9-5fa583a5eba8'; links a mais '/ensaios/9facff18-d884-4647-8262-8a7a94abb209'; links a mais '/ensaios/b528fad0-3b5f-49c2-9f7b-aa9183069c7d'; links a mais '/ensaios/f9fe110a-e967-4b89-b16b-1d2df8894fd9'",
+    "iphone-13-390/agenda-semana: links sem '/agenda?visao=dia&data=2026-12-07'; links sem '/agenda?visao=dia&data=2026-12-08'; links sem '/agenda?visao=dia&data=2026-12-09'; links sem '/agenda?visao=dia&data=2026-12-10'; links sem '/agenda?visao=dia&data=2026-12-11'; links sem '/agenda?visao=dia&data=2026-12-12'; links sem '/agenda?visao=dia&data=2026-12-13'; links sem '/agenda?visao=mes&data=2026-12-13'; links sem '/agenda?visao=semana&data=2026-11-30'; links sem '/agenda?visao=semana&data=2026-12-13'; links sem '/ensaios/0af302c2-ff65-4f67-8ab4-75185a9882e9'; links sem '/ensaios/17f2e529-d8a3-4ea9-b3e2-d17282b53af5'; links sem '/ensaios/28c71312-403e-42d1-b032-6573cb967728'; links sem '/ensaios/2a2139c5-8c99-48ce-9f9b-d86f28e2871d'; links sem '/ensaios/46d31ecf-0a79-40ba-a258-985c8efd1640'; links sem '/ensaios/47ff6324-bc13-4470-98af-94f0bb4b86d4'; links sem '/ensaios/4b65794d-a4f1-4a66-af21-d0a51977864d'; links sem '/ensaios/54421343-3b48-48e7-9840-6b2d38d7d9c4'; links sem '/ensaios/555471ec-68ad-4cc5-8b7a-8b39deee7842'; links sem '/ensaios/5f3b40a0-aae5-4a26-a0f6-1db5bd73e43d'; links sem '/ensaios/62214245-ca0a-42a8-86ec-6851018a0799'; links sem '/ensaios/641f9f40-4e83-4792-8961-61dc1c9bff14'; links sem '/ensaios/8955b58a-07df-48bf-bee7-7a31394cc1de'; links sem '/ensaios/8e34d7da-c212-4278-a76f-b22e84724d64'; links sem '/ensaios/9c99377e-16cc-4c55-a4a2-4cded178f700'; links sem '/ensaios/a4501f22-1f09-4e26-bae2-9487c7bcd46c'; links sem '/ensaios/af62cba3-5867-49a0-a927-d24767fadae4'; links sem '/ensaios/b39c2119-116f-40dc-b68f-565c712497bb'; links sem '/ensaios/bca851cb-0657-4845-8c2f-45735a91181f'; links sem '/ensaios/c9f01a6f-db59-45af-8062-cb981c6cc5e9'; links sem '/ensaios/e128ca37-7fb2-413d-a65f-403ef9eddd2f'; links sem '/ensaios/e80b0bca-c0f9-4ada-807c-f5a4a0838e30'; links sem '/ensaios/ea495ae2-931c-40d1-b6cd-dd3dfd96ff2d'; links sem '/ensaios/fdb0c3a8-1dcb-48cf-aecf-bd9f1b07f449'; links a mais '/agenda?visao=dia&data=2026-12-14'; links a mais '/agenda?visao=dia&data=2026-12-15'; links a mais '/agenda?visao=dia&data=2026-12-16'; links a mais '/agenda?visao=dia&data=2026-12-17'; links a mais '/agenda?visao=dia&data=2026-12-18'; links a mais '/agenda?visao=dia&data=2026-12-19'; links a mais '/agenda?visao=dia&data=2026-12-20'; links a mais '/agenda?visao=mes&data=2026-12-14'; links a mais '/agenda?visao=semana&data=2026-12-07'; links a mais '/agenda?visao=semana&data=2026-12-21'; links a mais '/ensaios/01a0533a-360d-4c9d-bb4a-277e953ceddb'; links a mais '/ensaios/16310c27-9b21-405b-9d86-525a3aeab00c'; links a mais '/ensaios/2764ce8f-8c74-4a55-bb46-123690d4a186'; links a mais '/ensaios/3311af93-3e44-4fd8-884c-397a3f33b8bf'; links a mais '/ensaios/3a2b7d85-e44e-4fc3-a2d7-0f1e3e50ae0b'; links a mais '/ensaios/4849abbc-550a-484c-b996-d8bd04779e27'; links a mais '/ensaios/491f828e-c969-43de-aa4f-0554129f97e6'; links a mais '/ensaios/4b66af57-ee4f-4f1a-b949-de5ff5069ce8'; links a mais '/ensaios/640236c4-70d4-4dd4-8fa9-5fa583a5eba8'; links a mais '/ensaios/6547e756-31b1-4e7d-b2ee-52abb14b9d5c'; links a mais '/ensaios/77d0d59e-445c-45f4-bf72-01330bb3947d'; links a mais '/ensaios/7ab9b6bd-7524-4731-8c36-9ebbe3431cf5'; links a mais '/ensaios/91a53b56-c1e5-4805-b95d-4bac86ff9a66'; links a mais '/ensaios/951ed9aa-de99-45dc-ac35-20b42b723d25'; links a mais '/ensaios/9facff18-d884-4647-8262-8a7a94abb209'; links a mais '/ensaios/ae7cdf7e-e4bc-4765-b5c7-c647b5cf0df8'; links a mais '/ensaios/afa1b6b8-53fe-4692-9207-1a450de03f54'; links a mais '/ensaios/b528fad0-3b5f-49c2-9f7b-aa9183069c7d'; links a mais '/ensaios/ea31ec99-899a-4538-9820-0677fb07f3e6'; links a mais '/ensaios/f3e2cb99-9563-41df-aea7-4a9dbb91f207'; links a mais '/ensaios/f6979aaa-f39b-4b41-8934-82fc044a2941'; links a mais '/ensaios/f802db12-de5b-4da7-89bd-dc4f26c1d86f'; links a mais '/ensaios/f9fe110a-e967-4b89-b16b-1d2df8894fd9'; links a mais '/ensaios/fbc5f323-4f12-4dd9-a210-e49e2c1f14b8'",
+    "iphone-13-390/agenda-mes: links sem '/agenda?visao=mes&data=2026-12-13'; links sem '/agenda?visao=semana&data=2026-12-13'; links a mais '/agenda?visao=mes&data=2026-12-14'; links a mais '/agenda?visao=semana&data=2026-12-14'",
+    "iphone-se-375/inicio: links a mais '/ensaios/5d46db6b-e6f1-4a26-bb24-6e4a9e413041'; links a mais '/ensaios/62d413ea-7aa7-4e33-a169-9cc67764dcd6'; links a mais '/ensaios/82591799-9355-4c22-a297-4b5c5d420f66'; links a mais '/ensaios/b44caa67-fef4-45e8-a8cd-3bd1a8e316f7'",
+    "iphone-se-375/agenda-dia: links sem '/agenda?visao=dia&data=2026-12-12'; links sem '/agenda?visao=mes&data=2026-12-13'; links sem '/agenda?visao=semana&data=2026-12-13'; links a mais '/agenda?visao=dia&data=2026-12-15'; links a mais '/agenda?visao=mes&data=2026-12-14'; links a mais '/agenda?visao=semana&data=2026-12-14'; links a mais '/ensaios/640236c4-70d4-4dd4-8fa9-5fa583a5eba8'; links a mais '/ensaios/9facff18-d884-4647-8262-8a7a94abb209'; links a mais '/ensaios/b528fad0-3b5f-49c2-9f7b-aa9183069c7d'; links a mais '/ensaios/f9fe110a-e967-4b89-b16b-1d2df8894fd9'",
+    "iphone-se-375/agenda-semana: links sem '/agenda?visao=dia&data=2026-12-07'; links sem '/agenda?visao=dia&data=2026-12-08'; links sem '/agenda?visao=dia&data=2026-12-09'; links sem '/agenda?visao=dia&data=2026-12-10'; links sem '/agenda?visao=dia&data=2026-12-11'; links sem '/agenda?visao=dia&data=2026-12-12'; links sem '/agenda?visao=dia&data=2026-12-13'; links sem '/agenda?visao=mes&data=2026-12-13'; links sem '/agenda?visao=semana&data=2026-11-30'; links sem '/agenda?visao=semana&data=2026-12-13'; links sem '/ensaios/0af302c2-ff65-4f67-8ab4-75185a9882e9'; links sem '/ensaios/17f2e529-d8a3-4ea9-b3e2-d17282b53af5'; links sem '/ensaios/28c71312-403e-42d1-b032-6573cb967728'; links sem '/ensaios/2a2139c5-8c99-48ce-9f9b-d86f28e2871d'; links sem '/ensaios/46d31ecf-0a79-40ba-a258-985c8efd1640'; links sem '/ensaios/47ff6324-bc13-4470-98af-94f0bb4b86d4'; links sem '/ensaios/4b65794d-a4f1-4a66-af21-d0a51977864d'; links sem '/ensaios/54421343-3b48-48e7-9840-6b2d38d7d9c4'; links sem '/ensaios/555471ec-68ad-4cc5-8b7a-8b39deee7842'; links sem '/ensaios/5f3b40a0-aae5-4a26-a0f6-1db5bd73e43d'; links sem '/ensaios/62214245-ca0a-42a8-86ec-6851018a0799'; links sem '/ensaios/641f9f40-4e83-4792-8961-61dc1c9bff14'; links sem '/ensaios/8955b58a-07df-48bf-bee7-7a31394cc1de'; links sem '/ensaios/8e34d7da-c212-4278-a76f-b22e84724d64'; links sem '/ensaios/9c99377e-16cc-4c55-a4a2-4cded178f700'; links sem '/ensaios/a4501f22-1f09-4e26-bae2-9487c7bcd46c'; links sem '/ensaios/af62cba3-5867-49a0-a927-d24767fadae4'; links sem '/ensaios/b39c2119-116f-40dc-b68f-565c712497bb'; links sem '/ensaios/bca851cb-0657-4845-8c2f-45735a91181f'; links sem '/ensaios/c9f01a6f-db59-45af-8062-cb981c6cc5e9'; links sem '/ensaios/e128ca37-7fb2-413d-a65f-403ef9eddd2f'; links sem '/ensaios/e80b0bca-c0f9-4ada-807c-f5a4a0838e30'; links sem '/ensaios/ea495ae2-931c-40d1-b6cd-dd3dfd96ff2d'; links sem '/ensaios/fdb0c3a8-1dcb-48cf-aecf-bd9f1b07f449'; links a mais '/agenda?visao=dia&data=2026-12-14'; links a mais '/agenda?visao=dia&data=2026-12-15'; links a mais '/agenda?visao=dia&data=2026-12-16'; links a mais '/agenda?visao=dia&data=2026-12-17'; links a mais '/agenda?visao=dia&data=2026-12-18'; links a mais '/agenda?visao=dia&data=2026-12-19'; links a mais '/agenda?visao=dia&data=2026-12-20'; links a mais '/agenda?visao=mes&data=2026-12-14'; links a mais '/agenda?visao=semana&data=2026-12-07'; links a mais '/agenda?visao=semana&data=2026-12-21'; links a mais '/ensaios/01a0533a-360d-4c9d-bb4a-277e953ceddb'; links a mais '/ensaios/16310c27-9b21-405b-9d86-525a3aeab00c'; links a mais '/ensaios/2764ce8f-8c74-4a55-bb46-123690d4a186'; links a mais '/ensaios/3311af93-3e44-4fd8-884c-397a3f33b8bf'; links a mais '/ensaios/3a2b7d85-e44e-4fc3-a2d7-0f1e3e50ae0b'; links a mais '/ensaios/4849abbc-550a-484c-b996-d8bd04779e27'; links a mais '/ensaios/491f828e-c969-43de-aa4f-0554129f97e6'; links a mais '/ensaios/4b66af57-ee4f-4f1a-b949-de5ff5069ce8'; links a mais '/ensaios/640236c4-70d4-4dd4-8fa9-5fa583a5eba8'; links a mais '/ensaios/6547e756-31b1-4e7d-b2ee-52abb14b9d5c'; links a mais '/ensaios/77d0d59e-445c-45f4-bf72-01330bb3947d'; links a mais '/ensaios/7ab9b6bd-7524-4731-8c36-9ebbe3431cf5'; links a mais '/ensaios/91a53b56-c1e5-4805-b95d-4bac86ff9a66'; links a mais '/ensaios/951ed9aa-de99-45dc-ac35-20b42b723d25'; links a mais '/ensaios/9facff18-d884-4647-8262-8a7a94abb209'; links a mais '/ensaios/ae7cdf7e-e4bc-4765-b5c7-c647b5cf0df8'; links a mais '/ensaios/afa1b6b8-53fe-4692-9207-1a450de03f54'; links a mais '/ensaios/b528fad0-3b5f-49c2-9f7b-aa9183069c7d'; links a mais '/ensaios/ea31ec99-899a-4538-9820-0677fb07f3e6'; links a mais '/ensaios/f3e2cb99-9563-41df-aea7-4a9dbb91f207'; links a mais '/ensaios/f6979aaa-f39b-4b41-8934-82fc044a2941'; links a mais '/ensaios/f802db12-de5b-4da7-89bd-dc4f26c1d86f'; links a mais '/ensaios/f9fe110a-e967-4b89-b16b-1d2df8894fd9'; links a mais '/ensaios/fbc5f323-4f12-4dd9-a210-e49e2c1f14b8'",
+    "iphone-se-375/agenda-mes: links sem '/agenda?visao=mes&data=2026-12-13'; links sem '/agenda?visao=semana&data=2026-12-13'; links a mais '/agenda?visao=mes&data=2026-12-14'; links a mais '/agenda?visao=semana&data=2026-12-14'",
+    "pixel-7-412/inicio: links a mais '/ensaios/5d46db6b-e6f1-4a26-bb24-6e4a9e413041'; links a mais '/ensaios/62d413ea-7aa7-4e33-a169-9cc67764dcd6'; links a mais '/ensaios/82591799-9355-4c22-a297-4b5c5d420f66'; links a mais '/ensaios/b44caa67-fef4-45e8-a8cd-3bd1a8e316f7'",
+    "pixel-7-412/agenda-dia: links sem '/agenda?visao=dia&data=2026-12-12'; links sem '/agenda?visao=mes&data=2026-12-13'; links sem '/agenda?visao=semana&data=2026-12-13'; links a mais '/agenda?visao=dia&data=2026-12-15'; links a mais '/agenda?visao=mes&data=2026-12-14'; links a mais '/agenda?visao=semana&data=2026-12-14'; links a mais '/ensaios/640236c4-70d4-4dd4-8fa9-5fa583a5eba8'; links a mais '/ensaios/9facff18-d884-4647-8262-8a7a94abb209'; links a mais '/ensaios/b528fad0-3b5f-49c2-9f7b-aa9183069c7d'; links a mais '/ensaios/f9fe110a-e967-4b89-b16b-1d2df8894fd9'",
+    "pixel-7-412/agenda-semana: links sem '/agenda?visao=dia&data=2026-12-07'; links sem '/agenda?visao=dia&data=2026-12-08'; links sem '/agenda?visao=dia&data=2026-12-09'; links sem '/agenda?visao=dia&data=2026-12-10'; links sem '/agenda?visao=dia&data=2026-12-11'; links sem '/agenda?visao=dia&data=2026-12-12'; links sem '/agenda?visao=dia&data=2026-12-13'; links sem '/agenda?visao=mes&data=2026-12-13'; links sem '/agenda?visao=semana&data=2026-11-30'; links sem '/agenda?visao=semana&data=2026-12-13'; links sem '/ensaios/0af302c2-ff65-4f67-8ab4-75185a9882e9'; links sem '/ensaios/17f2e529-d8a3-4ea9-b3e2-d17282b53af5'; links sem '/ensaios/28c71312-403e-42d1-b032-6573cb967728'; links sem '/ensaios/2a2139c5-8c99-48ce-9f9b-d86f28e2871d'; links sem '/ensaios/46d31ecf-0a79-40ba-a258-985c8efd1640'; links sem '/ensaios/47ff6324-bc13-4470-98af-94f0bb4b86d4'; links sem '/ensaios/4b65794d-a4f1-4a66-af21-d0a51977864d'; links sem '/ensaios/54421343-3b48-48e7-9840-6b2d38d7d9c4'; links sem '/ensaios/555471ec-68ad-4cc5-8b7a-8b39deee7842'; links sem '/ensaios/5f3b40a0-aae5-4a26-a0f6-1db5bd73e43d'; links sem '/ensaios/62214245-ca0a-42a8-86ec-6851018a0799'; links sem '/ensaios/641f9f40-4e83-4792-8961-61dc1c9bff14'; links sem '/ensaios/8955b58a-07df-48bf-bee7-7a31394cc1de'; links sem '/ensaios/8e34d7da-c212-4278-a76f-b22e84724d64'; links sem '/ensaios/9c99377e-16cc-4c55-a4a2-4cded178f700'; links sem '/ensaios/a4501f22-1f09-4e26-bae2-9487c7bcd46c'; links sem '/ensaios/af62cba3-5867-49a0-a927-d24767fadae4'; links sem '/ensaios/b39c2119-116f-40dc-b68f-565c712497bb'; links sem '/ensaios/bca851cb-0657-4845-8c2f-45735a91181f'; links sem '/ensaios/c9f01a6f-db59-45af-8062-cb981c6cc5e9'; links sem '/ensaios/e128ca37-7fb2-413d-a65f-403ef9eddd2f'; links sem '/ensaios/e80b0bca-c0f9-4ada-807c-f5a4a0838e30'; links sem '/ensaios/ea495ae2-931c-40d1-b6cd-dd3dfd96ff2d'; links sem '/ensaios/fdb0c3a8-1dcb-48cf-aecf-bd9f1b07f449'; links a mais '/agenda?visao=dia&data=2026-12-14'; links a mais '/agenda?visao=dia&data=2026-12-15'; links a mais '/agenda?visao=dia&data=2026-12-16'; links a mais '/agenda?visao=dia&data=2026-12-17'; links a mais '/agenda?visao=dia&data=2026-12-18'; links a mais '/agenda?visao=dia&data=2026-12-19'; links a mais '/agenda?visao=dia&data=2026-12-20'; links a mais '/agenda?visao=mes&data=2026-12-14'; links a mais '/agenda?visao=semana&data=2026-12-07'; links a mais '/agenda?visao=semana&data=2026-12-21'; links a mais '/ensaios/01a0533a-360d-4c9d-bb4a-277e953ceddb'; links a mais '/ensaios/16310c27-9b21-405b-9d86-525a3aeab00c'; links a mais '/ensaios/2764ce8f-8c74-4a55-bb46-123690d4a186'; links a mais '/ensaios/3311af93-3e44-4fd8-884c-397a3f33b8bf'; links a mais '/ensaios/3a2b7d85-e44e-4fc3-a2d7-0f1e3e50ae0b'; links a mais '/ensaios/4849abbc-550a-484c-b996-d8bd04779e27'; links a mais '/ensaios/491f828e-c969-43de-aa4f-0554129f97e6'; links a mais '/ensaios/4b66af57-ee4f-4f1a-b949-de5ff5069ce8'; links a mais '/ensaios/640236c4-70d4-4dd4-8fa9-5fa583a5eba8'; links a mais '/ensaios/6547e756-31b1-4e7d-b2ee-52abb14b9d5c'; links a mais '/ensaios/77d0d59e-445c-45f4-bf72-01330bb3947d'; links a mais '/ensaios/7ab9b6bd-7524-4731-8c36-9ebbe3431cf5'; links a mais '/ensaios/91a53b56-c1e5-4805-b95d-4bac86ff9a66'; links a mais '/ensaios/951ed9aa-de99-45dc-ac35-20b42b723d25'; links a mais '/ensaios/9facff18-d884-4647-8262-8a7a94abb209'; links a mais '/ensaios/ae7cdf7e-e4bc-4765-b5c7-c647b5cf0df8'; links a mais '/ensaios/afa1b6b8-53fe-4692-9207-1a450de03f54'; links a mais '/ensaios/b528fad0-3b5f-49c2-9f7b-aa9183069c7d'; links a mais '/ensaios/ea31ec99-899a-4538-9820-0677fb07f3e6'; links a mais '/ensaios/f3e2cb99-9563-41df-aea7-4a9dbb91f207'; links a mais '/ensaios/f6979aaa-f39b-4b41-8934-82fc044a2941'; links a mais '/ensaios/f802db12-de5b-4da7-89bd-dc4f26c1d86f'; links a mais '/ensaios/f9fe110a-e967-4b89-b16b-1d2df8894fd9'; links a mais '/ensaios/fbc5f323-4f12-4dd9-a210-e49e2c1f14b8'",
+    "pixel-7-412/agenda-mes: links sem '/agenda?visao=mes&data=2026-12-13'; links sem '/agenda?visao=semana&data=2026-12-13'; links a mais '/agenda?visao=mes&data=2026-12-14'; links a mais '/agenda?visao=semana&data=2026-12-14'",
+    "tablet-android-800/inicio: links a mais '/ensaios/5d46db6b-e6f1-4a26-bb24-6e4a9e413041'; links a mais '/ensaios/62d413ea-7aa7-4e33-a169-9cc67764dcd6'; links a mais '/ensaios/82591799-9355-4c22-a297-4b5c5d420f66'; links a mais '/ensaios/b44caa67-fef4-45e8-a8cd-3bd1a8e316f7'",
+    "tablet-android-800/agenda-dia: links sem '/agenda?visao=dia&data=2026-12-12'; links sem '/agenda?visao=mes&data=2026-12-13'; links sem '/agenda?visao=semana&data=2026-12-13'; links a mais '/agenda?visao=dia&data=2026-12-15'; links a mais '/agenda?visao=mes&data=2026-12-14'; links a mais '/agenda?visao=semana&data=2026-12-14'; links a mais '/ensaios/640236c4-70d4-4dd4-8fa9-5fa583a5eba8'; links a mais '/ensaios/9facff18-d884-4647-8262-8a7a94abb209'; links a mais '/ensaios/b528fad0-3b5f-49c2-9f7b-aa9183069c7d'; links a mais '/ensaios/f9fe110a-e967-4b89-b16b-1d2df8894fd9'",
+    "tablet-android-800/agenda-semana: links sem '/agenda?visao=dia&data=2026-12-07'; links sem '/agenda?visao=dia&data=2026-12-08'; links sem '/agenda?visao=dia&data=2026-12-09'; links sem '/agenda?visao=dia&data=2026-12-10'; links sem '/agenda?visao=dia&data=2026-12-11'; links sem '/agenda?visao=dia&data=2026-12-12'; links sem '/agenda?visao=dia&data=2026-12-13'; links sem '/agenda?visao=mes&data=2026-12-13'; links sem '/agenda?visao=semana&data=2026-11-30'; links sem '/agenda?visao=semana&data=2026-12-13'; links sem '/ensaios/0af302c2-ff65-4f67-8ab4-75185a9882e9'; links sem '/ensaios/17f2e529-d8a3-4ea9-b3e2-d17282b53af5'; links sem '/ensaios/28c71312-403e-42d1-b032-6573cb967728'; links sem '/ensaios/2a2139c5-8c99-48ce-9f9b-d86f28e2871d'; links sem '/ensaios/46d31ecf-0a79-40ba-a258-985c8efd1640'; links sem '/ensaios/47ff6324-bc13-4470-98af-94f0bb4b86d4'; links sem '/ensaios/4b65794d-a4f1-4a66-af21-d0a51977864d'; links sem '/ensaios/54421343-3b48-48e7-9840-6b2d38d7d9c4'; links sem '/ensaios/555471ec-68ad-4cc5-8b7a-8b39deee7842'; links sem '/ensaios/5f3b40a0-aae5-4a26-a0f6-1db5bd73e43d'; links sem '/ensaios/62214245-ca0a-42a8-86ec-6851018a0799'; links sem '/ensaios/641f9f40-4e83-4792-8961-61dc1c9bff14'; links sem '/ensaios/8955b58a-07df-48bf-bee7-7a31394cc1de'; links sem '/ensaios/8e34d7da-c212-4278-a76f-b22e84724d64'; links sem '/ensaios/9c99377e-16cc-4c55-a4a2-4cded178f700'; links sem '/ensaios/a4501f22-1f09-4e26-bae2-9487c7bcd46c'; links sem '/ensaios/af62cba3-5867-49a0-a927-d24767fadae4'; links sem '/ensaios/b39c2119-116f-40dc-b68f-565c712497bb'; links sem '/ensaios/bca851cb-0657-4845-8c2f-45735a91181f'; links sem '/ensaios/c9f01a6f-db59-45af-8062-cb981c6cc5e9'; links sem '/ensaios/e128ca37-7fb2-413d-a65f-403ef9eddd2f'; links sem '/ensaios/e80b0bca-c0f9-4ada-807c-f5a4a0838e30'; links sem '/ensaios/ea495ae2-931c-40d1-b6cd-dd3dfd96ff2d'; links sem '/ensaios/fdb0c3a8-1dcb-48cf-aecf-bd9f1b07f449'; links a mais '/agenda?visao=dia&data=2026-12-14'; links a mais '/agenda?visao=dia&data=2026-12-15'; links a mais '/agenda?visao=dia&data=2026-12-16'; links a mais '/agenda?visao=dia&data=2026-12-17'; links a mais '/agenda?visao=dia&data=2026-12-18'; links a mais '/agenda?visao=dia&data=2026-12-19'; links a mais '/agenda?visao=dia&data=2026-12-20'; links a mais '/agenda?visao=mes&data=2026-12-14'; links a mais '/agenda?visao=semana&data=2026-12-07'; links a mais '/agenda?visao=semana&data=2026-12-21'; links a mais '/ensaios/01a0533a-360d-4c9d-bb4a-277e953ceddb'; links a mais '/ensaios/16310c27-9b21-405b-9d86-525a3aeab00c'; links a mais '/ensaios/2764ce8f-8c74-4a55-bb46-123690d4a186'; links a mais '/ensaios/3311af93-3e44-4fd8-884c-397a3f33b8bf'; links a mais '/ensaios/3a2b7d85-e44e-4fc3-a2d7-0f1e3e50ae0b'; links a mais '/ensaios/4849abbc-550a-484c-b996-d8bd04779e27'; links a mais '/ensaios/491f828e-c969-43de-aa4f-0554129f97e6'; links a mais '/ensaios/4b66af57-ee4f-4f1a-b949-de5ff5069ce8'; links a mais '/ensaios/640236c4-70d4-4dd4-8fa9-5fa583a5eba8'; links a mais '/ensaios/6547e756-31b1-4e7d-b2ee-52abb14b9d5c'; links a mais '/ensaios/77d0d59e-445c-45f4-bf72-01330bb3947d'; links a mais '/ensaios/7ab9b6bd-7524-4731-8c36-9ebbe3431cf5'; links a mais '/ensaios/91a53b56-c1e5-4805-b95d-4bac86ff9a66'; links a mais '/ensaios/951ed9aa-de99-45dc-ac35-20b42b723d25'; links a mais '/ensaios/9facff18-d884-4647-8262-8a7a94abb209'; links a mais '/ensaios/ae7cdf7e-e4bc-4765-b5c7-c647b5cf0df8'; links a mais '/ensaios/afa1b6b8-53fe-4692-9207-1a450de03f54'; links a mais '/ensaios/b528fad0-3b5f-49c2-9f7b-aa9183069c7d'; links a mais '/ensaios/ea31ec99-899a-4538-9820-0677fb07f3e6'; links a mais '/ensaios/f3e2cb99-9563-41df-aea7-4a9dbb91f207'; links a mais '/ensaios/f6979aaa-f39b-4b41-8934-82fc044a2941'; links a mais '/ensaios/f802db12-de5b-4da7-89bd-dc4f26c1d86f'; links a mais '/ensaios/f9fe110a-e967-4b89-b16b-1d2df8894fd9'; links a mais '/ensaios/fbc5f323-4f12-4dd9-a210-e49e2c1f14b8'",
+    "tablet-android-800/agenda-mes: links sem '/agenda?visao=mes&data=2026-12-13'; links sem '/agenda?visao=semana&data=2026-12-13'; links a mais '/agenda?visao=mes&data=2026-12-14'; links a mais '/agenda?visao=semana&data=2026-12-14'"
+  ],
   "matriz": {
     "android-360": {
       "landing": {
@@ -52,7 +81,7 @@
       },
       "inicio": {
         "rolagem": "360/360",
-        "paridade": "igual"
+        "paridade": "DIFERE"
       },
       "clientes": {
         "rolagem": "360/360",
@@ -84,15 +113,15 @@
       },
       "agenda-dia": {
         "rolagem": "360/360",
-        "paridade": "igual"
+        "paridade": "DIFERE"
       },
       "agenda-semana": {
         "rolagem": "360/360",
-        "paridade": "igual"
+        "paridade": "DIFERE"
       },
       "agenda-mes": {
         "rolagem": "360/360",
-        "paridade": "igual"
+        "paridade": "DIFERE"
       },
       "mensagem": {
         "rolagem": "360/360",
@@ -310,7 +339,7 @@
       },
       "inicio": {
         "rolagem": "820/820",
-        "paridade": "igual"
+        "paridade": "DIFERE"
       },
       "clientes": {
         "rolagem": "820/820",
@@ -342,15 +371,15 @@
       },
       "agenda-dia": {
         "rolagem": "820/820",
-        "paridade": "igual"
+        "paridade": "DIFERE"
       },
       "agenda-semana": {
         "rolagem": "820/820",
-        "paridade": "igual"
+        "paridade": "DIFERE"
       },
       "agenda-mes": {
         "rolagem": "820/820",
-        "paridade": "igual"
+        "paridade": "DIFERE"
       },
       "mensagem": {
         "rolagem": "820/820",
@@ -396,7 +425,7 @@
       },
       "inicio": {
         "rolagem": "768/768",
-        "paridade": "igual"
+        "paridade": "DIFERE"
       },
       "clientes": {
         "rolagem": "768/768",
@@ -428,15 +457,15 @@
       },
       "agenda-dia": {
         "rolagem": "768/768",
-        "paridade": "igual"
+        "paridade": "DIFERE"
       },
       "agenda-semana": {
         "rolagem": "768/768",
-        "paridade": "igual"
+        "paridade": "DIFERE"
       },
       "agenda-mes": {
         "rolagem": "768/768",
-        "paridade": "igual"
+        "paridade": "DIFERE"
       },
       "mensagem": {
         "rolagem": "768/768",
@@ -482,7 +511,7 @@
       },
       "inicio": {
         "rolagem": "390/390",
-        "paridade": "igual"
+        "paridade": "DIFERE"
       },
       "clientes": {
         "rolagem": "390/390",
@@ -514,15 +543,15 @@
       },
       "agenda-dia": {
         "rolagem": "390/390",
-        "paridade": "igual"
+        "paridade": "DIFERE"
       },
       "agenda-semana": {
         "rolagem": "390/390",
-        "paridade": "igual"
+        "paridade": "DIFERE"
       },
       "agenda-mes": {
         "rolagem": "390/390",
-        "paridade": "igual"
+        "paridade": "DIFERE"
       },
       "mensagem": {
         "rolagem": "390/390",
@@ -568,7 +597,7 @@
       },
       "inicio": {
         "rolagem": "375/375",
-        "paridade": "igual"
+        "paridade": "DIFERE"
       },
       "clientes": {
         "rolagem": "375/375",
@@ -600,15 +629,15 @@
       },
       "agenda-dia": {
         "rolagem": "375/375",
-        "paridade": "igual"
+        "paridade": "DIFERE"
       },
       "agenda-semana": {
         "rolagem": "375/375",
-        "paridade": "igual"
+        "paridade": "DIFERE"
       },
       "agenda-mes": {
         "rolagem": "375/375",
-        "paridade": "igual"
+        "paridade": "DIFERE"
       },
       "mensagem": {
         "rolagem": "375/375",
@@ -740,7 +769,7 @@
       },
       "inicio": {
         "rolagem": "412/412",
-        "paridade": "igual"
+        "paridade": "DIFERE"
       },
       "clientes": {
         "rolagem": "412/412",
@@ -772,15 +801,15 @@
       },
       "agenda-dia": {
         "rolagem": "412/412",
-        "paridade": "igual"
+        "paridade": "DIFERE"
       },
       "agenda-semana": {
         "rolagem": "412/412",
-        "paridade": "igual"
+        "paridade": "DIFERE"
       },
       "agenda-mes": {
         "rolagem": "412/412",
-        "paridade": "igual"
+        "paridade": "DIFERE"
       },
       "mensagem": {
         "rolagem": "412/412",
@@ -826,7 +855,7 @@
       },
       "inicio": {
         "rolagem": "800/800",
-        "paridade": "igual"
+        "paridade": "DIFERE"
       },
       "clientes": {
         "rolagem": "800/800",
@@ -858,15 +887,15 @@
       },
       "agenda-dia": {
         "rolagem": "800/800",
-        "paridade": "igual"
+        "paridade": "DIFERE"
       },
       "agenda-semana": {
         "rolagem": "800/800",
-        "paridade": "igual"
+        "paridade": "DIFERE"
       },
       "agenda-mes": {
         "rolagem": "800/800",
-        "paridade": "igual"
+        "paridade": "DIFERE"
       },
       "mensagem": {
         "rolagem": "800/800",

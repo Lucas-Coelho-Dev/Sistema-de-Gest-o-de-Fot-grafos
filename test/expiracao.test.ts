@@ -261,7 +261,7 @@ test("cota: excluir UMA foto e excluir a GALERIA pela fotografa devolve o espaco
   const cookie = await abrirSessao(app, l);
   assert.deepEqual(await cota(app, app.estudioA), { usado: 3 * POR_FOTO, reservado: 0 });
   const ids = await vivos(app, g.galeriaId);
-  const excluir = (f: string, c = app.cookieA) => app.pedirCru(`/galerias/${g.galeriaId}/fotos/${f}/excluir`, { metodo: "POST", cookie: c, tipo: "application/json", corpo: "{}" });
+  const excluir = (f: string, c = app.cookieA) => app.pedirCru(`/galerias/${g.galeriaId}/fotos/${f}/excluir`, { metodo: "POST", cookie: c, tipo: "application/json", corpo: '{"confirmar":true}' });
   assert.equal((await excluir(g.fotos[0], app.cookieB)).status, 404);
   assert.equal((await excluir(g.fotos[0])).status, 200);
   assert.deepEqual(await cota(app, app.estudioA), { usado: 2 * POR_FOTO, reservado: 0 });
@@ -320,9 +320,10 @@ test("configuracao: o padrao do servidor e SIMULACAO; so o texto exato 'real' ap
   const antes = JSON.stringify(await estados(app));
   const linhas: string[] = [];
   const parar = iniciarTemporizadorExpiracao(app.banco, app.armazenamento, CONFIG_EXPIRACAO_PADRAO, { agora: () => mais(T0, 10 * DIA), log: (t) => linhas.push(t), primeiraEmMs: 5 });
-  for (let i = 0; i < 100 && linhas.length === 0; i++) await new Promise((r) => setTimeout(r, 50));
+  for (let i = 0; i < 200 && linhas.length < 2; i++) await new Promise((r) => setTimeout(r, 50));
   parar();
-  assert.equal(linhas.length, 1);
+  assert.equal(linhas.length, 2, "uma linha da expiracao e uma da varredura de orfaos (TSK-0072)");
+  assert.match(linhas[1], /\[orfaos\] modo=simulacao \(nada foi apagado\)/);
   assert.match(linhas[0], /modo=simulacao: APAGARIA \(simulacao, nada foi apagado\) 3 alta\(s\) e 6 previa/);
   assert.equal(JSON.stringify(await estados(app)), antes, "o temporizador em simulacao nao apagou nada");
 });

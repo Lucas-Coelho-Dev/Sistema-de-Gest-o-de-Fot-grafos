@@ -8,6 +8,7 @@ import { confirmarUso, devolverUso, lerCota, liberarReserva, reservarCota } from
 import { registrarAuditoria } from "./auditoria.ts";
 import { idValido } from "./clientes.ts";
 import { textoLinha } from "./validacao.ts";
+import { excluirComTentativas } from "./orfaos.ts";
 
 export const LADO_MAXIMO_PREVIA = 2048;
 export const LADO_MAXIMO_MINIATURA = 400;
@@ -102,7 +103,7 @@ export async function reservarFoto(banco: Banco, estudioId: string, galeriaId: s
     }
     return { ok: true as const, fotoId: f.id, objetos };
   });
-  if (armazenamento) for (const id of apagar) await armazenamento.excluir(id).catch(() => false);
+  if (armazenamento) for (const id of apagar) await excluirComTentativas(armazenamento, id);
   return resultado;
 }
 
@@ -158,7 +159,7 @@ export async function falharFoto(banco: Banco, estudioId: string, galeriaId: str
     apagar = await abandonarFotoTx(tx, fotoId);
     return true;
   });
-  if (armazenamento) for (const id of apagar) await armazenamento.excluir(id).catch(() => false);
+  if (armazenamento) for (const id of apagar) await excluirComTentativas(armazenamento, id);
   return achou;
 }
 
@@ -241,7 +242,7 @@ export async function cancelarSubstituicaoAlta(banco: Banco, estudioId: string, 
     apagar = o.id; // um PUT em andamento pode ja ter gravado o arquivo
     return true;
   });
-  if (armazenamento && apagar) await armazenamento.excluir(apagar).catch(() => false);
+  if (armazenamento && apagar) await excluirComTentativas(armazenamento, apagar);
   return achou;
 }
 
@@ -249,27 +250,29 @@ export async function cancelarSubstituicaoAlta(banco: Banco, estudioId: string, 
 // G13 (TSK-0065, pendencia da G04): EXCLUIR FOTO / GALERIA pela fotografa devolve a cota (devolverUso / liberarReserva) e apaga os arquivos.
 // Exclusao = estado (foto 'excluida'; galeria 'encerrada'): linhas, auditoria e historico de acessos continuam.
 // ---------------------------------------------------------------------------------------------------------------------
-export type ResultadoExcluirFoto = { tipo: "ok"; bytesLiberados: number } | { tipo: "nao_encontrada" } | { tipo: "ja_excluida" };
+export type ResultadoExcluirFoto = { tipo: "ok"; bytesLiberados: number } | { tipo: "nao_encontrada" } | { tipo: "ja_excluida" } | { tipo: "sem_confirmacao" };
 
 async function bytesDaFoto(tx: ExecutorSql, fotoId: string): Promise<number> {
   const [r] = await tx.consultar<{ b: number | string }>("select coalesce(sum(case when estado = 'gravado' then bytes else bytes_reservados end), 0) as b from objeto where foto_id = $1 and estado <> 'excluido'", [fotoId]);
   return Number(r?.b ?? 0);
 }
 
-export async function excluirFoto(banco: Banco, estudioId: string, usuarioId: string, galeriaId: string, fotoId: string, armazenamento: ArmazenamentoObjetos | undefined): Promise<ResultadoExcluirFoto> {
+export async function excluirFoto(banco: Banco, estudioId: string, usuarioId: string, galeriaId: string, fotoId: string, confirmado: boolean, armazenamento: ArmazenamentoObjetos | undefined): Promise<ResultadoExcluirFoto> {
   if (!idValido(galeriaId) || !idValido(fotoId)) return { tipo: "nao_encontrada" };
   let apagar: string[] = [];
   const r = await banco.comEstudio(estudioId, async (tx): Promise<ResultadoExcluirFoto> => {
     const [f] = await tx.consultar<{ estado: string }>("select estado from foto where id = $1 and galeria_id = $2", [fotoId, galeriaId]);
     if (!f) return { tipo: "nao_encontrada" };
     if (f.estado === "excluida") return { tipo: "ja_excluida" };
+    // confirmacao EXPLICITA conferida aqui, no servidor (TSK-0072 item 4): so depois de provar que a foto e deste estudio/galeria (nao vaza existencia)
+    if (confirmado !== true) return { tipo: "sem_confirmacao" };
     const bytes = await bytesDaFoto(tx, fotoId);
     apagar = await abandonarFotoTx(tx, fotoId, "excluida");
     await tx.executar("update foto set entregue = false where id = $1", [fotoId]);
     await registrarAuditoria(tx, { estudioId, usuarioId, acao: "foto_excluida", entidade: "galeria", entidadeId: galeriaId, detalhes: { foto: fotoId, bytes } });
     return { tipo: "ok", bytesLiberados: bytes };
   });
-  if (armazenamento) for (const id of apagar) await armazenamento.excluir(id).catch(() => false);
+  if (armazenamento) for (const id of apagar) await excluirComTentativas(armazenamento, id);
   return r;
 }
 
@@ -296,6 +299,6 @@ export async function excluirGaleria(banco: Banco, estudioId: string, usuarioId:
     await registrarAuditoria(tx, { estudioId, usuarioId, acao: "galeria_excluida", entidade: "galeria", entidadeId: galeriaId, detalhes: { fotos: fotos.length, bytes } });
     return { tipo: "ok", fotos: fotos.length, bytesLiberados: bytes };
   });
-  if (armazenamento) for (const id of apagar) await armazenamento.excluir(id).catch(() => false);
+  if (armazenamento) for (const id of apagar) await excluirComTentativas(armazenamento, id);
   return r;
 }

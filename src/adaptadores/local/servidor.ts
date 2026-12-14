@@ -145,6 +145,9 @@ export async function iniciarServidor(porta: number, opcoes: OpcoesServidor = {}
 if (import.meta.main) {
   const porta = lerPorta(process.env.PORTA);
   const provas = process.env.PROVAS === "1";
+  // Configuracao da expiracao PRIMEIRO (TSK-0072 item 1): variavel invalida = erro e saida, sem abrir o banco, sem criar a pasta de dados, sem gerar chave.
+  let expiracao: ConfigExpiracao;
+  try { expiracao = lerConfigExpiracao(process.env); } catch (e) { console.error(`SERVIDOR NAO INICIADO: ${(e as Error).message}`); process.exit(1); }
   // Chave dos links de arquivo ANTES de abrir o banco ou a porta: ausente = gerada na primeira execucao (arquivo de ambiente local,
   // ignorado pelo Git); presente porem curta ou invalida = erro e saida (nunca e trocada em silencio).
   let arquivosChave: string;
@@ -157,16 +160,25 @@ if (import.meta.main) {
     process.exit(1);
   }
   // Banco local persistente em .dados/banco (fora do Git). Sem usuarios ate a semente (F1-E1-19).
+  // PASTA_DADOS (opcional) troca a pasta de dados (usada pelos testes). A configuracao da expiracao ja foi validada la em cima, antes de tocar no banco.
   const { mkdirSync } = await import("node:fs");
+  const { resolve } = await import("node:path");
   const { BancoPGlite } = await import("./banco-pglite.ts");
   const { lerMigracoes } = await import("./migracoes-arquivos.ts");
-  const pasta = join(import.meta.dirname, "..", "..", "..", ".dados");
+  const { exigirBancoFicticio } = await import("./trava-real.ts");
+  const pasta = process.env.PASTA_DADOS ? resolve(process.env.PASTA_DADOS) : join(import.meta.dirname, "..", "..", "..", ".dados");
   mkdirSync(pasta, { recursive: true });
   const banco = await BancoPGlite.abrir(join(pasta, "banco"));
-  await banco.migrar(lerMigracoes());
-  let expiracao;
-  try { expiracao = lerConfigExpiracao(process.env); } catch (e) { console.error(`SERVIDOR NAO INICIADO: ${(e as Error).message}`); process.exit(1); }
-  await iniciarServidor(porta, { provas, banco, whatsappContato: contatoValido(process.env.WHATSAPP_CONTATO), arquivosChave, expiracao });
+  try {
+    await banco.migrar(lerMigracoes());
+    // trava tecnica (TSK-0072 item 5): exclusao real so em banco com dados ficticios
+    if (expiracao.modo === "real") await exigirBancoFicticio(banco);
+  } catch (e) {
+    console.error(`SERVIDOR NAO INICIADO: ${(e as Error).message}`);
+    await banco.fechar().catch(() => {});
+    process.exit(1);
+  }
+  await iniciarServidor(porta, { provas, banco, whatsappContato: contatoValido(process.env.WHATSAPP_CONTATO), arquivosChave, expiracao, pastaObjetos: process.env.PASTA_DADOS ? join(pasta, "objetos") : undefined });
   console.log(expiracao.modo === "real"
     ? "ATENCAO: EXPIRACAO_MODO=real: arquivos vencidos serao APAGADOS de verdade. Use so com dados ficticios."
     : `Expiracao em modo SIMULACAO (nada e apagado): so relata a cada ${expiracao.intervaloMin} min o que apagaria.`);

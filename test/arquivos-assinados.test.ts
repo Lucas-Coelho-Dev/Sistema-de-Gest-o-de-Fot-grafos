@@ -168,7 +168,7 @@ test("alta: invisivel antes da liberacao; liberada e no prazo vem com no-store e
     const r = await app.pedir(`/arquivos/${await t()}`, { cookie: app.ck(app.sX) });
     assert.equal(r.status, 200);
     assert.equal(r.headers.get("cache-control"), "no-store");
-    assert.match(r.headers.get("content-disposition") ?? "", /^attachment; filename="[A-Za-z0-9._-]+"$/);
+    assert.match(r.headers.get("content-disposition") ?? "", /^attachment; filename="[A-Za-z0-9._-]+"; filename\*=UTF-8''[A-Za-z0-9%._-]+$/);
     assert.equal(r.headers.get("content-type"), "image/jpeg");
     assert.equal(r.headers.get("x-content-type-options"), "nosniff");
     assert.deepEqual(new Uint8Array(await r.arrayBuffer()), conteudo(3));

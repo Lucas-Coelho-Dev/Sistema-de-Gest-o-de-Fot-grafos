@@ -13,6 +13,7 @@ Estado atual: **versão de teste local**, com dados fictícios. Ainda não foi p
 
 ## Segurança
 - Dados de cada estúdio isolados no banco por Row Level Security (RLS), com testes de isolamento.
+- Galeria (G15): `test/isolamento-estudios.test.ts` (com `test/isolamento-galeria-g15.ts`) cobre estúdio A x B em toda sub-rota de galerias/fotos e em `/arquivos`, cliente X x Y x Z em toda rota do grupo `cliente` e da API v1, a camada 2 como `app_rls` e `app_cliente`, a proteção da alta (antes da liberação, depois do prazo, despublicada, link revogado) e o meta-teste que falha se uma rota ou recurso novo não tiver cenário.
 - Senhas com PBKDF2-SHA256 (600.000 iterações); sessão em cookie HttpOnly e SameSite=Strict.
 - Checagem de origem em todo POST; CSP sem `unsafe-inline`; servidor só em 127.0.0.1.
 - A galeria protegida **dificulta e deixa rastro, mas não impede** captura de tela.
@@ -100,6 +101,8 @@ Os avisos de 7 e 2 dias aparecem no **Início** da fotógrafa. A varredura só d
 > `EXPIRACAO_MODO=real` (servidor) ou `npm run expirar -- --real` (comando manual; pare o servidor antes). Qualquer outro valor de `EXPIRACAO_MODO` faz o servidor **não iniciar**.
 > **Nesta fase a exclusão real roda apenas nos testes automáticos, com dados fictícios locais em memória/pasta temporária.** Nunca a use sobre dados reais: excluir dados reais exige antes **TSK-0036, TSK-0037 e confirmação do fundador**.
 > Para ver o que seria apagado hoje (sem apagar nada): `npm run expirar`. Variáveis: `EXPIRACAO_MODO`, `EXPIRACAO_INTERVALO_MIN` (1 a 1440), `EXPIRACAO_LOTE` (1 a 1000, padrão 50).
+> **Trava técnica (TSK-0072):** o servidor valida essas variáveis **antes** de abrir o banco (valor inválido = erro, nada é criado). A exclusão real (`EXPIRACAO_MODO=real` ou `--real`) é **recusada** se o banco tiver qualquer estúdio que não seja fictício (marca `estudio.ficticio` da semente); não há variável para contornar. A trava será revista na TSK-0036/TSK-0037.
+> **Arquivos órfãos:** se apagar o arquivo falhar depois de o banco já marcar o objeto como excluído, a exclusão é repetida 3 vezes e, se ainda falhar, a varredura `npm run expirar -- --orfaos` (simulação; com `--real`, apaga) encontra e relata o arquivo que sobrou. O temporizador do servidor também relata os órfãos a cada rodada.
 
 ## Textos honestos (G14)
 O teste `test/varredura-t3.test.ts` varre todas as telas (painel, galeria da cliente, entrega, landing), as mensagens `wa.me`, as respostas da API v1 e os textos dos scripts: ele **falha** se algum texto prometer bloquear ou impedir print, captura ou gravação,

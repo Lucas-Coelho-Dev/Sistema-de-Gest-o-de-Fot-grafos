@@ -3,6 +3,7 @@
 // so depois de TSK-0036, TSK-0037 e confirmacao do fundador (README).
 import type { ArmazenamentoObjetos } from "../../nucleo/armazenamento.ts";
 import type { Banco } from "../../nucleo/banco.ts";
+import { resumoOrfaos, varrerOrfaos } from "../../nucleo/orfaos.ts";
 import { executarExpiracoes, validarOpcoes, type ModoExpiracao, type RelatorioExpiracao } from "../../nucleo/expiracao.ts";
 
 export interface ConfigExpiracao { modo: ModoExpiracao; intervaloMin: number; tamanhoLote: number }
@@ -41,10 +42,15 @@ export async function rodarExpiracaoUmaVez(banco: Banco, armazenamento: Armazena
   }
 }
 
+/** Varredura de arquivos orfaos (TSK-0072): no modo do temporizador (simulacao so relata; real apaga o arquivo que sobrou). Erro nunca derruba o servidor. */
+export async function rodarVarreduraOrfaosUmaVez(banco: Banco, armazenamento: ArmazenamentoObjetos, cfg: ConfigExpiracao, log: (t: string) => void = console.log): Promise<void> {
+  try { log(resumoOrfaos(await varrerOrfaos(banco, armazenamento, { modo: cfg.modo }))); } catch (e) { log(`[orfaos] falhou (tentara de novo): ${(e as Error).message}`); }
+}
+
 /** Inicia o temporizador (primeira rodada apos 1 minuto). `unref`: nunca segura o processo aberto. Devolve a funcao que o para. */
 export function iniciarTemporizadorExpiracao(banco: Banco, armazenamento: ArmazenamentoObjetos, cfg: ConfigExpiracao, opcoes: { agora?: () => Date; log?: (t: string) => void; primeiraEmMs?: number } = {}): () => void {
   let rodando = false;
-  const tick = async () => { if (rodando) return; rodando = true; try { await rodarExpiracaoUmaVez(banco, armazenamento, cfg, opcoes.agora, opcoes.log); } finally { rodando = false; } };
+  const tick = async () => { if (rodando) return; rodando = true; try { await rodarExpiracaoUmaVez(banco, armazenamento, cfg, opcoes.agora, opcoes.log); await rodarVarreduraOrfaosUmaVez(banco, armazenamento, cfg, opcoes.log); } finally { rodando = false; } };
   const primeira = setTimeout(tick, opcoes.primeiraEmMs ?? 60_000);
   const periodico = setInterval(tick, cfg.intervaloMin * 60_000);
   primeira.unref(); periodico.unref();

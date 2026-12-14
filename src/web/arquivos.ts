@@ -33,10 +33,33 @@ const CABECALHOS_ARQUIVO: Record<string, string> = {
 
 interface LinhaObjeto { id: string; variante: string; bytes: number | string | null; nome?: string | null }
 
-/** Nome do arquivo baixado (so letras, numeros, ponto, traco e sublinhado; sempre .jpg): nunca ecoa texto livre no cabecalho. */
+/** Caracteres de controle, separadores de linha e de direcao de texto (RLO/LRO/isolados, marcas), espaco de largura zero e BOM: nunca entram em nome de arquivo. */
+const PERIGOSOS = /[\p{Cc}\p{Cf}\u2028\u2029]/gu;
+
+/** Parte do nome em Unicode seguro (NFC): so letras, marcas, numeros, espaco, ponto, traco e sublinhado; sem caminho; sem extensao jpg; ate 80 caracteres. */
+function baseUnicode(nome: string | null | undefined): string {
+  const limpo = String(nome ?? "").normalize("NFC").replace(PERIGOSOS, "").replace(/^.*[\\/]/, "").replace(/\.(jpe?g)$/i, "")
+    .replace(/[^\p{L}\p{M}\p{N} ._-]+/gu, "_").replace(/\s+/g, " ").trim().replace(/^[._ -]+/, "");
+  return Array.from(limpo).slice(0, 80).join("").trim(); // por caractere: nunca corta um par substituto ao meio (encodeURIComponent falharia)
+}
+
+/** Nome ASCII de reserva (so letras, numeros, ponto, traco e sublinhado; sempre .jpg): acentos viram a letra sem acento. Nunca ecoa texto livre no cabecalho. */
 export function nomeDeDownload(nome: string | null | undefined): string {
-  const base = String(nome ?? "").replace(/^.*[\\/]/, "").replace(/\.(jpe?g)$/i, "").replace(/[^A-Za-z0-9._-]+/g, "_").replace(/^[._-]+/, "").slice(0, 80);
+  const base = baseUnicode(nome).normalize("NFD").replace(/\p{M}+/gu, "").replace(/[^A-Za-z0-9._-]+/g, "_").replace(/^[._-]+/, "").slice(0, 80);
   return `${base === "" ? "foto" : base}.jpg`;
+}
+
+/** Nome completo em Unicode (sempre .jpg) para filename* (RFC 5987/8187): ja saneado por baseUnicode. */
+export function nomeDeDownloadUnicode(nome: string | null | undefined): string {
+  const base = baseUnicode(nome);
+  return `${base === "" ? "foto" : base}.jpg`;
+}
+
+/** Content-Disposition de download: filename ASCII (reserva) + filename* UTF-8 em percent-encoding estrito (attr-char da RFC 5987). Nada de texto livre cru. */
+export function dispositionDeDownload(nome: string | null | undefined): string {
+  const ascii = nomeDeDownload(nome);
+  const utf8 = encodeURIComponent(nomeDeDownloadUnicode(nome)).replace(/['()*]/g, (c) => "%" + c.charCodeAt(0).toString(16).toUpperCase());
+  return `attachment; filename="${ascii}"; filename*=UTF-8''${utf8}`;
 }
 
 async function linhaDoCliente(request: Request, config: Configuracao, dados: DadosLink): Promise<LinhaObjeto | null> {
@@ -118,7 +141,7 @@ export async function rotaArquivos(request: Request, url: URL, config: Configura
   const cabecalhos: Record<string, string> = { ...CABECALHOS_ARQUIVO, "content-length": String(objeto.bytes) };
   if (dados.variante === "alta") {
     cabecalhos["cache-control"] = "no-store";
-    cabecalhos["content-disposition"] = `attachment; filename="${nomeDeDownload(linha.nome)}"`;
+    cabecalhos["content-disposition"] = dispositionDeDownload(linha.nome);
   } else {
     // previa/miniatura: cache so do navegador de quem pediu, nunca alem da validade que resta do link
     const restante = Math.max(0, Math.min(dados.expiraEm - Math.floor(agora.getTime() / 1000), MAX_VALIDADE_SEG));
