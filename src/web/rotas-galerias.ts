@@ -18,6 +18,9 @@ import {
   LIMITE_LINHA_DO_TEMPO, ROTULO_TIPO_APARELHO, TEXTO_O_QUE_NAO_FAZ, TIPOS_ACESSO_ROTULO, linhaDoTempoTx, resumoAcessosTx, selecaoDaGaleriaTx, textoDaSelecao,
   type LinhaDoTempo, type ResumoAcessos, type SelecaoDaGaleria,
 } from "../nucleo/galeria-acessos.ts";
+import { diasValidos, estadoEntregaTx, liberarEntrega, marcarEntrega, prorrogarEntrega, PRAZO_ENTREGA_MAX_DIAS, PRORROGACAO_MAX_DIAS } from "../nucleo/entrega.ts";
+import { excluirGaleria } from "../nucleo/fotos.ts";
+import { diaMes, paginaEntregaPainel, type MensagensEntrega } from "./entrega-painel.ts";
 import { formatarData, formatarDataHora } from "./formatar.ts";
 import { html, type HtmlSeguro } from "./html.ts";
 import { assinadorDaFotografa } from "./links-pagina.ts";
@@ -38,6 +41,25 @@ export function chipEstadoGaleria(estado: string): HtmlSeguro {
 export function avisoProtecao(): HtmlSeguro {
   return html`<div class="alert alert-info" role="note">${icone("info")}<div class="alert-texto"><strong>O que a proteção faz e o que não faz</strong>
 A marca d'água com o nome da cliente, a prévia reduzida e o registro de acessos dificultam o uso indevido e permitem rastrear. O site não impede print nem foto da tela.</div></div>`;
+}
+
+/** Cartao da ficha que leva a tela de entrega (G12): estado e prazo em uma linha. */
+function blocoEntregaFicha(g: Galeria): HtmlSeguro {
+  const lib = g.entrega_liberada_em !== null;
+  const acabou = lib && g.entrega_expira_em !== null && new Date(g.entrega_expira_em).getTime() <= Date.now();
+  return html`<section class="card" aria-labelledby="h-entf"><h2 id="h-entf">Entrega das fotos finais</h2>
+<p class="muted" id="entrega-resumo">${!lib ? "Ainda não liberada: a cliente não consegue baixar nenhuma foto final." : acabou ? html`Prazo encerrado em ${diaMes(g.entrega_expira_em!)}.` : html`Liberada. Baixe até ${diaMes(g.entrega_expira_em!)}.`}</p>
+<div class="actions"><a class="btn" href="/galerias/${g.id}/entrega">Abrir a entrega</a></div></section>`;
+}
+
+/** Excluir a galeria inteira (G13): devolve o espaco. Pede o nome da cliente, como a publicacao. */
+function blocoExcluirGaleria(g: Galeria, erro?: string): HtmlSeguro {
+  return html`<section class="card" aria-labelledby="h-exc"><h2 id="h-exc">Excluir a galeria</h2>
+${erro ? alerta("error", erro) : ""}<details${erro ? html` open` : ""}><summary>Excluir todas as fotos desta galeria</summary>
+<form method="post" action="/galerias/${g.id}/excluir" novalidate>
+<p>Apaga as prévias, miniaturas e altas, devolve o espaço de armazenamento, cancela o link da cliente e encerra a galeria. O histórico de acessos e de ações continua. <strong>Não dá para desfazer.</strong> Para confirmar, digite o nome da cliente: <strong>${g.cliente_nome}</strong>.</p>
+${campoTexto({ id: "excluir_nome", nome: "confirmar_nome", rotulo: "Nome da cliente", valor: "", obrigatorio: true, autocompletar: "off" })}
+<button class="btn btn-danger" type="submit">Excluir a galeria</button></form></details></section>`;
 }
 
 function blocoCota(s: SituacaoCota): HtmlSeguro {
@@ -104,7 +126,7 @@ function lerCampos(f: URLSearchParams): EntradaGaleria {
   return e;
 }
 
-function fichaGaleria(s: SessaoAtiva, g: Galeria, fotos: FotoDaGaleria[], miniaturas: Record<string, string>, extras: { salvo?: boolean; linkCancelado?: boolean; links?: LinkResumo[]; erroPublicar?: string; nomeDigitado?: string; cota: SituacaoCota | null; envioDisponivel: boolean; maxArquivo: number; resumo?: ResumoAcessos; selecao?: SelecaoDaGaleria }): string {
+function fichaGaleria(s: SessaoAtiva, g: Galeria, fotos: FotoDaGaleria[], miniaturas: Record<string, string>, extras: { salvo?: boolean; linkCancelado?: boolean; links?: LinkResumo[]; erroPublicar?: string; erroExcluir?: string; nomeDigitado?: string; cota: SituacaoCota | null; envioDisponivel: boolean; maxArquivo: number; resumo?: ResumoAcessos; selecao?: SelecaoDaGaleria }): string {
   const prontas = fotos.filter((f) => f.estado === "pronta");
   const outras = fotos.filter((f) => f.estado !== "pronta");
   const restantes = Math.max(0, g.limite_previas - fotos.filter((f) => f.estado === "pronta" || f.estado === "enviando").length);
@@ -137,6 +159,7 @@ ${campoTexto({ id: "confirmar_nome", nome: "confirmar_nome", rotulo: "Nome da cl
       : html`<p class="muted">Galeria encerrada.</p>`}
 </section>
 </div>
+${encerrada ? "" : blocoEntregaFicha(g)}
 ${g.estado === "publicada" && extras.resumo ? alertaDeAparelhos(g, extras.resumo) : ""}
 ${g.estado === "publicada" ? blocoLinkCliente(g, extras.links ?? []) : ""}
 ${g.estado !== "rascunho" && extras.resumo && extras.selecao ? blocoAcessosESelecao(g, extras.resumo, extras.selecao) : ""}
@@ -146,6 +169,7 @@ ${extras.cota ? blocoCota(extras.cota) : ""}
 ${prontas.length === 0 ? html`<p class="muted">Nenhuma foto pronta ainda.</p>` : html`<ul class="fotos-grade">${prontas.map((f, i) => html`<li class="foto-item">${miniaturas[f.id] ? html`<img src="${miniaturas[f.id]}" alt="Foto ${i + 1} de ${prontas.length}: ${f.nome_exibicao}" width="${f.largura}" height="${f.altura}" loading="lazy" decoding="async">` : html`<span class="foto-sem">Sem miniatura</span>`}<span class="foto-n">${String(i + 1).padStart(2, "0")}</span></li>`)}</ul>`}
 ${outras.length > 0 ? html`<p class="muted small">Envios não concluídos: ${outras.map((f) => `${f.nome_exibicao} (${f.estado === "falhou" ? "falhou" : "enviando"})`).join(", ")}.</p>` : ""}
 </section>
+${encerrada ? "" : blocoExcluirGaleria(g, extras.erroExcluir)}
 ${encerrada ? "" : extras.envioDisponivel ? html`<section class="card" aria-labelledby="h-env"><h2 id="h-env">Enviar fotos</h2>
 <div id="envio" data-galeria="${g.id}" data-marca="${g.texto_marca}" data-intensidade="${g.intensidade_marca}" data-restantes="${restantes}" data-max-arquivo="${extras.maxArquivo}">
 <p>Escolha as fotos em JPEG. Cada foto gera a prévia com a marca e a miniatura aqui no seu navegador; a original fica guardada só para a entrega. Use o Chrome ou o Edge atualizados, no computador.</p>
@@ -229,8 +253,8 @@ ${item(ativo !== undefined, "Link temporário", ativo ? `Vale até ${formatarDat
 ${item(g.exige_codigo, "Código de 6 números", g.exige_codigo ? "Enviado em mensagem separada. Depois de 5 erros seguidos o link fica bloqueado por um tempo; 3 bloqueios cancelam o link." : "A galeria abre só com o link. Ligue o código em Editar configuração.")}
 ${item(true, "Sessão por aparelho", `Cada aparelho abre uma sessão própria, que vence depois de ${p.sessaoDias} dias sem uso. Um link aceita no máximo 10 aparelhos ao mesmo tempo.`)}
 ${item(true, "Alerta de aparelhos", `Aviso aqui na galeria quando o link passa de ${r.limiar} aparelhos distintos (hoje: ${r.aparelhos.length}). Ele vem antes do limite de 10 aparelhos.`)}
-${item(true, "Registro de acessos", "Fica guardado sem IP e não pode ser editado nem apagado, nem por esta tela nem pelo banco.")}
-${item(true, "Arquivos com prazo", "Os links das fotos duram poucos minutos e só funcionam no aparelho que os pediu.")}
+${item(true, "Registro de acessos", "Fica guardado sem IP e não pode ser editado nem apagado por esta tela nem pelos acessos ao banco que a aplicação usa. Quem administra o banco diretamente, fora da aplicação, não está coberto por esta garantia.")}
+${item(true, "Arquivos com prazo", "Os links das fotos duram poucos minutos. Nesta fase local, só abrem no aparelho que os pediu; isso será reavaliado na versão em nuvem, e não impede que alguém repasse a imagem depois de baixada ou fotografada.")}
 ${item(true, "Seleção travada", "Depois que a cliente envia a seleção, as escolhas não mudam mais.")}
 ${item(true, "Botão direito e arrastar desligados", "É só um incômodo: não impede que alguém salve a imagem de outro jeito.")}
 </ul>
@@ -408,6 +432,57 @@ ${livres.length === 0 ? html`<section class="card"><p class="muted">Todos os ens
     return redirecionar(`/galerias/${galeria.id}?salvo=1`);
   }
 
+  // ---- G12: entrega em alta (pagina, marcar, liberar, prorrogar) e G13: excluir a galeria ----
+  if (sufixo === "entrega" || sufixo === "entrega/marcar" || sufixo === "entrega/liberar" || sufixo === "entrega/prorrogar") {
+    const mostrar = async (m: MensagensEntrega, status = 200) => htmlResp(await montarEntrega(request, config, s, galeria, m), status);
+    if (sufixo === "entrega") {
+      if (post) return textoSimples(405, "Metodo nao permitido.");
+      const OK: Record<string, string> = { liberada: "Entrega liberada. A cliente já pode baixar as fotos marcadas.", prorrogada: "Prazo prorrogado.", marcada: "Marcação salva." };
+      return mostrar({ ok: OK[url.searchParams.get("ok") ?? ""] });
+    }
+    if (!post) return textoSimples(405, "Metodo nao permitido.");
+    const f = await lerFormulario(request);
+    if (!f) return textoSimples(400, "Requisicao invalida.");
+    if (sufixo === "entrega/marcar") {
+      const selecao = f.get("acao") === "selecao";
+      const r = await marcarEntrega(banco, s.estudioId, s.usuarioId, galeria.id, selecao ? "selecao" : "manual", f.getAll("foto").slice(0, 2000));
+      if (r.tipo === "nao_encontrada") return naoEncontrado();
+      if (r.tipo === "encerrada") return mostrar({ erro: "Esta galeria está encerrada." }, 409);
+      return redirecionar(`/galerias/${galeria.id}/entrega?ok=marcada`);
+    }
+    if (sufixo === "entrega/liberar") {
+      const dias = diasValidos(f.get("dias") ?? "", PRAZO_ENTREGA_MAX_DIAS);
+      if (dias === null) return mostrar({ erro: `Prazo para baixar: use um número inteiro de 1 a ${PRAZO_ENTREGA_MAX_DIAS} dias.` }, 400);
+      const r = await liberarEntrega(banco, s.estudioId, s.usuarioId, galeria.id, { pagamentoConferido: f.get("pagamento_conferido") === "1", dias });
+      if (r.tipo === "nao_encontrada") return naoEncontrado();
+      if (r.tipo === "sem_confirmacao") return mostrar({ erro: "Para liberar, marque a confirmação de que o pagamento foi conferido." }, 400);
+      if (r.tipo === "dias_invalidos") return mostrar({ erro: "Prazo para baixar inválido." }, 400);
+      if (r.tipo === "nao_publicada") return mostrar({ erro: "Publique a galeria antes de liberar a entrega." }, 409);
+      if (r.tipo === "ja_liberada") return mostrar({ erro: "A entrega já foi liberada. Para dar mais tempo, use Prorrogar o prazo." }, 409);
+      if (r.tipo === "sem_fotos") return mostrar({ erro: "Marque pelo menos uma foto como entregue antes de liberar." }, 409);
+      if (r.tipo === "alta_ausente") return mostrar({ erro: `${r.faltam} ${r.faltam === 1 ? "foto marcada não tem" : "fotos marcadas não têm"} o arquivo em alta guardado. Desmarque ou reenvie.` }, 409);
+      return redirecionar(`/galerias/${galeria.id}/entrega?ok=liberada`);
+    }
+    const dias = diasValidos(f.get("dias") ?? "", PRORROGACAO_MAX_DIAS);
+    if (dias === null) return mostrar({ erro: `Prorrogar por: use um número inteiro de 1 a ${PRORROGACAO_MAX_DIAS} dias.` }, 400);
+    const r = await prorrogarEntrega(banco, s.estudioId, s.usuarioId, galeria.id, dias);
+    if (r.tipo === "nao_encontrada") return naoEncontrado();
+    if (r.tipo === "nao_liberada") return mostrar({ erro: "A entrega ainda não foi liberada." }, 409);
+    if (r.tipo === "alta_apagada") return mostrar({ erro: "Os arquivos em alta já foram apagados pelo prazo e não dá mais para reabrir o download." }, 409);
+    if (r.tipo === "dias_invalidos") return mostrar({ erro: "Número de dias inválido." }, 400);
+    return redirecionar(`/galerias/${galeria.id}/entrega?ok=prorrogada`);
+  }
+  if (sufixo === "excluir") {
+    if (!post) return textoSimples(405, "Metodo nao permitido.");
+    const f = await lerFormulario(request);
+    if (!f) return textoSimples(400, "Requisicao invalida.");
+    const r = await excluirGaleria(banco, s.estudioId, s.usuarioId, galeria.id, (f.get("confirmar_nome") ?? "").slice(0, 200), config.arquivos?.armazenamento);
+    if (r.tipo === "nao_encontrada") return naoEncontrado();
+    if (r.tipo === "ja_encerrada") return textoSimples(409, "Esta galeria ja esta encerrada.");
+    if (r.tipo === "nome_nao_confere") return htmlResp(await montarFicha(request, config, s, galeria, { erroExcluir: "O nome digitado não confere com o da cliente. A galeria NÃO foi excluída." }), 400);
+    return redirecionar("/galerias");
+  }
+
   if (sufixo === "link") {
     if (!post) return textoSimples(405, "Metodo nao permitido.");
     if (!config.arquivos) return textoSimples(409, "O armazenamento de fotos nao esta configurado neste servidor.");
@@ -482,7 +557,15 @@ async function prevaVisivel(request: Request, config: Configuracao, s: SessaoAti
   return saida;
 }
 
-async function montarFicha(request: Request, config: Configuracao, s: SessaoAtiva, g: Galeria, extras: { salvo?: boolean; linkCancelado?: boolean; erroPublicar?: string; nomeDigitado?: string }): Promise<string> {
+async function montarEntrega(request: Request, config: Configuracao, s: SessaoAtiva, g: Galeria, m: MensagensEntrega): Promise<string> {
+  const estado = await config.banco!.comEstudio(s.estudioId, (tx) => estadoEntregaTx(tx, g.id));
+  const assinar = await assinadorDaFotografa(request, config, s.estudioId, g.id, "fotografa");
+  const miniaturas: Record<string, string> = {};
+  if (assinar && estado) for (const f of estado.fotos) if (f.miniatura_id) miniaturas[f.id] = await assinar(f.miniatura_id, "miniatura");
+  return paginaEntregaPainel(s, g, estado!, miniaturas, m);
+}
+
+async function montarFicha(request: Request, config: Configuracao, s: SessaoAtiva, g: Galeria, extras: { salvo?: boolean; linkCancelado?: boolean; erroPublicar?: string; erroExcluir?: string; nomeDigitado?: string }): Promise<string> {
   const banco = config.banco!;
   const alertaAparelhos = parametrosCliente(config.galeriaCliente).alertaAparelhos;
   const { fotos, cota, links, resumo, selecao } = await banco.comEstudio(s.estudioId, async (tx) => ({

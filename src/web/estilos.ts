@@ -343,6 +343,22 @@ progress.cota{display:block;width:100%;height:14px;margin:0 0 var(--s-2)}
 .protecao-lista{margin:0 0 var(--s-3);padding-left:20px}
 .protecao-lista li{margin-bottom:var(--s-1)}
 
+/* ---------- entrega em alta (G12): painel da fotografa e pagina da cliente ---------- */
+.btn-sm{min-height:44px;padding:var(--s-1) var(--s-3);font-size:var(--t-sm)}
+.ent-painel-lista{list-style:none;margin:var(--s-3) 0 0;padding:0;display:grid;gap:var(--s-3);grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}
+.ent-painel-item{border:1px solid var(--line);border-radius:var(--r-2);padding:var(--s-2);min-width:0;background:var(--bg-1)}
+.ent-painel-item img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:var(--r-1)}
+.ent-painel-item details{margin-top:var(--s-2)}
+.ent-prazo{font:600 var(--t-xl)/1.2 var(--f-display);margin:0 0 var(--s-2)}
+.ent-lista{list-style:none;margin:0;padding:0;display:grid;gap:var(--s-3);grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr))}
+@media (min-width:768px){.ent-lista{grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}}
+.ent-item{position:relative;display:flex;flex-direction:column;gap:var(--s-2);min-width:0;padding:var(--s-2);border:1px solid var(--line);border-radius:var(--r-2);background:var(--bg-1)}
+.ent-item img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:var(--r-1);-webkit-user-select:none;user-select:none}
+.ent-nome{font:600 var(--t-sm)/1.2 var(--f-ui);color:var(--tx-2)}
+.ent-baixar{min-height:44px}
+.ent-voltar{display:inline-flex;align-items:center;min-height:44px}
+#gal-entrega a{display:inline-flex;align-items:center;min-height:44px}
+
 /* sem rolagem horizontal em 360 px */
 html,body{max-width:100%;overflow-x:clip}
 img,svg,video,canvas{max-width:100%;height:auto}

@@ -140,5 +140,5 @@ export const TEXTO_O_QUE_NAO_FAZ = [
   "- O bloqueio do botão direito e do arrastar é só um incômodo; qualquer pessoa consegue contornar.",
   "- A marca d'água é aplicada no navegador de quem envia as fotos; o servidor não confere se ela existe. Por isso a conferência em \"Ver como a cliente\" antes de publicar é importante.",
   "- O registro de acessos mostra aparelhos distintos por um identificador aleatório, não pessoas. Não guarda IP nem identifica quem está do outro lado.",
-  "- O bloqueio de print só será possível no aplicativo de celular, numa fase futura, e mesmo assim não vale para todos os aparelhos.",
+  "- Hoje só existe o site. Um aplicativo de celular é apenas uma ideia para o futuro: não há promessa de que ele consiga evitar capturas de tela, nem de quando existirá.",
 ].join("\n");

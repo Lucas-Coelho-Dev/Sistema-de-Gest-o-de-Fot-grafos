@@ -1,0 +1,6 @@
+
+Running 1 test using 1 worker
+
+  ok 1 [desktop-chrome-1440] › e2e\galeria-entrega.spec.ts:24:1 › entrega em alta: painel (marcar, liberar, substituir a alta, prazo) e cliente (360 px e computador, baixar uma foto e todas, sem ZIP) (9.1s)
+
+  1 passed (28.9s)

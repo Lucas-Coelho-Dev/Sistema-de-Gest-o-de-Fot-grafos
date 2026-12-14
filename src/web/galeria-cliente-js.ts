@@ -307,6 +307,7 @@ export const JS_GALERIA_CLIENTE = String.raw`// Galeria da cliente (G09/G10). Us
       $("gal-titulo").textContent = g.titulo;
       estado.fotos = r[1].fotos; estado.linksEm = Date.now();
       estado.limite = g.limite_favoritos; estado.enviada = g.selecao_enviada; estado.enviadaEm = g.selecao_enviada_em;
+      $("gal-entrega").hidden = !g.alta_liberada; // as fotos finais tem pagina propria (/galeria/entrega)
       aplicarFavoritos(r[2].favoritos, r[2].extras || []);
       $("gal-estado").hidden = true; $("gal-conteudo").hidden = false;
       if (estado.fotos.length === 0) { $("gal-vazia").hidden = false; }

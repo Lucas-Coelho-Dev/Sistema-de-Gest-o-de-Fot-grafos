@@ -9,7 +9,7 @@ import type { Configuracao } from "../nucleo/config.ts";
 import { assinarLink, type Variante } from "../nucleo/links-assinados.ts";
 import {
   CANAIS_ACEITOS_FASE1, TIPOS_EVENTO_SO_APP, TIPOS_EVENTO_WEB, VERSAO_API, alterarFavoritoApi, enviarSelecaoApi, lerGaleriaApi, lerSelecaoApi,
-  listarFavoritosApi, listarFotosApi, registrarEventoApi, type TipoEventoWeb,
+  listarFavoritosApi, listarFotosApi, lerEntregaApi, pedirDownloadApi, registrarEventoApi, type TipoEventoWeb,
 } from "../nucleo/galeria-cliente-api.ts";
 import { LimitePorSessao } from "../nucleo/limite-sessao.ts";
 import type { SessaoCliente } from "../nucleo/galeria-cliente.ts";
@@ -20,6 +20,13 @@ import { COOKIE_CLIENTE } from "./arquivos.ts";
 import { origemConfere } from "./seguranca.ts";
 
 export const VALIDADE_LINK_FOTO_SEG = 300;
+/**
+ * Validade do link de download da ALTA (G12): CURTA (60 s), um link novo a cada clique. Decisao sobre o contorno por /arquivos/<token>:
+ * (1) o link vale so para a sessao que o pediu (vinculo) e (2) a rota reconfere no banco, a CADA leitura, a sessao, o link da cliente, a galeria
+ * publicada, a liberacao, o prazo e a marcacao da foto (RLS do app_cliente). Revogar o link, o fim do prazo ou desmarcar a foto derrubam o link
+ * de alta ja emitido NA HORA; a validade curta limita ainda o que sobra (so o tempo de um clique).
+ */
+export const VALIDADE_LINK_ALTA_SEG = 60;
 const LIMITE_CORPO = 2048;
 /** Limites por SESSAO (janela de 10 minutos). Eventos: leitura de telas e fotos; acoes: favoritar/desfavoritar e enviar selecao. */
 export const LIMITE_EVENTOS = { maximo: 120, janelaMs: 600_000 } as const;
@@ -35,6 +42,12 @@ export const LIMITE_EVENTOS_LINK = { maximo: 400, janelaMs: 600_000 } as const;
 export const LIMITE_ACOES_LINK = { maximo: 300, janelaMs: 600_000 } as const;
 const limiteEventosLink = new LimitePorSessao(LIMITE_EVENTOS_LINK.maximo, LIMITE_EVENTOS_LINK.janelaMs);
 const limiteAcoesLink = new LimitePorSessao(LIMITE_ACOES_LINK.maximo, LIMITE_ACOES_LINK.janelaMs);
+
+/** Downloads da alta: limite proprio (um "Baixar todas" de 40 fotos nao pode esgotar o limite de favoritos), por sessao e por link. */
+export const LIMITE_DOWNLOADS = { maximo: 120, janelaMs: 600_000 } as const;
+export const LIMITE_DOWNLOADS_LINK = { maximo: 240, janelaMs: 600_000 } as const;
+const limiteDownloads = new LimitePorSessao(LIMITE_DOWNLOADS.maximo, LIMITE_DOWNLOADS.janelaMs);
+const limiteDownloadsLink = new LimitePorSessao(LIMITE_DOWNLOADS_LINK.maximo, LIMITE_DOWNLOADS_LINK.janelaMs);
 
 const iso = (d: Date | string | null): string | null => (d === null ? null : new Date(d).toISOString());
 
@@ -53,7 +66,7 @@ const fotoNaoEncontrada = (cookie: string) => erro(404, "foto_nao_encontrada", "
 
 /** Map (nao objeto): "__proto__", "constructor" e "toString" nao existem aqui e recebem o mesmo 404 de qualquer recurso desconhecido (G08b). */
 const METODOS: ReadonlyMap<string, readonly string[]> = new Map([
-  ["galeria", ["GET", "HEAD"]], ["fotos", ["GET", "HEAD"]], ["favoritos", ["GET", "HEAD", "POST"]], ["selecao", ["GET", "HEAD", "POST"]], ["eventos", ["POST"]],
+  ["galeria", ["GET", "HEAD"]], ["fotos", ["GET", "HEAD"]], ["favoritos", ["GET", "HEAD", "POST"]], ["selecao", ["GET", "HEAD", "POST"]], ["eventos", ["POST"]], ["entrega", ["GET", "HEAD", "POST"]],
 ]);
 
 type Corpo = { ok: true; valor: Record<string, unknown> } | { ok: false; resposta: Response };
@@ -182,6 +195,35 @@ export async function rotaClienteApi(request: Request, url: URL, config: Configu
     if (r.tipo === "ja_enviada") return erro(409, "selecao_ja_enviada", "A seleção já foi enviada.", cookie);
     if (r.tipo === "sem_favoritos") return erro(409, "sem_favoritos", "Escolha pelo menos uma foto antes de enviar a seleção.", cookie);
     return ok({ selecao: { enviada: true, enviada_em: iso(r.enviada_em), total: r.total } }, cookie, 201);
+  }
+
+  if (recurso === "entrega") {
+    const cfg = config.arquivos;
+    if (!escrita) {
+      const d = await lerEntregaApi(banco, sessao);
+      if (!d) return indisponivel(cookie);
+      const agora = (cfg.agora ?? (() => new Date()))();
+      const assinarMiniatura = async (objetoId: string): Promise<string> =>
+        `/arquivos/${await assinarLink(cfg.chaves, { estudioId: sessao.estudioId, galeriaId: sessao.galeriaId, objetoId, variante: "miniatura", tipo: "cliente", sessaoId: sessao.resumo, validadeSeg: VALIDADE_LINK_FOTO_SEG }, agora)}`;
+      const fotos = [];
+      for (const f of d.fotos) {
+        if (!f.miniatura_id) continue;
+        fotos.push({ id: f.id, ordem: f.ordem, nome_exibicao: f.nome_exibicao, largura: f.largura, altura: f.altura, miniatura: await assinarMiniatura(f.miniatura_id) });
+      }
+      return ok({ entrega: { liberada: d.liberada, expira_em: iso(d.expira_em) }, total: fotos.length, links_validade_seg: VALIDADE_LINK_FOTO_SEG, fotos }, cookie);
+    }
+    const c = await lerCorpo(request, ["foto_id"], cookie);
+    if (!c.ok) return c.resposta;
+    if (typeof c.valor.foto_id !== "string") return erro(400, "pedido_invalido", "Informe foto_id (texto).", cookie);
+    const lim = excedeu(limiteDownloads, limiteDownloadsLink, sessao, cookie);
+    if (lim) return lim;
+    const r = await pedirDownloadApi(banco, sessao, c.valor.foto_id);
+    if (r.tipo === "indisponivel") return indisponivel(cookie);
+    if (r.tipo === "entrega_indisponivel") return erro(403, "entrega_indisponivel", "As fotos finais ainda não foram liberadas ou o prazo para baixar terminou. Fale com o seu estúdio.", cookie);
+    if (r.tipo === "nao_encontrada") return fotoNaoEncontrada(cookie);
+    const agora = (cfg.agora ?? (() => new Date()))();
+    const link = `/arquivos/${await assinarLink(cfg.chaves, { estudioId: sessao.estudioId, galeriaId: sessao.galeriaId, objetoId: r.objetoId, variante: "alta", tipo: "cliente", sessaoId: sessao.resumo, validadeSeg: VALIDADE_LINK_ALTA_SEG, unico: true }, agora)}`;
+    return ok({ foto_id: c.valor.foto_id, download: { link, validade_seg: VALIDADE_LINK_ALTA_SEG } }, cookie, 201);
   }
 
   // eventos (so POST; o 405 dos outros metodos ja saiu acima)

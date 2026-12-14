@@ -4,9 +4,10 @@ import type { Banco } from "./banco.ts";
 import { listarEnsaiosPeriodo, somarDias, type EnsaioAgenda } from "./agenda.ts";
 import { lerConfig } from "./estudio-config.ts";
 import { partesSaoPaulo } from "./fuso.ts";
+import { avisosDePrazo, type AvisoPrazo } from "./expiracao.ts";
 
 export interface EsperandoSinal extends EnsaioAgenda { desde: Date | string; dias: number }
-export interface DadosInicio { hoje: string; ensaiosHoje: EnsaioAgenda[]; proximos: EnsaioAgenda[]; esperandoSinal: EsperandoSinal[]; prazoSinalDias: number }
+export interface DadosInicio { hoje: string; ensaiosHoje: EnsaioAgenda[]; proximos: EnsaioAgenda[]; esperandoSinal: EsperandoSinal[]; prazoSinalDias: number; avisosPrazo: AvisoPrazo[] }
 
 const INATIVOS = ["cancelado", "faltou"];
 const DIA_MS = 86400000;
@@ -26,5 +27,6 @@ export async function dadosInicio(banco: Banco, estudioId: string, agora: Date):
         where e.status = 'aguardando_sinal') x
       where x.desde <= $1::timestamptz order by x.desde, x.id limit 50`, [limite]));
   const esperandoSinal = linhas.map((l) => ({ ...l, dias: Math.floor((agora.getTime() - new Date(l.desde).getTime()) / DIA_MS) }));
-  return { hoje, ensaiosHoje, proximos, esperandoSinal, prazoSinalDias: config.prazo_sinal_dias };
+  const avisosPrazo = await avisosDePrazo(banco, estudioId, agora);
+  return { hoje, ensaiosHoje, proximos, esperandoSinal, prazoSinalDias: config.prazo_sinal_dias, avisosPrazo };
 }

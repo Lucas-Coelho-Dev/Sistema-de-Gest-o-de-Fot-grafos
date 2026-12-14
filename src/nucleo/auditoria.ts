@@ -4,7 +4,7 @@ import type { Banco, ExecutorSql } from "./banco.ts";
 /** Grava dentro da transacao do estudio. O estudio e o da SESSAO (nunca de formulario); detalhes sem dados pessoais. */
 export async function registrarAuditoria(
   tx: ExecutorSql,
-  o: { estudioId: string; usuarioId: string; acao: string; entidade: string; entidadeId: string; detalhes?: Record<string, unknown> },
+  o: { estudioId: string; usuarioId: string | null; acao: string; entidade: string; entidadeId: string; detalhes?: Record<string, unknown> },
 ): Promise<void> {
   await tx.executar(
     "insert into auditoria(estudio_id, usuario_id, acao, entidade, entidade_id, detalhes) values ($1, $2, $3, $4, $5, $6::jsonb)",

@@ -35,6 +35,7 @@ O botão direito e o arrastar das fotos estão desligados, mas isso é só um in
 <progress id="gal-progresso" class="gal-progresso" max="1" value="0" aria-label="Quanto do pacote já foi escolhido"></progress>
 <p id="gal-dica" class="muted"></p>
 <p id="gal-enviada" class="alert alert-ok gal-enviada" role="status" hidden></p>
+<p id="gal-entrega" class="alert alert-ok" hidden><a href="/galeria/entrega"><strong>Suas fotos finais estão liberadas.</strong> Toque aqui para baixar.</a></p>
 <div class="actions"><button type="button" class="btn" id="gal-revisar-abrir">Revisar e enviar</button>
 <button type="button" class="btn btn-secondary" id="gal-escuro" aria-pressed="false">Ver no escuro</button></div>
 </section>

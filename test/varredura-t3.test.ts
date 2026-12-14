@@ -11,6 +11,8 @@ import { paginaLanding } from "../src/web/landing.ts";
 import { JS_ENVIO, JS_ENVIO_PROC, JS_VER } from "../src/web/envio-js.ts";
 import { JS_GALERIA_CLIENTE } from "../src/web/galeria-cliente-js.ts";
 import { JS_COPIAR } from "../src/web/copiar-js.ts";
+import { JS_ENTREGA_CLIENTE } from "../src/web/entrega-cliente-js.ts";
+import { JS_ENTREGA_PAINEL } from "../src/web/entrega-painel-js.ts";
 import { TEXTO_O_QUE_NAO_FAZ } from "../src/nucleo/galeria-acessos.ts";
 import { api, cenario } from "./ajuda-cliente.ts";
 
@@ -23,8 +25,16 @@ const PROMETE = [
   /\b(100\s*%|totalmente|completamente|absolutamente)\s+(segur[oa]s?|protegid[oa]s?|blindad[oa]s?)/i,
   /\b(imposs[ií]vel|impossivel)\s+(de\s+)?(copiar|tirar print|capturar|baixar)/i,
   /\bprotegid[oa]s?\s+contra\s+(print|prints|captura|capturas|screenshot|copia|cópia|vazamento)/i,
+  // G14: "protecao total" e parecidos (substantivo), bloqueio como substantivo e promessa do aplicativo Android/celular
+  /\b(prote[cç][aã]o|seguran[cç]a|blindagem)\s+(total|completa|absoluta|garantida|100\s*%|m[aá]xima\s+garantida)/i,
+  /\b(bloqueio|impedimento|barreira)\s+(total\s+)?(de|contra|a|do|da)\s+(print|prints|captura|capturas|screenshot|screenshots|grava[cç][aã]o|foto da tela|fotos da tela|c[oó]pia|c[oó]pias)/i,
+  /\b(app|aplicativo|android|ios|iphone)\b[^.!?\n]{0,70}\b(bloque\w*|impe\w*|evit\w*|barr\w*|proib\w*)\s+(\w+\s+){0,3}(print|prints|captura|capturas|screenshot|grava[cç][aã]o|foto da tela|c[oó]pia)/i,
+  /\b(100\s*%|totalmente|completamente)\s+(?:\w+\s+){0,2}(?:contra|sem)\s+(print|prints|captura|capturas|vazamento|c[oó]pia)/i,
 ];
 const NEGACAO = /\b(não|nao|nunca|jamais|nenhum|nenhuma|ninguém|ninguem|sem\s+garantia|nem)\b/i;
+
+/** Varre UM texto da tela/API: devolve as promessas achadas, com o rotulo de onde veio (usado por todas as varreduras e pelo caso negativo proposital). */
+export function auditarTexto(rotulo: string, texto: string): string[] { return frasesProibidas(texto).map((f) => `${rotulo}: ${f}`); }
 
 /** Quebra o texto em frases; pergunta (termina em "?") nao e promessa. Devolve as frases que PROMETEM e nao estao negadas. */
 export function frasesProibidas(texto: string): string[] {
@@ -56,12 +66,16 @@ test("T3 controle: o detector ACUSA promessas de impedir print e ACEITA a frase 
     "O site impede print das fotos.", "Impedimos capturas de tela.", "Bloqueamos prints e fotos da tela.", "Suas fotos ficam protegidas contra print.",
     "Galeria à prova de print.", "Nenhum risco de vazamento? Sem risco de vazamento.", "Print de tela é impossível aqui.", "Proteção 100% segura contra cópia.",
     "Evita screenshot e gravação de tela.", "Impossível copiar as fotos.", "O app bloqueia captura de tela.", "Sistema protege contra tirar print.",
+    // G14
+    "Proteção total das suas fotos.", "Galeria com segurança completa.", "Tem bloqueio de print em todas as telas.", "Bloqueio de captura de tela garantido.",
+    "O aplicativo Android bloqueia print e gravação.", "No app para Android ninguém consegue tirar print? Sim: o app impede captura de tela.", "Blindagem total contra cópia.",
   ];
   for (const p of promessas) assert.ok(frasesProibidas(p).length > 0, `deveria acusar: ${p}`);
   const honestas = [
     "O site não impede print nem foto da tela.", "Nenhum sistema consegue impedir print nem foto da tela com outro aparelho.", "Dá para impedir print das fotos?",
     "Dificulta e deixa rastro. Não impede print.", "A marca d'água dificulta o uso indevido e permite rastrear.", "Não bloqueamos captura de tela no site.",
     "Print e foto da tela continuam possíveis; por isso a marca leva o nome da cliente.", "Link com prazo, código e registro de acessos.",
+    "O site não impede print nem foto da tela.", "Um aplicativo de celular é só uma ideia para o futuro: não há promessa de que evite capturas de tela.", "Não existe proteção total.",
   ];
   for (const h of honestas) assert.deepEqual(frasesProibidas(h), [], `NAO deveria acusar: ${h}`);
   // extracao de texto: atributo visivel tambem e varrido
@@ -149,4 +163,99 @@ test("T3: varredura do codigo-fonte dos textos (src/web e src/nucleo, incluindo 
     }
   }
   assert.ok(arquivos > 40);
+});
+
+// ---------------------------------------------------------------------------------------------
+// G14 (TSK-0066): varredura COMPLETA + frase honesta nos tres lugares + nada sobre bloqueio no Android + caso negativo proposital
+// ---------------------------------------------------------------------------------------------
+const FRASE = /O site não impede print nem foto da tela/;
+const textosDe = (v: unknown): string[] => (typeof v === "string" ? [v] : Array.isArray(v) ? v.flatMap(textosDe) : v && typeof v === "object" ? Object.values(v).flatMap(textosDe) : []);
+
+test("T3 (G14): TODAS as telas (painel, galeria, entrega, links, inicio, auditoria), a landing, as mensagens wa.me e TODAS as respostas da API v1 nao prometem bloquear print; a frase honesta esta no aviso inicial, na galeria e no painel de protecao; nada fala em bloqueio no Android", async () => {
+  const { app, g, l, cookie } = await cenario({ fotos: 2 });
+  void l; void cookie;
+  const corpo = new URLSearchParams([["acao", "salvar"], ["foto", g.fotos[0]]]).toString();
+  await app.pedirCru(`/galerias/${g.galeriaId}/entrega/marcar`, { metodo: "POST", cookie: app.cookieA, tipo: "application/x-www-form-urlencoded", corpo });
+  await app.pedir(`/galerias/${g.galeriaId}/entrega/liberar`, { metodo: "POST", cookie: app.cookieA, campos: { pagamento_conferido: "1", dias: "5" } });
+  const visiveis: Array<[string, string]> = []; // [rotulo, texto visivel]
+  const ver = async (rotulo: string, r: Response) => { visiveis.push([rotulo, textoVisivel(await r.text())]); };
+  // painel da fotografa
+  const painel = ["/inicio", "/auditoria", "/galerias", `/galerias/${g.galeriaId}`, `/galerias/${g.galeriaId}/entrega`, `/galerias/${g.galeriaId}/editar`, `/galerias/${g.galeriaId}/ver`,
+    `/galerias/${g.galeriaId}/selecao`, `/galerias/${g.galeriaId}/acessos`, `/galerias/${g.galeriaId}/protecao`, "/apresentacao", "/entrar", "/configuracoes", "/clientes", "/agenda"];
+  for (const t of painel) await ver(`painel ${t}`, await app.pedir(t, { cookie: app.cookieA }));
+  // pagina do link gerado (mensagens wa.me) e telas da cliente (link, galeria, entrega, erros)
+  const gerada = await app.pedir(`/galerias/${g.galeriaId}/link`, { metodo: "POST", cookie: app.cookieA, campos: {} });
+  const paginaLink = await gerada.text();
+  visiveis.push(["pagina do link gerado", textoVisivel(paginaLink)]);
+  const waTextos = [...paginaLink.matchAll(/https:\/\/wa\.me\/\d+\?text=([^"&]+)/g)].map((m) => decodeURIComponent(m[1]));
+  assert.ok(waTextos.length >= 1, "mensagens wa.me da pagina do link");
+  const url = /id="link-url"[^>]*value="([^"]+)"/.exec(paginaLink)![1];
+  const novo = { caminho: new URL(url).pathname, codigo: /id="link-codigo">(\d{6})</.exec(paginaLink)?.[1] ?? null };
+  await ver("cliente GET /g/<token>", await app.pedir(novo.caminho));
+  await ver("cliente POST codigo errado", await app.pedir(novo.caminho, { metodo: "POST", campos: { codigo: "000000" } }));
+  const r = await app.pedir(novo.caminho, { metodo: "POST", campos: novo.codigo ? { codigo: novo.codigo } : {} });
+  const ck = `galeria_sessao=${/galeria_sessao=([A-Za-z0-9_-]{43})/.exec(r.headers.get("set-cookie") ?? "")![1]}`;
+  await ver("cliente /galeria", await app.pedir("/galeria", { cookie: ck }));
+  await ver("cliente /galeria/entrega", await app.pedir("/galeria/entrega", { cookie: ck }));
+  await ver("cliente sem sessao", await app.pedir("/galeria"));
+  // API v1: toda resposta (sucesso e erro), todos os textos
+  const jsons: Array<[string, unknown]> = [];
+  const chama = async (rotulo: string, rota: string, o: Parameters<typeof api>[2] = {}) => { const x = await api(app, rota, o); assert.ok(x.json !== null, rotulo); jsons.push([rotulo, x.json]); return x; };
+  for (const rota of ["galeria", "fotos", "favoritos", "selecao", "entrega", "inexistente"]) await chama(`GET ${rota}`, rota, { cookie: ck });
+  await chama("GET sem sessao", "entrega");
+  await chama("POST download", "entrega", { metodo: "POST", cookie: ck, corpo: { foto_id: g.fotos[0] } });
+  await chama("POST download nao marcada", "entrega", { metodo: "POST", cookie: ck, corpo: { foto_id: g.fotos[1] } });
+  await chama("POST download malformado", "entrega", { metodo: "POST", cookie: ck, corpo: { foto_id: "x" } });
+  await chama("POST favorito", "favoritos", { metodo: "POST", cookie: ck, corpo: { foto_id: g.fotos[0], favorita: true } });
+  await chama("POST evento invalido", "eventos", { metodo: "POST", cookie: ck, corpo: { tipo: "print_detectado" } });
+  await chama("POST campo proibido", "eventos", { metodo: "POST", cookie: ck, corpo: { tipo: "viu_galeria", canal: "x" } });
+  await chama("POST selecao", "selecao", { metodo: "POST", cookie: ck });
+  await chama("POST sem origem", "entrega", { metodo: "POST", cookie: ck, origin: "http://evil.example" });
+  await app.pedir(`/galerias/${g.galeriaId}/entrega/prorrogar`, { metodo: "POST", cookie: app.cookieA, campos: { dias: "7" } });
+  await app.pedir(`/galerias/${g.galeriaId}/despublicar`, { metodo: "POST", cookie: app.cookieA, campos: {} });
+  await chama("GET indisponivel", "entrega", { cookie: ck });
+  // 1) nenhuma tela, JSON, wa.me ou script promete
+  let total = 0;
+  for (const [rotulo, texto] of visiveis) { total += texto.length; assert.deepEqual(auditarTexto(rotulo, texto), [], rotulo); }
+  for (const [rotulo, j] of jsons) assert.deepEqual(auditarTexto(`API ${rotulo}`, textosDe(j).join(". ")), [], `API ${rotulo}`);
+  for (const w of waTextos) assert.deepEqual(auditarTexto("wa.me", w), [], "mensagem wa.me");
+  for (const js of [JS_ENVIO, JS_ENVIO_PROC, JS_VER, JS_GALERIA_CLIENTE, JS_COPIAR, JS_ENTREGA_CLIENTE, JS_ENTREGA_PAINEL]) {
+    assert.deepEqual(auditarTexto("script", js.replace(/\/\/.*$/gm, "").replace(/"([^"\n]{12,})"/g, "$1. ")), [], "textos do script");
+  }
+  assert.ok(total > 8000 && visiveis.length >= 20 && jsons.length >= 14, `varredura de verdade: ${total} caracteres, ${visiveis.length} telas, ${jsons.length} respostas`);
+  // 2) a frase honesta nos tres lugares (aviso inicial da cliente, tela da galeria do painel, painel de protecao)
+  const de = (rotulo: string) => visiveis.find(([r2]) => r2 === rotulo)![1];
+  assert.match(de("cliente /galeria"), FRASE, "aviso inicial da galeria da cliente");
+  assert.match(de(`painel /galerias/${g.galeriaId}`), FRASE, "tela da galeria (painel)");
+  assert.match(de(`painel /galerias/${g.galeriaId}/protecao`), FRASE, "painel de protecao");
+  assert.match(de("painel /galerias"), FRASE, "lista de galerias");
+  assert.match(TEXTO_O_QUE_NAO_FAZ, /o site não impede print nem foto da tela/);
+  // 3) nenhum texto do site fala em bloqueio no app Android (ele nao existe)
+  for (const [rotulo, texto] of visiveis) assert.ok(!/android/i.test(texto), `${rotulo}: menciona Android`);
+  for (const [rotulo, j] of jsons) assert.ok(!/android/i.test(textosDe(j).join(" ")), `API ${rotulo}: menciona Android`);
+  assert.ok(!/android/i.test(TEXTO_O_QUE_NAO_FAZ));
+  // 4) os dois textos do painel de protecao corrigidos (QA do Lote 4)
+  const prot = de(`painel /galerias/${g.galeriaId}/protecao`);
+  assert.doesNotMatch(prot, /nem pelo banco\./, "'nem pelo banco' sem ressalva");
+  assert.match(prot, /pelos acessos ao banco que a aplicação usa/);
+  assert.match(prot, /Quem administra o banco diretamente, fora da aplicação, não está coberto/);
+  assert.doesNotMatch(prot, /só funcionam no aparelho que os pediu\./);
+  assert.match(prot, /Nesta fase local, só abrem no aparelho que os pediu/);
+});
+
+test("T3 (G14) CASO NEGATIVO PROPOSITAL: a varredura FALHA quando uma tela, uma resposta da API, um wa.me ou um script promete bloquear print/captura/gravacao, protecao total ou bloqueio no Android", () => {
+  const telaFalsa = (frase: string) => textoVisivel(`<main><h1>Galeria</h1><p>Suas fotos estao aqui.</p><p>${frase}</p></main>`);
+  const promessas = [
+    "Proteção total das suas fotos.", "O site impede print e foto da tela.", "Bloqueamos gravação de tela.", "Galeria à prova de print.", "Segurança completa contra cópia.",
+    "O aplicativo Android bloqueia captura de tela.", "Sem risco de vazamento nas suas fotos.", "Evitamos screenshot em qualquer aparelho.", "Bloqueio de print ativado em todas as fotos.",
+  ];
+  for (const p of promessas) {
+    assert.ok(auditarTexto("tela falsa", telaFalsa(p)).length > 0, `HTML: deveria falhar com: ${p}`);
+    assert.ok(auditarTexto("API falsa", textosDe({ mensagem: p, versao: 1 }).join(". ")).length > 0, `API: deveria falhar com: ${p}`);
+    assert.ok(auditarTexto("wa.me falso", `Oi! ${p} Abra o link.`).length > 0, `wa.me: deveria falhar com: ${p}`);
+    assert.ok(auditarTexto("script falso", `var m = "${p}";`.replace(/"([^"\n]{12,})"/g, "$1. ")).length > 0, `script: deveria falhar com: ${p}`);
+  }
+  // e a frase honesta continua passando (sem falso positivo)
+  assert.deepEqual(auditarTexto("tela", telaFalsa("O site não impede print nem foto da tela.")), []);
+  assert.deepEqual(auditarTexto("tela", telaFalsa("Hoje só existe o site; um aplicativo é só uma ideia e não há promessa de que evite capturas de tela.")), []);
 });

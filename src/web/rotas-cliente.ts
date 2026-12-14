@@ -24,6 +24,7 @@ import { jsonErro } from "./respostas.ts";
 import { CABECALHOS_CLIENTE, origemConfere } from "./seguranca.ts";
 import { MARCADOR_TEMA } from "./tema.ts";
 import { paginaGaleriaCliente } from "./galeria-cliente-pagina.ts";
+import { paginaEntregaCliente } from "./galeria-entrega-pagina.ts";
 
 /** Atributos do cookie da cliente. Path=/ e necessario: ele precisa chegar a /galeria, /api/v1/cliente e /arquivos (um unico Path nao cobre os tres prefixos). */
 function atributos(config: Configuracao, maxAgeSeg?: number): string {
@@ -160,4 +161,15 @@ export async function rotaClienteGaleria(request: Request, url: URL, config: Con
   const g = await exigirSessaoCliente(request, config);
   if ("resposta" in g) return g.resposta;
   return htmlCliente(paginaGaleriaCliente(), 200, { "set-cookie": g.cookie });
+}
+
+/** /galeria/entrega (G12): pagina da entrega em alta. So a SESSAO e conferida aqui; a alta so sai pela API v1 (recurso "entrega") e por /arquivos, que reconferem tudo. */
+export async function rotaClienteEntrega(request: Request, url: URL, config: Configuracao): Promise<Response | null> {
+  const m = casar("cliente-entrega", url.pathname);
+  if (!m) return null;
+  if (!config.banco || !config.arquivos) return null;
+  if (request.method !== "GET" && request.method !== "HEAD") return textoSimples(405, "Metodo nao permitido.");
+  const g = await exigirSessaoCliente(request, config);
+  if ("resposta" in g) return g.resposta;
+  return htmlCliente(paginaEntregaCliente(), 200, { "set-cookie": g.cookie });
 }

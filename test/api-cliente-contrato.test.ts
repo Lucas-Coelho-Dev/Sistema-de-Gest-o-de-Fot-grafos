@@ -674,6 +674,34 @@ test("(c) mudar exige_codigo com link ativo REVOGA o link (e derruba as sessoes)
 });
 
 // ---------------------------------------------------------------------------------------------
+// 8) Entrega em alta (G12): contrato do recurso "entrega" e o erro entrega_indisponivel
+// ---------------------------------------------------------------------------------------------
+test("8) contrato: GET e POST /entrega devolvem exatamente os campos e tipos do documento (antes e depois da liberacao) e a alta so sai com liberacao", async () => {
+  const { app, g, cookie } = await cenario({ fotos: 2 });
+  const antes = await api(app, "entrega", { cookie });
+  assert.equal(antes.status, 200);
+  const recusa = await api(app, "entrega", { metodo: "POST", cookie, corpo: { foto_id: g.fotos[0] } });
+  assert.equal(recusa.status, 403);
+  assert.equal(recusa.json.erro, "entrega_indisponivel");
+  const corpo = new URLSearchParams([["acao", "salvar"], ["foto", g.fotos[0]]]).toString();
+  assert.equal((await app.pedirCru(`/galerias/${g.galeriaId}/entrega/marcar`, { metodo: "POST", cookie: app.cookieA, tipo: "application/x-www-form-urlencoded", corpo })).status, 303);
+  assert.equal((await app.pedir(`/galerias/${g.galeriaId}/entrega/liberar`, { metodo: "POST", cookie: app.cookieA, campos: { pagamento_conferido: "1", dias: "20" } })).status, 303);
+  const depois = await api(app, "entrega", { cookie });
+  assert.equal(depois.json.fotos.length, 1);
+  const baixa = await api(app, "entrega", { metodo: "POST", cookie, corpo: { foto_id: g.fotos[0] } });
+  assert.equal(baixa.status, 201);
+  const nao = await api(app, "entrega", { metodo: "POST", cookie, corpo: { foto_id: g.fotos[1] } });
+  assert.equal(nao.status, 404);
+  assert.equal(nao.json.erro, "foto_nao_encontrada");
+  conferirContrato("GET", "entrega", [antes.json, depois.json]);
+  conferirContrato("POST", "entrega", [baixa.json]);
+  assert.deepEqual([...tabelaDoc("POST", "entrega", "Pedido").keys()], ["foto_id"]);
+  assert.equal(depois.json.versao, 1);
+  assert.equal(baixa.headers.get("cache-control"), "no-store");
+  assert.equal(baixa.json.download.validade_seg, 60);
+});
+
+// ---------------------------------------------------------------------------------------------
 // Ultimo: todo erro devolvido pela API neste arquivo esta no documento, com o status documentado
 // ---------------------------------------------------------------------------------------------
 test("1b) o documento lista todos os codigos de erro que a API devolveu nestes testes, com o mesmo status", () => {

@@ -17,7 +17,7 @@ os campos e os tipos de cada resposta abaixo são comparados com as respostas re
 - **Versão:** toda resposta de sucesso traz `"versao": 1`. Dentro da v1 só entram campos novos (clientes devem ignorar campos desconhecidos); remover ou mudar o tipo de um campo exige `/api/v2`.
 - **Datas:** texto ISO 8601 em UTC (por exemplo `2027-03-10T13:00:00.000Z`).
 - **Links de foto:** `previa` e `miniatura` são caminhos assinados `/arquivos/<token>`, válidos por `links_validade_seg` segundos e **ligados à sessão** (copiados para outro aparelho, não abrem).
-  A API **nunca** devolve a foto de alta resolução, nem link para ela, antes ou depois da liberação (a entrega da alta é outra rota, em outra tarefa).
+  A API **nunca** devolve a foto de alta resolução nem link para ela nas rotas `galeria`, `fotos`, `favoritos`, `selecao` e `eventos`. A **única** porta da alta é o recurso `entrega` (abaixo), que só emite link depois da liberação manual pela fotógrafa, antes do fim do prazo e para fotos marcadas como entregues.
 - **Dados da cliente:** a API não devolve nome, WhatsApp, e-mail, ensaio nem identificador interno do estúdio. Só aparece o que é exibido na galeria: título, texto da marca d'água e nome de exibição das fotos.
 - **Erros:** `{ "erro": "<codigo>", "mensagem": "<texto para a pessoa>" }` (sem `versao`). Lista na seção Erros.
 - **Limites por sessão (janela de 10 minutos):** 120 eventos e 100 ações (favoritar, desfavoritar, enviar seleção). Excedeu: `429 muitos_pedidos` com `Retry-After`.
@@ -50,7 +50,7 @@ Dados da galeria da sessão (texto da marca d'água incluído, para a galeria de
 | `galeria.previas_expira_em` | data | Até quando as prévias ficam disponíveis |
 | `galeria.selecao_enviada` | booleano | A seleção já foi enviada? |
 | `galeria.selecao_enviada_em` | data ou nulo | Quando foi enviada |
-| `galeria.alta_liberada` | booleano | A fotógrafa já liberou as fotos finais? (só informa; a API v1 não entrega a alta) |
+| `galeria.alta_liberada` | booleano | A entrega em alta está liberada e dentro do prazo? (só informa; para baixar, use `entrega`) |
 | `sessao` | objeto | Sessão atual |
 | `sessao.canal` | texto | `web` na Fase 1 |
 | `sessao.expira_em` | data | Fim da sessão |
@@ -75,6 +75,58 @@ Fotos prontas, em ordem, com links assinados de miniatura e prévia (ambas com m
 | `fotos[].favorita` | booleano | Está nos favoritos? |
 | `fotos[].miniatura` | texto | Caminho assinado da miniatura |
 | `fotos[].previa` | texto | Caminho assinado da prévia |
+
+## GET /api/v1/cliente/entrega
+
+Estado da entrega em alta (G12) e as fotos que a fotógrafa marcou como entregues, com miniatura (nunca a alta). Antes da liberação e depois do prazo:
+`entrega.liberada` é `false`, `entrega.expira_em` é nulo e a lista vem vazia (a API não diferencia "ainda não liberada" de "prazo encerrado").
+`entrega.expira_em` é o último instante para baixar: a tela mostra "Baixe até dd/mm".
+
+#### Resposta (200)
+
+| Campo | Tipo | Descrição |
+|---|---|---|
+| `versao` | inteiro | Sempre 1 |
+| `entrega` | objeto | Estado da entrega |
+| `entrega.liberada` | booleano | Liberada pela fotógrafa e dentro do prazo? |
+| `entrega.expira_em` | data ou nulo | Fim do prazo para baixar (nulo se não está liberada) |
+| `total` | inteiro | Quantidade de fotos listadas |
+| `links_validade_seg` | inteiro | Validade dos links de miniatura, em segundos |
+| `fotos` | lista | Fotos entregues |
+| `fotos[].id` | texto | Identificador da foto (UUID) |
+| `fotos[].ordem` | inteiro | Posição |
+| `fotos[].nome_exibicao` | texto | Nome de exibição |
+| `fotos[].largura` | inteiro | Pixels da prévia original |
+| `fotos[].altura` | inteiro | Pixels da prévia original |
+| `fotos[].miniatura` | texto | Caminho assinado da miniatura |
+
+## POST /api/v1/cliente/entrega
+
+Pede o download de **uma** foto final (um clique). Cada pedido gera um **link novo** para a alta, que vale **60 segundos**, só para a sessão que o pediu (copiado para outro aparelho, não abre),
+e responde com `Content-Disposition: attachment` e `Cache-Control: no-store`. Cada pedido aceito registra `baixou_alta` (foto e aparelho da sessão).
+"Baixar todas" é só a tela pedindo uma foto de cada vez, em sequência: não existe ZIP (DEC-0010).
+
+Sobre o contorno por `/arquivos/<link>`: o link da alta é **reconferido no banco a cada leitura** (sessão, link da cliente, galeria publicada, liberação, prazo e marcação da foto, com a política do papel `app_cliente`).
+Revogar o link da cliente, o fim do prazo, desmarcar a foto ou despublicar a galeria derrubam um link de alta já emitido **na hora**; a validade de 60 s limita o que sobra. Se a entrega for reaberta, um link
+ainda dentro dos 60 s volta a abrir.
+
+#### Pedido
+
+| Campo | Tipo | Descrição |
+|---|---|---|
+| `foto_id` | texto | Identificador da foto entregue |
+
+#### Resposta (201)
+
+| Campo | Tipo | Descrição |
+|---|---|---|
+| `versao` | inteiro | Sempre 1 |
+| `foto_id` | texto | A foto pedida |
+| `download` | objeto | O link deste clique |
+| `download.link` | texto | Caminho assinado `/arquivos/<link>` da alta |
+| `download.validade_seg` | inteiro | Quanto tempo o link vale (60) |
+
+Foto não marcada como entregue, inexistente, de outra galeria e id malformado recebem a mesma resposta (`404 foto_nao_encontrada`). Antes da liberação ou depois do prazo: `403 entrega_indisponivel`.
 
 ## GET /api/v1/cliente/favoritos
 
@@ -175,6 +227,7 @@ Formato: `{ "erro": "<codigo>", "mensagem": "<texto>" }`.
 | 403 | `tipo_de_conteudo_invalido` | POST sem `Content-Type: application/json` (tipo MIME exato: `application/jsonp` e parecidos são recusados) |
 | 403 | `evento_so_do_app` | `print_detectado` ou `gravacao_detectada` em `/eventos` |
 | 403 | `canal_nao_aceito` | Sessão de canal diferente de `web` (app) na Fase 1 |
+| 403 | `entrega_indisponivel` | Pedir download da alta antes da liberação ou depois do prazo (`POST /entrega`) |
 | 404 | `nao_encontrada` | Recurso desconhecido (inclui nomes como `__proto__`, `constructor` e `toString`) |
 | 404 | `galeria_indisponivel` | Galeria despublicada ou com prévias vencidas |
 | 404 | `foto_nao_encontrada` | Foto inexistente, de outra galeria, não pronta ou id malformado (resposta idêntica) |
@@ -189,5 +242,5 @@ Formato: `{ "erro": "<codigo>", "mensagem": "<texto>" }`.
 
 ## Fica para a fase do app (não existe agora)
 
-`Authorization: Bearer` (troca do token do link por sessão com canal `app_android`); `print_detectado` e `gravacao_detectada` vindos do app; download da alta resolução;
+`Authorization: Bearer` (troca do token do link por sessão com canal `app_android`); `print_detectado` e `gravacao_detectada` vindos do app; o download da alta no app (na web ele já existe, no recurso `entrega`);
 contagem de pedidos por sessão e por link no banco (hoje em memória do processo, reinicia com ele).

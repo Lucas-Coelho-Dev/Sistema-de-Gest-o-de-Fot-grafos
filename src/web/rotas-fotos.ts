@@ -4,6 +4,10 @@
 //   PUT  /galerias/<g>/fotos/<f>/<alta|previa|miniatura>   corpo = o JPEG (fluxo); bytes contados pelo FLUXO REAL
 //   POST /galerias/<g>/fotos/<f>/concluir             foto 'pronta' (so com os 3 gravados)
 //   POST /galerias/<g>/fotos/<f>/falhar               desistencia: libera a reserva e apaga o que foi gravado
+//   POST /galerias/<g>/fotos/<f>/substituir-alta      (G12) reserva a cota da alta editada (corpo {bytes}); a alta antiga segue valendo
+//   PUT  /galerias/<g>/fotos/<f>/alta-nova            (G12) corpo = o JPEG editado; ao terminar, a troca e feita numa transacao so (cota atualizada)
+//   POST /galerias/<g>/fotos/<f>/cancelar-substituicao (G12) desiste: devolve so a reserva
+//   POST /galerias/<g>/fotos/<f>/excluir              (G13) exclui a foto (devolve a cota) e apaga os arquivos
 // Validacao no servidor (plano galeria.md secao 11 item 6): assinatura JPEG, marcadores varridos (sem APP1/Exif/GPS), EOI, dimensoes
 // lidas do SOF, teto de bytes por variante; gravacao em arquivo temporario e criacao exclusiva (armazenamento).
 import type { Configuracao } from "../nucleo/config.ts";
@@ -11,7 +15,8 @@ import { ErroArmazenamento } from "../nucleo/armazenamento.ts";
 import { casar } from "./registro-rotas.ts";
 import {
   LADO_MAXIMO_MINIATURA, LADO_MAXIMO_PREVIA, MINIATURA_MAX_BYTES, PREVIA_MAX_BYTES, VARIANTES_ENVIO,
-  concluirFoto, falharFoto, localizarObjetoEnvio, registrarGravacao, reservarFoto, type VarianteEnvio,
+  cancelarSubstituicaoAlta, concluirFoto, concluirSubstituicaoAlta, excluirFoto, falharFoto, localizarObjetoEnvio, localizarSubstituicao, registrarGravacao,
+  reservarFoto, reservarSubstituicaoAlta, type VarianteEnvio,
 } from "../nucleo/fotos.ts";
 import { listarFotosTx } from "../nucleo/galerias.ts";
 import { MENSAGEM_JPEG, inspecionarJpeg, validadorFluxoJpeg } from "../nucleo/jpeg.ts";
@@ -99,17 +104,38 @@ export async function rotaFotos(request: Request, url: URL, config: Configuracao
     return jsonResp(200, { ok: true, prontas: r.prontas });
   }
 
-  // ---- PUT /galerias/<g>/fotos/<f>/<variante> ----
+  // ---- G12/G13: substituir a alta, cancelar a substituicao, excluir a foto ----
+  if (acao === "substituir-alta" || acao === "cancelar-substituicao" || acao === "excluir") {
+    if (metodo !== "POST") return textoSimples(405, "Metodo nao permitido.");
+    if (acao === "substituir-alta") {
+      const corpo = await lerJson(request);
+      if (corpo === undefined) return jsonErro(400, "pedido_invalido", "Pedido inválido (envie JSON).");
+      const r = await reservarSubstituicaoAlta(banco, s.estudioId, galeriaId, fotoId, corpo);
+      if (!r.ok) return jsonErro(r.status, r.erro, r.mensagem);
+      return jsonResp(201, { objeto: { id: r.objetoId, bytes: r.bytes } });
+    }
+    if (acao === "cancelar-substituicao") {
+      const ok = await cancelarSubstituicaoAlta(banco, s.estudioId, galeriaId, fotoId, arq?.armazenamento);
+      return ok ? jsonResp(200, { ok: true }) : naoEncontrada();
+    }
+    const r = await excluirFoto(banco, s.estudioId, s.usuarioId, galeriaId, fotoId, arq?.armazenamento);
+    if (r.tipo === "nao_encontrada") return naoEncontrada();
+    if (r.tipo === "ja_excluida") return jsonErro(409, "ja_excluida", "Esta foto já foi excluída.");
+    return jsonResp(200, { ok: true, bytes_liberados: r.bytesLiberados });
+  }
+
+  // ---- PUT /galerias/<g>/fotos/<f>/<variante> (ou alta-nova, a alta editada que substitui a atual) ----
   if (metodo !== "PUT") return textoSimples(405, "Metodo nao permitido.");
   if (!arq) return jsonErro(503, "sem_armazenamento", "O armazenamento de fotos não está configurado neste servidor.");
-  const variante = acao as VarianteEnvio;
+  const substituta = acao === "alta-nova";
+  const variante = (substituta ? "alta" : acao) as VarianteEnvio;
   if (!VARIANTES_ENVIO.includes(variante)) return naoEncontrada();
   if ((request.headers.get("content-type") ?? "").toLowerCase().split(";")[0].trim() !== "image/jpeg") return jsonErro(415, "tipo_invalido", "Envie o arquivo como image/jpeg.");
   if (!request.body) return jsonErro(400, "sem_corpo", "O envio veio vazio.");
 
-  const objeto = await banco.comEstudio(s.estudioId, (tx) => localizarObjetoEnvio(tx, galeriaId, fotoId, variante)); // outro estudio/galeria: null
+  const objeto = await banco.comEstudio(s.estudioId, (tx) => (substituta ? localizarSubstituicao(tx, galeriaId, fotoId) : localizarObjetoEnvio(tx, galeriaId, fotoId, variante))); // outro estudio/galeria: null
   if (!objeto) return naoEncontrada();
-  if (objeto.galeria_estado === "encerrada" || objeto.foto_estado !== "enviando") return jsonErro(409, "foto_nao_aceita_envio", "Esta foto não está mais aguardando arquivos.");
+  if (objeto.galeria_estado === "encerrada" || objeto.foto_estado !== (substituta ? "pronta" : "enviando")) return jsonErro(409, "foto_nao_aceita_envio", "Esta foto não está mais aguardando arquivos.");
   if (objeto.estado !== "reservado") return jsonErro(409, "ja_enviado", "Este arquivo já foi enviado.");
   const reservado = Number(objeto.bytes_reservados);
   const limiteVariante = variante === "previa" ? PREVIA_MAX_BYTES : variante === "miniatura" ? MINIATURA_MAX_BYTES : reservado;
@@ -150,6 +176,12 @@ export async function rotaFotos(request: Request, url: URL, config: Configuracao
   try {
     const r = await arq.armazenamento.gravar(objeto.objeto_id, fluxo);
     gravou = true;
+    if (substituta) {
+      const troca = await concluirSubstituicaoAlta(banco, s.estudioId, s.usuarioId, objeto.objeto_id, r.bytes, r.sha256);
+      if (!troca) { await arq.armazenamento.excluir(objeto.objeto_id).catch(() => false); return jsonErro(409, "substituicao_cancelada", "A substituição foi cancelada durante o envio."); }
+      await arq.armazenamento.excluir(troca.antigoId).catch(() => false); // a alta antiga ja nao vale no banco; o arquivo sai do disco
+      return jsonResp(200, { ok: true, bytes: r.bytes });
+    }
     const registrado = await registrarGravacao(banco, s.estudioId, objeto.objeto_id, r.bytes, r.sha256);
     if (!registrado) {
       // falhar() ou a varredura de 2 h marcaram o objeto 'excluido' durante este PUT: o arquivo recem-gravado e orfao e e apagado

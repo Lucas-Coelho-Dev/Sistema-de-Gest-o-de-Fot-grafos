@@ -34,6 +34,15 @@ export const ROTULO_ACAO: Record<string, string> = {
   galeria_despublicada: "Galeria despublicada",
   galeria_link_gerado: "Link da galeria gerado",
   galeria_link_revogado: "Link da galeria cancelado",
+  entrega_marcada: "Fotos marcadas para entrega",
+  entrega_liberada: "Entrega em alta liberada",
+  entrega_prorrogada: "Prazo de download prorrogado",
+  alta_substituida: "Foto em alta substituída pela versão editada",
+  foto_excluida: "Foto excluída",
+  galeria_excluida: "Galeria excluída",
+  expiracao_objeto_excluido: "Arquivo apagado pelo prazo",
+  expiracao_envio_abandonado: "Envio abandonado removido (espaço devolvido)",
+  expiracao_link_cancelado: "Link da galeria cancelado pelo fim do prazo",
 };
 
 /** Nomes de campo permitidos nos detalhes (lista fechada; qualquer outro valor e descartado). */
@@ -57,6 +66,25 @@ export function resumoSeguro(e: Pick<EventoAuditoria, "acao" | "detalhes">): str
   }
   if (e.acao === "ensaio_status_alterado" && typeof d.de === "string" && typeof d.para === "string" && STATUS.includes(d.de) && STATUS.includes(d.para)) {
     partes.push(`de ${rotuloStatus(d.de)} para ${rotuloStatus(d.para)}`);
+  }
+  const num = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? v : null);
+  const dataIso = (v: unknown) => (typeof v === "string" && formatarDataHora(v) !== "" ? formatarDataHora(v) : "");
+  if (e.acao === "entrega_liberada") {
+    if (d.pagamento_conferido === true) partes.push("pagamento conferido");
+    if (num(d.dias) !== null) partes.push(`prazo de ${num(d.dias)} dias`);
+    if (num(d.fotos) !== null) partes.push(`${num(d.fotos)} fotos`);
+    if (dataIso(d.expira_em) !== "") partes.push(`baixar até ${dataIso(d.expira_em)}`);
+  }
+  if (e.acao === "entrega_prorrogada") {
+    if (num(d.dias) !== null) partes.push(`mais ${num(d.dias)} dias`);
+    if (dataIso(d.de) !== "" && dataIso(d.para) !== "") partes.push(`de ${dataIso(d.de)} para ${dataIso(d.para)}`);
+  }
+  if (e.acao === "entrega_marcada" && num(d.entregues) !== null) partes.push(`${num(d.entregues)} fotos entregues`);
+  if (e.acao === "expiracao_objeto_excluido") {
+    const rot: Record<string, string> = { alta: "alta", previa: "prévia", miniatura: "miniatura" };
+    if (typeof d.variante === "string" && Object.hasOwn(rot, d.variante)) partes.push(rot[d.variante]);
+    if (d.motivo === "prazo_entrega") partes.push("fim do prazo de entrega");
+    if (d.motivo === "prazo_previas") partes.push("fim do prazo das prévias");
   }
   if (e.acao === "ensaio_remarcado" && typeof d.de_inicio === "string" && typeof d.para_inicio === "string") {
     const de = formatarDataHora(d.de_inicio), para = formatarDataHora(d.para_inicio);

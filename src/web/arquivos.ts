@@ -31,7 +31,13 @@ const CABECALHOS_ARQUIVO: Record<string, string> = {
   vary: "Cookie",
 };
 
-interface LinhaObjeto { id: string; variante: string; bytes: number | string | null }
+interface LinhaObjeto { id: string; variante: string; bytes: number | string | null; nome?: string | null }
+
+/** Nome do arquivo baixado (so letras, numeros, ponto, traco e sublinhado; sempre .jpg): nunca ecoa texto livre no cabecalho. */
+export function nomeDeDownload(nome: string | null | undefined): string {
+  const base = String(nome ?? "").replace(/^.*[\\/]/, "").replace(/\.(jpe?g)$/i, "").replace(/[^A-Za-z0-9._-]+/g, "_").replace(/^[._-]+/, "").slice(0, 80);
+  return `${base === "" ? "foto" : base}.jpg`;
+}
 
 async function linhaDoCliente(request: Request, config: Configuracao, dados: DadosLink): Promise<LinhaObjeto | null> {
   const cookie = lerCookie(request, COOKIE_CLIENTE);
@@ -42,8 +48,10 @@ async function linhaDoCliente(request: Request, config: Configuracao, dados: Dad
     // sessao nao vencida E link nao revogado/vencido, da MESMA galeria do token
     const [sessao] = await tx.consultar<{ estudio_id: string; galeria_id: string }>("select estudio_id, galeria_id from sessao_cliente_da_galeria($1)", [sessaoId]);
     if (!sessao || sessao.estudio_id !== dados.estudioId || sessao.galeria_id !== dados.galeriaId) return null;
-    // RLS do app_cliente: galeria publicada, previas no prazo, alta so liberada e no prazo
-    const [linha] = await tx.consultar<LinhaObjeto>("select id, variante, bytes from objeto where id = $1 and galeria_id = $2", [dados.objetoId, dados.galeriaId]);
+    // RLS do app_cliente (camada 2): galeria publicada, previas no prazo, alta so liberada, no prazo e de foto entregue.
+    // A cada leitura: um link de alta emitido antes deixa de abrir na hora se o link da cliente for revogado, o prazo acabar ou a foto for desmarcada.
+    const [linha] = await tx.consultar<LinhaObjeto>(
+      "select o.id, o.variante, o.bytes, f.nome_exibicao as nome from objeto o left join foto f on f.id = o.foto_id and f.galeria_id = o.galeria_id where o.id = $1 and o.galeria_id = $2", [dados.objetoId, dados.galeriaId]);
     return linha ?? null;
   });
 }
@@ -110,7 +118,7 @@ export async function rotaArquivos(request: Request, url: URL, config: Configura
   const cabecalhos: Record<string, string> = { ...CABECALHOS_ARQUIVO, "content-length": String(objeto.bytes) };
   if (dados.variante === "alta") {
     cabecalhos["cache-control"] = "no-store";
-    cabecalhos["content-disposition"] = 'attachment; filename="foto.jpg"';
+    cabecalhos["content-disposition"] = `attachment; filename="${nomeDeDownload(linha.nome)}"`;
   } else {
     // previa/miniatura: cache so do navegador de quem pediu, nunca alem da validade que resta do link
     const restante = Math.max(0, Math.min(dados.expiraEm - Math.floor(agora.getTime() / 1000), MAX_VALIDADE_SEG));

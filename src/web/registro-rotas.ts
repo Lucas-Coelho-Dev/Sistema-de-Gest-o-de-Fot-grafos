@@ -39,6 +39,9 @@ export const REGISTRO_ROTAS: readonly EntradaRota[] = [
   // Modulo da galeria da cliente (G09/G10) e botao de copiar do painel (G11): arquivos estaticos (CSP sem inline); nao contem dado nenhum.
   { id: "js-galeria", grupo: "estatica", padrao: /^\/assets\/galeria\.js$/ },
   { id: "js-copiar", grupo: "estatica", padrao: /^\/assets\/copiar\.js$/ },
+  // Entrega em alta (G12): modulo da pagina de entrega da cliente e da tela de entrega da fotografa (arquivos estaticos, sem dado nenhum).
+  { id: "js-entrega", grupo: "estatica", padrao: /^\/assets\/entrega\.js$/ },
+  { id: "js-entrega-painel", grupo: "estatica", padrao: /^\/assets\/entrega-painel\.js$/ },
   { id: "exemplo", grupo: "estatica", padrao: /^\/exemplo$/ },
   // Landing publica (TSK-0043): sem sessao, sem dados, sem formulario. "/" continua sendo do login/redirecionamento ao painel.
   { id: "apresentacao", grupo: "estatica", padrao: /^\/apresentacao$/ },
@@ -59,15 +62,17 @@ export const REGISTRO_ROTAS: readonly EntradaRota[] = [
   { id: "ensaios", grupo: "app", arquivo: "rotas-ensaios.ts", funcao: "rotaEnsaios", padrao: /^\/ensaios\/(novo|[0-9a-f-]{36})(\/status|\/remarcar)?$/ },
   { id: "agenda", grupo: "app", arquivo: "rotas-agenda.ts", funcao: "rotaAgenda", padrao: /^\/agenda$/ },
   // Galeria do painel (G03/G06): lista, nova, ficha, editar, publicar, despublicar, "ver como a cliente" (pagina e API JSON). G10/G11: selecao da cliente (+ exportar texto), acessos e protecao (so leitura; o estudio vem da sessao).
-  { id: "galerias", grupo: "app", arquivo: "rotas-galerias.ts", funcao: "rotaGalerias", padrao: /^\/galerias(?:\/(nova|[0-9a-f-]{36})(?:\/(editar|publicar|despublicar|ver\/fotos|ver|link\/revogar|link|selecao\/exportar|selecao|acessos|protecao))?)?$/ },
+  { id: "galerias", grupo: "app", arquivo: "rotas-galerias.ts", funcao: "rotaGalerias", padrao: /^\/galerias(?:\/(nova|[0-9a-f-]{36})(?:\/(editar|publicar|despublicar|excluir|entrega\/liberar|entrega\/prorrogar|entrega\/marcar|entrega|ver\/fotos|ver|link\/revogar|link|selecao\/exportar|selecao|acessos|protecao))?)?$/ },
   // Envio de fotos (G05): reserva, PUT de cada arquivo, concluir, falhar, listar. Os padroes de "galerias" e "fotos" sao disjuntos.
-  { id: "fotos", grupo: "app", arquivo: "rotas-fotos.ts", funcao: "rotaFotos", padrao: /^\/galerias\/([0-9a-f-]{36})\/fotos(?:\/([0-9a-f-]{36})(?:\/(alta|previa|miniatura|concluir|falhar))?)?$/ },
+  { id: "fotos", grupo: "app", arquivo: "rotas-fotos.ts", funcao: "rotaFotos", padrao: /^\/galerias\/([0-9a-f-]{36})\/fotos(?:\/([0-9a-f-]{36})(?:\/(alta|previa|miniatura|concluir|falhar|substituir-alta|alta-nova|cancelar-substituicao|excluir))?)?$/ },
   // Cliente da galeria (G07): /g/<token> (pagina e troca por sessao) e /galeria (galeria aberta). QUALQUER coisa depois de "/g/" (token longo, com barras,
   // vazio, malformado) cai aqui e recebe a MESMA resposta de link indisponivel (nunca um 404 diferente): o tratador valida o formato do token e o valor
   // capturado nunca e escrito em resposta, log nem auditoria. Nenhum outro padrao comeca com "/g/".
   { id: "cliente-link", grupo: "cliente", arquivo: "rotas-cliente.ts", funcao: "rotaClienteLink", padrao: /^\/g\/([\s\S]*)$/ },
   { id: "cliente-galeria", grupo: "cliente", arquivo: "rotas-cliente.ts", funcao: "rotaClienteGaleria", padrao: /^\/galeria$/ },
   // API v1 da cliente (G08): JSON versionado, so cookie "galeria_sessao" na Fase 1. O nome do recurso e validado pelo tratador (desconhecido: 404 JSON, depois da sessao).
+  // Entrega em alta da cliente (G12): pagina /galeria/entrega (so confere a sessao; os dados vem da API v1, recurso "entrega").
+  { id: "cliente-entrega", grupo: "cliente", arquivo: "rotas-cliente.ts", funcao: "rotaClienteEntrega", padrao: /^\/galeria\/entrega$/ },
   { id: "cliente-api", grupo: "cliente", arquivo: "rotas-cliente-api.ts", funcao: "rotaClienteApi", padrao: /^\/api\/v1\/cliente(?:\/([A-Za-z0-9_-]{1,40}))?$/ },
   // Token = dados em base64url (ate 2000 caracteres) + "." + HMAC de 32 bytes em base64url (43 caracteres). Qualquer outro formato: 404.
   { id: "arquivos", grupo: "arquivos", padrao: /^\/arquivos\/([A-Za-z0-9_-]{1,2000}\.[A-Za-z0-9_-]{43})$/ },

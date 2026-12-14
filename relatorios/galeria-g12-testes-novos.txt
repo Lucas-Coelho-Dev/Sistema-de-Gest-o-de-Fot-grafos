@@ -1,0 +1,39 @@
+✔ cliente: abre a propria previa com bytes exatos e cabecalhos de seguranca (image/jpeg fixo, nosniff, CSP sandbox, private com max-age <= validade) (6661.4831ms)
+✔ alta: invisivel antes da liberacao; liberada e no prazo vem com no-store e Content-Disposition attachment; some apos o prazo (3239.5862ms)
+✔ fotografa: token do tipo 'fotografa' abre previa do proprio estudio; cookie da cliente nao serve e vice-versa; tipo de sessao vem do token (4564.2822ms)
+✔ NEGADO (cliente): 1 caractere alterado, vencido (relogio simulado), cookie/sessao diferente do vinculo, outro estudio, outra galeria, variante trocada (4261.3406ms)
+✔ NEGADO na proxima chamada: despublicar, previas vencidas, link revogado/vencido, sessao vencida e foto fora do estado pronto/gravado (3657.2462ms)
+✔ NEGADO: caminhos com '..', '%2e', barra invertida, C:\, CON/NUL, ::$DATA, dupla codificacao, NUL ou chave crua (sem token) -> 404 sem tocar no armazenamento (2788.6751ms)
+✔ tokens assinados com objeto hostil (assinatura valida, conteudo invalido) sao negados e nunca viram caminho (2996.9813ms)
+✔ sem configuracao de arquivos a rota nao existe (404) e o Host estranho e recusado (421) (3728.9891ms)
+✔ a rota /arquivos e a unica excecao declarada: grupo proprio no registro, caminho so por casar(), tipo de sessao vem do token (11.9441ms)
+✔ lerTudo de um objeto gravado pelo adaptador de teste confere (sanidade do conjunto de dados) (10206.0064ms)
+✔ F4 / camada 1: antes da liberacao nenhuma rota da cliente devolve a alta (nem o id, nem link) e todo pedido direto e negado (7579.5472ms)
+✔ F4 / camada 2: como app_cliente, a alta devolve 0 linhas antes da liberacao, depois do prazo, para foto nao entregue, despublicada e em outra galeria (4093.421ms)
+✔ liberacao: sem a confirmacao 'pagamento conferido' nada muda; com ela fica registrada (quem, quando, confirmacao) e a selecao e a marcacao padrao (4821.3377ms)
+✔ liberacao: so galeria publicada, so com foto marcada e so com alta guardada; marcar e desmarcar fica na auditoria (4667.2802ms)
+✔ download: cada clique gera um link NOVO, vinculado a sessao, com attachment e no-store; registra baixou_alta; foto nao marcada e sempre 404 (3328.8833ms)
+✔ download: validade curta do link de alta (60 s), com relogio simulado (2836.2801ms)
+✔ contorno por /arquivos: o link de alta emitido ANTES deixa de abrir apos revogar o link da cliente, fim do prazo, desmarcacao ou despublicacao (4234.6016ms)
+✔ prazo: mostra 'Baixe ate dd/mm', prorroga (7 ou 14 dias), reabre depois do fim e registra tudo na auditoria (10972.0222ms)
+✔ substituir a alta: troca atomica, cota = usado - antigo + novo, arquivo antigo some e a cliente baixa a versao nova (5175.5073ms)
+✔ substituir a alta: falha, desistencia e recusas devolvem a reserva e a alta antiga continua valendo; outro estudio nao substitui (12247.8277ms)
+✔ isolamento A x B nas rotas da entrega do painel: estudio B (e a cliente) nao ve, nao libera, nao marca, nao prorroga e nada muda (8394.9812ms)
+✔ decodificarChave: aceita base64/base64url com 32 bytes ou mais; recusa curta, vazia, nao-base64 e nao-texto (6.1883ms)
+✔ HKDF: a chave dos links e DERIVADA e separada da chave do codigo (mesmo segredo, propositos diferentes, MACs diferentes) (38.3282ms)
+✔ link valido: assina e verifica; carrega estudio, galeria, objeto, variante, tipo de sessao e vinculo (10.9317ms)
+✔ NEGADO: 1 caractere alterado em QUALQUER posicao do token (dados ou assinatura), inclusive os bits nao usados do ultimo caractere (671.0355ms)
+✔ NEGADO: link vencido (relogio simulado), inclusive no segundo exato; e link com validade fora do limite nao e assinado (2.8416ms)
+✔ NEGADO: assinado com OUTRA chave (outro segredo) ou com a chave de outro proposito (2.2568ms)
+✔ NEGADO: conteudo assinado MAS invalido (objeto fora do formato UUID, variante/tipo desconhecidos, campos faltando) e rejeitado na verificacao (7.1041ms)
+✔ assinarLink recusa dados invalidos na origem (objeto fora do formato, variante, tipo, sessao vazia) (1.3937ms)
+✔ tokens de formato estranho (tamanho, caracteres, tipo) sao recusados sem excecao (1.179ms)
+✔ HMAC verificado por crypto.subtle.verify (tempo constante): o codigo usa verify e as chaves nao sao extraiveis (2.7968ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 31
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 79629.0508

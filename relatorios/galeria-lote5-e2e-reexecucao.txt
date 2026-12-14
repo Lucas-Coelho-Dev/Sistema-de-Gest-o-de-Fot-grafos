@@ -1,0 +1,15 @@
+
+Running 2 tests using 1 worker
+
+  ok 1 [desktop-chrome-1440] › e2e\galeria-envio.spec.ts:46:1 › foto com EXIF e GPS: previa e miniatura saem sem metadados, dentro dos limites, com a marca cobrindo o centro (navegador real, Worker) (3.2s)
+  ok 2 [desktop-chrome-1440] › e2e\galeria-envio.spec.ts:113:1 › lote de 40 fotos sinteticas de ~25 MB, com 1 falha forcada: termina com 40 enviadas, reenviando so a que falhou (relatorio + 10 amostras) (2.0m)
+
+  2 passed (2.2m)
+
+Running 2 tests using 1 worker
+
+  ok 1 [desktop-safari-1440] › e2e\voltar-tema.spec.ts:5:1 › toda rota de detalhe tem o link Voltar visivel, antes do titulo, com alvo >= 44 px e destino valido (11.6s)
+  ok 2 [desktop-safari-1440] › e2e\voltar-tema.spec.ts:42:1 › tema: escolher Claro e Escuro pelo formulario muda a pagina, persiste e vale no login e na landing (6.0s)
+
+  2 passed (39.7s)
+saida: 0

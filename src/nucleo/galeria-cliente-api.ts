@@ -2,7 +2,8 @@
 //
 // TUDO passa por Banco.comGaleria (papel app_cliente, com a galeria da SESSAO fixada nos GUCs): a galeria nunca vem do chamador nem do corpo
 // da requisicao. Canal, tipo de aparelho e aparelho_id dos registros de acesso vem da SESSAO (SessaoCliente), nunca do corpo.
-// Nada aqui le a alta: a API v1 so lista previa e miniatura (a entrega da alta e outra tarefa, com a regra de liberacao).
+// Galeria, fotos, favoritos e selecao NUNCA leem a alta (so previa e miniatura). A unica porta da alta e a ENTREGA (G12, mais abaixo): ela so
+// emite o pedido de download depois que a RLS do app_cliente (liberada, no prazo, foto entregue) devolver a linha da alta.
 // "Nao existe" e "e de outra galeria" sao o MESMO resultado (nao_encontrada): a RLS do app_cliente so enxerga a galeria da sessao (F13).
 import type { Banco, ExecutorSql } from "./banco.ts";
 import type { SessaoCliente } from "./galeria-cliente.ts";
@@ -19,7 +20,7 @@ export const TIPOS_EVENTO_SO_APP = ["print_detectado", "gravacao_detectada"] as 
 export const CANAIS_ACEITOS_FASE1: readonly string[] = ["web"];
 /** O tipo de aparelho (celular, tablet, computador, desconhecido) e classificado no servidor ao abrir a sessao e guardado nela (migracao 0023): nunca vem do corpo. */
 
-type TipoAcessoApi = TipoEventoWeb | "favoritou" | "desfavoritou" | "enviou_selecao";
+type TipoAcessoApi = TipoEventoWeb | "favoritou" | "desfavoritou" | "enviou_selecao" | "baixou_alta";
 
 async function registrarNaTransacao(tx: ExecutorSql, s: SessaoCliente, tipo: TipoAcessoApi, fotoId: string | null): Promise<void> {
   await tx.executar(
@@ -189,5 +190,57 @@ export async function registrarEventoApi(banco: Banco, s: SessaoCliente, tipo: T
     }
     await registrarNaTransacao(tx, s, tipo, fotoId);
     return { tipo: "ok" };
+  });
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// ENTREGA EM ALTA (G12, TSK-0064). A cliente so baixa a alta quando TUDO isto vale (a camada 2, a RLS do app_cliente, impoe o mesmo sozinha):
+// galeria publicada e previas no prazo, entrega liberada pela fotografa, antes do fim do prazo e foto marcada como entregue.
+// Cada pedido de download gera UM link novo (assinado na rota) e registra 'baixou_alta' (quem pediu: aparelho da sessao, nunca do corpo).
+// ---------------------------------------------------------------------------------------------------------------------
+export interface FotoEntregaApi { id: string; ordem: number; nome_exibicao: string; largura: number; altura: number; miniatura_id: string | null }
+export interface EntregaApi { liberada: boolean; expira_em: Date | string | null; fotos: FotoEntregaApi[] }
+
+/** Estado da entrega e as fotos entregues. Antes da liberacao e depois do prazo: liberada=false, lista vazia, sem prazo. null = galeria indisponivel. */
+export async function lerEntregaApi(banco: Banco, s: SessaoCliente): Promise<EntregaApi | null> {
+  return banco.comGaleria(s.estudioId, s.galeriaId, async (tx) => {
+    const [g] = await tx.consultar<{ liberada: boolean; expira_em: Date | string | null }>(
+      `select coalesce(g.entrega_liberada_em <= now() and g.entrega_expira_em > now(), false) as liberada, g.entrega_expira_em as expira_em
+         from galeria g where g.id = $1 and g.previas_expira_em > now()`, [s.galeriaId]);
+    if (!g) return null;
+    if (!g.liberada) return { liberada: false, expira_em: null, fotos: [] };
+    // a alta so aparece para a RLS quando a foto esta entregue e no prazo: o EXISTS abaixo ja respeita a camada 2
+    const fotos = await tx.consultar<FotoEntregaApi>(
+      `select f.id, f.ordem, f.nome_exibicao, f.largura, f.altura,
+              (select o.id from objeto o where o.foto_id = f.id and o.variante = 'miniatura') as miniatura_id
+         from foto f where f.galeria_id = $1 and f.entregue
+          and exists (select 1 from objeto o where o.foto_id = f.id and o.variante = 'alta')
+        order by f.ordem, f.id limit 1000`, [s.galeriaId]);
+    return { liberada: true, expira_em: g.expira_em, fotos };
+  });
+}
+
+export type ResultadoDownload =
+  | { tipo: "ok"; objetoId: string; nome: string }
+  | { tipo: "indisponivel" } | { tipo: "entrega_indisponivel" } | { tipo: "nao_encontrada" };
+
+/**
+ * Pedido de download de UMA foto (um clique). Alta nao liberada, vencida, foto nao entregue, inexistente, de outra galeria ou id malformado:
+ * nada e emitido e nada e registrado. Foto desconhecida/nao entregue: o MESMO "nao_encontrada" (a API nao revela quais fotos existem).
+ */
+export async function pedirDownloadApi(banco: Banco, s: SessaoCliente, fotoId: string): Promise<ResultadoDownload> {
+  if (typeof fotoId !== "string" || !FOTO_ID_VALIDO.test(fotoId)) return { tipo: "nao_encontrada" };
+  return banco.comGaleria(s.estudioId, s.galeriaId, async (tx): Promise<ResultadoDownload> => {
+    const [g] = await tx.consultar<{ liberada: boolean }>(
+      "select coalesce(g.entrega_liberada_em <= now() and g.entrega_expira_em > now(), false) as liberada from galeria g where g.id = $1 and g.previas_expira_em > now()", [s.galeriaId]);
+    if (!g) return { tipo: "indisponivel" };
+    if (!g.liberada) return { tipo: "entrega_indisponivel" };
+    // RLS: a linha da alta so existe aqui se a foto estiver entregue, a entrega liberada e no prazo e a galeria publicada
+    const [o] = await tx.consultar<{ id: string; nome: string }>(
+      `select o.id, f.nome_exibicao as nome from objeto o join foto f on f.id = o.foto_id and f.galeria_id = o.galeria_id
+        where o.foto_id = $1 and o.galeria_id = $2 and o.variante = 'alta'`, [fotoId, s.galeriaId]);
+    if (!o) return { tipo: "nao_encontrada" };
+    await registrarNaTransacao(tx, s, "baixou_alta", fotoId);
+    return { tipo: "ok", objetoId: o.id, nome: o.nome };
   });
 }

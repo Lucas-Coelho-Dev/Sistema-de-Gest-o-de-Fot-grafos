@@ -36,6 +36,8 @@ export interface DadosLink {
   expiraEm: number;
   tipo: TipoSessao;
   vinculo: string;
+  /** Identificador unico do link (G12): so existe em links emitidos com `unico`, para que cada clique gere um token diferente. */
+  nonce?: string;
 }
 
 export type ResultadoVerificacao =
@@ -135,6 +137,8 @@ export interface EntradaLink {
   /** Resumo do token da sessao (cookie) a que o link fica vinculado. */
   sessaoId: string;
   validadeSeg?: number;
+  /** G12: inclui um valor aleatorio no link. Dois pedidos iguais no mesmo segundo geram tokens DIFERENTES ("link novo a cada clique"). */
+  unico?: boolean;
 }
 
 export async function assinarLink(chaves: ChavesLinks, entrada: EntradaLink, agora: Date): Promise<string> {
@@ -149,14 +153,17 @@ export async function assinarLink(chaves: ChavesLinks, entrada: EntradaLink, ago
   const expiraEm = Math.floor(agora.getTime() / 1000) + validade;
   const vinculo = await vinculoDaSessao(chaves, entrada.tipo, entrada.sessaoId);
   // ordem fixa dos campos: o mesmo pedido gera o mesmo token
+  const nonce = entrada.unico ? paraBase64Url(crypto.getRandomValues(new Uint8Array(12))) : undefined;
   const dados = paraBase64Url(codificador.encode(JSON.stringify({
     v: 1, e: entrada.estudioId, g: entrada.galeriaId, o: entrada.objetoId, r: entrada.variante, x: expiraEm, t: TIPO_PARA_CODIGO[entrada.tipo], s: vinculo,
+    ...(nonce === undefined ? {} : { n: nonce }),
   })));
   const mac = await crypto.subtle.sign("HMAC", chaves.links, codificador.encode(`arquivo.v1.${dados}`) as BufferSource);
   return `${dados}.${paraBase64Url(new Uint8Array(mac))}`;
 }
 
 const CAMPOS = ["e", "g", "o", "r", "s", "t", "v", "x"];
+const CAMPOS_COM_NONCE = [...CAMPOS, "n"].sort();
 
 /** Confere o HMAC (crypto.subtle.verify) ANTES de interpretar os dados; depois valida cada campo e a expiracao. */
 export async function verificarLink(chaves: ChavesLinks, token: unknown, agora: Date): Promise<ResultadoVerificacao> {
@@ -174,7 +181,9 @@ export async function verificarLink(chaves: ChavesLinks, token: unknown, agora: 
   try { p = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes)); } catch { return { ok: false, motivo: "conteudo" }; }
   if (typeof p !== "object" || p === null || Array.isArray(p)) return { ok: false, motivo: "conteudo" };
   const o = p as Record<string, unknown>;
-  if (Object.keys(o).sort().join(",") !== CAMPOS.join(",")) return { ok: false, motivo: "conteudo" };
+  const chavesLink = Object.keys(o).sort().join(",");
+  if (chavesLink !== CAMPOS.join(",") && chavesLink !== CAMPOS_COM_NONCE.join(",")) return { ok: false, motivo: "conteudo" };
+  if ("n" in o && (typeof o.n !== "string" || o.n.length < 8 || o.n.length > 64 || !BASE64URL.test(o.n))) return { ok: false, motivo: "conteudo" };
   if (o.v !== 1 || !idValido(o.e) || !idValido(o.g)) return { ok: false, motivo: "conteudo" };
   if (typeof o.o !== "string" || !CHAVE_OBJETO.test(o.o)) return { ok: false, motivo: "conteudo" };
   if (typeof o.r !== "string" || !VARIANTES.includes(o.r)) return { ok: false, motivo: "conteudo" };
@@ -184,5 +193,5 @@ export async function verificarLink(chaves: ChavesLinks, token: unknown, agora: 
   const agoraS = Math.floor(agora.getTime() / 1000);
   if (agoraS >= o.x) return { ok: false, motivo: "expirado" };
   if (o.x - agoraS > MAX_VALIDADE_SEG) return { ok: false, motivo: "conteudo" }; // validade absurda (relogio ou assinatura estranha)
-  return { ok: true, dados: { estudioId: o.e, galeriaId: o.g, objetoId: o.o, variante: o.r as Variante, expiraEm: o.x, tipo: CODIGO_PARA_TIPO[o.t], vinculo: o.s } };
+  return { ok: true, dados: { estudioId: o.e, galeriaId: o.g, objetoId: o.o, variante: o.r as Variante, expiraEm: o.x, tipo: CODIGO_PARA_TIPO[o.t], vinculo: o.s, ...("n" in o ? { nonce: o.n as string } : {}) } };
 }

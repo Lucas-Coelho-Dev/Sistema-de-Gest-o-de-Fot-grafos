@@ -9,6 +9,7 @@ import type { Banco } from "../../nucleo/banco.ts";
 import { ChavesLinks, decodificarChave } from "../../nucleo/links-assinados.ts";
 import { ArmazenamentoPasta } from "./armazenamento-pasta.ts";
 import { prepararChaveArquivos } from "./chave-arquivos.ts";
+import { iniciarTemporizadorExpiracao, lerConfigExpiracao, type ConfigExpiracao } from "./expiracao-temporizador.ts";
 
 /** Leitor das rotas de prova (PROVAS=1): nomes validados por regex, sem travessia de caminho. */
 export function leitorProvas(raiz: string = join(import.meta.dirname, "..", "..", "..")) {
@@ -79,6 +80,8 @@ export interface OpcoesServidor {
   arquivosChave?: string;
   /** Pasta dos objetos (fotos). Padrao: app/.dados/objetos (fora do Git; nunca servida por URL). */
   pastaObjetos?: string;
+  /** Temporizador da expiracao (G13). Sem esta opcao NAO ha temporizador. O modo padrao de lerConfigExpiracao e SIMULACAO (so relata). */
+  expiracao?: ConfigExpiracao;
 }
 
 export const PASTA_OBJETOS_PADRAO = join(import.meta.dirname, "..", "..", "..", ".dados", "objetos");
@@ -127,6 +130,10 @@ export async function iniciarServidor(porta: number, opcoes: OpcoesServidor = {}
       res.end("Requisicao invalida.");
     }
   });
+  if (opcoes.expiracao && opcoes.banco && arquivos) {
+    const parar = iniciarTemporizadorExpiracao(opcoes.banco, arquivos.armazenamento, opcoes.expiracao, { agora: opcoes.agora });
+    servidor.once("close", parar);
+  }
   servidor.on("clientError", (_e, socket) => { if (socket.writable) socket.end("HTTP/1.1 400 Bad Request" + String.fromCharCode(13, 10, 13, 10)); });
   return new Promise((resolve, reject) => {
     servidor.once("error", reject);
@@ -157,7 +164,12 @@ if (import.meta.main) {
   mkdirSync(pasta, { recursive: true });
   const banco = await BancoPGlite.abrir(join(pasta, "banco"));
   await banco.migrar(lerMigracoes());
-  await iniciarServidor(porta, { provas, banco, whatsappContato: contatoValido(process.env.WHATSAPP_CONTATO), arquivosChave });
+  let expiracao;
+  try { expiracao = lerConfigExpiracao(process.env); } catch (e) { console.error(`SERVIDOR NAO INICIADO: ${(e as Error).message}`); process.exit(1); }
+  await iniciarServidor(porta, { provas, banco, whatsappContato: contatoValido(process.env.WHATSAPP_CONTATO), arquivosChave, expiracao });
+  console.log(expiracao.modo === "real"
+    ? "ATENCAO: EXPIRACAO_MODO=real: arquivos vencidos serao APAGADOS de verdade. Use so com dados ficticios."
+    : `Expiracao em modo SIMULACAO (nada e apagado): so relata a cada ${expiracao.intervaloMin} min o que apagaria.`);
   if (provas) console.log("ATENCAO: rotas de prova ativas (PROVAS=1): /provas/p0b");
   console.log(`Servidor em http://${HOST_PADRAO}:${porta}`);
 }

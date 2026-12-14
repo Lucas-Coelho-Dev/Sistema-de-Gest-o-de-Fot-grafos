@@ -76,3 +76,31 @@ só monta o endereço `wa.me` para a fotógrafa revisar e tocar em enviar.
   sincronização do navegador). Quem usar aquele aparelho/conta pode reabrir a página do link, mas ainda precisa do código para criar
   uma sessão. Mitigações: código em mensagem separada, validade de 30 dias, cancelamento em 1 toque e `Referrer-Policy: origin`
   (o endereço com o link nunca sai como `Referer`). O servidor não escreve o endereço em nenhum registro.
+
+## Entrega final em alta (G12)
+A fotógrafa abre **Galeria → Entrega das fotos finais** (`/galerias/<id>/entrega`).
+- **Liberação manual** (decisão D3 do fundador): marca as fotos entregues (o padrão é a seleção da cliente), marca **"pagamento conferido"** (obrigatório; sem isso nada muda)
+  e escolhe o prazo (20 dias por padrão). O sistema **não confere pagamento**: a regra financeira fica para o Lote 6. Quem liberou, quando e a confirmação vão para o histórico de ações.
+- **"Baixe até dd/mm"**: o prazo aparece para a cliente e para a fotógrafa. Prorrogar (7 ou 14 dias na tela; 1 a 60 na regra) e reabrir depois do fim ficam registrados (de quando para quando, quem, quando).
+- **Substituir a alta** pela versão editada: reserva o espaço, envia o arquivo e a troca é feita numa só transação; a cota fica `usado − antigo + novo`. Desistiu ou falhou: só a reserva volta e a alta antiga continua valendo.
+- **Cliente:** `/galeria/entrega`. Cada clique em **Baixar** gera um **link novo** (60 s, ligado à sessão, `attachment` + `no-store`) e registra `baixou_alta`. **"Baixar todas"** baixa uma a uma, sem ZIP (DEC-0010).
+- **Proteção da alta (ameaça F4), em duas camadas independentes:** (1) a aplicação (API e `/arquivos`) reconfere a cada pedido sessão, link da cliente, galeria publicada, liberação, prazo e marcação da foto;
+  (2) a política RLS do papel `app_cliente` devolve **0 linhas da alta** antes da liberação, depois do prazo e para foto não entregue.
+- **Contorno por `/arquivos/<link>`:** um link de alta já emitido deixa de abrir **na hora** ao revogar o link da cliente, ao acabar o prazo, ao desmarcar a foto ou ao despublicar, porque a rota reconfere tudo a cada leitura;
+  além disso o link vale só 60 s. Se a entrega for reaberta, um link ainda dentro dos 60 s volta a abrir (por isso a validade é curta).
+- Contrato da API: `docs/api-cliente-v1.md` (recurso `entrega`).
+
+## Expiração e exclusão por prazo (G13)
+`executarExpiracoes(agora)` (relógio injetável) apaga, em lotes de tamanho configurável, a **alta** vencida (`entrega_expira_em`) e as **prévias/miniaturas** vencidas (`previas_expira_em`), devolve a cota,
+cancela os links e derruba as sessões das galerias com prévias vencidas, remove **reservas de envio abandonadas (mais de 2 h)** de todos os estúdios e varre as **sessões da cliente vencidas**.
+Galeria, linhas das fotos e histórico de acessos **ficam**. Cada exclusão vai para o histórico de ações. Excluir uma foto ou uma galeria pela fotógrafa também devolve o espaço.
+Os avisos de 7 e 2 dias aparecem no **Início** da fotógrafa. A varredura só descobre quais estúdios têm trabalho; quem apaga é sempre o código do próprio estúdio (RLS) e cada comando confere `estudio_id` e `galeria_id`.
+
+> **MODO SIMULAÇÃO É O PADRÃO.** O temporizador do servidor (a cada 60 min; `EXPIRACAO_INTERVALO_MIN`) e o comando manual **só relatam o que apagariam**. A exclusão real exige configuração explícita:
+> `EXPIRACAO_MODO=real` (servidor) ou `npm run expirar -- --real` (comando manual; pare o servidor antes). Qualquer outro valor de `EXPIRACAO_MODO` faz o servidor **não iniciar**.
+> **Nesta fase a exclusão real roda apenas nos testes automáticos, com dados fictícios locais em memória/pasta temporária.** Nunca a use sobre dados reais: excluir dados reais exige antes **TSK-0036, TSK-0037 e confirmação do fundador**.
+> Para ver o que seria apagado hoje (sem apagar nada): `npm run expirar`. Variáveis: `EXPIRACAO_MODO`, `EXPIRACAO_INTERVALO_MIN` (1 a 1440), `EXPIRACAO_LOTE` (1 a 1000, padrão 50).
+
+## Textos honestos (G14)
+O teste `test/varredura-t3.test.ts` varre todas as telas (painel, galeria da cliente, entrega, landing), as mensagens `wa.me`, as respostas da API v1 e os textos dos scripts: ele **falha** se algum texto prometer bloquear ou impedir print, captura ou gravação,
+"proteção total" ou parecido. A frase **"o site não impede print nem foto da tela"** está no aviso inicial, na tela da galeria e no painel de proteção. Nenhum texto do site promete o bloqueio do aplicativo Android (que ainda não existe).

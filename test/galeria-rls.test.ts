@@ -83,10 +83,10 @@ const RESUMO_0001_0014: Record<number, string> = {
   13: "aad86330f654948f39d3da0bde632eaa2c7445fcb5f7cf08725cf2ea522eda83", 14: "536dfc0be077f39c6a9e2907331e67c50322d9785a2de54e5a09a0a704246a5e",
 };
 
-test("G01 migracoes: aplicam do zero (1..23 sem lacunas), sao idempotentes e o resumo de 0001-0014 nao mudou", async () => {
+test("G01 migracoes: aplicam do zero (1..24 sem lacunas), sao idempotentes e o resumo de 0001-0014 nao mudou", async () => {
   const lista = lerMigracoes();
-  assert.deepEqual(lista.map((m) => m.versao), Array.from({ length: 23 }, (_, i) => i + 1));
-  assert.deepEqual(lista.slice(14).map((m) => m.nome), ["cota_estudio", "galeria", "foto_objeto", "link_cliente", "selecao_acesso", "papel_cliente", "galeria_parametros", "cliente_sessao_endurecida", "teto_sessoes_trava_galeria"]);
+  assert.deepEqual(lista.map((m) => m.versao), Array.from({ length: 24 }, (_, i) => i + 1));
+  assert.deepEqual(lista.slice(14).map((m) => m.nome), ["cota_estudio", "galeria", "foto_objeto", "link_cliente", "selecao_acesso", "papel_cliente", "galeria_parametros", "cliente_sessao_endurecida", "teto_sessoes_trava_galeria", "entrega_alta_expiracao"]);
   const b = await BancoPGlite.abrir();
   try {
     assert.deepEqual((await b.migrar(lista)).aplicadas, lista.map((m) => m.versao));
@@ -102,13 +102,13 @@ test("G01 migracoes: aplicam do zero (1..23 sem lacunas), sao idempotentes e o r
   } finally { await b.fechar(); }
 });
 
-test("G01 migracoes: banco que ja tinha 0001-0014 (como o .dados do fundador) recebe so 0015-0023", async () => {
+test("G01 migracoes: banco que ja tinha 0001-0014 (como o .dados do fundador) recebe so 0015-0024", async () => {
   const lista = lerMigracoes();
   const b = await BancoPGlite.abrir();
   try {
     assert.deepEqual((await b.migrar(lista.slice(0, 14))).aplicadas.length, 14);
     await b.comEstudio("X", (tx) => tx.consultar("select 1"));
-    assert.deepEqual((await b.migrar(lista)).aplicadas, [15, 16, 17, 18, 19, 20, 21, 22, 23]);
+    assert.deepEqual((await b.migrar(lista)).aplicadas, [15, 16, 17, 18, 19, 20, 21, 22, 23, 24]);
     assert.deepEqual((await b.migrar(lista)).aplicadas, []);
   } finally { await b.fechar(); }
 });
