@@ -258,7 +258,7 @@ Running 191 tests using 3 workers
       145 |   const tPrimeiraRodada = Date.now() - t0;
       146 |   const enviadasAntes = Number(await page.locator("#envio").getAttribute("data-enviadas"));
       147 |   expect(enviadasAntes).toBe(39);
-        at C:\AI-Company-OS\workspace\projects\sistema-de-gestao-para-fotografos-piloto-jessika\app\e2e\galeria-envio.spec.ts:144:40
+        at <app>\e2e\galeria-envio.spec.ts:144:40
 
     Error Context: .dados\e2e-resultados\galeria-envio-lote-de-40-f-6ea3b-lhou-relatorio-10-amostras--desktop-chrome-1440\error-context.md
 
@@ -287,7 +287,7 @@ Running 191 tests using 3 workers
       18 |     const caixa = await voltar.boundingBox();
       19 |     expect(caixa!.height, `${rota}: altura do alvo`).toBeGreaterThanOrEqual(44);
       20 |     expect(caixa!.width, `${rota}: largura do alvo`).toBeGreaterThanOrEqual(44);
-        at C:\AI-Company-OS\workspace\projects\sistema-de-gestao-para-fotografos-piloto-jessika\app\e2e\voltar-tema.spec.ts:17:32
+        at <app>\e2e\voltar-tema.spec.ts:17:32
 
     Error Context: .dados\e2e-resultados\voltar-tema-toda-rota-de-d-e87d0-alvo-44-px-e-destino-valido-desktop-safari-1440\error-context.md
 

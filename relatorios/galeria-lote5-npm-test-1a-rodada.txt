@@ -540,10 +540,10 @@ test at test\expiracao.test.ts:145:1
   
   401 !== 200
   
-      at enviarFotoHttp (file:///C:/AI-Company-OS/workspace/projects/sistema-de-gestao-para-fotografos-piloto-jessika/app/test/ajuda-galeria.ts:46:12)
-      at async publicada (file:///C:/AI-Company-OS/workspace/projects/sistema-de-gestao-para-fotografos-piloto-jessika/app/test/ajuda-cliente.ts:16:57)
-      at async cenarioDois (file:///C:/AI-Company-OS/workspace/projects/sistema-de-gestao-para-fotografos-piloto-jessika/app/test/expiracao.test.ts:29:14)
-      at async TestContext.<anonymous> (file:///C:/AI-Company-OS/workspace/projects/sistema-de-gestao-para-fotografos-piloto-jessika/app/test/expiracao.test.ts:146:23)
+      at enviarFotoHttp (file:///<app>/test/ajuda-galeria.ts:46:12)
+      at async publicada (file:///<app>/test/ajuda-cliente.ts:16:57)
+      at async cenarioDois (file:///<app>/test/expiracao.test.ts:29:14)
+      at async TestContext.<anonymous> (file:///<app>/test/expiracao.test.ts:146:23)
       at async Test.run (node:internal/test_runner/test:1454:7)
       at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
     generatedMessage: false,

@@ -1,0 +1,33 @@
+=== relogio real: Mon Dec 14 08:59:36     2026
+✔ datas: segunda a domingo, meses, validacao e periodos (1.9916ms)
+✔ agenda exige login; so GET; visao invalida ou ausente cai em Dia (padrao do celular) (3305.0714ms)
+✔ criterio 1: dia, semana e mes mostram hora, cliente, tipo e status; estudio x externo por texto e contorno (2370.7476ms)
+✔ seguranca da agenda: HTML escapado, sem script ou estilo inline (2262.2566ms)
+✔ criterio 2: remarcar mantem duracao, registra 'de ... para ...' e auditoria; igual nao registra; datas invalidas recusadas (2518.4319ms)
+✔ remarcar reavalia conflito e intervalo como no agendamento (confirmacao consciente e auditada) (3359.1832ms)
+✔ isolamento A x B: agenda de A nunca mostra B; A nao remarca ensaio de B; historico de remarcacao protegido por RLS (2537.6387ms)
+ℹ tests 7
+ℹ pass 7
+ℹ fail 0
+=== relogio simulado 2026-12-12T15:00:00Z
+✔ datas: segunda a domingo, meses, validacao e periodos (2.091ms)
+✔ agenda exige login; so GET; visao invalida ou ausente cai em Dia (padrao do celular) (4756.632ms)
+✔ criterio 1: dia, semana e mes mostram hora, cliente, tipo e status; estudio x externo por texto e contorno (2569.8601ms)
+✔ seguranca da agenda: HTML escapado, sem script ou estilo inline (2513.8592ms)
+✔ criterio 2: remarcar mantem duracao, registra 'de ... para ...' e auditoria; igual nao registra; datas invalidas recusadas (3649.5802ms)
+✔ remarcar reavalia conflito e intervalo como no agendamento (confirmacao consciente e auditada) (2759.6955ms)
+✔ isolamento A x B: agenda de A nunca mostra B; A nao remarca ensaio de B; historico de remarcacao protegido por RLS (3468.5029ms)
+ℹ tests 7
+ℹ pass 7
+ℹ fail 0
+=== relogio simulado 2027-03-05T15:00:00Z
+✔ datas: segunda a domingo, meses, validacao e periodos (2.5036ms)
+✔ agenda exige login; so GET; visao invalida ou ausente cai em Dia (padrao do celular) (5895.9283ms)
+✔ criterio 1: dia, semana e mes mostram hora, cliente, tipo e status; estudio x externo por texto e contorno (2946.7436ms)
+✔ seguranca da agenda: HTML escapado, sem script ou estilo inline (3161.1235ms)
+✔ criterio 2: remarcar mantem duracao, registra 'de ... para ...' e auditoria; igual nao registra; datas invalidas recusadas (2714.3245ms)
+✔ remarcar reavalia conflito e intervalo como no agendamento (confirmacao consciente e auditada) (2528.1189ms)
+✔ isolamento A x B: agenda de A nunca mostra B; A nao remarca ensaio de B; historico de remarcacao protegido por RLS (2466.1242ms)
+ℹ tests 7
+ℹ pass 7
+ℹ fail 0

@@ -138,7 +138,7 @@ export const TEXTO_O_QUE_NAO_FAZ = [
   "- A marca d'água, a prévia reduzida e o registro de acessos dificultam o uso indevido e deixam rastro, mas não impedem que alguém copie a imagem.",
   "- Quem tem o link e o código vê as prévias até o link ser cancelado ou vencer. Se o link for repassado, só o alerta de aparelhos e o cancelamento do link ajudam.",
   "- O bloqueio do botão direito e do arrastar é só um incômodo; qualquer pessoa consegue contornar.",
-  "- A marca d'água é aplicada no navegador de quem envia as fotos; o servidor não confere se ela existe. Por isso a conferência em \"Ver como a cliente\" antes de publicar é importante.",
+  "- A marca d'água é aplicada no navegador de quem envia as fotos; o servidor não confere se ela existe. Por isso a conferência em \"Ver como a cliente\", depois de publicar e antes de gerar o link, é importante.",
   "- O registro de acessos mostra aparelhos distintos por um identificador aleatório, não pessoas. Não guarda IP nem identifica quem está do outro lado.",
   "- Hoje só existe o site. Um aplicativo de celular é apenas uma ideia para o futuro: não há promessa de que ele consiga evitar capturas de tela, nem de quando existirá.",
 ].join("\n");

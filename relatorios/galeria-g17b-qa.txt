@@ -1,0 +1,143 @@
+# QA G17b/TSK-0074 - 2026-12-14T09:21:22-03:00
+## node --test textos g17b + agenda + galeria (rotas/acessos)
+✔ datas: segunda a domingo, meses, validacao e periodos (6.0572ms)
+✔ agenda exige login; so GET; visao invalida ou ausente cai em Dia (padrao do celular) (9488.8494ms)
+✔ criterio 1: dia, semana e mes mostram hora, cliente, tipo e status; estudio x externo por texto e contorno (6386.7192ms)
+✔ seguranca da agenda: HTML escapado, sem script ou estilo inline (6077.6524ms)
+✔ criterio 2: remarcar mantem duracao, registra 'de ... para ...' e auditoria; igual nao registra; datas invalidas recusadas (5873.9829ms)
+✔ remarcar reavalia conflito e intervalo como no agendamento (confirmacao consciente e auditada) (6436.7408ms)
+✔ isolamento A x B: agenda de A nunca mostra B; A nao remarca ensaio de B; historico de remarcacao protegido por RLS (6069.5287ms)
+✔ classificarAparelho: so a CLASSE (celular, tablet, computador, desconhecido); o texto do navegador nao e usado alem disso (2.3384ms)
+✔ aparelho: cookie PROPRIO (HttpOnly, aleatorio), o mesmo aparelho reabrindo NAO vira aparelho novo; o banco guarda so um resumo ligado ao link (10187.8917ms)
+✔ sem IP: nenhuma coluna de IP/navegador no esquema e nenhum IP nem User-Agent nos registros (teste com cabecalhos de rede e navegador) (6706.2135ms)
+✔ registro sem edicao: nenhum papel da aplicacao tem UPDATE/DELETE/TRUNCATE em acesso_galeria e os gatilhos recusam ate o dono do banco (6036.5805ms)
+✔ linha do tempo: eventos em ordem (abriu_link, viu_galeria, abriu_foto, favoritou, enviou_selecao), com aparelho e foto (6298.3635ms)
+✔ alerta: com 5 aparelhos NAO aparece; com 6 aparece na ficha, nos acessos e na protecao; Revogar e Novo link funcionam a partir do alerta (6387.9943ms)
+✔ alerta configuravel (galeriaCliente.alertaAparelhos) e o teto de sessoes vem DEPOIS do alerta (13150.9559ms)
+✔ quem so ERROU o codigo nao conta como aparelho (e aparece como 'codigos incorretos') (5159.3144ms)
+✔ painel Protecao desta galeria: lista o que esta ativo e 'O que a protecao nao faz' com texto copiavel e a frase honesta (5022.1367ms)
+✔ texto da marca: recusa CPF (com e sem pontuacao), numero longo, vazio e excesso de tamanho; aceita nome + codigo (2.2902ms)
+✔ texto padrao da marca = nome da cliente + codigo do ensaio (cabe em 80 caracteres e nunca e recusado) (1.4976ms)
+✔ validacao da galeria: padroes 60 previas / 40 finais; limites configuraveis; valores fora da faixa e texto invalido sao recusados com mensagem por campo (1.6026ms)
+✔ criterios 1 e 2: a galeria nasce em 'rascunho'; UMA galeria nao encerrada por ensaio (a segunda e recusada com mensagem clara); encerrada libera outra (10089.9459ms)
+✔ criterio 3: texto da marca recusa CPF e excesso de tamanho nas telas; o padrao e o nome da cliente + codigo do ensaio (5856.4521ms)
+✔ criterio 4: limites 60 previas / 40 finais por padrao e CONFIGURAVEIS (na criacao e na edicao); limite nao pode ficar abaixo do que ja foi enviado (6461.2043ms)
+✔ criterio 5: auditoria de criacao e de edicao (quem, quando, o que); a auditoria nao guarda o texto da marca nem dados da cliente (5317.8658ms)
+✔ telas: lista, nova (escolher ensaio), ficha e edicao; menu com Galerias; textos do usuario escapados (XSS em titulo e texto da marca) (5606.1408ms)
+✔ seguranca das rotas novas: sem sessao vai para o login; POST com origem errada e recusado; metodos nao previstos; id invalido e 404 (5678.1637ms)
+✔ galeriaPronta (ajuda): cria a galeria e uma foto pelas rotas reais (7189.0184ms)
+✔ criterio 1: a ficha em rascunho manda publicar primeiro e conferir depois; nenhum texto manda conferir antes de publicar (8576.0243ms)
+✔ criterio 1: o painel de protecao tambem diz 'depois de publicar e antes de gerar o link' (1.4905ms)
+✔ criterio 2: 'Ver como a cliente' em rascunho explica o que fazer; a regra de acesso nao muda (409 e nenhuma foto) (5204.8378ms)
+✔ criterio 3: o roteiro de aceite tem publicar -> ver como a cliente -> gerar link e os textos reais dos passos 12, 14 e 16 (6.7108ms)
+✔ G09: /galeria e HTML do servidor SEM script inline, SEM estilo inline e respeitando a CSP; o aviso honesto vem ANTES da grade (5647.1823ms)
+✔ G09: a rota /galeria nao consulta fotos nem galeria: so confere a SESSAO (todo o conteudo vem pela API v1) (4739.1021ms)
+✔ G09: o modulo JS usa SO a API v1 (um unico fetch, para /api/v1/cliente/), escreve texto sem innerHTML e nao chama /arquivos nem a alta (4916.6961ms)
+✔ G09: o servidor entrega SO previa e miniatura com marca d'agua (nunca a alta): links da API, arquivos servidos e caminhos da alta (4391.6418ms)
+✔ G09: mensagens humanas para galeria despublicada, previas vencidas e link revogado (a tela decide pelas respostas da API) (4102.6887ms)
+✔ G10: fotos alem do pacote viram EXTRAS (so marca, sem cobranca); desfavoritar uma do pacote promove a primeira extra; contagem N de M (5302.6769ms)
+✔ G10: enviar a selecao congela a lista (com nomes de arquivo, ordem e marca de extra), registra 'enviou_selecao' e trava os favoritos (API e banco) (4381.1621ms)
+✔ G10: sem favoritos nao envia (409 sem_favoritos); a selecao nao envia duas vezes (4032.6239ms)
+✔ G10 painel: a fotografa ve a lista ordenada com extras marcados e exporta o TEXTO com os nomes dos arquivos (7456.9331ms)
+✔ G10 isolamento: estudio A x B (painel e API) e galeria X x Y (cliente) nas rotas novas (4585.7748ms)
+✔ criterio 1: publicar EXIGE pelo menos 1 foto PRONTA (galeria vazia e foto so reservada nao bastam) (7075.7886ms)
+✔ criterio 1: confirmacao com o NOME DA CLIENTE (digitado); nome errado ou vazio nao publica; 'publicada' com auditoria (4545.0001ms)
+✔ pendencia da revisao G01: publicar define previas_expira_em (agora + dias) e o mantem MAIOR que entrega_expira_em (4433.9268ms)
+✔ criterio 2: despublicar -> 'despublicada' (com auditoria); so galeria publicada pode ser despublicada; pode publicar de novo (4616.7147ms)
+✔ criterio 3: 'ver como a cliente' mostra SO as previas marcadas (nunca a alta), com a sessao da fotografa, e NAO cria link nem sessao de cliente (3930.6047ms)
+✔ criterio 9 (QA): despublicar com a galeria ABERTA faz a API e /arquivos recusarem ja na PROXIMA chamada; a tela aberta recebe o aviso (4254.7086ms)
+✔ criterio 4: isolamento A x B nas rotas novas: B nao publica, despublica, ve como a cliente nem le a API da galeria de A (6729.0809ms)
+✔ a tela da ficha reflete cada estado (rascunho, publicada, despublicada) e escapa o nome da cliente na confirmacao (4093.1644ms)
+ℹ tests 48
+ℹ suites 0
+ℹ pass 48
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 117460.5192
+
+## agenda.test.ts com relogio simulado
+### RELOGIO_SIMULADO=2026-12-12T15:00:00Z
+ℹ pass 7
+ℹ fail 0
+### RELOGIO_SIMULADO=2026-12-16T15:00:00Z
+ℹ pass 7
+ℹ fail 0
+### RELOGIO_SIMULADO=2026-12-29T15:00:00Z
+ℹ pass 7
+ℹ fail 0
+### RELOGIO_SIMULADO=2027-01-05T15:00:00Z
+ℹ pass 7
+ℹ fail 0
+### RELOGIO_SIMULADO=2020-12-14T15:00:00Z
+✖ criterio 1: dia, semana e mes mostram hora, cliente, tipo e status; estudio x externo por texto e contorno (2754.2073ms)
+✖ isolamento A x B: agenda de A nunca mostra B; A nao remarca ensaio de B; historico de remarcacao protegido por RLS (2662.4758ms)
+ℹ pass 5
+ℹ fail 2
+✖ failing tests:
+✖ criterio 1: dia, semana e mes mostram hora, cliente, tipo e status; estudio x externo por texto e contorno (2754.2073ms)
+✖ isolamento A x B: agenda de A nunca mostra B; A nao remarca ensaio de B; historico de remarcacao protegido por RLS (2662.4758ms)
+
+## varredura T3
+ℹ tests 7
+ℹ pass 7
+ℹ fail 0
+
+## e2e galeria-web (desktop-chrome-1440): 1 passed (20.6s), EXIT=0
+
+## Tela real em servidor proprio (porta 4351, PASTA_DADOS no scratchpad g17b)
+
+### ficha em rascunho, bloco Publicacao
+Publicação Para publicar, digite o nome da cliente: Helena Prado. Depois de publicar, confira o que ela vai ver em Ver como a cliente e só então gere o link para a cliente. Nome da cliente * Publicar galeria
+
+### rascunho /ver/fotos
+409 {"erro":"galeria_nao_publicada","mensagem":"Esta galeria não está publicada. A cliente não a vê. Publique a galeria e volte aqui para conferir."}
+
+### rascunho tela Ver como a cliente
+Voltar para Galeria Ver como a cliente Só você vê esta tela É a visão da cliente: apenas as prévias com marca d'água, em tamanho de celular. A foto em alta não aparece aqui. Você está usando a sua própria sessão; nenhum link nem acesso de cliente é criado. A galeria ainda não está publicada. Por isso não há fotos para mostrar aqui. Volte para a galeria e publique; depois abra "Ver como a cliente" de novo para conferir as prévias e só então gere o link para a cliente. Familia Prado Esta galeria não está publicada. A cliente não a vê. Publique a galeria e volte aqui para conferir.
+
+### PASSO 6 apos publicar: bloco Publicacao
+Publicação A galeria está publicada; as prévias ficam disponíveis até 14/03/2027. Agora confira o que a cliente vai ver em Ver como a cliente e, só depois, use o bloco "Link da cliente" abaixo para gerar e enviar o acesso. Despublicar
+
+### PASSO 6 existe 'Link da cliente' e nenhum link ainda?
+1
+
+### PASSO 7 tela
+Voltar para Galeria Ver como a cliente Só você vê esta tela É a visão da cliente: apenas as prévias com marca d'água, em tamanho de celular. A foto em alta não aparece aqui. Você está usando a sua própria sessão; nenhum link nem acesso de cliente é criado. Familia Prado
+
+### PASSO 7 imgs/alt
+["Foto 1 de 3, com marca d'água","Foto 2 de 3, com marca d'água","Foto 3 de 3, com marca d'água"]
+
+### PASSO 8 tela
+Voltar para Galeria Link e código da galeria Copie ou envie agora. Por segurança, o sistema não guarda o link completo e não consegue mostrá-lo de novo. Se perder, gere um novo link (o anterior deixa de valer). 1. Mensagem com o link Link da galeria Vale até 13/01/2027 09:26. A cliente vê um botão para abrir; as fotos só aparecem depois de ela tocar nele. Enviar o link pelo WhatsApp 2. Mensagem com o código Código de 6 números: 956914 Envie em uma mensagem SEPARADA, depois do link. Depois de 5 erros seguidos o link fica bloqueado por um tempo. Enviar o código pelo WhatsApp O sistema não envia nada sozinho: o WhatsApp abre com a mensagem pronta e você toca em enviar. Voltar para a galeria
+
+### PASSO 8 botoes whatsapp
+["Enviar o link pelo WhatsApp","Enviar o código pelo WhatsApp"]
+
+### PASSO 8 link comeca
+http://127.0.0.1:4351/g/...
+
+### PASSO 12 pessoa 1 contador
+1 de 2 escolhida
+
+### PASSO 12 pessoa 2 antes de recarregar
+0 de 2 escolhidas
+
+### PASSO 12 pessoa 2 apos recarregar
+2 de 2 escolhidas | favoritos marcados: 2
+
+### PASSO 14 #gal-dica
+Seleção enviada. As escolhas estão travadas.
+
+### PASSO 14 #gal-enviada
+Seleção enviada em 14/12 às 09:26. Obrigada! A sua fotógrafa já pode ver as fotos que você escolheu.
+
+### PASSO 15 apos cancelar
+Voltar para Galerias Familia Prado Link cancelado. Quem estava com a galeria aberta perde o acesso na próxima vez que tocar em qualquer coisa. ✓ Publicada Helena Prado · Família · 12/06/2027 Editar configuração Ver como a cliente Abrir o ensaio O que a proteção faz e o que não faz A marca d'água com o nome da cliente, a prévia reduzida e o registro de acessos dificultam o uso indevido e permitem r
+
+### PASSO 16 ao tocar #gal-estado
+Este link não está mais ativo Ele pode ter vencido ou ter sido cancelado pela sua fotógrafa. Peça um novo link a ela para ver as fotos de novo. | fotos visiveis: 0
+
+### PASSO 16 ao recarregar
+Primeira Luz Link indisponível Este link não está disponível. Ele pode ter vencido ou ter sido substituído. Peça um novo link à sua fotógrafa. | imgs: 0

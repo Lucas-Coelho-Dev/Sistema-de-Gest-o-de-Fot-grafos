@@ -1,0 +1,6 @@
+Semente criada (somente dados FICTICIOS).
+resumo: 11 de 11 fotos enviadas. Tudo certo.
+F7 (navegador real): 33 objetos gravados; previas/miniaturas com Exif/GPS/XMP ou invalidas: 0; a alta de IMG_COM_GPS.jpg/altas com Exif preservado: 1; 
+maior lado: previas 2048 px (limite 2048); bytes maiores: previa 221645, miniatura 13728
+F12: sementes reais gravadas pelo navegador (11 fotos): 11; posicoes distintas: 11 de 11
+F12: 200 rodadas de 10 sementes aleatorias: minimo de posicoes distintas = 10 (criterio >= 8)

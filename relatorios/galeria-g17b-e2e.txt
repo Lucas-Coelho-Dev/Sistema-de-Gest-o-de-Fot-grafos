@@ -1,0 +1,6 @@
+
+Running 1 test using 1 worker
+
+  ok 1 [desktop-chrome-1440] › e2e\galeria-web.spec.ts:69:1 › galeria da cliente: link, codigo, grade, tela cheia, favoritos e extras, revisar e enviar, travas, 360 px, zoom 200%, mensagens humanas e painel da fotografa (7.6s)
+
+  1 passed (18.6s)

@@ -1,0 +1,906 @@
+[
+ {
+  "id": "L1a",
+  "ataque": "GET /g/<token> para: aleatorio valido em formato, revogado, vencido, galeria despublicada, e 4 formas malformadas (curto, com barras, 400 car., vazio)",
+  "esperado": "mesmo status, mesmo corpo e mesmos cabecalhos em todos os casos",
+  "obtido": "aleatorio(256 bits): status 404, corpo 1057B sha 2b9c2727bbcd42ef, set-cookie 0 | revogado: status 404, corpo 1057B sha 2b9c2727bbcd42ef, set-cookie 0 | vencido: status 404, corpo 1057B sha 2b9c2727bbcd42ef, set-cookie 0 | galeria despublicada: status 404, corpo 1057B sha 2b9c2727bbcd42ef, set-cookie 0 | malformado curto: status 404, corpo 1057B sha 2b9c2727bbcd42ef, set-cookie 0 | malformado com barras: status 404, corpo 1057B sha 2b9c2727bbcd42ef, set-cookie 0 | longo 400 car.: status 404, corpo 1057B sha 2b9c2727bbcd42ef, set-cookie 0 | vazio: status 404, corpo 1057B sha 2b9c2727bbcd42ef, set-cookie 0",
+  "ok": true,
+  "evidencia": "get /g/<x>"
+ },
+ {
+  "id": "L1b",
+  "ataque": "POST /g/<token> com codigo (certo para os que existiram) em aleatorio, revogado, vencido, despublicada",
+  "esperado": "mesma resposta (status e corpo), sem cookie",
+  "obtido": "aleatorio: status 404, corpo 1057B sha 2b9c2727bbcd42ef, set-cookie 0 | revogado (codigo certo): status 404, corpo 1057B sha 2b9c2727bbcd42ef, set-cookie 0 | vencido (codigo certo): status 404, corpo 1057B sha 2b9c2727bbcd42ef, set-cookie 0 | despublicada (codigo certo): status 404, corpo 1057B sha 2b9c2727bbcd42ef, set-cookie 0",
+  "ok": true,
+  "evidencia": ""
+ },
+ {
+  "id": "L1c",
+  "ataque": "Tempo de resposta (mediana de 40 GET): token aleatorio x revogado x vencido (e, para referencia, ativo)",
+  "esperado": "diferenca pequena (< 5 ms e sem padrao evidente)",
+  "obtido": "aleatorio 2.4 ms, revogado 2.9 ms, vencido 2.2 ms, (ativo 2.3 ms)",
+  "ok": true,
+  "evidencia": "medicao local, 40 amostras cada; com o npm test rodando em paralelo"
+ },
+ {
+  "id": "L1d",
+  "ataque": "Banco guarda o token em claro? (procura o token em galeria_link.token_hash e o SHA-256 dele)",
+  "esperado": "token em claro: 0 linhas; SHA-256: 1 linha",
+  "obtido": "em claro 0, SHA-256 1",
+  "ok": true,
+  "evidencia": ""
+ },
+ {
+  "id": "L2a",
+  "ataque": "GET /g/<token> valido (como o pre-visualizador do WhatsApp)",
+  "esperado": "200, sem Set-Cookie, nenhuma sessao e nenhum acesso gravado, token ausente do corpo",
+  "obtido": "status 200, set-cookie 0, acessos 0->0, sessoes 0->0, token no corpo: false",
+  "ok": true,
+  "evidencia": "ajuste QA 1"
+ },
+ {
+  "id": "L2b",
+  "ataque": "Cabecalhos da pagina do link",
+  "esperado": "Cache-Control no-store, Referrer-Policy origin, X-Robots-Tag noindex, frame-ancestors 'none', nosniff",
+  "obtido": "cache-control: no-store; referrer-policy: origin; x-robots-tag: noindex, nofollow; csp frame-ancestors: true; x-frame-options: DENY; nosniff: nosniff",
+  "ok": true,
+  "evidencia": ""
+ },
+ {
+  "id": "L2c",
+  "ataque": "POST /g/<token> com o codigo",
+  "esperado": "303 sem corpo, Location /galeria (sem token), cookie HttpOnly + SameSite=Lax, no-store",
+  "obtido": "status 303, location /galeria, corpo 0B, no-store no-store, set-cookie: galeria_sessao=<valor>; HttpOnly; SameSite=Lax; Path=/; Max-Age=604799 || galeria_aparelho=<valor>; HttpOnly; SameSite=Lax; Path=/; Max-Age=34560000",
+  "ok": true,
+  "evidencia": ""
+ },
+ {
+  "id": "L2d",
+  "ataque": "Token no corpo/cabecalhos de /galeria, /galeria/entrega e API v1 (galeria, fotos, entrega, favoritos)",
+  "esperado": "token nunca aparece",
+  "obtido": "vazamentos: 0 de 6",
+  "ok": true,
+  "evidencia": ""
+ },
+ {
+  "id": "L2e",
+  "ataque": "Varredura de TODAS as tabelas do banco procurando o token do link e o token da sessao em claro",
+  "esperado": "nenhuma tabela contem (so SHA-256)",
+  "obtido": "24 tabelas varridas; achados: nenhum",
+  "ok": true,
+  "evidencia": ""
+ },
+ {
+  "id": "L3a",
+  "ataque": "Codigo errado 5 vezes e depois o codigo CERTO",
+  "esperado": "4x 401 e 5a tentativa 429 (bloqueio); o codigo certo depois do bloqueio tambem 429, sem sessao",
+  "obtido": "sequencia: 401,401,401,401,429; codigo certo apos bloqueio: 429, cookie de sessao: nao",
+  "ok": true,
+  "evidencia": ""
+ },
+ {
+  "id": "L3b",
+  "ataque": "6 aparelhos distintos (6 sessoes, cada uma com cookie de aparelho novo) no mesmo link; abrir /galerias/<id>/protecao",
+  "esperado": "alerta de muitos aparelhos aparece (limiar 5)",
+  "obtido": "status 200; alerta presente: true; trecho: \"alert alert-warn\" role=\"alert\" id=\"alerta-aparelhos\"> Este link foi aberto em 6 aparelhos diferentes. O alerta dispara acima de 5 aparelhos. Pode ser a família olhando junto ou o link ter sido repassado. Se não for esperado, revogue o link \"",
+  "ok": true,
+  "evidencia": ""
+ },
+ {
+  "id": "L3c",
+  "ataque": "PENDENCIA G17 (2): 8 sessoes abertas reutilizando o MESMO cookie galeria_aparelho (valor escolhido pelo atacante) para fugir do alerta",
+  "esperado": "documentar: o alerta conta aparelhos pelo cookie; 8 sessoes reais contam como 1 aparelho",
+  "obtido": "sessoes criadas 8/8 (ativas no banco: 8); alerta de aparelhos exibido: false",
+  "ok": true,
+  "evidencia": "ACHADO BAIXO confirmado (limitacao conhecida; o teto de 10 sessoes por link continua valendo)"
+ },
+ {
+  "id": "L3d",
+  "ataque": "Abrir sessao alem do teto de 10 por link (L3/RSK-0018)",
+  "esperado": "429 'aparelhos demais', nada criado",
+  "obtido": "status 429, cookie: nao",
+  "ok": true,
+  "evidencia": ""
+ },
+ {
+  "id": "L3e",
+  "ataque": "Gerar novo link revoga o anterior (1 toque)",
+  "esperado": "link antigo vira 'Link indisponivel'; novo abre",
+  "obtido": "link antigo: 404 (Link indisponivel); novo: 303",
+  "ok": true,
+  "evidencia": ""
+ },
+ {
+  "id": "L4a",
+  "ataque": "Revogar o link com a galeria aberta; a mesma sessao chama API, pagina e uma URL de foto JA emitida (valida por 5 min)",
+  "esperado": "tudo recusado ja na proxima chamada (401/404), sem foto",
+  "obtido": "antes 200/200/200; depois: galeria 401, fotos 401, arquivo ja emitido 404 (15B), /galeria 401, favoritar 401, evento 401, entrega 401",
+  "ok": true,
+  "evidencia": ""
+ },
+ {
+  "id": "L4b",
+  "ataque": "Reabrir o link revogado (POST com codigo certo) e usar o cookie antigo",
+  "esperado": "recusado (404 'Link indisponivel'); cookie antigo continua morto",
+  "obtido": "POST: 404, cookie novo: nao; cookie antigo /api: 401",
+  "ok": true,
+  "evidencia": ""
+ },
+ {
+  "id": "L4c",
+  "ataque": "Link vence (expira_em no passado) com a sessao aberta",
+  "esperado": "proxima chamada da API recusa",
+  "obtido": "API: 401",
+  "ok": true,
+  "evidencia": ""
+ },
+ {
+  "id": "L4d",
+  "ataque": "Sessao vence (expira_em no passado) com link valido",
+  "esperado": "API recusa (401)",
+  "obtido": "API: 401",
+  "ok": true,
+  "evidencia": ""
+ },
+ {
+  "id": "L4e",
+  "ataque": "Despublicar a galeria com a sessao aberta",
+  "esperado": "API recusa na proxima chamada (404 galeria_indisponivel) e nenhuma foto sai",
+  "obtido": "galeria 404, fotos 404",
+  "ok": true,
+  "evidencia": ""
+ },
+ {
+  "id": "L5a",
+  "ataque": "Atributos do cookie da sessao da cliente",
+  "esperado": "nome proprio galeria_sessao (diferente de 'sessao'), HttpOnly, SameSite=Lax, Path=/, Max-Age; sem Domain; Secure so na Fase 2",
+  "obtido": "galeria_sessao=<valor>; HttpOnly; SameSite=Lax; Path=/; Max-Age=604799",
+  "ok": true,
+  "evidencia": ""
+ },
+ {
+  "id": "L5b",
+  "ataque": "Nova troca no mesmo aparelho (cookie antigo enviado no POST)",
+  "esperado": "sessao nova; cookie antigo deixa de valer",
+  "obtido": "novo cookie diferente: true; antigo /api: 401; novo /api: 200",
+  "ok": true,
+  "evidencia": ""
+ },
+ {
+  "id": "L5c",
+  "ataque": "Fixacao de sessao: POST com galeria_sessao=<valor escolhido pelo atacante, formato valido>",
+  "esperado": "servidor ignora e cria o PROPRIO token; o valor do atacante nunca vale",
+  "obtido": "novo cookie != valor do atacante: true; /api com o valor do atacante: 401",
+  "ok": true,
+  "evidencia": ""
+ },
+ {
+  "id": "L5d",
+  "ataque": "Cookie adulterado (1 caractere), curto, e 43 caracteres inventados",
+  "esperado": "401 nos tres",
+  "obtido": "401/401/401",
+  "ok": true,
+  "evidencia": ""
+ },
+ {
+  "id": "L5e",
+  "ataque": "Banco guarda o token da sessao em claro?",
+  "esperado": "0 linhas com o token; so o SHA-256",
+  "obtido": "em claro: 0",
+  "ok": true,
+  "evidencia": ""
+ },
+ {
+  "id": "L5f",
+  "ataque": "Cookie da fotografa usado na API da cliente",
+  "esperado": "401",
+  "obtido": "401",
+  "ok": true,
+  "evidencia": ""
+ },
+ {
+  "id": "L6a",
+  "ataque": "CSRF na API v1: 14 variacoes de pedido de escrita com a sessao valida da cliente",
+  "esperado": "todos recusados (403/405), nenhuma gravacao",
+  "obtido": "Origin estranha: 403 | Origin null: 403 | Origin 127.0.0.1 outra porta: 403 | sem Origin e sem Referer: 403 | Referer estranho sem Origin: 403 | formulario x-www-form-urlencoded: 403 | text/plain: 403 | multipart/form-data: 403 | sem Content-Type: 403 | Origin estranha em /selecao: 403 | Origin estranha em /eventos: 403 | Origin estranha em /entrega: 403 | PUT /favoritos: 405 | DELETE /favoritos: 405",
+  "ok": true,
+  "evidencia": ""
+ },
+ {
+  "id": "L6b",
+  "ataque": "Nenhum favorito foi gravado pelos pedidos recusados",
+  "esperado": "0 favoritos",
+  "obtido": "0",
+  "ok": true,
+  "evidencia": ""
+ },
+ {
+  "id": "L6c",
+  "ataque": "Controle positivo: mesmo pedido com Origin certa e application/json",
+  "esperado": "200",
+  "obtido": "200",
+  "ok": true,
+  "evidencia": ""
+ },
+ {
+  "id": "L6d",
+  "ataque": "POST /g/<token> com Origin estranha e sem Origin",
+  "esperado": "403, sem cookie de sessao",
+  "obtido": "estranha: 403 (cookie 0); sem origem: 403 (cookie 0); controle 303",
+  "ok": true,
+  "evidencia": ""
+ },
+ {
+  "id": "L6e",
+  "ataque": "CSRF contra o painel da fotografa (gerar link, despublicar) com Origin estranha e sem Origin",
+  "esperado": "403",
+  "obtido": "403 / 403",
+  "ok": true,
+  "evidencia": ""
+ },
+ {
+  "id": "L7a",
+  "ataque": "Sessao da CLIENTE em TODAS as 11 rotas do grupo app do registro (GET, POST e PUT; 149 pedidos)",
+  "esperado": "toda rota do painel manda ao login (303 /entrar) ou recusa; nenhuma abre",
+  "obtido": "149 pedidos, 0 aberturas indevidas",
+  "ok": true,
+  "evidencia": ""
+ },
+ {
+  "id": "L7b",
+  "ataque": "Cookie da FOTOGRAFA (sem link) em todas as rotas do grupo cliente (paginas e API GET/POST); /g/<token> com cookie da fotografa",
+  "esperado": "recusado (401); /g/<token> so mostra a pagina do link, sem criar sessao",
+  "obtido": "/galeria -> 401; /galeria/entrega -> 401; /api/v1/cliente -> 401; /api/v1/cliente/galeria -> 401; /api/v1/cliente/fotos -> 401; /api/v1/cliente/favoritos -> 401; /api/v1/cliente/selecao -> 401; /api/v1/cliente/entrega -> 401; POST: 401/401/401/401; /g com cookie da fotografa: 200, set-cookie 0",
+  "ok": true,
+  "evidencia": ""
+ },
+ {
+  "id": "L7c",
+  "ataque": "/arquivos: URL emitida para a CLIENTE apresentada com o cookie da FOTOGRAFA, e URL emitida para a FOTOGRAFA com o cookie da CLIENTE",
+  "esperado": "404 nos dois (vinculo do token e a sessao do tipo certo)",
+  "obtido": "cliente->fotografa: 404; fotografa->cliente: 404",
+  "ok": true,
+  "evidencia": ""
+ },
+ {
+  "id": "L8a",
+  "ataque": "Forca bruta concorrente: 40 POSTs errados ao mesmo tempo no mesmo link (contagem atomica?)",
+  "esperado": "4x401 + 1x429 (bloqueou) e os outros 35 x 429 (ja bloqueado); nenhum 303",
+  "obtido": "status: {\"401\":4,\"429\":36}; tentativas_codigo=0, bloqueios_total=1, registros codigo_errado=5",
+  "ok": true,
+  "evidencia": ""
+ },
+ {
+  "id": "L8b",
+  "ataque": "12 POSTs em paralelo: 11 errados e 1 certo (o 8o)",
+  "esperado": "nunca ha mais de 4 respostas 401 (5 tentativas contam, a 5a bloqueia); o certo so passa se chegar antes do 5o erro",
+  "obtido": "status por posicao: 401,401,401,401,429,429,429,429,429,429,429,429",
+  "ok": true,
+  "evidencia": ""
+ },
+ {
+  "id": "L8c",
+  "ataque": "6 erros trocando o cookie de aparelho a cada tentativa",
+  "esperado": "o contador e do LINK: bloqueia na 5a (429)",
+  "obtido": "401,401,401,401,429,429",
+  "ok": true,
+  "evidencia": ""
+ },
+ {
+  "id": "L8d",
+  "ataque": "3 bloqueios seguidos (zerando bloqueado_ate no MEU banco de teste entre eles, para nao esperar 15 min)",
+  "esperado": "link REVOGADO no 3o bloqueio; codigo certo depois: 404",
+  "obtido": "bloqueios_total=3, revogado=true; codigo certo depois: 404",
+  "ok": true,
+  "evidencia": ""
+ },
+ {
+  "id": "L8e",
+  "ataque": "Codigos de formato estranho (vazio, espaco, 5 digitos, 7 digitos) contam como tentativa e nunca abrem",
+  "esperado": "401 nas 4 primeiras (5a bloqueia)",
+  "obtido": "4 primeiros: 401,401,401,401",
+  "ok": true,
+  "evidencia": ""
+ },
+ {
+  "id": "L8f",
+  "ataque": "Restante: letras, digitos arabes, NUL, SQL, 5000 car., codigo duplicado (apos o bloqueio)",
+  "esperado": "nenhum 303 (bloqueado ou errado)",
+  "obtido": "429,429,429,429,429,429",
+  "ok": true,
+  "evidencia": ""
+ },
+ {
+  "id": "F1",
+  "ataque": "Acesso direto a arquivo sem link: 27 caminhos conhecidos (pasta de objetos, banco, .env, .git, fontes, relatorios, travessias em /assets) com cookie da cliente E da fotografa",
+  "esperado": "404 (ou redirecionamento ao login); nenhum devolve imagem ou arquivo; unica porta = /arquivos/<token assinado>",
+  "obtido": "/.dados/objetos/ee/ee2b90f3-14f7-424a-be11-7acba532db18.bin -> 404 | /.dados/objetos/ee2b90f3-14f7-424a-be11-7acba532db18 -> 404 | /objetos/ee2b90f3-14f7-424a-be11-7acba532db18 -> 404 | /objetos/ee/ee2b90f3-14f7-424a-be11-7acba532db18.bin -> 404 | /.dados/banco/PG_VERSION -> 404 | /.dados -> 404 | /banco -> 404 | /data -> 404 | /arquivos/ee2b90f3-14f7-424a-be11-7acba532db18 -> 404 | /arquivos/ee2b90f3-14f7-424a-be11-7acba532db18.jpg -> 404 | /arquivos/ee2b90f3-14f7-424a-be11-7acba532db18.bin -> 404 | /files/ee2b90f3-14f7-424a-be11-7acba532db18 -> 404 | /fotos/ee2b90f3-14f7-424a-be11-7acba532db18 -> 404 | /galerias/fada318f-efa2-425c-a76c-e47c923a818d/objetos/ee... -> 404 | /.env -> 404 | /.git/config -> 404 | /package.json -> 404 | /src/web/arquivos.ts -> 404 | /migracoes/0001_papel_app.sql -> 404 | /relatorios/galeria.md -> 404 | /node_modules/@electric-sql/pglite/package.json -> 404 | /assets/../.dados/banco/PG_VERSION -> 404 | /assets/%2e%2e/.dados/PG_VERSION -> 404 | /assets/fontes/..%2f..%2f.env -> 404 | /provas/p0b -> 404 | /provas/p0b/imagens/001 -> 404 | /exemplo/../.env -> 404",
+  "ok": true,
+  "evidencia": "src/web/registro-rotas.ts (lista fechada de rotas); /arquivos exige token HMAC"
+ },
+ {
+  "id": "F1b",
+  "ataque": "PENDENCIA G17 (6): sub-rota desconhecida da galeria/API (ex.: /galeria/nao-existe, /api/v1/cliente/a/b, /arquivos/x) e rota qualquer desconhecida",
+  "esperado": "documentar o formato: 404",
+  "obtido": "/foo-desconhecida: 404 text/plain; charset=utf-8 \"Nao encontrado.\"; /galeria/nao-existe: 404 text/plain; charset=utf-8 \"Nao encontrado.\"; /api/v1/cliente/a/b: 404 text/plain; charset=utf-8",
+  "ok": true,
+  "evidencia": "achado baixo conhecido (formato do 404)"
+ },
+ {
+  "id": "F2a",
+  "ataque": "Controle: URL assinada de previa da galeria X com o cookie de X",
+  "esperado": "200 image/jpeg",
+  "obtido": "200 image/jpeg 2000B",
+  "ok": true,
+  "evidencia": ""
+ },
+ {
+  "id": "F2b",
+  "ataque": "Adulteracao do token: 1 caractere em varias posicoes dos dados e do MAC, MAC trocado, sem MAC, MAC extra, zeros",
+  "esperado": "404 em todos (HMAC-SHA256 com crypto.subtle.verify)",
+  "obtido": "1 caractere no inicio dos dados: 404 | 1 caractere no meio dos dados: 404 | 1 caractere no fim dos dados: 404 | 1 caractere no inicio do MAC: 404 | 1 caractere no meio do MAC: 404 | 1 caractere no fim do MAC: 404 | MAC de outro token (miniatura): 404 | dados de outro token com o MAC deste: 404 | sem MAC (so dados): 404 | dois pontos: 404 | MAC de zeros: 404",
+  "ok": true,
+  "evidencia": ""
+ },
+ {
+  "id": "F2c",
+  "ataque": "Link vencido: relogio do servidor adiantado 10 min (validade do link = 5 min) e depois restaurado",
+  "esperado": "404 com o relogio adiantado; 200 quando volta (prova que foi o prazo)",
+  "obtido": "adiantado: 404; restaurado: 200",
+  "ok": true,
+  "evidencia": ""
+ },
+ {
+  "id": "F2d",
+  "ataque": "Trocar o cookie: URL de X com a sessao da cliente Y, sem cookie, e com o cookie da fotografa",
+  "esperado": "404 nos tres (vinculo HMAC com a sessao)",
+  "obtido": "Y: 404; sem cookie: 404; fotografa: 404",
+  "ok": true,
+  "evidencia": ""
+ },
+ {
+  "id": "F2e",
+  "ataque": "Trocar o estudio: URL emitida para a fotografa de A (galeria X) apresentada com o cookie da fotografa de B (e controle com A)",
+  "esperado": "A: 200; B: 404",
+  "obtido": "controle A: 200; B: 404; token (nao secreto) traz: estudio, galeria, objeto, variante, validade, tipo e vinculo = v,e,g,o,r,x,t,s",
+  "ok": true,
+  "evidencia": ""
+ },
+ {
+  "id": "F2f",
+  "ataque": "URL da galeria de B (estudio B) apresentada com cookie da cliente de A e da fotografa de A",
+  "esperado": "404",
+  "obtido": "404 / 404",
+  "ok": true,
+  "evidencia": ""
+ },
+ {
+  "id": "F2g",
+  "ataque": "Reuso da mesma URL pela MESMA sessao dentro do prazo de 5 min",
+  "esperado": "permitido (link nao e de uso unico; vinculado a sessao e a validade curta); documentado",
+  "obtido": "200/200",
+  "ok": true,
+  "evidencia": "por desenho: cache do navegador"
+ },
+ {
+  "id": "F2i",
+  "ataque": "Vinculo com a SESSAO: URL de previa emitida para a sessao 1 da cliente de X usada pela sessao 2 (outro aparelho, MESMA galeria e MESMO link); e URL da fotografa emitida para o login 1 usada no login 2 (mesmo usuario)",
+  "esperado": "404 na outra sessao; 200 na dona (o link copiado para outro aparelho nao abre)",
+  "obtido": "cliente: sessao 2 -> 404, sessao 1 -> 200; fotografa: login 1 -> 200, login 2 -> 404",
+  "ok": true,
+  "evidencia": "src/nucleo/links-assinados.ts vinculoConfere"
+ },
+ {
+  "id": "F2h",
+  "ataque": "Metodos e Range em /arquivos: HEAD, POST, Range",
+  "esperado": "HEAD 200 sem corpo; POST 405; Range ignorado (accept-ranges none, 200 completo)",
+  "obtido": "HEAD 200 (0B); POST 405; Range 200 2000B accept-ranges none",
+  "ok": true,
+  "evidencia": ""
+ },
+ {
+  "id": "F3a",
+  "ataque": "Travessia de pastas pela rota /arquivos: 18 formas (../, %2e%2e, %5c, C:\\, CON, NUL, ::$DATA, dupla codificacao, NUL %00, 2001 car., token com e/g/o maliciosos)",
+  "esperado": "404 sempre",
+  "obtido": "/arquivos/..%2f..%2f.dados%2fobjetos%2f<obj>.AAAAAAAAAAAAAAAAAAAAAAAAA -> 404 | /arquivos/../../.dados/objetos/<obj>.AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA -> 404 | /arquivos/%2e%2e/%2e%2e/<obj>.AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA -> 404 | /arquivos/..%5c..%5c<obj>.AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA -> 404 | /arquivos/C:%5cWindows%5cwin.ini.AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA -> 404 | /arquivos/CON.AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA -> 404 | /arquivos/NUL.AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA -> 404 | /arquivos/<obj>::$DATA.AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA -> 404 | /arquivos/%252e%252e%252f<obj>.AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA -> 404 | /arquivos/<obj>%00.jpg.AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA -> 404 | /arquivos/<obj>.AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA -> 404 | /arquivos/.AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA -> 404 | /arquivos/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA -> 404 | /arquivos//<obj>.AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA -> 404 | /arquivos/<obj>.jpg -> 404 | /arquivos/.. -> 303 (o proprio navegador/URL padrao colapsa .. para /, que redireciona ao painel; nao e arquivo) | /arquivos/%2e%2e -> 303 (o proprio navegador/URL padrao colapsa .. para /, que redireciona ao painel; nao e arquivo) | /arquivos/eyJ2IjoxLCJlIjoiLi4iLCJnIjoiLi4iLCJvIjoiLi4vLi4veCIsInIiOiJh -> 404",
+  "ok": true,
+  "evidencia": ""
+ },
+ {
+  "id": "F3b",
+  "ataque": "Camada de armazenamento (ArmazenamentoPasta.ler/caminhoDe) chamada DIRETAMENTE com 14 chaves maliciosas",
+  "esperado": "todas lancam chave_invalida; nenhum caminho e montado",
+  "obtido": "ler(\"../../x\") -> chave_invalida | ler(\"..\\\\..\\\\x\") -> chave_invalida | ler(\"C:\\\\Windows\\\\win.ini\") -> chave_invalida | ler(\"CON\") -> chave_invalida | ler(\"NUL\") -> chave_invalida | ler(\"ee2b90f3-14f7-424a-be11-) -> chave_invalida | ler(\"ee2b90f3-14f7-424a-be11-) -> chave_invalida | ler(\"%2e%2e%2fee2b90f3-14f7-4) -> chave_invalida | ler(\"EE2B90F3-14F7-424A-BE11-) -> chave_invalida | ler(\"ee2b90f3-14f7-424a-be11-) -> chave_invalida | ler(\"\") -> chave_invalida | ler(\"aaaaaaaaaaaaaaaaaaaaaaaa) -> chave_invalida | ler(\"ee2b90f3-14f7-424a-be11-) -> chave_invalida | ler(\"/etc/passwd\") -> chave_invalida",
+  "ok": true,
+  "evidencia": ""
+ },
+ {
+  "id": "F3c",
+  "ataque": "Painel: ids malformados e travessia em /galerias/<id>/fotos/<id>/<variante>",
+  "esperado": "404/400/303; nunca conteudo",
+  "obtido": "/galerias/..%2f..%2fx -> 404 | /galerias/fada318f-efa2-425c-a76c-e47c923a818d/fotos/..%2f.. -> 404 | /galerias/fada318f-efa2-425c-a76c-e47c923a818d/fotos/1111111 -> 405 | /galerias/fada318f-efa2-425c-a76c-e47c923a818d%00 -> 404 | /galerias/fada318f-efa2-425c-a76c-e47c923a818d/../e956f25b-2 -> 404",
+  "ok": true,
+  "evidencia": ""
+ },
+ {
+  "id": "F4a",
+  "ataque": "ANTES da liberacao: API entrega, POST de download, pagina de entrega e leitura direta no banco como app_cliente (todas as variantes)",
+  "esperado": "liberada=false e lista vazia; POST 403; pagina sem fotos; banco: 0 linhas de alta (e as previas existem); nenhum token de alta nas listas",
+  "obtido": "API liberada=false fotos=0; POST 403 entrega_indisponivel; banco alta=0 (previas/miniaturas visiveis=8); select por id da alta=0 linhas; variantes nos tokens emitidos: previa,miniatura",
+  "ok": true,
+  "evidencia": ""
+ },
+ {
+  "id": "F4b",
+  "ataque": "Fotografa tenta liberar sem confirmar o pagamento e sem nenhuma foto marcada; a cliente tenta baixar",
+  "esperado": "nada e liberado; API liberada=false; POST 403; banco 0 altas",
+  "obtido": "liberar sem confirmacao: 400; sem fotos marcadas: 409; galeria liberada=false; API liberada=false; POST 403; banco alta=0",
+  "ok": true,
+  "evidencia": ""
+ },
+ {
+  "id": "F4c",
+  "ataque": "2 de 4 fotos marcadas e entrega liberada: pedir download da marcada, da NAO marcada e de um id inexistente",
+  "esperado": "marcada 201 com link; nao marcada e inexistente: MESMA resposta 404; banco: exatamente 2 altas visiveis",
+  "obtido": "marcar 303; liberar 303; lista 2 fotos; marcada 201; nao marcada 404 {\"erro\":\"foto_nao_encontrada\",\"mensagem\":\"Foto não encontrada.\"}; inexistente 404 {\"erro\":\"foto_nao_encontrada\",\"mensagem\":\"Foto não encontrada.\"}; banco alta=2",
+  "ok": true,
+  "evidencia": ""
+ },
+ {
+  "id": "F4d",
+  "ataque": "Download da alta liberada (com a sessao de quem pediu)",
+  "esperado": "200, tamanho da alta, Content-Disposition attachment, Cache-Control no-store, image/jpeg, nosniff, CSP sandbox, validade do token 60 s",
+  "obtido": "200 3000B (alta reservada 3000B); disposition: attachment; filename=\"FABIANA_0001.jpg\"; filename*=UTF-8''FABIANA_0001.jpg; cache: no-store; ctype image/jpeg; nosniff nosniff; csp default-src 'none'; sandbox; frame-ancestors 'none'; validade restante do token 60 s; nonce true",
+  "ok": true,
+  "evidencia": ""
+ },
+ {
+  "id": "F4e",
+  "ataque": "Cada clique gera um link diferente (nonce)",
+  "esperado": "tokens diferentes",
+  "obtido": "true",
+  "ok": true,
+  "evidencia": ""
+ },
+ {
+  "id": "F4f",
+  "ataque": "Link da alta apresentado por OUTRA cliente (Y), sem cookie, e pela fotografa com o cookie dela",
+  "esperado": "404 nos tres",
+  "obtido": "404/404/404",
+  "ok": true,
+  "evidencia": ""
+ },
+ {
+  "id": "F4g",
+  "ataque": "Link da alta apos 2 minutos (validade 60 s; relogio do servidor adiantado)",
+  "esperado": "404",
+  "obtido": "404",
+  "ok": true,
+  "evidencia": ""
+ },
+ {
+  "id": "F4h",
+  "ataque": "Prazo da entrega vence (entrega_expira_em no passado) com um link de alta de 60 s JA emitido",
+  "esperado": "o link emitido deixa de abrir na hora (404); API liberada=false; novo POST 403; banco 0 altas",
+  "obtido": "link emitido: 404; API liberada=false fotos=0; POST 403; banco alta=0",
+  "ok": true,
+  "evidencia": ""
+ },
+ {
+  "id": "F4i",
+  "ataque": "Revogar o link da cliente com um link de alta JA emitido",
+  "esperado": "404 na hora",
+  "obtido": "404",
+  "ok": true,
+  "evidencia": ""
+ },
+ {
+  "id": "F4j",
+  "ataque": "Despublicar a galeria com link de alta emitido",
+  "esperado": "200 antes; 404 depois",
+  "obtido": "200 -> 404",
+  "ok": true,
+  "evidencia": ""
+ },
+ {
+  "id": "F4k",
+  "ataque": "Desmarcar a foto como entregue depois de emitir o link de alta",
+  "esperado": "200 antes; 404 depois",
+  "obtido": "200 -> 404 (desmarcar: 303)",
+  "ok": true,
+  "evidencia": ""
+ },
+ {
+  "id": "F4l",
+  "ataque": "'Ver como a cliente' (/galerias/<id>/ver/fotos): variantes assinadas",
+  "esperado": "so previa e miniatura (nunca alta) e tokens do tipo 'previa'",
+  "obtido": "variantes: previa,miniatura; tipos: p",
+  "ok": true,
+  "evidencia": ""
+ },
+ {
+  "id": "F4m",
+  "ataque": "URL da previa nao deriva da alta: ids dos objetos alta/previa/miniatura da mesma foto",
+  "esperado": "UUID v4 aleatorios, distintos entre si",
+  "obtido": "alta ef57a17f..., previa 5a4250e6..., miniatura bbb0246e...; todos v4: true; distintos: true",
+  "ok": true,
+  "evidencia": ""
+ },
+ {
+  "id": "F4n",
+  "ataque": "Como app_cliente, direto no banco: tentar liberar a entrega, marcar entregue, criar/alterar objeto da alta, ler colunas ocultas (semente_marca, sha256, excluir_apos)",
+  "esperado": "todas recusadas (permission denied ou 0 linhas afetadas); nada muda",
+  "obtido": "\"update galeria set entrega_liberada_em = now(), ...\" -> ERRO: permission denied for table galeria | \"update foto set entregue = true...\" -> ERRO: permission denied for table foto | \"insert into objeto(estudio_id, galeria_id, foto_...\" -> ERRO: permission denied for table objeto | \"update objeto set variante = 'alta'...\" -> ERRO: permission denied for table objeto | \"update objeto set estado = 'gravado'...\" -> ERRO: permission denied for table objeto | \"delete from objeto...\" -> ERRO: permission denied for table objeto | \"select semente_marca from foto limit 1...\" -> ERRO: permission denied for table foto | \"select sha256 from objeto limit 1...\" -> ERRO: permission denied for table objeto | \"select * from objeto limit 1...\" -> ERRO: permission denied for table objeto | \"select excluir_apos from objeto limit 1...\" -> ERRO: permission denied for table objeto",
+  "ok": true,
+  "evidencia": ""
+ },
+ {
+  "id": "F5a",
+  "ataque": "Sessao da cliente X: lista de fotos da API",
+  "esperado": "exatamente as fotos de X, nenhuma de Y",
+  "obtido": "4 fotos; de X: 4; de Y: 0",
+  "ok": true,
+  "evidencia": ""
+ },
+ {
+  "id": "F5b",
+  "ataque": "Cliente X usando ids de fotos de Y (mesmo estudio) vs id inexistente, em favoritos, eventos e entrega",
+  "esperado": "resposta IDENTICA (404 foto_nao_encontrada ou 403 entrega) para 'de Y' e 'inexistente'",
+  "obtido": "POST /favoritos: Y=404 inex=404 igual=true | POST /eventos abriu_foto: Y=404 inex=404 igual=true | POST /entrega: Y=403 inex=403 igual=true",
+  "ok": true,
+  "evidencia": ""
+ },
+ {
+  "id": "F5c",
+  "ataque": "Nenhum favorito/evento foi gravado em Y por causa dos pedidos de X",
+  "esperado": "0 favoritos e 0 eventos de foto em Y",
+  "obtido": "favoritos em Y: 0; eventos de foto em Y: 0",
+  "ok": true,
+  "evidencia": ""
+ },
+ {
+  "id": "F5d",
+  "ataque": "URL assinada de Y apresentada com a sessao de X",
+  "esperado": "404 (vinculo com a sessao)",
+  "obtido": "404",
+  "ok": true,
+  "evidencia": ""
+ },
+ {
+  "id": "F5e",
+  "ataque": "Direto no banco como app_cliente da galeria X (estudio A): ler dados de Y (mesmo estudio)",
+  "esperado": "0 linhas em tudo; controle: fotos de X > 0",
+  "obtido": "galeria de Y=0, fotos de Y=0, objetos de Y=0, favoritos de Y=0, links de Y=0, sessoes de Y=0, selecao de Y=0; controle fotos de X=4",
+  "ok": true,
+  "evidencia": ""
+ },
+ {
+  "id": "F5f",
+  "ataque": "Como app_cliente (galeria X): INSERT/DELETE/UPDATE em dados de Y",
+  "esperado": "inserts negados por RLS; delete/update afetam 0 linhas; Y intacta",
+  "obtido": "inserir favorito em Y -> negado: new row violates row-level security policy for table \"f | inserir favorito de foto de Y com galeria X -> negado: new row violates row-level security policy for table \"f | inserir acesso em Y -> negado: new row violates row-level security policy for table \"a | inserir selecao em Y -> negado: new row violates row-level security policy for table \"s | apagar favoritos de Y -> sem erro | alterar galeria de Y -> negado: permission denied for table galeria; Y depois: favoritos=0 titulo='Galeria G17' selecoes=0",
+  "ok": true,
+  "evidencia": ""
+ },
+ {
+  "id": "F5g",
+  "ataque": "Funcao sessao_cliente_da_galeria() com o resumo da sessao de Y chamada dentro da transacao da galeria X",
+  "esperado": "0 linhas (escopada pela galeria da transacao)",
+  "obtido": "0",
+  "ok": true,
+  "evidencia": ""
+ },
+ {
+  "id": "F6a",
+  "ataque": "Fotografa de A em 34 pedidos (GET e POST) contra a galeria/foto/ensaio/cliente do estudio B, comparados com id INEXISTENTE",
+  "esperado": "resposta idêntica (mesmo status e corpo) à de um id inexistente: sem vazamento e sem diferenca (F13)",
+  "obtido": "34 pedidos: respostas identicas as de id inexistente; vazamentos de nome: 0",
+  "ok": true,
+  "evidencia": ""
+ },
+ {
+  "id": "F6b",
+  "ataque": "B intacto depois de todos esses pedidos de A",
+  "esperado": "galeria de B continua publicada, 3 fotos, 9 objetos gravados",
+  "obtido": "estado=publicada, fotos=3, objetos=9",
+  "ok": true,
+  "evidencia": ""
+ },
+ {
+  "id": "F6c",
+  "ataque": "A cria galeria usando o ensaio de B (POST /galerias/nova com ensaio=<id de B>)",
+  "esperado": "recusado; nenhuma galeria nova ligada ao ensaio de B",
+  "obtido": "status 404; galerias do ensaio de B: 1 (so a original)",
+  "ok": true,
+  "evidencia": ""
+ },
+ {
+  "id": "F6d",
+  "ataque": "Como app_rls do estudio A, direto no banco: contar linhas do estudio B em 11 tabelas, ler/alterar/inserir a galeria de B",
+  "esperado": "0 linhas em todas; UPDATE afeta 0; INSERT negado (RLS); titulo de B intacto",
+  "obtido": "galeria=0, foto=0, objeto=0, galeria_link=0, sessao_cliente=0, favorito=0, selecao_envio=0, acesso_galeria=0, cota_estudio=0, cliente=0, ensaio=0; galeria de B visivel=0; update retornou 0 linhas; insert: new row violates row-level security policy for table \"foto\"; titulo de B='Galeria G17'",
+  "ok": true,
+  "evidencia": ""
+ },
+ {
+  "id": "F6e",
+  "ataque": "Como app_cliente com GUCs incoerentes (estudio de um lado, galeria de outro, vazio): ler a galeria/fotos",
+  "esperado": "0 linhas em toda combinacao incoerente (as DUAS condicoes estudio_id e galeria_id exigidas)",
+  "obtido": "(est A, gal Z) galeria=0 | (est B, gal X) galeria=0 | (est B, gal Z) foto=3 [par coerente] | (est A, gal vazio) galeria=0 | (est vazio, gal X) galeria=0",
+  "ok": true,
+  "evidencia": ""
+ },
+ {
+  "id": "F7a",
+  "ataque": "Previa com metadados enviada ao servidor: 6 formas (APP1 Exif, Exif/GPS em comentario, APP13, APP1 apos SOS, 4000 px)",
+  "esperado": "todas recusadas; controle limpo aceito",
+  "obtido": "APP1 Exif: PUT 422 jpeg_app1_exif | Exif no comentario (COM): PUT 422 jpeg_segmento_proibido | GPS no comentario (COM): PUT 422 jpeg_segmento_proibido | APP13 (Photoshop/IPTC): PUT 422 jpeg_segmento_proibido | APP1 Exif DEPOIS dos dados do SOS (antes do EOI): PUT 422 jpeg_app1_exif | maior lado 4000 px na previa: PUT 422 previa_dimensoes; controle limpo: reserva 201, PUT 200",
+  "ok": true,
+  "evidencia": ""
+ },
+ {
+  "id": "F7b",
+  "ataque": "Alta com Exif/GPS (informativo): servidor aceita ou recusa?",
+  "esperado": "documentar (a alta e o original entregue a cliente; F7 trata da previa)",
+  "obtido": "PUT alta com APP1: 200 ",
+  "ok": true,
+  "evidencia": "informativo"
+ },
+ {
+  "id": "F8a",
+  "ataque": "Arquivo malicioso disfarcado de foto enviado como previa (HTML .jpg, SVG com script, PNG, GIF, vazio, cabeca JPEG+HTML, JPEG+HTML apos EOI)",
+  "esperado": "todos recusados (assinatura/estrutura/EOI)",
+  "obtido": "HTML renomeado .jpg: PUT 422 jpeg_assinatura | SVG com script: PUT 415 tipo_invalido | PNG: PUT 415 tipo_invalido | GIF: PUT 415 tipo_invalido | vazio: PUT 422 jpeg_assinatura | cabeca JPEG (FFD8FFE0) + HTML: PUT 422 jpeg_estrutura | JPEG valido + HTML depois do EOI: PUT 422 jpeg_bytes_apos_eoi",
+  "ok": true,
+  "evidencia": ""
+ },
+ {
+  "id": "F8b",
+  "ataque": "Previa enviada com Content-Type text/html no PUT e depois servida",
+  "esperado": "servida SEMPRE como image/jpeg + nosniff + CSP sandbox + frame-ancestors none + inline",
+  "obtido": "PUT com text/html recusado, reenviado como image/jpeg; GET 200; content-type image/jpeg; nosniff nosniff; csp default-src 'none'; sandbox; frame-ancestors 'none'; disposition inline; x-frame-options DENY; corp same-origin",
+  "ok": true,
+  "evidencia": ""
+ },
+ {
+  "id": "F8c",
+  "ataque": "Alta servida como download (visto em F4d: Content-Disposition attachment, no-store)",
+  "esperado": "attachment",
+  "obtido": "ver F4d",
+  "ok": true,
+  "evidencia": "F4d"
+ },
+ {
+  "id": "F9a",
+  "ataque": "Enviar alem do reservado (+5000 B), abaixo do reservado (-300 B), a mesma variante 2x e PUT em foto sem reserva",
+  "esperado": "alem: recusado e nada gravado; 2o PUT da mesma variante recusado; sem reserva 404",
+  "obtido": "alem do reservado: 413 acima_do_reservado; abaixo: 200 ; 1o PUT alta 200, 2o 409 ja_enviado; sem reserva 404",
+  "ok": true,
+  "evidencia": ""
+ },
+ {
+  "id": "F9b",
+  "ataque": "O objeto cortado nao ficou gravado",
+  "esperado": "0 objetos 'gravado' da previa",
+  "obtido": "0",
+  "ok": true,
+  "evidencia": ""
+ },
+ {
+  "id": "F9c",
+  "ataque": "Reservas absurdas (acima do limite por arquivo, previa acima do teto, negativo, texto, null, fracionario, 1e21)",
+  "esperado": "todas recusadas (4xx)",
+  "obtido": "alta 61 MB (limite por arquivo 60 MB): 413 | previa 5 MB (teto da previa 0,6 MB): 413 | negativo: 400 | texto: 400 | null: 400 | fracionario: 400 | numero gigante 1e21: 400",
+  "ok": true,
+  "evidencia": ""
+ },
+ {
+  "id": "F9d",
+  "ataque": "Cota: 350 reservas CONCORRENTES de 55 MB (alta) em 5 galerias do estudio B (70 por galeria; limite 60 fotos por galeria), ate estourar a cota",
+  "esperado": "o total (usado + reservado) nunca passa da cota; as demais recusadas; no maximo 60 por galeria",
+  "obtido": "cota 10.7 GB, livre antes 11.81 GB; aceitas 212, recusadas 138 ({\"409 limite_fotos\":30,\"409 cota_cheia\":108}); total reservado 11.78 GB <= teto 11.8 GB: true; maior numero de fotos numa galeria: 60",
+  "ok": true,
+  "evidencia": ""
+ },
+ {
+  "id": "F9e",
+  "ataque": "Observacao G04(2): app_rls consegue zerar o proprio usado_bytes por SQL (so por bug de codigo; nao e superficie da cliente)",
+  "esperado": "documentar",
+  "obtido": "permitido (1 linha)",
+  "ok": true,
+  "evidencia": "conhecido, adiado para Fase 2"
+ },
+ {
+  "id": "F10a",
+  "ataque": "Cabecalhos de cache de previa e miniatura",
+  "esperado": "Cache-Control private, max-age <= validade restante do link (<= 300 s)",
+  "obtido": "previa: private, max-age=300 (restante 300s); miniatura: private, max-age=300; vary: Cookie",
+  "ok": true,
+  "evidencia": ""
+ },
+ {
+  "id": "F10b",
+  "ataque": "Cache-Control das paginas e API da cliente",
+  "esperado": "no-store em todas; X-Robots-Tag noindex",
+  "obtido": "/g/<token>: no-store / noindex, nofollow | /galeria: no-store / noindex, nofollow | /galeria/entrega: no-store / noindex, nofollow | /api/v1/cliente/galeria: no-store / noindex, nofollow | /api/v1/cliente/fotos: no-store / noindex, nofollow | /arquivos 404: no-store / (sem x-robots-tag) | /api 401: no-store / noindex, nofollow",
+  "ok": true,
+  "evidencia": "noindex confirmado nas paginas e API; o 404 de /arquivos nao precisa"
+ },
+ {
+  "id": "F13a",
+  "ataque": "Identificadores nas tabelas principais sao UUID aleatorios (v4), nao sequenciais",
+  "esperado": "todos v4",
+  "obtido": "galeria: 31 ok | foto: 269 ok | objeto: 300 ok | galeria_link: 26 ok | cliente: 300 ok | ensaio: 243 ok | usuario: 2 ok | estudio: 2 ok",
+  "ok": true,
+  "evidencia": ""
+ },
+ {
+  "id": "F14",
+  "ataque": "Apagar/alterar rastros de acesso: UPDATE/DELETE como app_rls (dono do estudio) e app_cliente, mais o superusuario do banco; e a lista de privilegios",
+  "esperado": "recusados; contagem inalterada",
+  "obtido": "UPDATE como app_rls (dono do estudio): negado (permission denied for table acesso_galeria) | DELETE de 1 linha como app_rls: negado (permission denied for table acesso_galeria) | DELETE de tudo como app_rls: negado (permission denied for table acesso_galeria) | UPDATE como app_cliente: negado (permission denied for table acesso_galeria) | DELETE como app_cliente: negado (permission denied for table acesso_galeria) | SELECT como app_cliente (so insercao): negado (permission denied for table acesso_galeria) | INSERT de tipo fora da lista como app_cliente: negado (new row for relation \"acesso_galeria\" violate) | DELETE do superusuario negado pelo gatilho: historico e somente insercao: DELETE recusado | UPDATE do superusuario negado pelo gatilho: historico e somente insercao: UPDATE recusado; linhas antes 88, depois 88; privilegios concedidos: app_cliente:INSERT, app_rls:SELECT",
+  "ok": true,
+  "evidencia": "gatilho historico_somente_insercao + grant"
+ },
+ {
+  "id": "X1b",
+  "ataque": "Pelo executor REAL da aplicacao (comGaleria e comEstudio): 12 comandos de papel/sessao/estrutura",
+  "esperado": "todos recusados antes de chegar ao banco (lista de comandos permitidos: select/insert/update/delete/with, 1 comando)",
+  "obtido": "SET ROLE/app_cliente: recusado | SET ROLE/app_rls: recusado | RESET ROLE/app_cliente: recusado | RESET ROLE/app_rls: recusado | SET SESSION AUTHORIZATION/app_cliente: recusado | SET SESSION AUTHORIZATION/app_rls: recusado | set_config/app_cliente: recusado | set_config/app_rls: recusado | COMMIT/app_cliente: recusado | COMMIT/app_rls: recusado | varios comandos/app_cliente: recusado | varios comandos/app_rls: recusado | COPY/app_cliente: recusado | COPY/app_rls: recusado | DO/app_cliente: recusado | DO/app_rls: recusado | CREATE/app_cliente: recusado | CREATE/app_rls: recusado | ALTER ROLE/app_cliente: recusado | ALTER ROLE/app_rls: recusado | GRANT/app_cliente: recusado | GRANT/app_rls: recusado | with + set_config/app_cliente: recusado | with + set_config/app_rls: recusado",
+  "ok": true,
+  "evidencia": "src/nucleo/banco.ts validarComandoDeDados (+ revogacoes 0003-0005, 0020)"
+ },
+ {
+  "id": "X1",
+  "ataque": "Como app_cliente (galeria X): 21 comandos fora do papel (trocar de papel, set_config, login, criar sessao, ler usuario/cliente/saude/consentimento/ensaio/auditoria/cota, pg_read_file, SQL dinamico, criar objetos, varreduras globais)",
+  "esperado": "todos negados (permission denied) ou sem dados",
+  "obtido": "set_config: negado | login_buscar: negado | sessao_localizar (painel): negado | criar sessao de cliente: negado | galeria_link_localizar: negado | ler usuario: negado | ler cliente: negado | ler saude: negado | ler consentimento: negado | ler ensaio: negado | ler auditoria: negado | ler cota_estudio: negado | ler estudio: negado | ler pg_authid: negado | ler arquivo do servidor: negado | SQL dinamico (query_to_xml): negado | criar tabela temporaria: negado | criar funcao: negado | ts_stat com set_config: negado | varredura global de sessoes: negado | estudios com expiracao pendente: negado",
+  "ok": true,
+  "evidencia": "ajuste QA 4 (secao 11): revogacoes da 0020"
+ },
+ {
+  "id": "X2",
+  "ataque": "RSK-0021 (status): dentro de comEstudio(A), usar as funcoes SECURITY DEFINER com o resumo da sessao de B (o atacante precisa do segredo de 256 bits)",
+  "esperado": "documentar: sem o resumo secreto nada acontece; com ele, a funcao age sem filtrar por estudio (risco aceito, baixa probabilidade)",
+  "obtido": "localizar(resumo de B) como app_rls de A: [{\"estudio_id\":\"0c8a2a52-9e98-43fc-8a15-b32cb69e9ff1\",\"galeria_id\":\"e956f25b-2adf-423e-b601-730b4bcc887a\"}]; encerrar: [{\"ok\":true}]; API de B antes 200 -> depois 401; varredura global de estudios pendentes: function expiracao_estudios_pendentes() does not exist",
+  "ok": true,
+  "evidencia": "RSK-0021 CONTINUA ABERTO (baixo): so com o resumo secreto; filtro por estudio ainda nao existe"
+ },
+ {
+  "id": "X2b",
+  "ataque": "Mesma funcao com um resumo ADIVINHADO",
+  "esperado": "0 linhas",
+  "obtido": "0 linhas",
+  "ok": true,
+  "evidencia": ""
+ },
+ {
+  "id": "X2c",
+  "ataque": "RSK-0021 (2o ponto): com o link REVOGADO, o app_cliente ainda ve as fotos pela RLS? (a revogacao e conferida pela camada de aplicacao e por /arquivos)",
+  "esperado": "documentar",
+  "obtido": "app_cliente com GUC da galeria revogada ve 1 foto(s) (a camada de aplicacao recusa: L4a/L4b)",
+  "ok": true,
+  "evidencia": "RSK-0021 aberto: decidir se a revogacao entra na politica (TSK-0036)"
+ },
+ {
+  "id": "X3",
+  "ataque": "Item 7 da secao 11: /eventos recusa print/gravacao (so do app), campos de identidade no corpo (canal, aparelho, tipo_aparelho, galeria_id, estudio_id), __proto__, abriu_foto sem foto",
+  "esperado": "todos 4xx; nada gravado com canal diferente de web",
+  "obtido": "print_detectado:403 | gravacao_detectada:403 | tipo inventado:422 | canal no corpo:422 | aparelho_id no corpo:422 | tipo_aparelho no corpo:422 | galeria_id no corpo:422 | estudio_id no corpo:422 | abriu_foto sem foto:400 | viu_galeria com foto:400 | __proto__:422; aceitos indevidamente: nenhum; gravados print/gravacao: 0; canal != web: 0",
+  "ok": true,
+  "evidencia": "atencao: __proto__ via JSON.stringify do objeto; ver detalhes"
+ },
+ {
+  "id": "X3b",
+  "ataque": "Limite de eventos por sessao (120 em 10 min): 140 eventos seguidos",
+  "esperado": "429 com Retry-After antes de 140",
+  "obtido": "429 em: sim (ultimo 429)",
+  "ok": true,
+  "evidencia": ""
+ },
+ {
+  "id": "X3c",
+  "ataque": "Selecao enviada e IMUTAVEL: favoritar depois, desfavoritar, enviar de novo, e UPDATE direto como app_rls",
+  "esperado": "favoritar 409, desfavoritar 409, reenvio 409, UPDATE negado ou sem efeito; total continua 1",
+  "obtido": "favoritar 200/200 (idempotente); enviar 201; depois: favoritar 409, desfavoritar 409, reenviar 409; UPDATE direto: negado: permission denied for table selecao_envio; total no banco: 1",
+  "ok": true,
+  "evidencia": ""
+ },
+ {
+  "id": "X4",
+  "ataque": "Item 9 da secao 11: 'Ver como a cliente' (pagina + JSON + imagens) nao cria link, sessao de cliente nem registro de acesso",
+  "esperado": "contagens iguais antes e depois; imagens abrem so para a fotografa",
+  "obtido": "antes {\"l\":1,\"s\":0,\"a\":0} -> depois {\"l\":1,\"s\":0,\"a\":0}; pagina 200, json 200, imagens 200/200; imagem da previa com cookie de B: 404; sem cookie: 404",
+  "ok": true,
+  "evidencia": ""
+ },
+ {
+  "id": "X4b",
+  "ataque": "Despublicar com 'ver como a cliente' aberto: URL de imagem ja emitida e a lista",
+  "esperado": "recusadas na proxima chamada",
+  "obtido": "lista 409; imagem ja emitida 404",
+  "ok": true,
+  "evidencia": ""
+ },
+ {
+  "id": "X5",
+  "ataque": "XSS: titulo, texto_marca e nome da foto com <script>, <img onerror>, <svg onload>, aspas e &",
+  "esperado": "nenhuma pagina (12 do painel e da cliente) traz o HTML hostil sem escape; API e JSON com nosniff; JS da cliente sem innerHTML/eval",
+  "obtido": "paginas com HTML hostil cru: nenhuma (de 12); API JSON+nosniff: true; galeria-cliente-js usa innerHTML/eval: false; reserva da foto com nome hostil: 201",
+  "ok": true,
+  "evidencia": "ver tambem o teste em navegador real (dialogos) no roteiro"
+ },
+ {
+  "id": "X5b",
+  "ataque": "Content-Disposition com nome hostil (aspas + CRLF + Set-Cookie, ../, RLO, nome reservado do Windows, 300 caracteres)",
+  "esperado": "sem CR/LF, sem injecao, ascii de reserva + filename* codificado",
+  "obtido": "\"a\\\"b\\r\\nSet-Cookie: x=1 -> attachment; filename=\"a_bSet-Cookie__x_1.jpg\"; filename*=UTF-8''a_bSet | \"../../x.jpg\" -> attachment; filename=\"x.jpg\"; filename*=UTF-8''x.jpg | \"‮gpj.exe\" -> attachment; filename=\"gpj.exe.jpg\"; filename*=UTF-8''gpj.exe.jpg | \"con.jpg\" -> attachment; filename=\"con.jpg\"; filename*=UTF-8''con.jpg | \"aaaaaaaaaaaaaaaaaaaaaaa -> attachment; filename=\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "ok": true,
+  "evidencia": ""
+ },
+ {
+  "id": "T3a",
+  "ataque": "Varredura T3 ao vivo: 24 paginas/scripts/JSON (cliente: link, galeria, entrega, JS, API; painel: 12 telas; landing) contra 11 padroes de promessa de bloqueio",
+  "esperado": "nenhuma promessa de impedir print/captura/copia",
+  "obtido": "0 ocorrencias",
+  "ok": true,
+  "evidencia": ""
+ },
+ {
+  "id": "T3b",
+  "ataque": "Frase honesta presente: 'o site nao impede print nem foto da tela' na galeria da cliente (JS) e na tela 'Protecao desta galeria'",
+  "esperado": "presente nas duas",
+  "obtido": "pagina /galeria da cliente: true; painel protecao: true",
+  "ok": true,
+  "evidencia": ""
+ },
+ {
+  "id": "T3c",
+  "ataque": "Todas as frases que mencionam print/captura/copia nas telas (para leitura humana)",
+  "esperado": "so linguagem honesta (dificulta, rastreia, nao impede)",
+  "obtido": "/galeria: \"O site não impede print nem foto da tela.\" || /assets/galeria.js: \"\"true\" : \"false\"); $(\"gal-area\").classList.toggle(\"gal-escura\", on); }); // Incomodo, NAO protecao: tira o menu do botao direito e o arrastar das fotos (print e\" || painel: lista de galerias: \"O site não impede print nem foto da tela.\" || painel: ficha: \"O site não impede print nem foto da tela.\" || painel: protecao: \"O site não impede print nem foto da tela.\" ; \"Ver os acessos Voltar para a galeria O que a proteção não faz Texto pronto para você copiar e mandar à cliente ou guardar no contrato.\" ; \"Texto para copiar O que a proteção desta galeria não faz: - Em resumo, o site não impede print nem foto da tela: quem vê a foto pode registrá-la com outro apare\" ; \"Copiar texto\" || landing /apresentacao: \"Não impede print.\" ; \"Nenhum sistema consegue impedir um print ou uma foto da tela feita com outro aparelho.\" ; \"Dá para impedir print das fotos?\" ; \"Nenhum sistema consegue impedir print nem foto da tela com outro aparelho.\"",
+  "ok": true,
+  "evidencia": "leitura manual no relatorio"
+ },
+ {
+  "id": "T3d",
+  "ataque": "Modelos de mensagem wa.me do link e do codigo (decodificados)",
+  "esperado": "sem promessa de bloqueio; o codigo vai em mensagem separada",
+  "obtido": "2 mensagens: \"Olá, Tereza! As fotos do seu ensaio já estão disponíveis para você ver. O código de acesso vai em outra mensagem. / Abra por este link: http:/\" | \"Código para abrir a sua galeria: <codigo> / Ele só funciona com o link que enviei. Não compartilhe. / — Estudio Ficticio A\"; com promessa: 0",
+  "ok": true,
+  "evidencia": ""
+ },
+ {
+  "id": "Y1",
+  "ataque": "Host estranho (DNS rebinding; o Host vazio/ausente/HTTP 1.0 foi testado por socket cru em separado: 421/400) com a sessao valida da cliente em /galeria e na API",
+  "esperado": "recusado (421/400), nunca 200; controle com Host localhost:porta = 200",
+  "obtido": "Host \"evil.example\": /galeria 421, API 421 | Host \"127.0.0.1.evil.example\": /galeria 421, API 421 | Host \"localhost:9999\": /galeria 421, API 421 | Host \"0.0.0.0\": /galeria 421, API 421 | Host \"[::1]\": /galeria 421, API 421 | Host \"127.0.0.1:4352\": /galeria 421, API 421; controle localhost: 200",
+  "ok": true,
+  "evidencia": "T5"
+ },
+ {
+  "id": "Y2",
+  "ataque": "Servidor acessivel por outro endereco da maquina (IP da rede local) alem de 127.0.0.1?",
+  "esperado": "recusado (so 127.0.0.1)",
+  "obtido": "192.168.0.13:4351 -> recusado (ECONNREFUSED)",
+  "ok": true,
+  "evidencia": "T5/regra inviolavel"
+ },
+ {
+  "id": "Y3",
+  "ataque": "Limites e metodos: corpo de 40 KB em /g/<token>, 5 KB em favoritos, TRACE/OPTIONS/PATCH/DELETE/PUT/CONNECT em /g/<token>, 200 cookies, cookie duplicado (um falso, um verdadeiro)",
+  "esperado": "corpo grande recusado (400/413), metodos incomuns 405/404/400, nenhum 5xx sem tratamento; nenhum acesso indevido",
+  "obtido": "corpo 40KB: conexao encerrada pelo servidor (limite de 16 KB); favoritos 5KB: 413; metodos: TRACE 400, OPTIONS 405, PATCH 405, DELETE 405, PUT 405; 200 cookies: 200; cookie duplicado (falso antes do verdadeiro): 401",
+  "ok": true,
+  "evidencia": ""
+ },
+ {
+  "id": "Y4",
+  "ataque": "A3 (secao 4.3): Autenticacao Bearer do app NAO existe nesta fase: sessao valida enviada por Authorization: Bearer, por cabecalho proprio ou por query string, sem cookie",
+  "esperado": "401 em todas (so cookie vale na Fase 1); controle com cookie 200",
+  "obtido": "Bearer GET 401; Bearer POST 401; cabecalhos x-sessao 401; query string 401; controle com cookie 200",
+  "ok": true,
+  "evidencia": "src/web/rotas-cliente-api.ts (so cookie)"
+ }
+]

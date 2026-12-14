@@ -1,0 +1,3312 @@
+{
+ "telas": [
+  {
+   "tela": "cliente: link pede o codigo",
+   "tema": "claro",
+   "360x740": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 360,
+     "clientWidth": 360,
+     "foraDaTela": []
+    },
+    "alvosPequenos": [],
+    "contraste": {
+     "verificados": 5,
+     "semFundoCalculavel": 0,
+     "falhas": [],
+     "totalFalhas": 0,
+     "camposBordaFraca": []
+    },
+    "teclado": {
+     "focaveis": 2,
+     "naoVisitados": [],
+     "paradas": 2,
+     "saiuDoDocumentoOuCiclou": true,
+     "semIndicadorDeFoco": [],
+     "foraDoViewport": 0,
+     "saltosParaCima": 0,
+     "ordem": [
+      "input#codigo(\"Código de 6 números\")",
+      "button(\"Abrir a galeria\")"
+     ]
+    }
+   },
+   "zoom200-640x400": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 640,
+     "clientWidth": 640,
+     "foraDaTela": []
+    },
+    "alvosPequenos": []
+   },
+   "zoom200-no-celular-180x370": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 180,
+     "clientWidth": 180,
+     "foraDaTela": []
+    },
+    "alvosPequenos": []
+   }
+  },
+  {
+   "tela": "cliente: link indisponivel",
+   "tema": "claro",
+   "360x740": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 360,
+     "clientWidth": 360,
+     "foraDaTela": []
+    },
+    "alvosPequenos": [],
+    "contraste": {
+     "verificados": 3,
+     "semFundoCalculavel": 0,
+     "falhas": [],
+     "totalFalhas": 0,
+     "camposBordaFraca": []
+    },
+    "teclado": {
+     "focaveis": 0,
+     "naoVisitados": [],
+     "paradas": 0,
+     "saiuDoDocumentoOuCiclou": false,
+     "semIndicadorDeFoco": [],
+     "foraDoViewport": 0,
+     "saltosParaCima": 0,
+     "ordem": []
+    }
+   },
+   "zoom200-640x400": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 640,
+     "clientWidth": 640,
+     "foraDaTela": []
+    },
+    "alvosPequenos": []
+   },
+   "zoom200-no-celular-180x370": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 180,
+     "clientWidth": 180,
+     "foraDaTela": []
+    },
+    "alvosPequenos": []
+   }
+  },
+  {
+   "tela": "cliente: link bloqueado por tentativas",
+   "tema": "claro",
+   "360x740": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 360,
+     "clientWidth": 360,
+     "foraDaTela": []
+    },
+    "alvosPequenos": [],
+    "contraste": {
+     "verificados": 4,
+     "semFundoCalculavel": 0,
+     "falhas": [],
+     "totalFalhas": 0,
+     "camposBordaFraca": []
+    },
+    "teclado": {
+     "focaveis": 0,
+     "naoVisitados": [],
+     "paradas": 0,
+     "saiuDoDocumentoOuCiclou": false,
+     "semIndicadorDeFoco": [],
+     "foraDoViewport": 0,
+     "saltosParaCima": 0,
+     "ordem": []
+    }
+   },
+   "zoom200-640x400": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 640,
+     "clientWidth": 640,
+     "foraDaTela": []
+    },
+    "alvosPequenos": []
+   },
+   "zoom200-no-celular-180x370": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 180,
+     "clientWidth": 180,
+     "foraDaTela": []
+    },
+    "alvosPequenos": []
+   }
+  },
+  {
+   "tela": "cliente: galeria (grade, 8 fotos)",
+   "tema": "claro",
+   "360x740": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 360,
+     "clientWidth": 360,
+     "foraDaTela": []
+    },
+    "alvosPequenos": [],
+    "contraste": {
+     "verificados": 16,
+     "semFundoCalculavel": 0,
+     "falhas": [],
+     "totalFalhas": 0,
+     "camposBordaFraca": []
+    },
+    "teclado": {
+     "focaveis": 18,
+     "naoVisitados": [
+      "a \"Ir para as fotos\""
+     ],
+     "paradas": 18,
+     "saiuDoDocumentoOuCiclou": true,
+     "semIndicadorDeFoco": [],
+     "foraDoViewport": 0,
+     "saltosParaCima": 4,
+     "ordem": [
+      "a(\"Ir para as fotos\")",
+      "button#gal-escuro(\"Ver no escuro\")",
+      "button(\"Ampliar a foto 1 de 8\")",
+      "button(\"Escolher a foto 1\")",
+      "button(\"Ampliar a foto 2 de 8\")",
+      "button(\"Escolher a foto 2\")",
+      "button(\"Ampliar a foto 3 de 8\")",
+      "button(\"Escolher a foto 3\")",
+      "button(\"Ampliar a foto 4 de 8\")",
+      "button(\"Escolher a foto 4\")",
+      "button(\"Ampliar a foto 5 de 8\")",
+      "button(\"Escolher a foto 5\")",
+      "button(\"Ampliar a foto 6 de 8\")",
+      "button(\"Escolher a foto 6\")",
+      "button(\"Ampliar a foto 7 de 8\")",
+      "button(\"Escolher a foto 7\")",
+      "button(\"Ampliar a foto 8 de 8\")",
+      "button(\"Escolher a foto 8\")"
+     ]
+    }
+   },
+   "zoom200-640x400": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 640,
+     "clientWidth": 640,
+     "foraDaTela": []
+    },
+    "alvosPequenos": []
+   },
+   "zoom200-no-celular-180x370": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 180,
+     "clientWidth": 180,
+     "foraDaTela": []
+    },
+    "alvosPequenos": []
+   }
+  },
+  {
+   "tela": "cliente: galeria A (40 fotos, entrega liberada)",
+   "tema": "claro",
+   "360x740": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 360,
+     "clientWidth": 360,
+     "foraDaTela": []
+    },
+    "alvosPequenos": [],
+    "contraste": {
+     "verificados": 16,
+     "semFundoCalculavel": 0,
+     "falhas": [],
+     "totalFalhas": 0,
+     "camposBordaFraca": []
+    },
+    "teclado": {
+     "focaveis": 18,
+     "naoVisitados": [
+      "a \"Ir para as fotos\""
+     ],
+     "paradas": 18,
+     "saiuDoDocumentoOuCiclou": true,
+     "semIndicadorDeFoco": [],
+     "foraDoViewport": 0,
+     "saltosParaCima": 4,
+     "ordem": [
+      "a(\"Ir para as fotos\")",
+      "button#gal-escuro(\"Ver no escuro\")",
+      "button(\"Ampliar a foto 1 de 8\")",
+      "button(\"Escolher a foto 1\")",
+      "button(\"Ampliar a foto 2 de 8\")",
+      "button(\"Escolher a foto 2\")",
+      "button(\"Ampliar a foto 3 de 8\")",
+      "button(\"Escolher a foto 3\")",
+      "button(\"Ampliar a foto 4 de 8\")",
+      "button(\"Escolher a foto 4\")",
+      "button(\"Ampliar a foto 5 de 8\")",
+      "button(\"Escolher a foto 5\")",
+      "button(\"Ampliar a foto 6 de 8\")",
+      "button(\"Escolher a foto 6\")",
+      "button(\"Ampliar a foto 7 de 8\")",
+      "button(\"Escolher a foto 7\")",
+      "button(\"Ampliar a foto 8 de 8\")",
+      "button(\"Escolher a foto 8\")"
+     ]
+    }
+   },
+   "zoom200-640x400": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 640,
+     "clientWidth": 640,
+     "foraDaTela": []
+    },
+    "alvosPequenos": []
+   },
+   "zoom200-no-celular-180x370": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 180,
+     "clientWidth": 180,
+     "foraDaTela": []
+    },
+    "alvosPequenos": []
+   }
+  },
+  {
+   "tela": "cliente: tela cheia (dialogo)",
+   "tema": "claro",
+   "360x740": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 360,
+     "clientWidth": 360,
+     "foraDaTela": []
+    },
+    "alvosPequenos": [],
+    "contraste": {
+     "verificados": 19,
+     "semFundoCalculavel": 0,
+     "falhas": [],
+     "totalFalhas": 0,
+     "camposBordaFraca": []
+    },
+    "teclado": {
+     "focaveis": 21,
+     "naoVisitados": [
+      "a \"Ir para as fotos\"",
+      "button#gal-escuro \"Ver no escuro\"",
+      "button \"Ampliar a foto 1 de 8\"",
+      "button \"Escolher a foto 1\"",
+      "button \"Ampliar a foto 2 de 8\"",
+      "button \"Escolher a foto 2\"",
+      "button \"Ampliar a foto 3 de 8\"",
+      "button \"Escolher a foto 3\""
+     ],
+     "paradas": 2,
+     "saiuDoDocumentoOuCiclou": true,
+     "semIndicadorDeFoco": [],
+     "foraDoViewport": 0,
+     "saltosParaCima": 0,
+     "ordem": [
+      "button#gal-ver-prox(\"Próxima foto\")",
+      "button#gal-ver-fav(\"Escolher a foto 1\")"
+     ]
+    }
+   },
+   "zoom200-640x400": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 640,
+     "clientWidth": 640,
+     "foraDaTela": []
+    },
+    "alvosPequenos": []
+   },
+   "zoom200-no-celular-180x370": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 180,
+     "clientWidth": 180,
+     "foraDaTela": []
+    },
+    "alvosPequenos": []
+   }
+  },
+  {
+   "tela": "cliente: revisar e enviar (dialogo)",
+   "tema": "claro",
+   "360x740": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 360,
+     "clientWidth": 360,
+     "foraDaTela": []
+    },
+    "alvosPequenos": [],
+    "contraste": {
+     "verificados": 26,
+     "semFundoCalculavel": 0,
+     "falhas": [],
+     "totalFalhas": 0,
+     "camposBordaFraca": []
+    },
+    "teclado": {
+     "focaveis": 22,
+     "naoVisitados": [
+      "a \"Ir para as fotos\"",
+      "button#gal-revisar-abrir \"Revisar e enviar (2)\"",
+      "button#gal-escuro \"Ver no escuro\"",
+      "button \"Ampliar a foto 1 de 8\"",
+      "button \"Tirar a foto 1\"",
+      "button \"Ampliar a foto 2 de 8\"",
+      "button \"Tirar a foto 2\"",
+      "button \"Ampliar a foto 3 de 8\""
+     ],
+     "paradas": 2,
+     "saiuDoDocumentoOuCiclou": true,
+     "semIndicadorDeFoco": [],
+     "foraDoViewport": 0,
+     "saltosParaCima": 0,
+     "ordem": [
+      "button#gal-revisar-voltar(\"Voltar e rever\")",
+      "button#gal-revisar-enviar(\"Enviar a seleção\")"
+     ]
+    }
+   },
+   "zoom200-640x400": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 640,
+     "clientWidth": 640,
+     "foraDaTela": []
+    },
+    "alvosPequenos": []
+   },
+   "zoom200-no-celular-180x370": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 180,
+     "clientWidth": 180,
+     "foraDaTela": []
+    },
+    "alvosPequenos": []
+   }
+  },
+  {
+   "tela": "cliente: entrega ainda nao liberada (B)",
+   "tema": "claro",
+   "360x740": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 360,
+     "clientWidth": 360,
+     "foraDaTela": []
+    },
+    "alvosPequenos": [],
+    "contraste": {
+     "verificados": 6,
+     "semFundoCalculavel": 0,
+     "falhas": [],
+     "totalFalhas": 0,
+     "camposBordaFraca": []
+    },
+    "teclado": {
+     "focaveis": 2,
+     "naoVisitados": [
+      "a \"Ir para as fotos finais\""
+     ],
+     "paradas": 2,
+     "saiuDoDocumentoOuCiclou": true,
+     "semIndicadorDeFoco": [],
+     "foraDoViewport": 0,
+     "saltosParaCima": 0,
+     "ordem": [
+      "a(\"Ir para as fotos finais\")",
+      "a#ent-voltar(\"Voltar para a galeria\")"
+     ]
+    }
+   },
+   "zoom200-640x400": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 640,
+     "clientWidth": 640,
+     "foraDaTela": []
+    },
+    "alvosPequenos": []
+   },
+   "zoom200-no-celular-180x370": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 180,
+     "clientWidth": 180,
+     "foraDaTela": []
+    },
+    "alvosPequenos": []
+   }
+  },
+  {
+   "tela": "cliente: entrega liberada (A)",
+   "tema": "claro",
+   "360x740": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 360,
+     "clientWidth": 360,
+     "foraDaTela": []
+    },
+    "alvosPequenos": [],
+    "contraste": {
+     "verificados": 6,
+     "semFundoCalculavel": 0,
+     "falhas": [],
+     "totalFalhas": 0,
+     "camposBordaFraca": []
+    },
+    "teclado": {
+     "focaveis": 2,
+     "naoVisitados": [
+      "a \"Ir para as fotos finais\""
+     ],
+     "paradas": 2,
+     "saiuDoDocumentoOuCiclou": true,
+     "semIndicadorDeFoco": [],
+     "foraDoViewport": 0,
+     "saltosParaCima": 0,
+     "ordem": [
+      "a(\"Ir para as fotos finais\")",
+      "a#ent-voltar(\"Voltar para a galeria\")"
+     ]
+    }
+   },
+   "zoom200-640x400": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 640,
+     "clientWidth": 640,
+     "foraDaTela": []
+    },
+    "alvosPequenos": []
+   },
+   "zoom200-no-celular-180x370": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 180,
+     "clientWidth": 180,
+     "foraDaTela": []
+    },
+    "alvosPequenos": []
+   }
+  },
+  {
+   "tela": "painel: lista de galerias",
+   "tema": "claro",
+   "360x740": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 360,
+     "clientWidth": 360,
+     "foraDaTela": []
+    },
+    "alvosPequenos": [],
+    "contraste": {
+     "verificados": 64,
+     "semFundoCalculavel": 0,
+     "falhas": [],
+     "totalFalhas": 0,
+     "camposBordaFraca": []
+    },
+    "teclado": {
+     "focaveis": 22,
+     "naoVisitados": [
+      "a \"Ir para o conteúdo\"",
+      "a \"Início\"",
+      "a \"Agenda\"",
+      "a \"Clientes\"",
+      "a \"Configurações\"",
+      "summary \"Mais\"",
+      "a \"Galerias\"",
+      "a \"Tema claro ou escuro\""
+     ],
+     "paradas": 18,
+     "saiuDoDocumentoOuCiclou": true,
+     "semIndicadorDeFoco": [],
+     "foraDoViewport": 0,
+     "saltosParaCima": 1,
+     "ordem": [
+      "a(\"Ir para o conteúdo\")",
+      "a(\"Início\")",
+      "a(\"Agenda\")",
+      "a(\"Clientes\")",
+      "a(\"Configurações\")",
+      "summary(\"Mais\")",
+      "a(\"Nova galeria\")",
+      "a(\"Ensaio de bloqueioCarla Bloqueio · 1 fot\")",
+      "a(\"Ensaio de acessibilidadeBeatriz Acessibi\")",
+      "a(\"Ensaio de bloqueioCarla Bloqueio · 1 fot\")",
+      "a(\"Ensaio de acessibilidadeBeatriz Acessibi\")",
+      "a(\"Ensaio de bloqueioCarla Bloqueio · 1 fot\")",
+      "a(\"Ensaio de acessibilidadeBeatriz Acessibi\")",
+      "a(\"Ensaio de bloqueioCarla Bloqueio · 1 fot\")",
+      "a(\"Ensaio de acessibilidadeBeatriz Acessibi\")",
+      "a(\"Ensaio de bloqueioCarla Bloqueio · 1 fot\")",
+      "a(\"Ensaio de acessibilidadeBeatriz Acessibi\")",
+      "a(\"Outro - Vanessa Amostra 200Vanessa Amost\")"
+     ]
+    }
+   },
+   "zoom200-640x400": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 640,
+     "clientWidth": 640,
+     "foraDaTela": []
+    },
+    "alvosPequenos": []
+   },
+   "zoom200-no-celular-180x370": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 180,
+     "clientWidth": 180,
+     "foraDaTela": []
+    },
+    "alvosPequenos": [
+     {
+      "el": "a",
+      "w": 36,
+      "h": 60,
+      "texto": "Início"
+     },
+     {
+      "el": "a",
+      "w": 36,
+      "h": 60,
+      "texto": "Agenda"
+     },
+     {
+      "el": "a",
+      "w": 36,
+      "h": 60,
+      "texto": "Clientes"
+     },
+     {
+      "el": "a",
+      "w": 36,
+      "h": 60,
+      "texto": "Configurações"
+     },
+     {
+      "el": "summary",
+      "w": 36,
+      "h": 60,
+      "texto": "Mais"
+     }
+    ]
+   }
+  },
+  {
+   "tela": "painel: nova galeria (escolher ensaio)",
+   "tema": "claro",
+   "360x740": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 360,
+     "clientWidth": 360,
+     "foraDaTela": []
+    },
+    "alvosPequenos": [],
+    "contraste": {
+     "verificados": 18,
+     "semFundoCalculavel": 0,
+     "falhas": [],
+     "totalFalhas": 0,
+     "camposBordaFraca": []
+    },
+    "teclado": {
+     "focaveis": 14,
+     "naoVisitados": [
+      "a \"Ir para o conteúdo\"",
+      "a \"Galerias\"",
+      "a \"Tema claro ou escuro\"",
+      "a \"Histórico de ações\"",
+      "a \"Sair\""
+     ],
+     "paradas": 10,
+     "saiuDoDocumentoOuCiclou": true,
+     "semIndicadorDeFoco": [],
+     "foraDoViewport": 0,
+     "saltosParaCima": 1,
+     "ordem": [
+      "a(\"Ir para o conteúdo\")",
+      "a(\"Início\")",
+      "a(\"Agenda\")",
+      "a(\"Clientes\")",
+      "a(\"Configurações\")",
+      "summary(\"Mais\")",
+      "a(\"Voltar para Galerias\")",
+      "select#ensaio(\"Ensaio\")",
+      "button(\"Continuar\")",
+      "a(\"Cancelar\")"
+     ]
+    }
+   },
+   "zoom200-640x400": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 640,
+     "clientWidth": 640,
+     "foraDaTela": []
+    },
+    "alvosPequenos": []
+   },
+   "zoom200-no-celular-180x370": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 180,
+     "clientWidth": 180,
+     "foraDaTela": []
+    },
+    "alvosPequenos": [
+     {
+      "el": "a",
+      "w": 36,
+      "h": 60,
+      "texto": "Início"
+     },
+     {
+      "el": "a",
+      "w": 36,
+      "h": 60,
+      "texto": "Agenda"
+     },
+     {
+      "el": "a",
+      "w": 36,
+      "h": 60,
+      "texto": "Clientes"
+     },
+     {
+      "el": "a",
+      "w": 36,
+      "h": 60,
+      "texto": "Configurações"
+     },
+     {
+      "el": "summary",
+      "w": 36,
+      "h": 60,
+      "texto": "Mais"
+     }
+    ]
+   }
+  },
+  {
+   "tela": "painel: ficha da galeria publicada (A)",
+   "tema": "claro",
+   "360x740": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 360,
+     "clientWidth": 360,
+     "foraDaTela": []
+    },
+    "alvosPequenos": [],
+    "contraste": {
+     "verificados": 79,
+     "semFundoCalculavel": 0,
+     "falhas": [],
+     "totalFalhas": 0,
+     "camposBordaFraca": []
+    },
+    "teclado": {
+     "focaveis": 25,
+     "naoVisitados": [
+      "a \"Ir para o conteúdo\"",
+      "a \"Início\"",
+      "a \"Agenda\"",
+      "a \"Clientes\"",
+      "a \"Configurações\"",
+      "summary \"Mais\"",
+      "a \"Galerias\"",
+      "a \"Tema claro ou escuro\""
+     ],
+     "paradas": 19,
+     "saiuDoDocumentoOuCiclou": true,
+     "semIndicadorDeFoco": [],
+     "foraDoViewport": 0,
+     "saltosParaCima": 1,
+     "ordem": [
+      "a(\"Ir para o conteúdo\")",
+      "a(\"Início\")",
+      "a(\"Agenda\")",
+      "a(\"Clientes\")",
+      "a(\"Configurações\")",
+      "summary(\"Mais\")",
+      "a(\"Voltar para Galerias\")",
+      "a(\"Editar configuração\")",
+      "a(\"Ver como a cliente\")",
+      "a(\"Abrir o ensaio\")",
+      "button(\"Despublicar\")",
+      "a(\"Abrir a entrega\")",
+      "button(\"Gerar novo link (cancela o atual)\")",
+      "button(\"Cancelar o link\")",
+      "a(\"Ver a seleção\")",
+      "a(\"Ver os acessos\")",
+      "a(\"Proteção desta galeria\")",
+      "summary(\"Excluir todas as fotos desta galeria\")",
+      "button#envio-escolher(\"Escolher fotos\")"
+     ]
+    }
+   },
+   "zoom200-640x400": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 640,
+     "clientWidth": 640,
+     "foraDaTela": []
+    },
+    "alvosPequenos": []
+   },
+   "zoom200-no-celular-180x370": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 180,
+     "clientWidth": 180,
+     "foraDaTela": []
+    },
+    "alvosPequenos": [
+     {
+      "el": "a",
+      "w": 36,
+      "h": 60,
+      "texto": "Início"
+     },
+     {
+      "el": "a",
+      "w": 36,
+      "h": 60,
+      "texto": "Agenda"
+     },
+     {
+      "el": "a",
+      "w": 36,
+      "h": 60,
+      "texto": "Clientes"
+     },
+     {
+      "el": "a",
+      "w": 36,
+      "h": 60,
+      "texto": "Configurações"
+     },
+     {
+      "el": "summary",
+      "w": 36,
+      "h": 60,
+      "texto": "Mais"
+     }
+    ]
+   }
+  },
+  {
+   "tela": "painel: ficha (B)",
+   "tema": "claro",
+   "360x740": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 360,
+     "clientWidth": 360,
+     "foraDaTela": []
+    },
+    "alvosPequenos": [],
+    "contraste": {
+     "verificados": 79,
+     "semFundoCalculavel": 0,
+     "falhas": [],
+     "totalFalhas": 0,
+     "camposBordaFraca": []
+    },
+    "teclado": {
+     "focaveis": 25,
+     "naoVisitados": [
+      "a \"Ir para o conteúdo\"",
+      "a \"Início\"",
+      "a \"Agenda\"",
+      "a \"Clientes\"",
+      "a \"Configurações\"",
+      "summary \"Mais\"",
+      "a \"Galerias\"",
+      "a \"Tema claro ou escuro\""
+     ],
+     "paradas": 19,
+     "saiuDoDocumentoOuCiclou": true,
+     "semIndicadorDeFoco": [],
+     "foraDoViewport": 0,
+     "saltosParaCima": 1,
+     "ordem": [
+      "a(\"Ir para o conteúdo\")",
+      "a(\"Início\")",
+      "a(\"Agenda\")",
+      "a(\"Clientes\")",
+      "a(\"Configurações\")",
+      "summary(\"Mais\")",
+      "a(\"Voltar para Galerias\")",
+      "a(\"Editar configuração\")",
+      "a(\"Ver como a cliente\")",
+      "a(\"Abrir o ensaio\")",
+      "button(\"Despublicar\")",
+      "a(\"Abrir a entrega\")",
+      "button(\"Gerar novo link (cancela o atual)\")",
+      "button(\"Cancelar o link\")",
+      "a(\"Ver a seleção\")",
+      "a(\"Ver os acessos\")",
+      "a(\"Proteção desta galeria\")",
+      "summary(\"Excluir todas as fotos desta galeria\")",
+      "button#envio-escolher(\"Escolher fotos\")"
+     ]
+    }
+   },
+   "zoom200-640x400": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 640,
+     "clientWidth": 640,
+     "foraDaTela": []
+    },
+    "alvosPequenos": []
+   },
+   "zoom200-no-celular-180x370": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 180,
+     "clientWidth": 180,
+     "foraDaTela": []
+    },
+    "alvosPequenos": [
+     {
+      "el": "a",
+      "w": 36,
+      "h": 60,
+      "texto": "Início"
+     },
+     {
+      "el": "a",
+      "w": 36,
+      "h": 60,
+      "texto": "Agenda"
+     },
+     {
+      "el": "a",
+      "w": 36,
+      "h": 60,
+      "texto": "Clientes"
+     },
+     {
+      "el": "a",
+      "w": 36,
+      "h": 60,
+      "texto": "Configurações"
+     },
+     {
+      "el": "summary",
+      "w": 36,
+      "h": 60,
+      "texto": "Mais"
+     }
+    ]
+   }
+  },
+  {
+   "tela": "painel: editar configuracao",
+   "tema": "claro",
+   "360x740": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 360,
+     "clientWidth": 360,
+     "foraDaTela": []
+    },
+    "alvosPequenos": [],
+    "contraste": {
+     "verificados": 28,
+     "semFundoCalculavel": 0,
+     "falhas": [],
+     "totalFalhas": 0,
+     "camposBordaFraca": []
+    },
+    "teclado": {
+     "focaveis": 20,
+     "naoVisitados": [
+      "a \"Ir para o conteúdo\"",
+      "a \"Início\"",
+      "a \"Agenda\"",
+      "a \"Clientes\"",
+      "a \"Configurações\"",
+      "summary \"Mais\"",
+      "a \"Galerias\"",
+      "a \"Tema claro ou escuro\""
+     ],
+     "paradas": 16,
+     "saiuDoDocumentoOuCiclou": true,
+     "semIndicadorDeFoco": [],
+     "foraDoViewport": 0,
+     "saltosParaCima": 1,
+     "ordem": [
+      "a(\"Ir para o conteúdo\")",
+      "a(\"Início\")",
+      "a(\"Agenda\")",
+      "a(\"Clientes\")",
+      "a(\"Configurações\")",
+      "summary(\"Mais\")",
+      "a(\"Voltar para Galeria\")",
+      "input#titulo(\"Nome da galeria *\")",
+      "input#texto_marca(\"Texto da marca d'água *\")",
+      "input#intensidade(\"Intensidade da marca (1 a 100)\")",
+      "input#limite_previas(\"Limite de prévias\")",
+      "input#limite_finais(\"Limite de fotos finais\")",
+      "input#previas_dias(\"Prévias disponíveis por (dias)\")",
+      "input#exige_codigo(\"Pedir código de 6 dígitos da cliente (en\")",
+      "button(\"Salvar configuração\")",
+      "a(\"Cancelar\")"
+     ]
+    }
+   },
+   "zoom200-640x400": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 640,
+     "clientWidth": 640,
+     "foraDaTela": []
+    },
+    "alvosPequenos": []
+   },
+   "zoom200-no-celular-180x370": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 180,
+     "clientWidth": 180,
+     "foraDaTela": []
+    },
+    "alvosPequenos": [
+     {
+      "el": "a",
+      "w": 36,
+      "h": 60,
+      "texto": "Início"
+     },
+     {
+      "el": "a",
+      "w": 36,
+      "h": 60,
+      "texto": "Agenda"
+     },
+     {
+      "el": "a",
+      "w": 36,
+      "h": 60,
+      "texto": "Clientes"
+     },
+     {
+      "el": "a",
+      "w": 36,
+      "h": 60,
+      "texto": "Configurações"
+     },
+     {
+      "el": "summary",
+      "w": 36,
+      "h": 60,
+      "texto": "Mais"
+     }
+    ]
+   }
+  },
+  {
+   "tela": "painel: protecao desta galeria",
+   "tema": "claro",
+   "360x740": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 360,
+     "clientWidth": 360,
+     "foraDaTela": []
+    },
+    "alvosPequenos": [],
+    "contraste": {
+     "verificados": 65,
+     "semFundoCalculavel": 0,
+     "falhas": [],
+     "totalFalhas": 0,
+     "camposBordaFraca": []
+    },
+    "teclado": {
+     "focaveis": 15,
+     "naoVisitados": [
+      "a \"Ir para o conteúdo\"",
+      "a \"Início\"",
+      "a \"Agenda\"",
+      "a \"Clientes\"",
+      "a \"Configurações\"",
+      "summary \"Mais\"",
+      "a \"Galerias\"",
+      "a \"Tema claro ou escuro\""
+     ],
+     "paradas": 11,
+     "saiuDoDocumentoOuCiclou": true,
+     "semIndicadorDeFoco": [],
+     "foraDoViewport": 1,
+     "saltosParaCima": 1,
+     "ordem": [
+      "a(\"Ir para o conteúdo\")",
+      "a(\"Início\")",
+      "a(\"Agenda\")",
+      "a(\"Clientes\")",
+      "a(\"Configurações\")",
+      "summary(\"Mais\")",
+      "a(\"Voltar para Galeria\")",
+      "a(\"Ver os acessos\")",
+      "a(\"Voltar para a galeria\")",
+      "textarea#protecao-texto(\"Texto para copiar\")",
+      "button(\"Copiar texto\")"
+     ]
+    }
+   },
+   "zoom200-640x400": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 640,
+     "clientWidth": 640,
+     "foraDaTela": []
+    },
+    "alvosPequenos": []
+   },
+   "zoom200-no-celular-180x370": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 180,
+     "clientWidth": 180,
+     "foraDaTela": []
+    },
+    "alvosPequenos": [
+     {
+      "el": "a",
+      "w": 36,
+      "h": 60,
+      "texto": "Início"
+     },
+     {
+      "el": "a",
+      "w": 36,
+      "h": 60,
+      "texto": "Agenda"
+     },
+     {
+      "el": "a",
+      "w": 36,
+      "h": 60,
+      "texto": "Clientes"
+     },
+     {
+      "el": "a",
+      "w": 36,
+      "h": 60,
+      "texto": "Configurações"
+     },
+     {
+      "el": "summary",
+      "w": 36,
+      "h": 60,
+      "texto": "Mais"
+     }
+    ]
+   }
+  },
+  {
+   "tela": "painel: acessos",
+   "tema": "claro",
+   "360x740": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 360,
+     "clientWidth": 360,
+     "foraDaTela": []
+    },
+    "alvosPequenos": [],
+    "contraste": {
+     "verificados": 54,
+     "semFundoCalculavel": 0,
+     "falhas": [],
+     "totalFalhas": 0,
+     "camposBordaFraca": []
+    },
+    "teclado": {
+     "focaveis": 11,
+     "naoVisitados": [
+      "a \"Ir para o conteúdo\"",
+      "a \"Galerias\"",
+      "a \"Tema claro ou escuro\"",
+      "a \"Histórico de ações\"",
+      "a \"Sair\""
+     ],
+     "paradas": 7,
+     "saiuDoDocumentoOuCiclou": true,
+     "semIndicadorDeFoco": [],
+     "foraDoViewport": 0,
+     "saltosParaCima": 1,
+     "ordem": [
+      "a(\"Ir para o conteúdo\")",
+      "a(\"Início\")",
+      "a(\"Agenda\")",
+      "a(\"Clientes\")",
+      "a(\"Configurações\")",
+      "summary(\"Mais\")",
+      "a(\"Voltar para Galeria\")"
+     ]
+    }
+   },
+   "zoom200-640x400": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 640,
+     "clientWidth": 640,
+     "foraDaTela": []
+    },
+    "alvosPequenos": []
+   },
+   "zoom200-no-celular-180x370": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 180,
+     "clientWidth": 180,
+     "foraDaTela": []
+    },
+    "alvosPequenos": [
+     {
+      "el": "a",
+      "w": 36,
+      "h": 60,
+      "texto": "Início"
+     },
+     {
+      "el": "a",
+      "w": 36,
+      "h": 60,
+      "texto": "Agenda"
+     },
+     {
+      "el": "a",
+      "w": 36,
+      "h": 60,
+      "texto": "Clientes"
+     },
+     {
+      "el": "a",
+      "w": 36,
+      "h": 60,
+      "texto": "Configurações"
+     },
+     {
+      "el": "summary",
+      "w": 36,
+      "h": 60,
+      "texto": "Mais"
+     }
+    ]
+   }
+  },
+  {
+   "tela": "painel: entrega (painel)",
+   "tema": "claro",
+   "360x740": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 360,
+     "clientWidth": 360,
+     "foraDaTela": []
+    },
+    "alvosPequenos": [],
+    "contraste": {
+     "verificados": 86,
+     "semFundoCalculavel": 0,
+     "falhas": [],
+     "totalFalhas": 0,
+     "camposBordaFraca": []
+    },
+    "teclado": {
+     "focaveis": 55,
+     "naoVisitados": [
+      "a \"Ir para o conteúdo\"",
+      "a \"Início\"",
+      "a \"Agenda\"",
+      "a \"Clientes\"",
+      "a \"Configurações\"",
+      "summary \"Mais\"",
+      "a \"Galerias\"",
+      "a \"Tema claro ou escuro\""
+     ],
+     "paradas": 35,
+     "saiuDoDocumentoOuCiclou": true,
+     "semIndicadorDeFoco": [],
+     "foraDoViewport": 0,
+     "saltosParaCima": 1,
+     "ordem": [
+      "a(\"Ir para o conteúdo\")",
+      "a(\"Início\")",
+      "a(\"Agenda\")",
+      "a(\"Clientes\")",
+      "a(\"Configurações\")",
+      "summary(\"Mais\")",
+      "a(\"Voltar para Galeria\")",
+      "input#pagamento_conferido(\"Pagamento conferido: confirmo que o paga\")",
+      "input#dias(\"Prazo para baixar (dias)\")",
+      "button(\"Liberar entrega\")",
+      "button(\"Salvar marcação\")",
+      "input#ent-fbf682f3-de29-47fa-947f-15df2bfbd2ca(\"IMG_0001.jpg\")",
+      "button(\"Substituir a alta da foto 1 pela versão \")",
+      "summary(\"Excluir foto\")",
+      "input#ent-9681084d-464f-40f1-b6b8-56b1aede856c(\"IMG_0002.jpg\")",
+      "button(\"Substituir a alta da foto 2 pela versão \")",
+      "summary(\"Excluir foto\")",
+      "input#ent-c885b59d-ddc1-495a-9801-15566bf3f009(\"IMG_0003.jpg\")",
+      "button(\"Substituir a alta da foto 3 pela versão \")",
+      "summary(\"Excluir foto\")",
+      "input#ent-3cfc6df0-ef5c-481d-b835-436711c162c9(\"IMG_0004.jpg\")",
+      "button(\"Substituir a alta da foto 4 pela versão \")",
+      "summary(\"Excluir foto\")",
+      "input#ent-72590ef8-e9b2-4915-b7c2-271e10c95aa3(\"IMG_0005.jpg\")",
+      "button(\"Substituir a alta da foto 5 pela versão \")",
+      "summary(\"Excluir foto\")",
+      "input#ent-db382e54-3b73-4f77-bb1b-0f2b7c7fbb04(\"IMG_0006.jpg\")",
+      "button(\"Substituir a alta da foto 6 pela versão \")",
+      "summary(\"Excluir foto\")",
+      "input#ent-40b314cd-3d5e-4805-a140-dfba17f3ee17(\"IMG_0007.jpg\")",
+      "button(\"Substituir a alta da foto 7 pela versão \")",
+      "summary(\"Excluir foto\")",
+      "input#ent-dcbb986c-f1ad-473f-8e35-73c1cd18cd96(\"IMG_0008.jpg\")",
+      "button(\"Substituir a alta da foto 8 pela versão \")",
+      "summary(\"Excluir foto\")"
+     ]
+    }
+   },
+   "zoom200-640x400": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 640,
+     "clientWidth": 640,
+     "foraDaTela": []
+    },
+    "alvosPequenos": []
+   },
+   "zoom200-no-celular-180x370": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 180,
+     "clientWidth": 180,
+     "foraDaTela": []
+    },
+    "alvosPequenos": [
+     {
+      "el": "a",
+      "w": 36,
+      "h": 60,
+      "texto": "Início"
+     },
+     {
+      "el": "a",
+      "w": 36,
+      "h": 60,
+      "texto": "Agenda"
+     },
+     {
+      "el": "a",
+      "w": 36,
+      "h": 60,
+      "texto": "Clientes"
+     },
+     {
+      "el": "a",
+      "w": 36,
+      "h": 60,
+      "texto": "Configurações"
+     },
+     {
+      "el": "summary",
+      "w": 36,
+      "h": 60,
+      "texto": "Mais"
+     }
+    ]
+   }
+  },
+  {
+   "tela": "painel: selecao",
+   "tema": "claro",
+   "360x740": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 360,
+     "clientWidth": 360,
+     "foraDaTela": []
+    },
+    "alvosPequenos": [],
+    "contraste": {
+     "verificados": 17,
+     "semFundoCalculavel": 0,
+     "falhas": [],
+     "totalFalhas": 0,
+     "camposBordaFraca": []
+    },
+    "teclado": {
+     "focaveis": 11,
+     "naoVisitados": [
+      "a \"Ir para o conteúdo\"",
+      "a \"Galerias\"",
+      "a \"Tema claro ou escuro\"",
+      "a \"Histórico de ações\"",
+      "a \"Sair\""
+     ],
+     "paradas": 7,
+     "saiuDoDocumentoOuCiclou": true,
+     "semIndicadorDeFoco": [],
+     "foraDoViewport": 0,
+     "saltosParaCima": 1,
+     "ordem": [
+      "a(\"Ir para o conteúdo\")",
+      "a(\"Início\")",
+      "a(\"Agenda\")",
+      "a(\"Clientes\")",
+      "a(\"Configurações\")",
+      "summary(\"Mais\")",
+      "a(\"Voltar para Galeria\")"
+     ]
+    }
+   },
+   "zoom200-640x400": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 640,
+     "clientWidth": 640,
+     "foraDaTela": []
+    },
+    "alvosPequenos": []
+   },
+   "zoom200-no-celular-180x370": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 180,
+     "clientWidth": 180,
+     "foraDaTela": []
+    },
+    "alvosPequenos": [
+     {
+      "el": "a",
+      "w": 36,
+      "h": 60,
+      "texto": "Início"
+     },
+     {
+      "el": "a",
+      "w": 36,
+      "h": 60,
+      "texto": "Agenda"
+     },
+     {
+      "el": "a",
+      "w": 36,
+      "h": 60,
+      "texto": "Clientes"
+     },
+     {
+      "el": "a",
+      "w": 36,
+      "h": 60,
+      "texto": "Configurações"
+     },
+     {
+      "el": "summary",
+      "w": 36,
+      "h": 60,
+      "texto": "Mais"
+     }
+    ]
+   }
+  },
+  {
+   "tela": "painel: ver como a cliente",
+   "tema": "claro",
+   "360x740": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 360,
+     "clientWidth": 360,
+     "foraDaTela": []
+    },
+    "alvosPequenos": [],
+    "contraste": {
+     "verificados": 17,
+     "semFundoCalculavel": 0,
+     "falhas": [],
+     "totalFalhas": 0,
+     "camposBordaFraca": []
+    },
+    "teclado": {
+     "focaveis": 11,
+     "naoVisitados": [
+      "a \"Ir para o conteúdo\"",
+      "a \"Galerias\"",
+      "a \"Tema claro ou escuro\"",
+      "a \"Histórico de ações\"",
+      "a \"Sair\""
+     ],
+     "paradas": 7,
+     "saiuDoDocumentoOuCiclou": true,
+     "semIndicadorDeFoco": [],
+     "foraDoViewport": 0,
+     "saltosParaCima": 1,
+     "ordem": [
+      "a(\"Ir para o conteúdo\")",
+      "a(\"Início\")",
+      "a(\"Agenda\")",
+      "a(\"Clientes\")",
+      "a(\"Configurações\")",
+      "summary(\"Mais\")",
+      "a(\"Voltar para Galeria\")"
+     ]
+    }
+   },
+   "zoom200-640x400": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 640,
+     "clientWidth": 640,
+     "foraDaTela": []
+    },
+    "alvosPequenos": []
+   },
+   "zoom200-no-celular-180x370": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 180,
+     "clientWidth": 180,
+     "foraDaTela": []
+    },
+    "alvosPequenos": [
+     {
+      "el": "a",
+      "w": 36,
+      "h": 60,
+      "texto": "Início"
+     },
+     {
+      "el": "a",
+      "w": 36,
+      "h": 60,
+      "texto": "Agenda"
+     },
+     {
+      "el": "a",
+      "w": 36,
+      "h": 60,
+      "texto": "Clientes"
+     },
+     {
+      "el": "a",
+      "w": 36,
+      "h": 60,
+      "texto": "Configurações"
+     },
+     {
+      "el": "summary",
+      "w": 36,
+      "h": 60,
+      "texto": "Mais"
+     }
+    ]
+   }
+  },
+  {
+   "tela": "cliente: link pede o codigo",
+   "tema": "escuro",
+   "360x740": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 360,
+     "clientWidth": 360,
+     "foraDaTela": []
+    },
+    "alvosPequenos": [],
+    "contraste": {
+     "verificados": 5,
+     "semFundoCalculavel": 0,
+     "falhas": [],
+     "totalFalhas": 0,
+     "camposBordaFraca": []
+    },
+    "teclado": {
+     "focaveis": 2,
+     "naoVisitados": [],
+     "paradas": 2,
+     "saiuDoDocumentoOuCiclou": true,
+     "semIndicadorDeFoco": [],
+     "foraDoViewport": 0,
+     "saltosParaCima": 0,
+     "ordem": [
+      "input#codigo(\"Código de 6 números\")",
+      "button(\"Abrir a galeria\")"
+     ]
+    }
+   },
+   "zoom200-640x400": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 640,
+     "clientWidth": 640,
+     "foraDaTela": []
+    },
+    "alvosPequenos": []
+   },
+   "zoom200-no-celular-180x370": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 180,
+     "clientWidth": 180,
+     "foraDaTela": []
+    },
+    "alvosPequenos": []
+   }
+  },
+  {
+   "tela": "cliente: link indisponivel",
+   "tema": "escuro",
+   "360x740": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 360,
+     "clientWidth": 360,
+     "foraDaTela": []
+    },
+    "alvosPequenos": [],
+    "contraste": {
+     "verificados": 3,
+     "semFundoCalculavel": 0,
+     "falhas": [],
+     "totalFalhas": 0,
+     "camposBordaFraca": []
+    },
+    "teclado": {
+     "focaveis": 0,
+     "naoVisitados": [],
+     "paradas": 0,
+     "saiuDoDocumentoOuCiclou": false,
+     "semIndicadorDeFoco": [],
+     "foraDoViewport": 0,
+     "saltosParaCima": 0,
+     "ordem": []
+    }
+   },
+   "zoom200-640x400": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 640,
+     "clientWidth": 640,
+     "foraDaTela": []
+    },
+    "alvosPequenos": []
+   },
+   "zoom200-no-celular-180x370": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 180,
+     "clientWidth": 180,
+     "foraDaTela": []
+    },
+    "alvosPequenos": []
+   }
+  },
+  {
+   "tela": "cliente: link bloqueado por tentativas",
+   "tema": "escuro",
+   "360x740": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 360,
+     "clientWidth": 360,
+     "foraDaTela": []
+    },
+    "alvosPequenos": [],
+    "contraste": {
+     "verificados": 4,
+     "semFundoCalculavel": 0,
+     "falhas": [],
+     "totalFalhas": 0,
+     "camposBordaFraca": []
+    },
+    "teclado": {
+     "focaveis": 0,
+     "naoVisitados": [],
+     "paradas": 0,
+     "saiuDoDocumentoOuCiclou": false,
+     "semIndicadorDeFoco": [],
+     "foraDoViewport": 0,
+     "saltosParaCima": 0,
+     "ordem": []
+    }
+   },
+   "zoom200-640x400": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 640,
+     "clientWidth": 640,
+     "foraDaTela": []
+    },
+    "alvosPequenos": []
+   },
+   "zoom200-no-celular-180x370": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 180,
+     "clientWidth": 180,
+     "foraDaTela": []
+    },
+    "alvosPequenos": []
+   }
+  },
+  {
+   "tela": "cliente: galeria (grade, 8 fotos)",
+   "tema": "escuro",
+   "360x740": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 360,
+     "clientWidth": 360,
+     "foraDaTela": []
+    },
+    "alvosPequenos": [],
+    "contraste": {
+     "verificados": 17,
+     "semFundoCalculavel": 0,
+     "falhas": [],
+     "totalFalhas": 0,
+     "camposBordaFraca": []
+    },
+    "teclado": {
+     "focaveis": 19,
+     "naoVisitados": [
+      "a \"Ir para as fotos\""
+     ],
+     "paradas": 19,
+     "saiuDoDocumentoOuCiclou": true,
+     "semIndicadorDeFoco": [],
+     "foraDoViewport": 0,
+     "saltosParaCima": 4,
+     "ordem": [
+      "a(\"Ir para as fotos\")",
+      "button#gal-revisar-abrir(\"Revisar e enviar (2)\")",
+      "button#gal-escuro(\"Ver no escuro\")",
+      "button(\"Ampliar a foto 1 de 8\")",
+      "button(\"Tirar a foto 1\")",
+      "button(\"Ampliar a foto 2 de 8\")",
+      "button(\"Tirar a foto 2\")",
+      "button(\"Ampliar a foto 3 de 8\")",
+      "button(\"Escolher a foto 3\")",
+      "button(\"Ampliar a foto 4 de 8\")",
+      "button(\"Escolher a foto 4\")",
+      "button(\"Ampliar a foto 5 de 8\")",
+      "button(\"Escolher a foto 5\")",
+      "button(\"Ampliar a foto 6 de 8\")",
+      "button(\"Escolher a foto 6\")",
+      "button(\"Ampliar a foto 7 de 8\")",
+      "button(\"Escolher a foto 7\")",
+      "button(\"Ampliar a foto 8 de 8\")",
+      "button(\"Escolher a foto 8\")"
+     ]
+    }
+   },
+   "zoom200-640x400": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 640,
+     "clientWidth": 640,
+     "foraDaTela": []
+    },
+    "alvosPequenos": []
+   },
+   "zoom200-no-celular-180x370": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 180,
+     "clientWidth": 180,
+     "foraDaTela": []
+    },
+    "alvosPequenos": []
+   }
+  },
+  {
+   "tela": "cliente: galeria A (40 fotos, entrega liberada)",
+   "tema": "escuro",
+   "360x740": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 360,
+     "clientWidth": 360,
+     "foraDaTela": []
+    },
+    "alvosPequenos": [],
+    "contraste": {
+     "verificados": 16,
+     "semFundoCalculavel": 0,
+     "falhas": [],
+     "totalFalhas": 0,
+     "camposBordaFraca": []
+    },
+    "teclado": {
+     "focaveis": 18,
+     "naoVisitados": [
+      "a \"Ir para as fotos\""
+     ],
+     "paradas": 18,
+     "saiuDoDocumentoOuCiclou": true,
+     "semIndicadorDeFoco": [],
+     "foraDoViewport": 0,
+     "saltosParaCima": 4,
+     "ordem": [
+      "a(\"Ir para as fotos\")",
+      "button#gal-escuro(\"Ver no escuro\")",
+      "button(\"Ampliar a foto 1 de 8\")",
+      "button(\"Escolher a foto 1\")",
+      "button(\"Ampliar a foto 2 de 8\")",
+      "button(\"Escolher a foto 2\")",
+      "button(\"Ampliar a foto 3 de 8\")",
+      "button(\"Escolher a foto 3\")",
+      "button(\"Ampliar a foto 4 de 8\")",
+      "button(\"Escolher a foto 4\")",
+      "button(\"Ampliar a foto 5 de 8\")",
+      "button(\"Escolher a foto 5\")",
+      "button(\"Ampliar a foto 6 de 8\")",
+      "button(\"Escolher a foto 6\")",
+      "button(\"Ampliar a foto 7 de 8\")",
+      "button(\"Escolher a foto 7\")",
+      "button(\"Ampliar a foto 8 de 8\")",
+      "button(\"Escolher a foto 8\")"
+     ]
+    }
+   },
+   "zoom200-640x400": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 640,
+     "clientWidth": 640,
+     "foraDaTela": []
+    },
+    "alvosPequenos": []
+   },
+   "zoom200-no-celular-180x370": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 180,
+     "clientWidth": 180,
+     "foraDaTela": []
+    },
+    "alvosPequenos": []
+   }
+  },
+  {
+   "tela": "cliente: tela cheia (dialogo)",
+   "tema": "escuro",
+   "360x740": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 360,
+     "clientWidth": 360,
+     "foraDaTela": []
+    },
+    "alvosPequenos": [],
+    "contraste": {
+     "verificados": 20,
+     "semFundoCalculavel": 0,
+     "falhas": [],
+     "totalFalhas": 0,
+     "camposBordaFraca": []
+    },
+    "teclado": {
+     "focaveis": 22,
+     "naoVisitados": [
+      "a \"Ir para as fotos\"",
+      "button#gal-revisar-abrir \"Revisar e enviar (2)\"",
+      "button#gal-escuro \"Ver no escuro\"",
+      "button \"Ampliar a foto 1 de 8\"",
+      "button \"Tirar a foto 1\"",
+      "button \"Ampliar a foto 2 de 8\"",
+      "button \"Tirar a foto 2\"",
+      "button \"Ampliar a foto 3 de 8\""
+     ],
+     "paradas": 2,
+     "saiuDoDocumentoOuCiclou": true,
+     "semIndicadorDeFoco": [],
+     "foraDoViewport": 0,
+     "saltosParaCima": 0,
+     "ordem": [
+      "button#gal-ver-prox(\"Próxima foto\")",
+      "button#gal-ver-fav(\"Tirar a foto 1\")"
+     ]
+    }
+   },
+   "zoom200-640x400": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 640,
+     "clientWidth": 640,
+     "foraDaTela": []
+    },
+    "alvosPequenos": []
+   },
+   "zoom200-no-celular-180x370": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 180,
+     "clientWidth": 180,
+     "foraDaTela": []
+    },
+    "alvosPequenos": []
+   }
+  },
+  {
+   "tela": "cliente: revisar e enviar (dialogo)",
+   "tema": "escuro",
+   "360x740": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 360,
+     "clientWidth": 360,
+     "foraDaTela": []
+    },
+    "alvosPequenos": [],
+    "contraste": {
+     "verificados": 26,
+     "semFundoCalculavel": 0,
+     "falhas": [],
+     "totalFalhas": 0,
+     "camposBordaFraca": []
+    },
+    "teclado": {
+     "focaveis": 22,
+     "naoVisitados": [
+      "a \"Ir para as fotos\"",
+      "button#gal-revisar-abrir \"Revisar e enviar (2)\"",
+      "button#gal-escuro \"Ver no escuro\"",
+      "button \"Ampliar a foto 1 de 8\"",
+      "button \"Tirar a foto 1\"",
+      "button \"Ampliar a foto 2 de 8\"",
+      "button \"Tirar a foto 2\"",
+      "button \"Ampliar a foto 3 de 8\""
+     ],
+     "paradas": 2,
+     "saiuDoDocumentoOuCiclou": true,
+     "semIndicadorDeFoco": [],
+     "foraDoViewport": 0,
+     "saltosParaCima": 0,
+     "ordem": [
+      "button#gal-revisar-voltar(\"Voltar e rever\")",
+      "button#gal-revisar-enviar(\"Enviar a seleção\")"
+     ]
+    }
+   },
+   "zoom200-640x400": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 640,
+     "clientWidth": 640,
+     "foraDaTela": []
+    },
+    "alvosPequenos": []
+   },
+   "zoom200-no-celular-180x370": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 180,
+     "clientWidth": 180,
+     "foraDaTela": []
+    },
+    "alvosPequenos": []
+   }
+  },
+  {
+   "tela": "cliente: entrega ainda nao liberada (B)",
+   "tema": "escuro",
+   "360x740": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 360,
+     "clientWidth": 360,
+     "foraDaTela": []
+    },
+    "alvosPequenos": [],
+    "contraste": {
+     "verificados": 6,
+     "semFundoCalculavel": 0,
+     "falhas": [],
+     "totalFalhas": 0,
+     "camposBordaFraca": []
+    },
+    "teclado": {
+     "focaveis": 2,
+     "naoVisitados": [
+      "a \"Ir para as fotos finais\""
+     ],
+     "paradas": 2,
+     "saiuDoDocumentoOuCiclou": true,
+     "semIndicadorDeFoco": [],
+     "foraDoViewport": 0,
+     "saltosParaCima": 0,
+     "ordem": [
+      "a(\"Ir para as fotos finais\")",
+      "a#ent-voltar(\"Voltar para a galeria\")"
+     ]
+    }
+   },
+   "zoom200-640x400": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 640,
+     "clientWidth": 640,
+     "foraDaTela": []
+    },
+    "alvosPequenos": []
+   },
+   "zoom200-no-celular-180x370": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 180,
+     "clientWidth": 180,
+     "foraDaTela": []
+    },
+    "alvosPequenos": []
+   }
+  },
+  {
+   "tela": "cliente: entrega liberada (A)",
+   "tema": "escuro",
+   "360x740": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 360,
+     "clientWidth": 360,
+     "foraDaTela": []
+    },
+    "alvosPequenos": [],
+    "contraste": {
+     "verificados": 6,
+     "semFundoCalculavel": 0,
+     "falhas": [],
+     "totalFalhas": 0,
+     "camposBordaFraca": []
+    },
+    "teclado": {
+     "focaveis": 2,
+     "naoVisitados": [
+      "a \"Ir para as fotos finais\""
+     ],
+     "paradas": 2,
+     "saiuDoDocumentoOuCiclou": true,
+     "semIndicadorDeFoco": [],
+     "foraDoViewport": 0,
+     "saltosParaCima": 0,
+     "ordem": [
+      "a(\"Ir para as fotos finais\")",
+      "a#ent-voltar(\"Voltar para a galeria\")"
+     ]
+    }
+   },
+   "zoom200-640x400": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 640,
+     "clientWidth": 640,
+     "foraDaTela": []
+    },
+    "alvosPequenos": []
+   },
+   "zoom200-no-celular-180x370": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 180,
+     "clientWidth": 180,
+     "foraDaTela": []
+    },
+    "alvosPequenos": []
+   }
+  },
+  {
+   "tela": "painel: lista de galerias",
+   "tema": "escuro",
+   "360x740": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 360,
+     "clientWidth": 360,
+     "foraDaTela": []
+    },
+    "alvosPequenos": [],
+    "contraste": {
+     "verificados": 64,
+     "semFundoCalculavel": 0,
+     "falhas": [],
+     "totalFalhas": 0,
+     "camposBordaFraca": []
+    },
+    "teclado": {
+     "focaveis": 22,
+     "naoVisitados": [
+      "a \"Ir para o conteúdo\"",
+      "a \"Início\"",
+      "a \"Agenda\"",
+      "a \"Clientes\"",
+      "a \"Configurações\"",
+      "summary \"Mais\"",
+      "a \"Galerias\"",
+      "a \"Tema claro ou escuro\""
+     ],
+     "paradas": 18,
+     "saiuDoDocumentoOuCiclou": true,
+     "semIndicadorDeFoco": [],
+     "foraDoViewport": 0,
+     "saltosParaCima": 1,
+     "ordem": [
+      "a(\"Ir para o conteúdo\")",
+      "a(\"Início\")",
+      "a(\"Agenda\")",
+      "a(\"Clientes\")",
+      "a(\"Configurações\")",
+      "summary(\"Mais\")",
+      "a(\"Nova galeria\")",
+      "a(\"Ensaio de bloqueioCarla Bloqueio · 1 fot\")",
+      "a(\"Ensaio de acessibilidadeBeatriz Acessibi\")",
+      "a(\"Ensaio de bloqueioCarla Bloqueio · 1 fot\")",
+      "a(\"Ensaio de acessibilidadeBeatriz Acessibi\")",
+      "a(\"Ensaio de bloqueioCarla Bloqueio · 1 fot\")",
+      "a(\"Ensaio de acessibilidadeBeatriz Acessibi\")",
+      "a(\"Ensaio de bloqueioCarla Bloqueio · 1 fot\")",
+      "a(\"Ensaio de acessibilidadeBeatriz Acessibi\")",
+      "a(\"Ensaio de bloqueioCarla Bloqueio · 1 fot\")",
+      "a(\"Ensaio de acessibilidadeBeatriz Acessibi\")",
+      "a(\"Outro - Vanessa Amostra 200Vanessa Amost\")"
+     ]
+    }
+   },
+   "zoom200-640x400": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 640,
+     "clientWidth": 640,
+     "foraDaTela": []
+    },
+    "alvosPequenos": []
+   },
+   "zoom200-no-celular-180x370": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 180,
+     "clientWidth": 180,
+     "foraDaTela": []
+    },
+    "alvosPequenos": [
+     {
+      "el": "a",
+      "w": 36,
+      "h": 60,
+      "texto": "Início"
+     },
+     {
+      "el": "a",
+      "w": 36,
+      "h": 60,
+      "texto": "Agenda"
+     },
+     {
+      "el": "a",
+      "w": 36,
+      "h": 60,
+      "texto": "Clientes"
+     },
+     {
+      "el": "a",
+      "w": 36,
+      "h": 60,
+      "texto": "Configurações"
+     },
+     {
+      "el": "summary",
+      "w": 36,
+      "h": 60,
+      "texto": "Mais"
+     }
+    ]
+   }
+  },
+  {
+   "tela": "painel: nova galeria (escolher ensaio)",
+   "tema": "escuro",
+   "360x740": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 360,
+     "clientWidth": 360,
+     "foraDaTela": []
+    },
+    "alvosPequenos": [],
+    "contraste": {
+     "verificados": 18,
+     "semFundoCalculavel": 0,
+     "falhas": [],
+     "totalFalhas": 0,
+     "camposBordaFraca": []
+    },
+    "teclado": {
+     "focaveis": 14,
+     "naoVisitados": [
+      "a \"Ir para o conteúdo\"",
+      "a \"Galerias\"",
+      "a \"Tema claro ou escuro\"",
+      "a \"Histórico de ações\"",
+      "a \"Sair\""
+     ],
+     "paradas": 10,
+     "saiuDoDocumentoOuCiclou": true,
+     "semIndicadorDeFoco": [],
+     "foraDoViewport": 0,
+     "saltosParaCima": 1,
+     "ordem": [
+      "a(\"Ir para o conteúdo\")",
+      "a(\"Início\")",
+      "a(\"Agenda\")",
+      "a(\"Clientes\")",
+      "a(\"Configurações\")",
+      "summary(\"Mais\")",
+      "a(\"Voltar para Galerias\")",
+      "select#ensaio(\"Ensaio\")",
+      "button(\"Continuar\")",
+      "a(\"Cancelar\")"
+     ]
+    }
+   },
+   "zoom200-640x400": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 640,
+     "clientWidth": 640,
+     "foraDaTela": []
+    },
+    "alvosPequenos": []
+   },
+   "zoom200-no-celular-180x370": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 180,
+     "clientWidth": 180,
+     "foraDaTela": []
+    },
+    "alvosPequenos": [
+     {
+      "el": "a",
+      "w": 36,
+      "h": 60,
+      "texto": "Início"
+     },
+     {
+      "el": "a",
+      "w": 36,
+      "h": 60,
+      "texto": "Agenda"
+     },
+     {
+      "el": "a",
+      "w": 36,
+      "h": 60,
+      "texto": "Clientes"
+     },
+     {
+      "el": "a",
+      "w": 36,
+      "h": 60,
+      "texto": "Configurações"
+     },
+     {
+      "el": "summary",
+      "w": 36,
+      "h": 60,
+      "texto": "Mais"
+     }
+    ]
+   }
+  },
+  {
+   "tela": "painel: ficha da galeria publicada (A)",
+   "tema": "escuro",
+   "360x740": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 360,
+     "clientWidth": 360,
+     "foraDaTela": []
+    },
+    "alvosPequenos": [],
+    "contraste": {
+     "verificados": 79,
+     "semFundoCalculavel": 0,
+     "falhas": [],
+     "totalFalhas": 0,
+     "camposBordaFraca": []
+    },
+    "teclado": {
+     "focaveis": 25,
+     "naoVisitados": [
+      "a \"Ir para o conteúdo\"",
+      "a \"Início\"",
+      "a \"Agenda\"",
+      "a \"Clientes\"",
+      "a \"Configurações\"",
+      "summary \"Mais\"",
+      "a \"Galerias\"",
+      "a \"Tema claro ou escuro\""
+     ],
+     "paradas": 19,
+     "saiuDoDocumentoOuCiclou": true,
+     "semIndicadorDeFoco": [],
+     "foraDoViewport": 0,
+     "saltosParaCima": 1,
+     "ordem": [
+      "a(\"Ir para o conteúdo\")",
+      "a(\"Início\")",
+      "a(\"Agenda\")",
+      "a(\"Clientes\")",
+      "a(\"Configurações\")",
+      "summary(\"Mais\")",
+      "a(\"Voltar para Galerias\")",
+      "a(\"Editar configuração\")",
+      "a(\"Ver como a cliente\")",
+      "a(\"Abrir o ensaio\")",
+      "button(\"Despublicar\")",
+      "a(\"Abrir a entrega\")",
+      "button(\"Gerar novo link (cancela o atual)\")",
+      "button(\"Cancelar o link\")",
+      "a(\"Ver a seleção\")",
+      "a(\"Ver os acessos\")",
+      "a(\"Proteção desta galeria\")",
+      "summary(\"Excluir todas as fotos desta galeria\")",
+      "button#envio-escolher(\"Escolher fotos\")"
+     ]
+    }
+   },
+   "zoom200-640x400": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 640,
+     "clientWidth": 640,
+     "foraDaTela": []
+    },
+    "alvosPequenos": []
+   },
+   "zoom200-no-celular-180x370": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 180,
+     "clientWidth": 180,
+     "foraDaTela": []
+    },
+    "alvosPequenos": [
+     {
+      "el": "a",
+      "w": 36,
+      "h": 60,
+      "texto": "Início"
+     },
+     {
+      "el": "a",
+      "w": 36,
+      "h": 60,
+      "texto": "Agenda"
+     },
+     {
+      "el": "a",
+      "w": 36,
+      "h": 60,
+      "texto": "Clientes"
+     },
+     {
+      "el": "a",
+      "w": 36,
+      "h": 60,
+      "texto": "Configurações"
+     },
+     {
+      "el": "summary",
+      "w": 36,
+      "h": 60,
+      "texto": "Mais"
+     }
+    ]
+   }
+  },
+  {
+   "tela": "painel: ficha (B)",
+   "tema": "escuro",
+   "360x740": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 360,
+     "clientWidth": 360,
+     "foraDaTela": []
+    },
+    "alvosPequenos": [],
+    "contraste": {
+     "verificados": 79,
+     "semFundoCalculavel": 0,
+     "falhas": [],
+     "totalFalhas": 0,
+     "camposBordaFraca": []
+    },
+    "teclado": {
+     "focaveis": 25,
+     "naoVisitados": [
+      "a \"Ir para o conteúdo\"",
+      "a \"Início\"",
+      "a \"Agenda\"",
+      "a \"Clientes\"",
+      "a \"Configurações\"",
+      "summary \"Mais\"",
+      "a \"Galerias\"",
+      "a \"Tema claro ou escuro\""
+     ],
+     "paradas": 19,
+     "saiuDoDocumentoOuCiclou": true,
+     "semIndicadorDeFoco": [],
+     "foraDoViewport": 0,
+     "saltosParaCima": 1,
+     "ordem": [
+      "a(\"Ir para o conteúdo\")",
+      "a(\"Início\")",
+      "a(\"Agenda\")",
+      "a(\"Clientes\")",
+      "a(\"Configurações\")",
+      "summary(\"Mais\")",
+      "a(\"Voltar para Galerias\")",
+      "a(\"Editar configuração\")",
+      "a(\"Ver como a cliente\")",
+      "a(\"Abrir o ensaio\")",
+      "button(\"Despublicar\")",
+      "a(\"Abrir a entrega\")",
+      "button(\"Gerar novo link (cancela o atual)\")",
+      "button(\"Cancelar o link\")",
+      "a(\"Ver a seleção\")",
+      "a(\"Ver os acessos\")",
+      "a(\"Proteção desta galeria\")",
+      "summary(\"Excluir todas as fotos desta galeria\")",
+      "button#envio-escolher(\"Escolher fotos\")"
+     ]
+    }
+   },
+   "zoom200-640x400": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 640,
+     "clientWidth": 640,
+     "foraDaTela": []
+    },
+    "alvosPequenos": []
+   },
+   "zoom200-no-celular-180x370": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 180,
+     "clientWidth": 180,
+     "foraDaTela": []
+    },
+    "alvosPequenos": [
+     {
+      "el": "a",
+      "w": 36,
+      "h": 60,
+      "texto": "Início"
+     },
+     {
+      "el": "a",
+      "w": 36,
+      "h": 60,
+      "texto": "Agenda"
+     },
+     {
+      "el": "a",
+      "w": 36,
+      "h": 60,
+      "texto": "Clientes"
+     },
+     {
+      "el": "a",
+      "w": 36,
+      "h": 60,
+      "texto": "Configurações"
+     },
+     {
+      "el": "summary",
+      "w": 36,
+      "h": 60,
+      "texto": "Mais"
+     }
+    ]
+   }
+  },
+  {
+   "tela": "painel: editar configuracao",
+   "tema": "escuro",
+   "360x740": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 360,
+     "clientWidth": 360,
+     "foraDaTela": []
+    },
+    "alvosPequenos": [],
+    "contraste": {
+     "verificados": 28,
+     "semFundoCalculavel": 0,
+     "falhas": [],
+     "totalFalhas": 0,
+     "camposBordaFraca": []
+    },
+    "teclado": {
+     "focaveis": 20,
+     "naoVisitados": [
+      "a \"Ir para o conteúdo\"",
+      "a \"Início\"",
+      "a \"Agenda\"",
+      "a \"Clientes\"",
+      "a \"Configurações\"",
+      "summary \"Mais\"",
+      "a \"Galerias\"",
+      "a \"Tema claro ou escuro\""
+     ],
+     "paradas": 16,
+     "saiuDoDocumentoOuCiclou": true,
+     "semIndicadorDeFoco": [],
+     "foraDoViewport": 0,
+     "saltosParaCima": 1,
+     "ordem": [
+      "a(\"Ir para o conteúdo\")",
+      "a(\"Início\")",
+      "a(\"Agenda\")",
+      "a(\"Clientes\")",
+      "a(\"Configurações\")",
+      "summary(\"Mais\")",
+      "a(\"Voltar para Galeria\")",
+      "input#titulo(\"Nome da galeria *\")",
+      "input#texto_marca(\"Texto da marca d'água *\")",
+      "input#intensidade(\"Intensidade da marca (1 a 100)\")",
+      "input#limite_previas(\"Limite de prévias\")",
+      "input#limite_finais(\"Limite de fotos finais\")",
+      "input#previas_dias(\"Prévias disponíveis por (dias)\")",
+      "input#exige_codigo(\"Pedir código de 6 dígitos da cliente (en\")",
+      "button(\"Salvar configuração\")",
+      "a(\"Cancelar\")"
+     ]
+    }
+   },
+   "zoom200-640x400": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 640,
+     "clientWidth": 640,
+     "foraDaTela": []
+    },
+    "alvosPequenos": []
+   },
+   "zoom200-no-celular-180x370": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 180,
+     "clientWidth": 180,
+     "foraDaTela": []
+    },
+    "alvosPequenos": [
+     {
+      "el": "a",
+      "w": 36,
+      "h": 60,
+      "texto": "Início"
+     },
+     {
+      "el": "a",
+      "w": 36,
+      "h": 60,
+      "texto": "Agenda"
+     },
+     {
+      "el": "a",
+      "w": 36,
+      "h": 60,
+      "texto": "Clientes"
+     },
+     {
+      "el": "a",
+      "w": 36,
+      "h": 60,
+      "texto": "Configurações"
+     },
+     {
+      "el": "summary",
+      "w": 36,
+      "h": 60,
+      "texto": "Mais"
+     }
+    ]
+   }
+  },
+  {
+   "tela": "painel: protecao desta galeria",
+   "tema": "escuro",
+   "360x740": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 360,
+     "clientWidth": 360,
+     "foraDaTela": []
+    },
+    "alvosPequenos": [],
+    "contraste": {
+     "verificados": 65,
+     "semFundoCalculavel": 0,
+     "falhas": [],
+     "totalFalhas": 0,
+     "camposBordaFraca": []
+    },
+    "teclado": {
+     "focaveis": 15,
+     "naoVisitados": [
+      "a \"Ir para o conteúdo\"",
+      "a \"Início\"",
+      "a \"Agenda\"",
+      "a \"Clientes\"",
+      "a \"Configurações\"",
+      "summary \"Mais\"",
+      "a \"Galerias\"",
+      "a \"Tema claro ou escuro\""
+     ],
+     "paradas": 11,
+     "saiuDoDocumentoOuCiclou": true,
+     "semIndicadorDeFoco": [],
+     "foraDoViewport": 1,
+     "saltosParaCima": 1,
+     "ordem": [
+      "a(\"Ir para o conteúdo\")",
+      "a(\"Início\")",
+      "a(\"Agenda\")",
+      "a(\"Clientes\")",
+      "a(\"Configurações\")",
+      "summary(\"Mais\")",
+      "a(\"Voltar para Galeria\")",
+      "a(\"Ver os acessos\")",
+      "a(\"Voltar para a galeria\")",
+      "textarea#protecao-texto(\"Texto para copiar\")",
+      "button(\"Copiar texto\")"
+     ]
+    }
+   },
+   "zoom200-640x400": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 640,
+     "clientWidth": 640,
+     "foraDaTela": []
+    },
+    "alvosPequenos": []
+   },
+   "zoom200-no-celular-180x370": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 180,
+     "clientWidth": 180,
+     "foraDaTela": []
+    },
+    "alvosPequenos": [
+     {
+      "el": "a",
+      "w": 36,
+      "h": 60,
+      "texto": "Início"
+     },
+     {
+      "el": "a",
+      "w": 36,
+      "h": 60,
+      "texto": "Agenda"
+     },
+     {
+      "el": "a",
+      "w": 36,
+      "h": 60,
+      "texto": "Clientes"
+     },
+     {
+      "el": "a",
+      "w": 36,
+      "h": 60,
+      "texto": "Configurações"
+     },
+     {
+      "el": "summary",
+      "w": 36,
+      "h": 60,
+      "texto": "Mais"
+     }
+    ]
+   }
+  },
+  {
+   "tela": "painel: acessos",
+   "tema": "escuro",
+   "360x740": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 360,
+     "clientWidth": 360,
+     "foraDaTela": []
+    },
+    "alvosPequenos": [],
+    "contraste": {
+     "verificados": 78,
+     "semFundoCalculavel": 0,
+     "falhas": [],
+     "totalFalhas": 0,
+     "camposBordaFraca": []
+    },
+    "teclado": {
+     "focaveis": 11,
+     "naoVisitados": [
+      "a \"Ir para o conteúdo\"",
+      "a \"Galerias\"",
+      "a \"Tema claro ou escuro\"",
+      "a \"Histórico de ações\"",
+      "a \"Sair\""
+     ],
+     "paradas": 7,
+     "saiuDoDocumentoOuCiclou": true,
+     "semIndicadorDeFoco": [],
+     "foraDoViewport": 0,
+     "saltosParaCima": 1,
+     "ordem": [
+      "a(\"Ir para o conteúdo\")",
+      "a(\"Início\")",
+      "a(\"Agenda\")",
+      "a(\"Clientes\")",
+      "a(\"Configurações\")",
+      "summary(\"Mais\")",
+      "a(\"Voltar para Galeria\")"
+     ]
+    }
+   },
+   "zoom200-640x400": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 640,
+     "clientWidth": 640,
+     "foraDaTela": []
+    },
+    "alvosPequenos": []
+   },
+   "zoom200-no-celular-180x370": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 180,
+     "clientWidth": 180,
+     "foraDaTela": []
+    },
+    "alvosPequenos": [
+     {
+      "el": "a",
+      "w": 36,
+      "h": 60,
+      "texto": "Início"
+     },
+     {
+      "el": "a",
+      "w": 36,
+      "h": 60,
+      "texto": "Agenda"
+     },
+     {
+      "el": "a",
+      "w": 36,
+      "h": 60,
+      "texto": "Clientes"
+     },
+     {
+      "el": "a",
+      "w": 36,
+      "h": 60,
+      "texto": "Configurações"
+     },
+     {
+      "el": "summary",
+      "w": 36,
+      "h": 60,
+      "texto": "Mais"
+     }
+    ]
+   }
+  },
+  {
+   "tela": "painel: entrega (painel)",
+   "tema": "escuro",
+   "360x740": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 360,
+     "clientWidth": 360,
+     "foraDaTela": []
+    },
+    "alvosPequenos": [],
+    "contraste": {
+     "verificados": 86,
+     "semFundoCalculavel": 0,
+     "falhas": [],
+     "totalFalhas": 0,
+     "camposBordaFraca": []
+    },
+    "teclado": {
+     "focaveis": 55,
+     "naoVisitados": [
+      "a \"Ir para o conteúdo\"",
+      "a \"Início\"",
+      "a \"Agenda\"",
+      "a \"Clientes\"",
+      "a \"Configurações\"",
+      "summary \"Mais\"",
+      "a \"Galerias\"",
+      "a \"Tema claro ou escuro\""
+     ],
+     "paradas": 35,
+     "saiuDoDocumentoOuCiclou": true,
+     "semIndicadorDeFoco": [],
+     "foraDoViewport": 0,
+     "saltosParaCima": 1,
+     "ordem": [
+      "a(\"Ir para o conteúdo\")",
+      "a(\"Início\")",
+      "a(\"Agenda\")",
+      "a(\"Clientes\")",
+      "a(\"Configurações\")",
+      "summary(\"Mais\")",
+      "a(\"Voltar para Galeria\")",
+      "input#pagamento_conferido(\"Pagamento conferido: confirmo que o paga\")",
+      "input#dias(\"Prazo para baixar (dias)\")",
+      "button(\"Liberar entrega\")",
+      "button(\"Salvar marcação\")",
+      "input#ent-fbf682f3-de29-47fa-947f-15df2bfbd2ca(\"IMG_0001.jpg\")",
+      "button(\"Substituir a alta da foto 1 pela versão \")",
+      "summary(\"Excluir foto\")",
+      "input#ent-9681084d-464f-40f1-b6b8-56b1aede856c(\"IMG_0002.jpg\")",
+      "button(\"Substituir a alta da foto 2 pela versão \")",
+      "summary(\"Excluir foto\")",
+      "input#ent-c885b59d-ddc1-495a-9801-15566bf3f009(\"IMG_0003.jpg\")",
+      "button(\"Substituir a alta da foto 3 pela versão \")",
+      "summary(\"Excluir foto\")",
+      "input#ent-3cfc6df0-ef5c-481d-b835-436711c162c9(\"IMG_0004.jpg\")",
+      "button(\"Substituir a alta da foto 4 pela versão \")",
+      "summary(\"Excluir foto\")",
+      "input#ent-72590ef8-e9b2-4915-b7c2-271e10c95aa3(\"IMG_0005.jpg\")",
+      "button(\"Substituir a alta da foto 5 pela versão \")",
+      "summary(\"Excluir foto\")",
+      "input#ent-db382e54-3b73-4f77-bb1b-0f2b7c7fbb04(\"IMG_0006.jpg\")",
+      "button(\"Substituir a alta da foto 6 pela versão \")",
+      "summary(\"Excluir foto\")",
+      "input#ent-40b314cd-3d5e-4805-a140-dfba17f3ee17(\"IMG_0007.jpg\")",
+      "button(\"Substituir a alta da foto 7 pela versão \")",
+      "summary(\"Excluir foto\")",
+      "input#ent-dcbb986c-f1ad-473f-8e35-73c1cd18cd96(\"IMG_0008.jpg\")",
+      "button(\"Substituir a alta da foto 8 pela versão \")",
+      "summary(\"Excluir foto\")"
+     ]
+    }
+   },
+   "zoom200-640x400": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 640,
+     "clientWidth": 640,
+     "foraDaTela": []
+    },
+    "alvosPequenos": []
+   },
+   "zoom200-no-celular-180x370": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 180,
+     "clientWidth": 180,
+     "foraDaTela": []
+    },
+    "alvosPequenos": [
+     {
+      "el": "a",
+      "w": 36,
+      "h": 60,
+      "texto": "Início"
+     },
+     {
+      "el": "a",
+      "w": 36,
+      "h": 60,
+      "texto": "Agenda"
+     },
+     {
+      "el": "a",
+      "w": 36,
+      "h": 60,
+      "texto": "Clientes"
+     },
+     {
+      "el": "a",
+      "w": 36,
+      "h": 60,
+      "texto": "Configurações"
+     },
+     {
+      "el": "summary",
+      "w": 36,
+      "h": 60,
+      "texto": "Mais"
+     }
+    ]
+   }
+  },
+  {
+   "tela": "painel: selecao",
+   "tema": "escuro",
+   "360x740": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 360,
+     "clientWidth": 360,
+     "foraDaTela": []
+    },
+    "alvosPequenos": [],
+    "contraste": {
+     "verificados": 17,
+     "semFundoCalculavel": 0,
+     "falhas": [],
+     "totalFalhas": 0,
+     "camposBordaFraca": []
+    },
+    "teclado": {
+     "focaveis": 11,
+     "naoVisitados": [
+      "a \"Ir para o conteúdo\"",
+      "a \"Galerias\"",
+      "a \"Tema claro ou escuro\"",
+      "a \"Histórico de ações\"",
+      "a \"Sair\""
+     ],
+     "paradas": 7,
+     "saiuDoDocumentoOuCiclou": true,
+     "semIndicadorDeFoco": [],
+     "foraDoViewport": 0,
+     "saltosParaCima": 1,
+     "ordem": [
+      "a(\"Ir para o conteúdo\")",
+      "a(\"Início\")",
+      "a(\"Agenda\")",
+      "a(\"Clientes\")",
+      "a(\"Configurações\")",
+      "summary(\"Mais\")",
+      "a(\"Voltar para Galeria\")"
+     ]
+    }
+   },
+   "zoom200-640x400": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 640,
+     "clientWidth": 640,
+     "foraDaTela": []
+    },
+    "alvosPequenos": []
+   },
+   "zoom200-no-celular-180x370": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 180,
+     "clientWidth": 180,
+     "foraDaTela": []
+    },
+    "alvosPequenos": [
+     {
+      "el": "a",
+      "w": 36,
+      "h": 60,
+      "texto": "Início"
+     },
+     {
+      "el": "a",
+      "w": 36,
+      "h": 60,
+      "texto": "Agenda"
+     },
+     {
+      "el": "a",
+      "w": 36,
+      "h": 60,
+      "texto": "Clientes"
+     },
+     {
+      "el": "a",
+      "w": 36,
+      "h": 60,
+      "texto": "Configurações"
+     },
+     {
+      "el": "summary",
+      "w": 36,
+      "h": 60,
+      "texto": "Mais"
+     }
+    ]
+   }
+  },
+  {
+   "tela": "painel: ver como a cliente",
+   "tema": "escuro",
+   "360x740": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 360,
+     "clientWidth": 360,
+     "foraDaTela": []
+    },
+    "alvosPequenos": [],
+    "contraste": {
+     "verificados": 17,
+     "semFundoCalculavel": 0,
+     "falhas": [],
+     "totalFalhas": 0,
+     "camposBordaFraca": []
+    },
+    "teclado": {
+     "focaveis": 11,
+     "naoVisitados": [
+      "a \"Ir para o conteúdo\"",
+      "a \"Galerias\"",
+      "a \"Tema claro ou escuro\"",
+      "a \"Histórico de ações\"",
+      "a \"Sair\""
+     ],
+     "paradas": 7,
+     "saiuDoDocumentoOuCiclou": true,
+     "semIndicadorDeFoco": [],
+     "foraDoViewport": 0,
+     "saltosParaCima": 1,
+     "ordem": [
+      "a(\"Ir para o conteúdo\")",
+      "a(\"Início\")",
+      "a(\"Agenda\")",
+      "a(\"Clientes\")",
+      "a(\"Configurações\")",
+      "summary(\"Mais\")",
+      "a(\"Voltar para Galeria\")"
+     ]
+    }
+   },
+   "zoom200-640x400": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 640,
+     "clientWidth": 640,
+     "foraDaTela": []
+    },
+    "alvosPequenos": []
+   },
+   "zoom200-no-celular-180x370": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 180,
+     "clientWidth": 180,
+     "foraDaTela": []
+    },
+    "alvosPequenos": [
+     {
+      "el": "a",
+      "w": 36,
+      "h": 60,
+      "texto": "Início"
+     },
+     {
+      "el": "a",
+      "w": 36,
+      "h": 60,
+      "texto": "Agenda"
+     },
+     {
+      "el": "a",
+      "w": 36,
+      "h": 60,
+      "texto": "Clientes"
+     },
+     {
+      "el": "a",
+      "w": 36,
+      "h": 60,
+      "texto": "Configurações"
+     },
+     {
+      "el": "summary",
+      "w": 36,
+      "h": 60,
+      "texto": "Mais"
+     }
+    ]
+   }
+  },
+  {
+   "tela": "painel: link e codigo",
+   "tema": "claro",
+   "360x740": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 360,
+     "clientWidth": 360,
+     "foraDaTela": []
+    },
+    "alvosPequenos": [],
+    "contraste": {
+     "verificados": 27,
+     "semFundoCalculavel": 0,
+     "falhas": [],
+     "totalFalhas": 0,
+     "camposBordaFraca": []
+    },
+    "teclado": {
+     "focaveis": 15,
+     "naoVisitados": [
+      "a \"Ir para o conteúdo\"",
+      "a \"Início\"",
+      "a \"Agenda\"",
+      "a \"Clientes\"",
+      "a \"Configurações\"",
+      "summary \"Mais\"",
+      "a \"Galerias\"",
+      "a \"Tema claro ou escuro\""
+     ],
+     "paradas": 11,
+     "saiuDoDocumentoOuCiclou": true,
+     "semIndicadorDeFoco": [],
+     "foraDoViewport": 0,
+     "saltosParaCima": 1,
+     "ordem": [
+      "a(\"Ir para o conteúdo\")",
+      "a(\"Início\")",
+      "a(\"Agenda\")",
+      "a(\"Clientes\")",
+      "a(\"Configurações\")",
+      "summary(\"Mais\")",
+      "a(\"Voltar para Galeria\")",
+      "input#link-url(\"Link da galeria\")",
+      "a(\"Enviar o link pelo WhatsApp\")",
+      "a(\"Enviar o código pelo WhatsApp\")",
+      "a(\"Voltar para a galeria\")"
+     ]
+    }
+   },
+   "zoom200-640x400": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 640,
+     "clientWidth": 640,
+     "foraDaTela": []
+    },
+    "alvosPequenos": []
+   },
+   "zoom200-no-celular-180x370": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 180,
+     "clientWidth": 180,
+     "foraDaTela": []
+    },
+    "alvosPequenos": [
+     {
+      "el": "a",
+      "w": 36,
+      "h": 60,
+      "texto": "Início"
+     },
+     {
+      "el": "a",
+      "w": 36,
+      "h": 60,
+      "texto": "Agenda"
+     },
+     {
+      "el": "a",
+      "w": 36,
+      "h": 60,
+      "texto": "Clientes"
+     },
+     {
+      "el": "a",
+      "w": 36,
+      "h": 60,
+      "texto": "Configurações"
+     },
+     {
+      "el": "summary",
+      "w": 36,
+      "h": 60,
+      "texto": "Mais"
+     }
+    ]
+   }
+  },
+  {
+   "tela": "painel: link e codigo",
+   "tema": "escuro",
+   "360x740": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 360,
+     "clientWidth": 360,
+     "foraDaTela": []
+    },
+    "alvosPequenos": [],
+    "contraste": {
+     "verificados": 27,
+     "semFundoCalculavel": 0,
+     "falhas": [],
+     "totalFalhas": 0,
+     "camposBordaFraca": []
+    },
+    "teclado": {
+     "focaveis": 15,
+     "naoVisitados": [
+      "a \"Ir para o conteúdo\"",
+      "a \"Início\"",
+      "a \"Agenda\"",
+      "a \"Clientes\"",
+      "a \"Configurações\"",
+      "summary \"Mais\"",
+      "a \"Galerias\"",
+      "a \"Tema claro ou escuro\""
+     ],
+     "paradas": 11,
+     "saiuDoDocumentoOuCiclou": true,
+     "semIndicadorDeFoco": [],
+     "foraDoViewport": 0,
+     "saltosParaCima": 1,
+     "ordem": [
+      "a(\"Ir para o conteúdo\")",
+      "a(\"Início\")",
+      "a(\"Agenda\")",
+      "a(\"Clientes\")",
+      "a(\"Configurações\")",
+      "summary(\"Mais\")",
+      "a(\"Voltar para Galeria\")",
+      "input#link-url(\"Link da galeria\")",
+      "a(\"Enviar o link pelo WhatsApp\")",
+      "a(\"Enviar o código pelo WhatsApp\")",
+      "a(\"Voltar para a galeria\")"
+     ]
+    }
+   },
+   "zoom200-640x400": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 640,
+     "clientWidth": 640,
+     "foraDaTela": []
+    },
+    "alvosPequenos": []
+   },
+   "zoom200-no-celular-180x370": {
+    "transbordo": {
+     "rolagemHorizontal": false,
+     "scrollWidth": 180,
+     "clientWidth": 180,
+     "foraDaTela": []
+    },
+    "alvosPequenos": [
+     {
+      "el": "a",
+      "w": 36,
+      "h": 60,
+      "texto": "Início"
+     },
+     {
+      "el": "a",
+      "w": 36,
+      "h": 60,
+      "texto": "Agenda"
+     },
+     {
+      "el": "a",
+      "w": 36,
+      "h": 60,
+      "texto": "Clientes"
+     },
+     {
+      "el": "a",
+      "w": 36,
+      "h": 60,
+      "texto": "Configurações"
+     },
+     {
+      "el": "summary",
+      "w": 36,
+      "h": 60,
+      "texto": "Mais"
+     }
+    ]
+   }
+  }
+ ],
+ "dialogos": {
+  "tela cheia": {
+   "focoEntraNoDialogo": true,
+   "tabPermaneceDentroPor14": false,
+   "cicloDeFoco": [
+    "button#gal-ver-prox",
+    "button#gal-ver-fav",
+    "body",
+    "button#gal-ver-fechar"
+   ],
+   "escapeFecha": true,
+   "focoVoltaPara": "button Ampliar a foto 1 de 8"
+  },
+  "revisar e enviar": {
+   "focoEntraNoDialogo": true,
+   "tabPermaneceDentroPor14": false,
+   "cicloDeFoco": [
+    "button#gal-revisar-voltar",
+    "button#gal-revisar-enviar",
+    "body",
+    "input#gal-revisar-confirma"
+   ],
+   "escapeFecha": true,
+   "focoVoltaPara": "button#gal-revisar-abrir Revisar e enviar (2)"
+  },
+  "setas": {
+   "inicio": "Foto 1 de 8",
+   "direita": "Foto 2 de 8",
+   "esquerda": "Foto 1 de 8"
+  }
+ }
+}

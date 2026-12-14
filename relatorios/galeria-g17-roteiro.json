@@ -1,0 +1,212 @@
+[
+ {
+  "id": "P1",
+  "resultado": "ok",
+  "esperado": "Semente criada (somente dados FICTICIOS)",
+  "obtido": "Semente criada (somente dados FICTICIOS). | Banco: <scratchpad>\\g17\\roteiro-dados-6\\banco"
+ },
+ {
+  "id": "P2",
+  "resultado": "ok",
+  "esperado": "40 arquivos sintetica-001.jpg a 040 (cerca de 25 MB cada no roteiro do fundador)",
+  "obtido": "40 JPEGs sinteticos gerados no navegador (3000x2000, 0.2 MB cada em media). DESVIO: o gerador do roteiro (provas/gerador-imagens.ts, 6000x4000, ~25 MB) NAO foi usado (10 min); a medida de memoria no passo 3 e manual de qualquer forma",
+  "divergencia": "tamanho das fotos menor que o do roteiro (so afeta tempo/memoria)"
+ },
+ {
+  "id": "P3",
+  "resultado": "ok",
+  "esperado": "Servidor em http://127.0.0.1:4320 (aqui 4352 por regra do CEO)",
+  "obtido": "Expiracao em modo SIMULACAO (nada e apagado): so relata a cada 60 min o que apagaria. / Servidor em http://127.0.0.1:4352"
+ },
+ {
+  "id": "P4",
+  "resultado": "ok",
+  "esperado": "Tela 'Inicio' do Estudio-Piloto",
+  "obtido": "http://127.0.0.1:4352/inicio | \"Ir para o conteúdo P Primeira Luz Início Agenda Clientes Financeiro (em breve) Galerias Configuraçõe\" | titulo: Início - Estudio Ficticio A"
+ },
+ {
+  "id": "1",
+  "resultado": "ok",
+  "esperado": "Galeria nova em rascunho com '0 de 60 previas prontas'",
+  "obtido": "ensaio escolhido na lista (100 opcoes): \"Vanessa Amostra 200 · Outro · 11/01/2027\"; titulo \"Outro - Vanessa Amostra 200\", marca \"Vanessa Amostra 200 · #A72A0C\", codigo marcado por padrao: true; ficha: http://127.0.0.1:4352/galerias/3280b0e0-07db-4c61-84c6-dd3c1e5f5fb3?salvo=1 | contagem \"0 de 60 prévias prontas\" | estado rascunho: true"
+ },
+ {
+  "id": "2",
+  "resultado": "ok",
+  "esperado": "Lista de 40 fotos com barra de progresso e frases 'Preparando a previa com a marca…', 'Enviando arquivo 1 de 3…', 'Enviada'; tela responde",
+  "obtido": "frases vistas durante o envio: Preparando a prévia com a marca… ; Enviando arquivo 1 de 3… ; Enviada ; Enviando arquivo 2 de 3… ; Enviando arquivo 3 de 3…; lista com 40 itens; maior atraso de resposta da pagina ao ping de script: 14 ms"
+ },
+ {
+  "id": "3",
+  "resultado": "manual",
+  "esperado": "Pico de memoria da aba no Shift+Esc (<1,5 GB)",
+  "obtido": "FICA COM O FUNDADOR: o Gerenciador de tarefas do navegador (Shift+Esc) e uma janela do navegador, fora do alcance da automacao. Nao ha medida minha."
+ },
+ {
+  "id": "4",
+  "resultado": "ok",
+  "esperado": "'40 de 40 fotos enviadas. Tudo certo.' e '40 de 60 previas prontas' ao recarregar; nenhuma com 'Falhou'",
+  "obtido": "resumo: \"40 de 40 fotos enviadas. Tudo certo.\" em 15 s (maquina com testes em paralelo); ao recarregar: \"40 de 60 prévias prontas\"; itens com Falhou: 0"
+ },
+ {
+  "id": "5",
+  "resultado": "manual",
+  "esperado": "(PULAR) queda de conexao; ja coberto por teste automatico",
+  "obtido": "Pulado conforme o roteiro (corrigido pelo CEO). Sem execucao."
+ },
+ {
+  "id": "6",
+  "resultado": "falhou",
+  "esperado": "Tela em tamanho de celular com as fotos com a marca d'agua do nome da cliente",
+  "obtido": "0 imagens na tela 'Ver como a cliente' com a galeria em RASCUNHO. Avisos na tela: \"A galeria não está publicada. A cliente não vê nada agora. Publique a galeria para conferir as prévias. | Esta galeria não está publicada. A cliente não a vê.\"",
+  "divergencia": "NAO bate com o roteiro: no passo 6 a galeria ainda e rascunho e a tela nao mostra nenhuma foto (so o aviso 'Publique a galeria para conferir as previas'). A ficha tambem diz 'Antes de publicar, confira em Ver como a cliente', o que e impossivel hoje"
+ },
+ {
+  "id": "7",
+  "resultado": "ok",
+  "esperado": "Galeria passa a 'publicada'; se errar o nome o sistema recusa e avisa",
+  "obtido": "nome certo \"Vanessa Amostra 200\"; nome errado: aviso \"O nome digitado não confere com o da cliente. Digite exatamente o nome mostrado acima para confirmar.\"; depois: publicada=true"
+ },
+ {
+  "id": "6b",
+  "resultado": "ok",
+  "esperado": "(variante minha) 'Ver como a cliente' DEPOIS de publicar: 40 fotos com marca d'agua",
+  "obtido": "40 imagens; primeira carregou: true (2048x1365); captura rot-06b"
+ },
+ {
+  "id": "8",
+  "resultado": "ok",
+  "esperado": "Tela 'Link e codigo da galeria' com link http://127.0.0.1:.../g/, codigo de 6 numeros e dois botoes do WhatsApp (nao tocar neles)",
+  "obtido": "link http://127.0.0.1:4352/g/<token>; codigo de 6 digitos; botoes do WhatsApp: 2 (Enviar o link pelo WhatsApp | Enviar o código pelo WhatsApp); titulo \"Link e código da galeria\""
+ },
+ {
+  "id": "9",
+  "resultado": "ok",
+  "esperado": "Pagina 'Sua galeria de fotos' pedindo o codigo; abrir o link sozinho nao da acesso",
+  "obtido": "\"Primeira Luz Sua galeria de fotos Digite o código de 6 números que a sua fotógrafa enviou em outra mensagem e toque em abrir. Código de 6 números Abrir a galeri\"; cookies apos so abrir: []"
+ },
+ {
+  "id": "10",
+  "resultado": "ok",
+  "esperado": "Codigo errado recusado com mensagem clara; certo abre a galeria; enderecco passa a /galeria sem o link; aviso 'O site nao impede print nem foto da tela'",
+  "obtido": "recusa: \"Código incorreto. Confira o código e tente de novo.\"; apos certo: http://127.0.0.1:4352/galeria; aviso presente: true; titulo/aviso: \"Ir para as fotos Primeira Luz Outro - Vanessa Amostra 200 Estas prévias são só para você escolher. Cada foto leva uma marca d'água, o endereço desta galeria é pessoal e as fotos finais, sem marca, chegam na entrega. O botão direito e o arrastar das fotos estão\""
+ },
+ {
+  "id": "11",
+  "resultado": "ok",
+  "esperado": "Foto em tela cheia 'Foto N de 40', proxima com seta, coracoes, contador '5 de 40 escolhidas', botao direito sem menu",
+  "obtido": "tela cheia: Foto 1 de 40 -> Foto 2 de 40; coracoes marcados: 5 (de 41 na grade); contador: \"5 de 40 escolhidas\"; contextmenu bloqueado (preventDefault): true"
+ },
+ {
+  "id": "12",
+  "resultado": "falhou",
+  "esperado": "Pessoa 2 (incognito) e 3 entram com o mesmo link e codigo; cada uma com a propria sessao, escolhas nao aparecem na outra",
+  "obtido": "escolhidas: P1=5, P2=5, P3=5; sessoes distintas (3 cookies diferentes): true (prefixos me_BuD,kcSkMR,BbkU-5)",
+  "divergencia": "O texto do roteiro ('as escolhas de uma NAO aparecem na outra') NAO bate com o produto: a selecao e da GALERIA (tabela favorito: uma linha por foto e galeria, sem sessao); as escolhas feitas num aparelho aparecem em todos os outros aparelhos do mesmo link. Comportamento coerente com 'uma cliente, varios aparelhos', mas o roteiro precisa dizer isso"
+ },
+ {
+  "id": "13",
+  "resultado": "ok",
+  "esperado": "Painel: linha do tempo, 3 aparelhos distintos, sem alerta de muitos aparelhos, sem IP, quadro 'O que a protecao nao faz'",
+  "obtido": "protecao: \"Ir para o conteúdo P Primeira Luz Início Agenda Clientes Financeiro (em breve) Galerias Configurações Tema claro ou escuro Histórico de ações Sair Estudio Ficticio A Voltar para Galeria Proteção desta galeria Outro - Van\"; acessos (inicio): \"Ir para o conteúdo P Primeira Luz Início Agenda Clientes Financeiro (em breve) Galerias Configurações Tema claro ou escuro Histórico de ações Sair Estudio Ficticio A Voltar para Galeria Acessos da galeria Outro - Vanessa Amostra 200 · Vanessa Amostra 200 Apare\"; alerta de aparelhos: 0; padrao de IP: false; quadro 'O que a protecao nao faz': true"
+ },
+ {
+  "id": "14",
+  "resultado": "ok",
+  "esperado": "Selecao enviada; escolhas travadas ('A selecao ja foi enviada'); painel 'Ver a selecao' lista ordenada e exporta .txt",
+  "obtido": "cliente: \"Seleção enviada.\"; trava (texto 'As escolhas estao travadas'): true; coracoes desabilitados: 40; texto 'A selecao ja foi enviada' do roteiro aparece: false; painel: \"Ir para o conteúdo P Primeira Luz Início Agenda Clientes Financeiro (em breve) Galerias Configurações Tema claro ou escuro Histórico de ações Sair Estudio Ficti\"; arquivo exportado (11 linhas): \"Seleção da galeria: Outro - Vanessa Amostra 200 / Enviada em: 14/12/2026 08:21 / Total: 5 fotos (pacote de 40: 5; extras: 0) / \"",
+  "divergencia": "o roteiro cita a frase 'A selecao ja foi enviada'; a tela mostra 'Selecao enviada. As escolhas estao travadas.' (a frase do roteiro e a mensagem de erro da API 409, que a tela nao exibe)"
+ },
+ {
+  "id": "15",
+  "resultado": "ok",
+  "esperado": "'Link cancelado. Quem estava com a galeria aberta perde o acesso na proxima vez que tocar em qualquer coisa.'",
+  "obtido": "\"Link cancelado. Quem estava com a galeria aberta perde o acesso na próxima vez que tocar em qualquer coisa.\""
+ },
+ {
+  "id": "16",
+  "resultado": "ok",
+  "esperado": "Pessoa 2/3 ainda com a galeria aberta: 'Este link nao esta mais ativo', sem mostrar fotos",
+  "obtido": "P2 recarregou: \"Primeira Luz Link indisponível Este link não está disponível. Ele pode ter vencido ou ter sido substituído. Peça um novo link à sua fotógrafa.\" (imagens: 0); P3 tocou numa foto: \"Ir para as fotos Primeira Luz Outro - Vanessa Amostra 200 Estas prévias são só para você escolher. Cada foto leva uma ma\"",
+  "divergencia": "a tela mostra \"Primeira Luz Link indisponível Este link não está disponível. Ele pode ter vencido ou ter sido substituído. Peça um novo link à sua fotógraf\" e nao a frase do roteiro 'Este link nao esta mais ativo'"
+ },
+ {
+  "id": "17",
+  "resultado": "ok",
+  "esperado": "Link antigo numa janela nova: pagina 'Link indisponivel' (nao diz se nunca existiu/venceu/foi cancelado)",
+  "obtido": "404 \"Primeira Luz Link indisponível Este link não está disponível. Ele pode ter vencido ou ter sido substituído. Peça um novo link à sua fotógrafa.\""
+ },
+ {
+  "id": "18",
+  "resultado": "ok",
+  "esperado": "Gerar link novo + codigo novo; o novo abre; o antigo continua morto",
+  "obtido": "link novo != antigo: true; galeria abriu com o novo (http://127.0.0.1:4352/galeria); antigo: \"Primeira Luz Link indisponível Este link não está disponível. Ele pode ter venci\""
+ },
+ {
+  "id": "19",
+  "resultado": "ok",
+  "esperado": "Antes de liberar: 'As fotos finais ainda nao estao disponiveis'; nenhum aviso verde; fotos sem marca em lugar nenhum",
+  "obtido": "/galeria/entrega: \"Ir para as fotos finais Primeira Luz Suas fotos finais Voltar para a galeria As fotos finais ainda não estão disponíveis Ou elas ainda não foram liberadas pelo \"; /galeria tem aviso verde: false"
+ },
+ {
+  "id": "20",
+  "resultado": "ok",
+  "esperado": "Tela 'Entrega das fotos finais' com a secao 'Liberar entrega'",
+  "obtido": "h1 \"Entrega das fotos finais\"; secao 'Liberar entrega': true; fotos marcadas na tela: 40 caixas"
+ },
+ {
+  "id": "21",
+  "resultado": "ok",
+  "esperado": "Marcar 'Pagamento conferido...', prazo 20 dias, Liberar: entrega liberada com 'Baixe ate dd/mm' e registro de quem/quando",
+  "obtido": "fotos marcadas antes: 0 de 40 (padrao); prazo preenchido: 20; depois: \"Ir para o conteúdo P Primeira Luz Início Agenda Clientes Financeiro (em breve) Galerias Configurações Tema claro ou escuro Histórico de ações Sair Estudio Ficti\"; 'Baixe ate dd/mm': Baixe até 03/01; registro de quem e quando: em 14/12/2026"
+ },
+ {
+  "id": "22",
+  "resultado": "ok",
+  "esperado": "Pessoa 1 recarrega: aviso verde 'Suas fotos finais estao liberadas. Toque aqui para baixar.'; tela 'Suas fotos finais', 'Baixe ate dd/mm', botao 'Baixar todas, uma a uma'",
+  "obtido": "aviso: \"Suas fotos finais estão liberadas. Toque aqui para baixar.\"; tela: http://127.0.0.1:4352/galeria/entrega \"Ir para as fotos finais Primeira Luz Suas fotos finais Voltar para a galeria Prazo para baixar Baixe até 03/01 Faltam 20 dias. Baixe e guarde uma cópia. Passado o prazo, os arquivos são apagados e não\"; botao 'Baixar todas, uma a uma': true"
+ },
+ {
+  "id": "23",
+  "resultado": "ok",
+  "esperado": "Baixar uma foto: download da foto SEM marca (grande); acesso 'baixou_alta' registrado no painel",
+  "obtido": "arquivo sintetica-001.jpg, 0.17 MB (alta original, dimensoes 3000x2000); no painel de acessos: \"Baixou uma foto final (foto 1: sintetica-001\"",
+  "divergencia": "a tela mostra o texto humano, nao o tipo 'baixou_alta' (o roteiro ja avisa que pode variar)"
+ },
+ {
+  "id": "24",
+  "resultado": "ok",
+  "esperado": "Servidor parado (Ctrl+C); o terminal volta ao prompt",
+  "obtido": "servidor encerrado por sinal (kill) pelo script; banco liberado para a simulacao"
+ },
+ {
+  "id": "25",
+  "resultado": "ok",
+  "esperado": "SIMULACAO (nada e apagado); 'APAGARIA ... 0 alta(s) e 0 previa(s)/miniatura(s)'",
+  "obtido": "SIMULACAO (nada e apagado). Relogio simulado: 2026-12-14 (hoje + 0 dia(s)). / [expiracao 2026-12-14T11:22:04.315Z] modo=simulacao: APAGARIA (simulacao, nada foi apagado) 0 alta(s) e 0 previa(s)/miniatura(s) (0 bytes); 0 reserva(s) de envio abandonada(s); 0 link(s); 0 sessao(oes) vencida(s); falhas no armazenamento: 0."
+ },
+ {
+  "id": "26",
+  "resultado": "ok",
+  "esperado": "--dias 25: 'APAGARIA (simulacao...)' com mais de 0 alta(s); previas ainda nao",
+  "obtido": "SIMULACAO (nada e apagado). Relogio simulado: 2027-01-08 (hoje + 25 dia(s)). / [expiracao 2027-01-08T11:22:05.801Z] modo=simulacao: APAGARIA (simulacao, nada foi apagado) 40 alta(s) e 0 previa(s)/miniatura(s) (6650850 bytes); 0 reserva(s) de envio abandonada(s); 0 link(s); 4 sessao(oes) vencida(s); falhas no armazenamento: 0. /   galeria 3280b0e0-07db-4c61-84c6-dd3c1e5f5fb3: 40 foto(s) em alta, 0 previa(s)/miniatura(s), 6650850 bytes"
+ },
+ {
+  "id": "27",
+  "resultado": "ok",
+  "esperado": "--dias 100: tambem previa(s)/miniatura(s) com total em bytes, links e sessoes vencidos; galeria, fotos e acessos continuam",
+  "obtido": "SIMULACAO (nada e apagado). Relogio simulado: 2027-03-24 (hoje + 100 dia(s)). / [expiracao 2027-03-24T11:22:07.063Z] modo=simulacao: APAGARIA (simulacao, nada foi apagado) 40 alta(s) e 80 previa(s)/miniatura(s) (15679924 bytes); 0 reserva(s) de envio abandonada(s); 1 link(s); 4 sessao(oes) vencida(s); falhas no armazenamento: 0. /   galeria 3280b0e0-07db-4c61-84c6-dd3c1e5f5fb3: 40 foto(s) em alta, 80 previa(s)/miniatura(s), 15679924 bytes"
+ },
+ {
+  "id": "28",
+  "resultado": "ok",
+  "esperado": "npm start de novo; as fotos continuam la; nada foi apagado",
+  "obtido": "ficha: \"40 de 60 prévias prontas\", 40 imagens na tela; arquivos gravados no disco (pasta de objetos do roteiro): 120 (esperado 120 = 40 fotos x 3)"
+ },
+ {
+  "id": "29",
+  "resultado": "ok",
+  "esperado": "Opcional: avisos de prazo no Inicio (so aparecem com prazo na janela de 7 dias)",
+  "obtido": "Inicio sem aviso de prazo (esperado com prazos recem-criados): \"nenhum aviso\""
+ }
+]

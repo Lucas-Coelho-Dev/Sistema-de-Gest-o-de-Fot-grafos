@@ -1,0 +1,6 @@
+/galeria: "O site não impede print nem foto da tela."
+/assets/galeria.js: ""true" : "false"); $("gal-area").classList.toggle("gal-escura", on); }); // Incomodo, NAO protecao: tira o menu do botao direito e o arrastar das fotos (print e"
+painel: lista de galerias: "O site não impede print nem foto da tela."
+painel: ficha: "O site não impede print nem foto da tela."
+painel: protecao: "O site não impede print nem foto da tela." ; "Ver os acessos Voltar para a galeria O que a proteção não faz Texto pronto para você copiar e mandar à cliente ou guardar no contrato." ; "Texto para copiar O que a proteção desta galeria não faz: - Em resumo, o site não impede print nem foto da tela: quem vê a foto pode registrá-la com outro apare" ; "Copiar texto"
+landing /apresentacao: "Não impede print." ; "Nenhum sistema consegue impedir um print ou uma foto da tela feita com outro aparelho." ; "Dá para impedir print das fotos?" ; "Nenhum sistema consegue impedir print nem foto da tela com outro aparelho."

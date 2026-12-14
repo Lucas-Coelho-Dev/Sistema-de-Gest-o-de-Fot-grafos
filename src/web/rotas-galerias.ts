@@ -149,11 +149,11 @@ ${avisoProtecao()}
 <dt>Prévias ficam por</dt><dd>${g.previas_dias} dias após publicar</dd><dt>Código de 6 dígitos</dt><dd>${g.exige_codigo ? "Sim" : "Não"}</dd>
 <dt>Código do ensaio</dt><dd>#${codigoEnsaio(g.ensaio_id)}</dd></dl></section>
 <section class="card" aria-labelledby="h-pub"><h2 id="h-pub">Publicação</h2>
-${g.estado === "publicada" ? html`<p>A galeria está <strong>publicada</strong>${g.previas_expira_em ? html`; as prévias ficam disponíveis até ${formatarData(new Date(g.previas_expira_em))}` : ""}. Use o bloco "Link da cliente" abaixo para enviar o acesso.</p>
+${g.estado === "publicada" ? html`<p>A galeria está <strong>publicada</strong>${g.previas_expira_em ? html`; as prévias ficam disponíveis até ${formatarData(new Date(g.previas_expira_em))}` : ""}. Agora confira o que a cliente vai ver em <a href="/galerias/${g.id}/ver">Ver como a cliente</a> e, só depois, use o bloco "Link da cliente" abaixo para gerar e enviar o acesso.</p>
 <form method="post" action="/galerias/${g.id}/despublicar"><button class="btn btn-danger" type="submit">Despublicar</button></form>`
     : publicavel ? (g.fotos < 1 ? html`<p class="muted">Envie pelo menos uma foto e espere ela ficar pronta para poder publicar.</p>`
       : html`${extras.erroPublicar ? alerta("error", extras.erroPublicar) : ""}<form method="post" action="/galerias/${g.id}/publicar" novalidate>
-<p>Antes de publicar, confira em <a href="/galerias/${g.id}/ver">Ver como a cliente</a>. Para confirmar, digite o nome da cliente: <strong>${g.cliente_nome}</strong>.</p>
+<p>Para publicar, digite o nome da cliente: <strong>${g.cliente_nome}</strong>. Depois de publicar, confira o que ela vai ver em <strong>Ver como a cliente</strong> e só então gere o link para a cliente.</p>
 ${campoTexto({ id: "confirmar_nome", nome: "confirmar_nome", rotulo: "Nome da cliente", valor: extras.nomeDigitado ?? "", obrigatorio: true, autocompletar: "off" })}
 <button class="btn" type="submit">Publicar galeria</button></form>`)
       : html`<p class="muted">Galeria encerrada.</p>`}
@@ -316,11 +316,11 @@ function paginaVer(s: SessaoAtiva, g: Galeria, fotos: { id: string; previa: stri
     voltar: { rotulo: "Galeria", href: `/galerias/${g.id}` },
     conteudo: html`<h1>Ver como a cliente</h1>
 <div class="alert alert-info" role="note">${icone("info")}<div class="alert-texto"><strong>Só você vê esta tela</strong>É a visão da cliente: apenas as prévias com marca d'água, em tamanho de celular. A foto em alta não aparece aqui. Você está usando a sua própria sessão; nenhum link nem acesso de cliente é criado.</div></div>
-${publicada ? "" : alerta("warn", "A galeria não está publicada.", html` A cliente não vê nada agora. Publique a galeria para conferir as prévias.`)}
+${publicada ? "" : alerta("warn", "A galeria ainda não está publicada.", html` Por isso não há fotos para mostrar aqui. Volte para a galeria e publique; depois abra "Ver como a cliente" de novo para conferir as prévias e só então gere o link para a cliente.`)}
 <div class="celular" id="ver" data-api="/galerias/${g.id}/ver/fotos" data-publicada="${publicada ? "1" : "0"}">
 <div class="celular-tela"><p class="celular-titulo">${g.titulo}</p>
 <ul class="ver-grade" id="ver-grade">${publicada ? fotos.map((f, i) => html`<li><img src="${f.previa}" alt="Foto ${i + 1} de ${fotos.length}, com marca d'água" loading="lazy" decoding="async"></li>`) : ""}</ul>
-<p id="ver-aviso" class="muted" role="status"${publicada ? html` hidden` : ""}>${publicada ? "" : "Esta galeria não está publicada. A cliente não a vê."}</p></div></div>
+<p id="ver-aviso" class="muted" role="status"${publicada ? html` hidden` : ""}>${publicada ? "" : "Esta galeria não está publicada. A cliente não a vê. Publique a galeria e volte aqui para conferir."}</p></div></div>
 <script src="/assets/ver.js" defer></script>`,
   });
 }
@@ -530,7 +530,7 @@ ${livres.length === 0 ? html`<section class="card"><p class="muted">Todos os ens
   if (sufixo === "ver/fotos") {
     // API: reconferida a CADA chamada no banco. Despublicada (ou previas vencidas): recusa, sem listar nada.
     const lista = await prevaVisivel(request, config, s, galeria);
-    if (!lista) return jsonErro(409, "galeria_nao_publicada", "Esta galeria não está publicada. A cliente não a vê.");
+    if (!lista) return jsonErro(409, "galeria_nao_publicada", "Esta galeria não está publicada. A cliente não a vê. Publique a galeria e volte aqui para conferir.");
     return jsonResp(200, { galeria: { id: galeria.id, titulo: galeria.titulo, estado: galeria.estado }, fotos: lista.map((f, i) => ({ id: f.id, ordem: i + 1, nome: f.nome, miniatura: f.miniatura, previa: f.previa })) });
   }
   const lista = await prevaVisivel(request, config, s, galeria);

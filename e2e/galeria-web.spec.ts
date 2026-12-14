@@ -194,6 +194,7 @@ test("galeria da cliente: link, codigo, grade, tela cheia, favoritos e extras, r
     await cli.getByRole("button", { name: "Enviar a seleção" }).click();
     await expect(cli.locator("#gal-enviada")).toBeVisible();
     await expect(cli.locator("#gal-enviada")).toContainText("Seleção enviada em");
+    await expect(cli.locator("#gal-dica")).toHaveText("Seleção enviada. As escolhas estão travadas.");
     await expect(cli.locator("#gal-revisar-abrir")).toBeHidden();
     await expect(cli.locator(".gal-fav").first()).toBeDisabled();
     await expect(cli.locator("#gal-contador")).toHaveText("3 de 2 escolhidas (1 extra)");

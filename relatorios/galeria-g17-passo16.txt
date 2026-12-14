@@ -1,0 +1,6 @@
+Passo 16 (toque depois de cancelar o link), servidor proprio, galeria "Ensaio de acessibilidade", 360 px:
+fotos na grade antes: 8 | chamadas apos o toque: POST /api/v1/cliente/eventos 401
+dialogo aberto: 0 | estado: "Este link nao esta mais ativo. Ele pode ter vencido ou ter sido cancelado pela sua fotografa. Peca um novo link a ela para ver as fotos de novo."
+imagens da grade ainda visiveis: 0
+apos recarregar: "Primeira Luz Link indisponivel Este link nao esta disponivel. Ele pode ter vencido ou ter sido substituido. Peca um novo link a sua fotografa." | imagens: 0
+Captura: galeria-g17-capturas/roteiro/rot-16-link-cancelado-360px.png (recarregar). Imagens que o navegador ja tinha carregado continuam na memoria dele ate sair da pagina (cache privado de ate 5 min), mas a grade some e nenhuma nova e emitida.

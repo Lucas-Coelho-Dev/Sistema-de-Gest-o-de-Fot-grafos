@@ -15,6 +15,7 @@ async function cliente(a: App, cookie: string, nome = "Mariana Souza", zap = "(1
 }
 const base = (c: string, extra: Record<string, string> = {}) => ({ cliente: c, tipo: "gestante", data: "2026-12-14", hora: "10:00", duracao: "60", local: "estudio", ...extra });
 const agendar = (a: App, cookie: string, campos: Record<string, string>) => a.pedir("/ensaios/novo", { metodo: "POST", cookie, campos });
+const base20 = (c: string, extra: Record<string, string> = {}) => base(c, { data: "2020-12-14", ...extra }); // TSK-0074: dia que nunca e "hoje"
 const ver = (a: App, cookie: string, q: string) => a.pedir(`/agenda${q}`, { cookie });
 const contar = async (a: App, t: string) => (await a.priv<{ n: number }>(`select count(*)::int as n from ${t}`))[0].n;
 
@@ -53,18 +54,20 @@ test("agenda exige login; so GET; visao invalida ou ausente cai em Dia (padrao d
   } finally { await a.banco.fechar(); }
 });
 
+// TSK-0074: estes dois testes usam dezembro de 2020 (mesmo calendario de dez/2026: dia 14 e segunda, 31 dias, 5 semanas), um mes que
+// nunca e "hoje" no relogio real; assim o rotulo da celula nao vira "Dia 14, hoje, ...". O produto nao foi alterado.
 test("criterio 1: dia, semana e mes mostram hora, cliente, tipo e status; estudio x externo por texto e contorno", async () => {
   const a = await montarApp();
   try {
     const c1 = await cliente(a, a.cookieA, "Mariana Souza");
     const c2 = await cliente(a, a.cookieA, "Camila Ribeiro", "(11) 90000-0102");
-    const e1 = idEnsaio(await agendar(a, a.cookieA, base(c1, { hora: "09:00" })));
-    const e2 = idEnsaio(await agendar(a, a.cookieA, base(c2, { hora: "11:00", tipo: "recem_nascido", local: "externo", endereco: "Rua Ficticia, 120", duracao: "90" })));
-    await agendar(a, a.cookieA, base(c1, { data: "2026-12-16", hora: "15:30", tipo: "familia" })); // outro dia da semana
-    await agendar(a, a.cookieA, base(c2, { data: "2026-12-29", hora: "08:00" })); // outro dia do mes
+    const e1 = idEnsaio(await agendar(a, a.cookieA, base20(c1, { hora: "09:00" })));
+    const e2 = idEnsaio(await agendar(a, a.cookieA, base20(c2, { hora: "11:00", tipo: "recem_nascido", local: "externo", endereco: "Rua Ficticia, 120", duracao: "90" })));
+    await agendar(a, a.cookieA, base20(c1, { data: "2020-12-16", hora: "15:30", tipo: "familia" })); // outro dia da semana
+    await agendar(a, a.cookieA, base20(c2, { data: "2020-12-29", hora: "08:00" })); // outro dia do mes
     await a.pedir(`/ensaios/${e1}/status`, { metodo: "POST", cookie: a.cookieA, campos: { status: "confirmado" } });
     // dia
-    const dia = await texto(await ver(a, a.cookieA, "?visao=dia&data=2026-12-14"));
+    const dia = await texto(await ver(a, a.cookieA, "?visao=dia&data=2020-12-14"));
     assert.ok(dia.includes("<strong>Mariana Souza</strong> · Gestante · 60 min") && dia.includes("<strong>Camila Ribeiro</strong> · Recém-nascido · 90 min"));
     assert.ok(dia.includes(">09:00</time>") && dia.includes(">11:00</time>") && dia.includes("Confirmado") && dia.includes("Aguardando sinal"));
     assert.ok(dia.includes(`href="/ensaios/${e1}"`) && dia.includes(`href="/ensaios/${e2}"`));
@@ -72,28 +75,28 @@ test("criterio 1: dia, semana e mes mostram hora, cliente, tipo e status; estudi
     assert.ok(dia.includes('class="ev ev-ext"') && dia.includes('class="ev"'), "contorno tracejado so no externo");
     assert.ok(dia.includes("Rua Ficticia, 120") && dia.includes("nunca só cor"));
     assert.ok(!dia.includes("15:30") && !dia.includes("08:00</time>"), "so o dia pedido");
-    assert.ok(dia.includes("visao=dia&amp;data=2026-12-13") && dia.includes("visao=dia&amp;data=2026-12-15"), "dia anterior e proximo");
+    assert.ok(dia.includes("visao=dia&amp;data=2020-12-13") && dia.includes("visao=dia&amp;data=2020-12-15"), "dia anterior e proximo");
     // semana (segunda a domingo)
-    const sem = await texto(await ver(a, a.cookieA, "?visao=semana&data=2026-12-17"));
-    assert.ok(sem.includes("14/12 a 20/12/2026") && sem.includes("Seg 14/12") && sem.includes("Dom 20/12"));
+    const sem = await texto(await ver(a, a.cookieA, "?visao=semana&data=2020-12-17"));
+    assert.ok(sem.includes("14/12 a 20/12/2020") && sem.includes("Seg 14/12") && sem.includes("Dom 20/12"));
     assert.ok(sem.includes("09:00 Mariana S.") && sem.includes("11:00 Camila R.") && sem.includes("15:30 Mariana S."));
     assert.ok(sem.includes('class="mini mini-ext"') && sem.includes('class="where where-ext">Externo</span>') && sem.includes('class="where">Estúdio</span>'));
     assert.ok(!sem.includes("08:00 Camila"), "29/12 fora da semana");
-    assert.ok(sem.includes("visao=semana&amp;data=2026-12-07") && sem.includes("visao=semana&amp;data=2026-12-21"));
+    assert.ok(sem.includes("visao=semana&amp;data=2020-12-07") && sem.includes("visao=semana&amp;data=2020-12-21"));
     // mes
-    const mes = await texto(await ver(a, a.cookieA, "?visao=mes&data=2026-12-01"));
-    assert.ok(mes.includes("Dezembro de 2026") && mes.includes('aria-label="Dia 14, 2 ensaios"') && mes.includes('aria-label="Dia 16, 1 ensaio"') && mes.includes('aria-label="Dia 15, sem ensaios"'));
+    const mes = await texto(await ver(a, a.cookieA, "?visao=mes&data=2020-12-01"));
+    assert.ok(mes.includes("Dezembro de 2020") && mes.includes('aria-label="Dia 14, 2 ensaios"') && mes.includes('aria-label="Dia 16, 1 ensaio"') && mes.includes('aria-label="Dia 15, sem ensaios"'));
     assert.ok(mes.includes("11:00 Camila R. (Ext.)") && mes.includes("09:00 Mariana S.") && mes.includes('<li class="ext">'));
-    assert.ok(mes.includes('href="/agenda?visao=dia&amp;data=2026-12-14"'));
-    assert.ok(mes.includes("visao=mes&amp;data=2027-01-01") && mes.includes("visao=mes&amp;data=2026-11-01"));
-    assert.equal((mes.match(/<tr>/g) ?? []).length, 1 + 5, "cabecalho + 5 semanas em dezembro de 2026");
+    assert.ok(mes.includes('href="/agenda?visao=dia&amp;data=2020-12-14"'));
+    assert.ok(mes.includes("visao=mes&amp;data=2021-01-01") && mes.includes("visao=mes&amp;data=2020-11-01"));
+    assert.equal((mes.match(/<tr>/g) ?? []).length, 1 + 5, "cabecalho + 5 semanas em dezembro de 2020");
     // cancelado continua visivel, com texto
     await a.pedir(`/ensaios/${e2}/status`, { metodo: "POST", cookie: a.cookieA, campos: { status: "cancelado" } });
-    assert.ok((await texto(await ver(a, a.cookieA, "?visao=dia&data=2026-12-14"))).includes("Cancelado"));
+    assert.ok((await texto(await ver(a, a.cookieA, "?visao=dia&data=2020-12-14"))).includes("Cancelado"));
     // fuso: 22:30 de Sao Paulo (01:30 UTC do dia seguinte) fica no dia de Sao Paulo
-    await agendar(a, a.cookieA, base(c1, { data: "2026-12-18", hora: "22:30" }));
-    assert.ok((await texto(await ver(a, a.cookieA, "?visao=dia&data=2026-12-18"))).includes(">22:30</time>"));
-    assert.ok(!(await texto(await ver(a, a.cookieA, "?visao=dia&data=2026-12-19"))).includes("22:30"));
+    await agendar(a, a.cookieA, base20(c1, { data: "2020-12-18", hora: "22:30" }));
+    assert.ok((await texto(await ver(a, a.cookieA, "?visao=dia&data=2020-12-18"))).includes(">22:30</time>"));
+    assert.ok(!(await texto(await ver(a, a.cookieA, "?visao=dia&data=2020-12-19"))).includes("22:30"));
   } finally { await a.banco.fechar(); }
 });
 
@@ -211,25 +214,25 @@ test("isolamento A x B: agenda de A nunca mostra B; A nao remarca ensaio de B; h
   try {
     const cA = await cliente(a, a.cookieA, "Cliente Da A");
     const cB = await cliente(a, a.cookieB, "Cliente Da B", "(21) 98888-7777");
-    const eA = idEnsaio(await agendar(a, a.cookieA, base(cA, { hora: "09:00" })));
-    const eB = idEnsaio(await agendar(a, a.cookieB, base(cB, { hora: "09:00", local: "externo", endereco: "Rua Secreta de B, 9" })));
-    for (const q of ["?visao=dia&data=2026-12-14", "?visao=semana&data=2026-12-14", "?visao=mes&data=2026-12-14"]) {
+    const eA = idEnsaio(await agendar(a, a.cookieA, base20(cA, { hora: "09:00" })));
+    const eB = idEnsaio(await agendar(a, a.cookieB, base20(cB, { hora: "09:00", local: "externo", endereco: "Rua Secreta de B, 9" })));
+    for (const q of ["?visao=dia&data=2020-12-14", "?visao=semana&data=2020-12-14", "?visao=mes&data=2020-12-14"]) {
       const h = await texto(await ver(a, a.cookieA, q));
       assert.ok(h.includes("Cliente D") || h.includes("Cliente D".slice(0, 5)), q);
       assert.ok(!/Cliente Da B|Rua Secreta|Cliente B/.test(h) && !h.includes(eB), q);
       const hb = await texto(await ver(a, a.cookieB, q));
       assert.ok(!hb.includes("Cliente Da A") && !hb.includes(eA), q + " (B)");
     }
-    const mes = await texto(await ver(a, a.cookieA, "?visao=mes&data=2026-12-14"));
+    const mes = await texto(await ver(a, a.cookieA, "?visao=mes&data=2020-12-14"));
     assert.ok(mes.includes('aria-label="Dia 14, 1 ensaio"'), "so o ensaio de A conta");
-    const r = await a.pedir(`/ensaios/${eB}/remarcar`, { metodo: "POST", cookie: a.cookieA, campos: { data: "2026-12-20", hora: "10:00", estudio_id: a.estudioB } });
+    const r = await a.pedir(`/ensaios/${eB}/remarcar`, { metodo: "POST", cookie: a.cookieA, campos: { data: "2020-12-20", hora: "10:00", estudio_id: a.estudioB } });
     assert.equal(r.status, 404);
-    assert.equal((await a.priv<{ inicio: Date }>("select inicio from ensaio where id = $1", [eB]))[0].inicio.toISOString(), "2026-12-14T12:00:00.000Z");
+    assert.equal((await a.priv<{ inicio: Date }>("select inicio from ensaio where id = $1", [eB]))[0].inicio.toISOString(), "2020-12-14T12:00:00.000Z");
     assert.equal(await contar(a, "ensaio_remarcacao"), 0);
     // horario de B nao gera aviso em A
-    assert.equal((await a.pedir(`/ensaios/${eA}/remarcar`, { metodo: "POST", cookie: a.cookieA, campos: { data: "2026-12-14", hora: "09:30" } })).status, 303);
+    assert.equal((await a.pedir(`/ensaios/${eA}/remarcar`, { metodo: "POST", cookie: a.cookieA, campos: { data: "2020-12-14", hora: "09:30" } })).status, 303);
     // banco: A nao le nem grava remarcacao de B
-    await a.pedir(`/ensaios/${eB}/remarcar`, { metodo: "POST", cookie: a.cookieB, campos: { data: "2026-12-22", hora: "11:00" } });
+    await a.pedir(`/ensaios/${eB}/remarcar`, { metodo: "POST", cookie: a.cookieB, campos: { data: "2020-12-22", hora: "11:00" } });
     assert.equal(await contar(a, "ensaio_remarcacao"), 2);
     await a.banco.comEstudio(a.estudioA, async (tx) => {
       assert.deepEqual((await tx.consultar<{ ensaio_id: string }>("select ensaio_id from ensaio_remarcacao")).map((x) => x.ensaio_id), [eA]);

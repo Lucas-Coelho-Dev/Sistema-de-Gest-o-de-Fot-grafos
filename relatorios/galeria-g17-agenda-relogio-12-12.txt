@@ -1,0 +1,15 @@
+✔ datas: segunda a domingo, meses, validacao e periodos (4.5035ms)
+✔ agenda exige login; so GET; visao invalida ou ausente cai em Dia (padrao do celular) (9524.3314ms)
+✔ criterio 1: dia, semana e mes mostram hora, cliente, tipo e status; estudio x externo por texto e contorno (3048.8862ms)
+✔ seguranca da agenda: HTML escapado, sem script ou estilo inline (3438.4793ms)
+✔ criterio 2: remarcar mantem duracao, registra 'de ... para ...' e auditoria; igual nao registra; datas invalidas recusadas (3311.0534ms)
+✔ remarcar reavalia conflito e intervalo como no agendamento (confirmacao consciente e auditada) (7777.0867ms)
+✔ isolamento A x B: agenda de A nunca mostra B; A nao remarca ensaio de B; historico de remarcacao protegido por RLS (3477.7978ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 31657.2919
