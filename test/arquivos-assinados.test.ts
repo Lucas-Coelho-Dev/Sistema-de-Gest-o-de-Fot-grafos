@@ -14,6 +14,7 @@ import { ChavesLinks, assinarLink, type TipoSessao, type Variante } from "../src
 import { COOKIE_CLIENTE } from "../src/web/arquivos.ts";
 import { COOKIE } from "../src/web/rotas-auth.ts";
 import { fluxoDe, lerTudo, uuid } from "./contrato-armazenamento.ts";
+import { jpegSintetico } from "./jpeg-sintetico.ts";
 
 const PORTA = 4331;
 const ORIGEM = `http://127.0.0.1:${PORTA}`;
@@ -25,7 +26,8 @@ const OBJETOS: Array<[number, "X" | "Y" | "B", string, Variante]> = [
   [1, "X", "foto-x1", "previa"], [2, "X", "foto-x1", "miniatura"], [3, "X", "foto-x1", "alta"], [4, "X", "foto-x2", "previa"],
   [5, "Y", "foto-y1", "previa"], [6, "B", "foto-b1", "previa"],
 ];
-const conteudo = (n: number) => new Uint8Array(64).map((_, i) => (n * 31 + i) & 255);
+// a alta (objeto 3) e servida pela limpeza de GPS (G17-08), que exige um JPEG de verdade: estrutura minima, 64 bytes, sem metadados
+const conteudo = (n: number) => (n === 3 ? jpegSintetico({ largura: 10, altura: 10, bytes: 64, semente: 3 }) : new Uint8Array(64).map((_, i) => (n * 31 + i) & 255));
 
 async function montar() {
   const banco = await BancoPGlite.abrir();

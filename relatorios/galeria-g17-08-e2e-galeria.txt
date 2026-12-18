@@ -1,0 +1,8 @@
+
+Running 2 tests using 2 workers
+
+  ok 2 [desktop-chrome-1440] › e2e\galeria-cliente.spec.ts:41:1 › fluxo completo da cliente: link -> pagina intermediaria -> codigo errado -> codigo certo -> 303 -> /galeria sem token; cookie e cabecalhos; revogar derruba (7.0s)
+  ok 1 [desktop-chrome-1440] › e2e\galeria-entrega.spec.ts:24:1 › entrega em alta: painel (marcar, liberar, substituir a alta, prazo) e cliente (360 px e computador, baixar uma foto e todas, sem ZIP) (12.6s)
+
+  2 passed (28.8s)
+exit 0

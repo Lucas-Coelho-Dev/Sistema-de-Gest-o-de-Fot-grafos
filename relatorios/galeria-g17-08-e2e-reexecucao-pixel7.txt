@@ -1,0 +1,39 @@
+﻿node.exe : [WebServer] (node:6188) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+No linha:1 caractere:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([WebServer] (no... env being set.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 19 tests using 3 workers
+
+(node:21308) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:21648) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:22164) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  -   2 [pixel-7-412] › e2e\galeria-cliente.spec.ts:41:1 › fluxo completo da cliente: link -> pagina intermediaria -> codigo errado -> codigo certo -> 303 -> /galeria sem token; cookie e cabecalhos; revogar derruba
+  -   4 [pixel-7-412] › e2e\galeria-envio.spec.ts:46:1 › foto com EXIF e GPS: previa e miniatura saem sem metadados, dentro dos limites, com a marca cobrindo o centro (navegador real, Worker)
+  -   3 [pixel-7-412] › e2e\galeria-entrega.spec.ts:24:1 › entrega em alta: painel (marcar, liberar, substituir a alta, prazo) e cliente (360 px e computador, baixar uma foto e todas, sem ZIP)
+  -   5 [pixel-7-412] › e2e\galeria-envio.spec.ts:113:1 › lote de 40 fotos sinteticas de ~25 MB, com 1 falha forcada: termina com 40 enviadas, reenviando so a que falhou (relatorio + 10 amostras)
+  -   7 [pixel-7-412] › e2e\galeria-web.spec.ts:69:1 › galeria da cliente: link, codigo, grade, tela cheia, favoritos e extras, revisar e enviar, travas, 360 px, zoom 200%, mensagens humanas e painel da fotografa
+  -   6 [pixel-7-412] › e2e\galeria-telas.spec.ts:10:1 › 360 px: lista de galerias, nova galeria, ficha e edicao sem rolagem horizontal; captura da tela de galerias
+  ok  9 [pixel-7-412] › e2e\galeria-telas.spec.ts:44:1 › texto da marca com CPF e recusado na tela, com mensagem e foco no campo (todos os perfis) (2.6s)
+  ok 10 [pixel-7-412] › e2e\seguranca.spec.ts:7:1 › pagina protegida sem sessao volta ao login (na tela, em todos os perfis) (1.1s)
+  ok 11 [pixel-7-412] › e2e\seguranca.spec.ts:15:1 › sem sessao: GET e POST protegidos recebem a mesma recusa (303 para /entrar) (51ms)
+  ok  1 [pixel-7-412] › e2e\alvos.spec.ts:11:1 › nenhum alvo interativo abaixo de 44 px em nenhuma tela (6.0s)
+  ok 12 [pixel-7-412] › e2e\seguranca.spec.ts:28:1 › estudio A nao abre dado do estudio B: mesma recusa que um id inexistente, sem vazar nada (2.7s)
+  ok 14 [pixel-7-412] › e2e\seguranca.spec.ts:67:1 › POST sem origem valida e recusado (origem externa, referer externo, sem origem), logado ou nao (1.7s)
+  ok  8 [pixel-7-412] › e2e\matriz.spec.ts:11:1 › todas as telas do perfil: sem rolagem horizontal, sem erros, acoes registradas (9.2s)
+  -  16 [pixel-7-412] › e2e\zoom-horizontal.spec.ts:40:1 › zoom 200% e celular na horizontal: sem rolagem horizontal, sem acao perdida, sem alvo < 44 px
+  ok 15 [pixel-7-412] › e2e\seguranca.spec.ts:90:1 › cookie de sessao: HttpOnly, SameSite=Strict, invisivel ao JavaScript da pagina (1.9s)
+  ok 17 [pixel-7-412] › e2e\seguranca.spec.ts:109:1 › rotas estaticas so aceitam GET e HEAD (405 com Allow) e nao criam sessao (16ms)
+  ok 18 [pixel-7-412] › e2e\seguranca.spec.ts:120:1 › host estranho (anti-rebinding) e recusado com 421 (12ms)
+  ok 13 [pixel-7-412] › e2e\voltar-tema.spec.ts:5:1 › toda rota de detalhe tem o link Voltar visivel, antes do titulo, com alvo >= 44 px e destino valido (5.5s)
+  ok 19 [pixel-7-412] › e2e\voltar-tema.spec.ts:42:1 › tema: escolher Claro e Escuro pelo formulario muda a pagina, persiste e vale no login e na landing (2.5s)
+
+  7 skipped
+  12 passed (24.7s)

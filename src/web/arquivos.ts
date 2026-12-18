@@ -8,6 +8,7 @@
 // comEstudio. Qualquer falha devolve o MESMO 404 (sem dizer o motivo) e o armazenamento nem e consultado.
 import type { Configuracao } from "../nucleo/config.ts";
 import { resumoToken, TOKEN_VALIDO } from "../nucleo/autenticacao.ts";
+import { limparJpegCompleto } from "../nucleo/limpeza-gps.ts";
 import { MAX_VALIDADE_SEG, verificarLink, vinculoConfere, type DadosLink } from "../nucleo/links-assinados.ts";
 import { casar } from "./registro-rotas.ts";
 import { COOKIE, lerCookie } from "./rotas-auth.ts";
@@ -139,7 +140,15 @@ export async function rotaArquivos(request: Request, url: URL, config: Configura
   try { objeto = await cfg.armazenamento.ler(linha.id); } catch { return negado(); } // caminho vem do banco (linha.id), nao do token
   if (!objeto) return negado();
   const cabecalhos: Record<string, string> = { ...CABECALHOS_ARQUIVO, "content-length": String(objeto.bytes) };
+  let corpo: BodyInit = objeto.fluxo;
   if (dados.variante === "alta") {
+    // G17-08 (DEC-0027): a alta NUNCA sai com localizacao. A foto e limpa INTEIRA antes de a resposta comecar (sem recomprimir; vale tambem para o que
+    // ja estava gravado). Qualquer falha, em qualquer ponto do arquivo, e o MESMO 404 de sempre e nenhum byte e entregue (nunca uma foto cortada).
+    // O servidor local ja junta a resposta inteira na memoria; aqui o teto e o tamanho do proprio arquivo (a saida nunca e maior que a entrada).
+    let limpa: Uint8Array;
+    try { limpa = await limparJpegCompleto(objeto.fluxo, Number(objeto.bytes)); } catch { return negado(); }
+    corpo = limpa as unknown as BodyInit;
+    cabecalhos["content-length"] = String(limpa.length);
     cabecalhos["cache-control"] = "no-store";
     cabecalhos["content-disposition"] = dispositionDeDownload(linha.nome);
   } else {
@@ -149,8 +158,8 @@ export async function rotaArquivos(request: Request, url: URL, config: Configura
     cabecalhos["content-disposition"] = "inline";
   }
   if (request.method === "HEAD") {
-    await objeto.fluxo.cancel().catch(() => {});
+    if (corpo instanceof ReadableStream) await corpo.cancel().catch(() => {});
     return new Response(null, { status: 200, headers: cabecalhos });
   }
-  return new Response(objeto.fluxo, { status: 200, headers: cabecalhos });
+  return new Response(corpo, { status: 200, headers: cabecalhos });
 }

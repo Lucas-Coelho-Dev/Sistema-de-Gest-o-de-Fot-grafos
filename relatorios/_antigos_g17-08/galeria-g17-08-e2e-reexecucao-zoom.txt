@@ -1,0 +1,7 @@
+
+Running 1 test using 1 worker
+
+  ok 1 [iphone-13-390] › e2e\zoom-horizontal.spec.ts:40:1 › zoom 200% e celular na horizontal: sem rolagem horizontal, sem acao perdida, sem alvo < 44 px (50.3s)
+
+  1 passed (1.1m)
+exit 0
